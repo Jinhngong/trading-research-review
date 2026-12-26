@@ -12,6 +12,7 @@
 - **Revision 2, 27 December 2026.** Section M lists four further corrections after a third review; the full text is in `FINAL_CORRECTION_ADDENDUM_R2.md`. Rows L1, L2 and L6 are qualified by M1 to M3.
 - **Revision 3, 27 December 2026.** Section N lists four final corrections after a fourth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R3.md`. Rows L1, M1 and M3 are qualified by N1 to N4.
 - **Revision 4, 27 December 2026.** Section O lists four narrow corrections after a fifth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R4.md`. Rows N1 and N3 are qualified by O1, O2 and O4; row M3 by O3.
+- **Revision 5, 27 December 2026.** Section P closes two specification gaps after a sixth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R5.md`. Row O3 is qualified by P1 and P2.
 
 ---
 
@@ -208,3 +209,14 @@ The fifth review accepted J1, J2 and J4. It raised three substantive points and 
 | O4 `[K4]` | Every bar-only result carried "entry and exit prices are bar-open proxies, not fills" | "Prices are bar-based modelled prices, not observed broker executions; `E1` and `E2` entries are next-bar-open proxies." SPEC §5.2 lists the four kinds of bar-based price | Refine · Review | VAL §5; SPEC §5.2 |
 
 Unchanged by revision 4: every paper and notebook rule, direction, stop, target and sizing, every fill reference and timestamp condition (D1), the stop-exit scenarios (D2), the gap classes and every result of record in SPEC §2.5 (D3), the promotion bar (D4), the proxy definition of the bar levels (J1), the sensitivity order lifetimes (J2), decisions H-11 and H-12 (J4), the cost parameters and grid, the margin scenarios, every vendor and licence finding, the statistical methods of VAL §8.1 to §8.4, the windows, the gate order and the Phase S prerequisites, and decisions H-01 to H-10.
+
+## P. Revision 5 — two specification gaps closed after the sixth review
+
+The sixth review accepted K1 to K4 in principle. It asked for two gaps to be closed before the Phase S specifications are frozen. Each tag matches `FINAL_CORRECTION_ADDENDUM_R5.md`.
+
+| # | Revision 4 | Revision 5 | Type · Origin | Where |
+|---|---|---|---|---|
+| P1 `[P1]` | Strategy B's previous-session close had no rule for a missing or invalid last bar. Noted as open in SPEC §2.6 and §6 item 14 | New SPEC §4.8 (FILL-IN F-B9): the bar is fixed by the exchange calendar, early closes included; seven cases tested in order, each with one outcome; no older close, forward-filled value, post-close bar or adjusted series is ever used; a two-source table; one missing-data rule for paper, code and executable files. New ledger field `pc_status`. New pending decision H-16 | Gap · Review | SPEC §4.1, §4.4, §4.8, §6; VAL §1, §2, §3, §5, §8.5; ARCH §6; DATA §2; DEC H-16; CHECK 4.10, 5.3 |
+| P2 `[P2]` | F-A1 and F-B1 recorded a zero-return no-trade day when an opening bar was missing, whatever the cause. Noted as a weakness in SPEC §2.6 and raised inside H-14 | New SPEC §2.7 (F-AX5, F-BX2): the trading rule is unchanged; the record depends on the cause. Verified halt or verified no-trade minute: zero, flagged. Data gap: no return recorded after a recovery attempt, which makes the evaluation incomplete under VAL §8.5. New pending decision H-15; the question is moved out of H-14 | Error · Review | SPEC §1.1, §2.5, §2.6, §2.7, §4.4, §6; VAL §1, §2, §3, §5, §8.1, §8.5; ARCH §6; DATA §2; DEC H-14, H-15; CHECK 4.10, 5.3 |
+
+Unchanged by revision 5: the trading rules F-A1 and F-B1 themselves, every other paper and notebook rule, direction, stop, target and sizing, the band formulas, every fill reference and timestamp condition (D1), the stop-exit scenarios (D2), the gap classes and every result of record in SPEC §2.5 (D3), the promotion bar (D4), the proxy definition of the bar levels (J1), the sensitivity order lifetimes (J2), decisions H-01 to H-13 (H-07 gained one note), the three classes and the incompleteness rule of VAL §8.5 (K1), the quote-based wording (K2), the treatment of a missing bar while a position is open (K3), the general disclaimer (K4), the cost model, the margin scenarios, every vendor and licence finding, the windows, the gate order and the Phase S prerequisites.

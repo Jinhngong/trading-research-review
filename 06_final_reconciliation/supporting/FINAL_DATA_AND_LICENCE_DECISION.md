@@ -12,6 +12,8 @@ Evidence labels: **DIRECT** (I read the passage), **AGENT** (a research helper r
 
 **Revision 4, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R4.md`; tags `[K1]` to `[K4]`. Revision 3 is kept in `revision_3_2026-12-27/`. Three rows in §2 reworded. No finding about any vendor changed.
 
+**Revision 5, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R5.md`; tags `[P1]` and `[P2]`. Revision 4 is kept in `revision_4_2026-12-27/`. One row added to §2 and two reworded. No finding about any vendor changed.
+
 ---
 
 ## 1. Decision summary
@@ -33,8 +35,9 @@ All of the above are recommendations pending your decisions H-01 to H-04 and H-1
 | One-minute bars, regular session, unadjusted, consolidated across exchanges | A and B | QQQ and TQQQ from 1 Jan 2016; SPY from mid-April 2007 for the full B sample (14 sessions before May 2007), or from 2016 for the partial one |
 | A documented bar convention | Causality | Stamp at bar start or end; which trades form the open, high, low and close; what happens in a minute with no trade |
 | Corporate actions | TQQQ splits; SPY dividends for the code specs | Dates and ratios from the fund sponsor or a documented table |
-| Trading-halt records | Classing a missing bar at a fill reference or while a position is open (SPEC §2.5, SPEC §2.6) `[K3]` | An official source giving start and resumption times. Not yet identified or read `[D3]` |
-| A second, independently sourced vendor on an overlap | Reconciliation; and the only way to price a `G-data` gap, at a fill reference or while a position is open (VAL §8.5) `[J3]` `[K3]` | At least the most recent two years. A gap on a date outside the overlap cannot be recovered |
+| Exchange calendar with early closes | Session bounds, and which bar is the last regular bar of a session. That bar gives Strategy B's previous close (SPEC §4.8) `[P1]` | An official exchange source for every year of the sample. Not yet identified or read |
+| Trading-halt records | Classing a missing bar at a fill reference, while a position is open, among the opening bars, or at the previous close (SPEC §2.5, SPEC §2.6, SPEC §2.7, SPEC §4.8) `[K3]` `[P1]` `[P2]` | An official source giving start and resumption times. Not yet identified or read `[D3]` |
+| A second, independently sourced vendor on an overlap | Reconciliation; and the only way to price a `G-data` gap, at a fill reference, while a position is open, among the opening bars, or at the previous close (VAL §8.5) `[J3]` `[K3]` `[P2]`. It must be unadjusted to recover a previous close (SPEC §4.8) `[P1]` | At least the most recent two years. A gap on a date outside the overlap cannot be recovered |
 | Quotes or trades around decision times | The quote-based fill model (`EQ`, `CM-quote`): a simulated execution estimate, better than a bar proxy and not an observed fill (SPEC §5.3). Every bar-based entry price is a proxy (SPEC §2.1) `[J1]` `[K2]` | Optional (H-04) |
 | Rights, in writing | Everything | Storage, a second account or machine, AI-assisted processing of each output tier, retention after cancellation |
 

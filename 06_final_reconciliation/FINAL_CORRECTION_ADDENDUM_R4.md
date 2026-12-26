@@ -4,6 +4,8 @@
 
 A narrow correction pass on the three substantive points and one wording point raised by the fifth independent review. The review accepted J1, J2 and J4; they were not reopened. This was a document correction only: no code, no fixture files, no tests, no backtests, no data, no vendor contact, no purchase. The package is a research blueprint in draft. Nothing in it claims that either strategy is profitable or executable.
 
+**Later revision.** `FINAL_CORRECTION_ADDENDUM_R5.md` (revision 5, the same day) closes the two gaps this file left open: the record for a day with a missing opening bar (now SPEC §2.7 and decision H-15, moved out of H-14) and Strategy B's previous-session close (now SPEC §4.8 and decision H-16). Where the two differ, revision 5 governs. The quoted blocks below are the text as it stood at revision 4, kept in `revision_4_2026-12-27/`.
+
 How to read this file:
 - Each correction has a tag, `K1` to `K4`. The same tag marks every changed passage inside the final files.
 - A quoted block is revised text, word for word as it now stands in the named file. The blocks were cut from the files by script.

@@ -12,6 +12,8 @@ Research and design only. In this pass no project code was written, no backtest 
 
 **Revision 4, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R4.md`; tags `[K1]` to `[K4]`. Revision 3 is kept in `revision_3_2026-12-27/`.
 
+**Revision 5, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R5.md`; tags `[P1]` and `[P2]`. Revision 4 is kept in `revision_4_2026-12-27/`.
+
 ---
 
 ## 1. Verdict
@@ -34,12 +36,13 @@ The companion files:
 | `FINAL_DATA_AND_LICENCE_DECISION.md` | Free path, optional paid path, vendor comparison, questions to send |
 | `FINAL_ARCHITECTURE_AND_THREAT_MODEL.md` | Zones, roles, runner contract, ledgers, audit trail |
 | `FINAL_VALIDATION_PROTOCOL.md` | Gates, fixtures, causality tests, reconciliation, statistics, windows |
-| `FINAL_USER_DECISIONS.md` | H-01 to H-14 with defaults and exact questions `[J4]` `[K3]` |
+| `FINAL_USER_DECISIONS.md` | H-01 to H-16 with defaults and exact questions `[J4]` `[K3]` `[P1]` `[P2]` |
 | `FINAL_PREIMPLEMENTATION_CHECKLIST.md` | Prerequisites in dependency order |
 | `FINAL_CORRECTION_ADDENDUM.md` | Revision 1, 27 December 2026: five corrections, with every revised passage |
 | `FINAL_CORRECTION_ADDENDUM_R2.md` | Revision 2, 27 December 2026: four further corrections, a consistency check, and what is still open |
 | `FINAL_CORRECTION_ADDENDUM_R3.md` | Revision 3, 27 December 2026: four final corrections, a consistency check, and the decisions still pending |
 | `FINAL_CORRECTION_ADDENDUM_R4.md` | Revision 4, 27 December 2026: four narrow corrections, a consistency check, and what still awaits your approval |
+| `FINAL_CORRECTION_ADDENDUM_R5.md` | Revision 5, 27 December 2026: the previous-session close rule and the record for a missing opening bar, with fixtures, a consistency check, and the remaining decisions |
 | `FINAL_CHANGELOG.md` | Every substantive change from the High package |
 
 ---
