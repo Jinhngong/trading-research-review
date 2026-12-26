@@ -8,6 +8,8 @@ Research and design only. In this pass no project code was written, no backtest 
 
 **Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`.
 
+**Revision 3, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R3.md`; tags `[J1]` to `[J4]`. Revision 2 is kept in `revision_2_2026-12-27/`.
+
 ---
 
 ## 1. Verdict
@@ -16,7 +18,7 @@ Research and design only. In this pass no project code was written, no backtest 
 
 What this pass settled:
 1. The four leverage figures in the High package (4.00×, 3.33×, 1.33×, 1.11×) are arithmetic from maintenance rates. They are not buying power and not legal caps. The scenario is renamed `M-maint-ref` and no result may be called broker-feasible without a broker's written schedule.
-2. The 09:35 open is an idealised fill. With bars only, the causally admissible fill is the 09:36 open, provided the order reads nothing from bar 09:35 `[C1]`. The same applies to Strategy B's half-hour fills, which the High package and the reconciliation review both missed.
+2. The 09:35 open is an idealised fill. With bars only, the causally admissible entry price is the 09:36 open, provided the order reads nothing from bar 09:35 `[C1]`. It is a next-bar-open proxy, not the fill a market order would receive `[J1]`. The same applies to Strategy B's half-hour fills, which the High package and the reconciliation review both missed.
 3. A fill that lands beyond the stop cannot be "rejected": that would use the fill price to decide whether to trade. It stands, and is closed at a later price, never at the entry print `[C2]`. This departs from both the High package and the review.
 4. Costs have one formula per order type, with spread charged once.
 5. A container or virtual machine controlled by the same account as the assistant is not an isolation boundary. The minimum is a second standard account that passes eight reachability checks; a separate machine is stronger.
@@ -30,10 +32,11 @@ The companion files:
 | `FINAL_DATA_AND_LICENCE_DECISION.md` | Free path, optional paid path, vendor comparison, questions to send |
 | `FINAL_ARCHITECTURE_AND_THREAT_MODEL.md` | Zones, roles, runner contract, ledgers, audit trail |
 | `FINAL_VALIDATION_PROTOCOL.md` | Gates, fixtures, causality tests, reconciliation, statistics, windows |
-| `FINAL_USER_DECISIONS.md` | H-01 to H-10 with defaults and exact questions |
+| `FINAL_USER_DECISIONS.md` | H-01 to H-13 with defaults and exact questions `[J4]` |
 | `FINAL_PREIMPLEMENTATION_CHECKLIST.md` | Prerequisites in dependency order |
 | `FINAL_CORRECTION_ADDENDUM.md` | Revision 1, 27 December 2026: five corrections, with every revised passage |
 | `FINAL_CORRECTION_ADDENDUM_R2.md` | Revision 2, 27 December 2026: four further corrections, a consistency check, and what is still open |
+| `FINAL_CORRECTION_ADDENDUM_R3.md` | Revision 3, 27 December 2026: four final corrections, a consistency check, and the decisions still pending |
 | `FINAL_CHANGELOG.md` | Every substantive change from the High package |
 
 ---
@@ -128,7 +131,7 @@ Paper-replication leverage (`M-paper`, 4×) is kept only in the paper specs.
 | High | Sizing moved to the 09:34 close. `E0` (09:35 open) made the baseline of `A1-exec`; `E1` (09:36 open) a stress case. The event ledger, in the same package, classed the 09:35 open as idealised and barred idealised fills from evaluation |
 | Review | Those two statements conflict. Keep `E0` as an optimistic bound; make `E1` a coarse delay stress; reject any trade whose fill is through the stop |
 | Evidence | Timing logic; both notebooks take the sixth one-minute bar's open as entry (DIRECT). The paper states entry at the open of the second five-minute candle (p.5, DIRECT) |
-| Final determination | `E0` is idealised: the 09:35 open can print before an order based on the 09:34 close exists. It is reported as a bound and never as the promotion result. `E1` is causally admissible and is a coarse delay, not a latency model. With bars only, no result is called executable; the pair (`E0`, `E1`) is published with that limitation. Sub-minute modelling needs time-stamped quotes and trades with feed timestamps and a declared delay (`EQ`). Sizing uses the 09:34 close or a decision-time quote and nothing from the fill bar. Planned risk and realised risk are separate fields |
+| Final determination | `E0` is idealised: the 09:35 open can print before an order based on the 09:34 close exists. It is reported as an idealised reference and never as the promotion result. `E1` is causally admissible and is a next-bar-open proxy: not a latency model and not an estimate of a market order's fill `[J1]`. With bars only, no result is called executable; the pair (`E0`, `E1`) is published with that limitation. Sub-minute modelling needs time-stamped quotes and trades with feed timestamps and a declared delay (`EQ`). Sizing uses the 09:34 close or a decision-time quote and nothing from the fill bar. Planned risk and realised risk are separate fields |
 | Fill through the stop | **I do not adopt rejection**, which both the High package and the review proposed. Whether a fill is beyond the stop is known only after the fill; cancelling the trade on that basis removes exactly the worst fills. Instead, as corrected in revision 1 `[C1]` `[C2]` `[C3]`: no order when planned risk is zero or less; no check on the 09:35 close at `E1`, because that close is not available in time (a checked level, `E2`, fills at the 09:37 open); and if a fill lands at or beyond the stop the trade stands and is closed at a later price, never at the entry print. With bars the exit is priced by two conditional scenarios, the next bar's open and an adverse one; neither is called a fill or a bound `[D2]`. The trade is flagged and counted |
 | Extension | The same defect exists in Strategy B's executable specs, where the High package filled at the open of the bar stamped at the decision time. B now has `E0` and `E1` too. Neither earlier document raised this |
 | Confidence | High |

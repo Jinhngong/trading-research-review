@@ -12,6 +12,8 @@ Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 
 **Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`.
 
+**Revision 3, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R3.md`; tags `[J1]` to `[J4]`. Revision 2 is kept in `revision_2_2026-12-27/`.
+
 ---
 
 ## Stage 0 — Review of this package
@@ -86,15 +88,16 @@ Stage 3 writes code. This document does not authorise it.
 | 4.6 | Fix the margin scenario before the R4 grid is fixed; obtain `M-broker-written` if any result is to be called achievable (H-05). Until then `M-1x` and `M-maint-ref` run side by side `[C4]` | — | You; Broker (2.6) |
 | 4.7 | Fix the short-sale restriction rule and locate assumption | — | Broker for the locate part |
 | 4.8 | Any purchase | — | You. Not recommended until 2.3 is answered |
+| 4.9 | Answer H-11, H-12 and H-13: order lifetime, the no-trade minute, sessions with no recorded return. Until then each is a declared parameter and none is approved `[J4]` | — | You |
 
 ## Stage 5 — Real data, inside the run zone only (Phase R)
 
 | # | Item | Gate | Blocked by |
 |---|---|---|---|
 | 5.1 | Finish and re-verify the run zone with the data vendor's network route as the only outbound path | R1 | 3.7, 4.5 |
-| 5.2 | Ingest; data contract; bar-convention proof; halt records and gap classes (SPEC §2.5); quality audit `[D3]` | R2 | 5.1, 2.8 |
+| 5.2 | Ingest; data contract; bar-convention proof; halt records and gap classes (SPEC §2.5); quality audit; a recovery attempt from the second source for every `G-data` gap at a fill reference `[D3]` `[J3]` | R2 | 5.1, 2.8 |
 | 5.3 | Source reconciliation and baseline replication on W1 | R3 | 5.2 |
-| 5.4 | Cost and execution stress on W1 | R4 | 5.3 |
+| 5.4 | Cost and execution stress on W1. Bar-level entry prices are proxies, not fills `[J1]` | R4 | 5.3, 4.9 |
 | 5.5 | **Set the H-08 numbers** (hurdle, cost range, horizon). The hurdle is also the promotion bar in VAL §10 `[D4]` | — | 5.4, You |
 | 5.6 | Neighbourhood, breakdowns, statistics and the power statement | R5–R7 | 5.5 |
 | 5.7 | Read-only audit | R8 | 5.6 |

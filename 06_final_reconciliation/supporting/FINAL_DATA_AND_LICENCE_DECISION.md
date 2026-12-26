@@ -8,6 +8,8 @@ Evidence labels: **DIRECT** (I read the passage), **AGENT** (a research helper r
 
 **Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`. Two changes only: one row added in §2 and one question extended in §6. No finding about any vendor changed.
 
+**Revision 3, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R3.md`; tags `[J1]` to `[J4]`. Revision 2 is kept in `revision_2_2026-12-27/`. Two rows in §2 reworded. No finding about any vendor changed.
+
 ---
 
 ## 1. Decision summary
@@ -30,8 +32,8 @@ All of the above are recommendations pending your decisions H-01 to H-04 and H-1
 | A documented bar convention | Causality | Stamp at bar start or end; which trades form the open, high, low and close; what happens in a minute with no trade |
 | Corporate actions | TQQQ splits; SPY dividends for the code specs | Dates and ratios from the fund sponsor or a documented table |
 | Trading-halt records | Classing a missing bar at a fill reference (SPEC §2.5) | An official source giving start and resumption times. Not yet identified or read `[D3]` |
-| A second, independently sourced vendor on an overlap | Reconciliation | At least the most recent two years |
-| Quotes or trades around decision times | Executable fills | Optional (H-04) |
+| A second, independently sourced vendor on an overlap | Reconciliation; and the only way to price a `G-data` gap at a fill reference (VAL §8.5) `[J3]` | At least the most recent two years. A gap on a date outside the overlap cannot be recovered |
+| Quotes or trades around decision times | Executable fills. This is the only way to model an actual market-order fill; every bar-based entry price is a proxy (SPEC §2.1) `[J1]` | Optional (H-04) |
 | Rights, in writing | Everything | Storage, a second account or machine, AI-assisted processing of each output tier, retention after cancellation |
 
 A single-exchange feed is not adequate: Alpaca's documentation describes its IEX feed as about 2.5% of market volume (Docs, DIRECT). Opening-range highs, lows and direction built from it would not be the strategy the papers describe.

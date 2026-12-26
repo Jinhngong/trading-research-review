@@ -4,6 +4,8 @@
 
 A second narrow correction pass, on the four matters raised by the third independent review. The review accepted C3, C4 and C5 as resolved, and accepted `E2` as a Strategy A sensitivity. Nothing accepted was reopened. This was a document correction only: no code, no fixture files, no tests, no backtests, no data, no vendor contact, no purchase. The package remains a draft pending your approval.
 
+**Later revision.** `FINAL_CORRECTION_ADDENDUM_R3.md` (revision 3, the same day) qualifies three things recorded below: what `E1` and `E2` represent (D1), the order lifetime of the two gap sensitivities and the handling of unpriced sessions (D3). It also moves V3, V4 and V5 of §7 into the decision register as H-11 to H-13. Where the two differ, revision 3 governs. The quoted blocks below are the text as it stood at revision 2, kept in `revision_2_2026-12-27/`.
+
 How to read this file:
 - Each correction has a tag, `D1` to `D4`. The same tag marks every changed passage inside the final files.
 - A quoted block is revised text, word for word as it now stands in the named file. The blocks were cut from the files by script.

@@ -1,6 +1,6 @@
 # FINAL_SUPPORTING_FILES_COMBINED.md
 
-**Final reconciliation — the seven supporting files in one document.** Compiled 26 December 2026; recompiled 27 December 2026 from revision 2 (see `FINAL_CORRECTION_ADDENDUM.md` and `FINAL_CORRECTION_ADDENDUM_R2.md`).
+**Final reconciliation — the seven supporting files in one document.** Compiled 26 December 2026; recompiled 27 December 2026 from revision 3 (see the three correction addenda, of which `FINAL_CORRECTION_ADDENDUM_R3.md` is the latest).
 
 Each part below is a word-for-word copy of the file of the same name in `06_final_reconciliation/supporting/`. The main report, `FINAL_RECONCILIATION_REPORT.md`, is separate and is not included here.
 
@@ -29,6 +29,8 @@ This file supersedes `STRATEGY_SPEC_AUDIT.md` (Medium) and `HIGH_STRATEGY_SPEC_C
 
 **Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`.
 
+**Revision 3, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R3.md`; tags `[J1]` to `[J4]`. Revision 2 is kept in `revision_2_2026-12-27/`.
+
 Evidence labels: **DIRECT** (I read the page, code or rule myself), **AGENT** (a research helper read it and returned pinpoints), **AUTHOR** (authors' claim), **INFERENCE** (my reasoning), **FILL-IN** (a rule the source does not state, which the spec must state anyway).
 
 ---
@@ -53,7 +55,7 @@ Every run carries exactly one class. All classes count in the trial ledger; only
 |---|---|
 | `source_reconciliation` | Reproduce what a source actually coded, including its quirks |
 | `baseline_replication` | Reproduce a paper's stated rules on its stated sample |
-| `execution_evaluation` | The frozen rule under executable timing and costs |
+| `execution_evaluation` | The frozen rule under causally admissible timing and declared costs. With bars only its entry prices are proxies, not fills (§2.1) `[J1]` |
 | `sensitivity` | A pre-declared, non-selective variation of one of the above |
 | `new_hypothesis` | A different rule set; needs its own registration |
 
@@ -186,7 +188,7 @@ They coincide only when the leverage cap does not bind. No document in this pack
 | 4 | `order_submit_ts` = step 3 + `δ_proc` | Order leaves |
 | 5 | `order_live_ts` = step 4 + `δ_tx` | Order can take part in trading at the venue |
 | 6 | `fill_ref_bar_start_ts` = step 1 + 60 s | The fill-reference bar begins. Step 5 must come strictly before this |
-| 7 | `fill_ts` ≥ step 6 | Fill: the first eligible print at or after step 6 |
+| 7 | `fill_ts` ≥ step 6 | The proxy price: the first eligible print at or after step 6. At `E1` and `E2` this is a reference price, not an execution `[J1]` |
 
 The open of bar 09:35 is the first eligible trade at or after 09:35:00.000. That print can occur before step 5. **An order that depends on the 09:34 close cannot be assumed to take part in it.**
 
@@ -194,12 +196,21 @@ The open of bar 09:35 is the first eligible trade at or after 09:35:00.000. That
 
 **Timing condition `[D1]`.** `order_live_ts < fill_ref_bar_start_ts`, strictly. With the definition above this is the same as `0 < Δ < 60 s`. It applies to `E1` and `E2` in Strategy A and to `E1` in Strategy B, each counted from its own decision bar.
 - A manifest whose declared delays do not satisfy the condition is refused for that entry level.
-- In a bar-only run the four parts are declared in the manifest, not measured. Any declaration that satisfies the condition gives the same fills.
+- In a bar-only run the four parts are declared in the manifest, not measured. Any declaration that satisfies the condition gives the same proxy prices.
 - `E0` is exempt because it is idealised: it sets `Δ = 0`, so its order is not live before its fill reference.
+
+**What the bar levels are `[J1]`.** `E1` and `E2` in Strategy A, and `E1` in Strategy B, are **next-bar-open proxies**. Each prices the order at the opening print of the fill-reference bar. None is an estimate of the fill a market order would actually receive.
+- A market order that is live at `order_live_ts`, in a market that is trading, executes at about that moment, against the quote. Under the timing condition that moment falls inside the intervening minute, before the fill-reference bar begins. Bars neither time-stamp that execution nor show its price.
+- The timing condition makes the proxy *causally admissible*: its price prints after the decision and after the order could be live, so using it involves no look-ahead. It does not make the proxy a fill.
+- The proxy differs from the real fill by the price move between `order_live_ts` and the fill-reference open, and by the difference between a quote and a trade print. Neither has been measured. The sign is unknown and no bound is claimed.
+- `s_in` is a stress added to the proxy price. It is not an estimate of that difference (§5.1).
+- The only level that models an actual market-order fill is `EQ`: the first eligible quote stamped strictly later than `order_live_ts`. It needs licensed quote data (H-04) and is not built in the first pass.
+- In the ledger these rows carry `fill_class = next_bar_open_proxy`, and `fill_ts` is the time of the proxy price.
+- Wherever this register says "fill" at a bar level, it means the modelled entry or exit at the proxy price, not an observed execution.
 
 **Admissibility rule for bar-based fills `[C1]`.** Used by every `-exec` file, A and B.
 1. *Decision bar.* The decision bar is the last bar a decision may read. A bar is readable only once it has ended and been delivered: `bar end + δ_feed ≤ decision_ts`.
-2. *Fill reference.* The fill reference is the open of the bar that starts 60 seconds after the decision bar ends, at `fill_ref_bar_start_ts`. Under the timing condition the order is live strictly before that bar begins, so its open prints after the order is live `[D1]`.
+2. *Fill reference.* The fill reference is the open of the bar that starts 60 seconds after the decision bar ends, at `fill_ref_bar_start_ts`. Under the timing condition the order is live strictly before that bar begins, so its open prints after the order is live `[D1]`. That makes the open admissible as a proxy price. It does not make it the order's fill `[J1]`.
 3. *Nothing in between.* No field of the bar between the decision bar and the fill-reference bar, and no field of the fill-reference bar itself, is an input to the direction, the stop, the size, or whether the order is sent.
 4. *If more is needed.* A rule that needs a later bar takes that bar as its decision bar, and its fill reference moves later by the same amount.
 
@@ -209,17 +220,19 @@ The 26 December text broke rule 3: it filled `E1` at the 09:36 open while checki
 
 | Level | Decision bar | Fill reference | Valid when | Status and use |
 |---|---|---|---|---|
-| `E0` | 09:34 | `O[09:35]` | `Δ = 0`, which no system achieves | **Idealised.** Zero latency, next print. Not causally admissible from bar data. Optimistic bound; always reported; never the promotion result |
-| `E1` | 09:34 | `O[09:36]` | `0 < Δ < 60 s` | Causally admissible **because it reads nothing from bar 09:35**. A coarse one-minute delay, not a model of any real latency. The result that must hold when only bars exist `[C1]` |
-| `E2` | 09:35 | `O[09:37]` | `0 < Δ < 60 s`, with `Δ` counted from 09:36:00, so the order is live strictly before 09:37:00 | Causally admissible. Direction, stop and size are the same as `E1`; the only extra input is `C[09:35]`, used by the pre-submission check in §2.3. Class `sensitivity`: reported apart from the `E1` headline, never in place of it, and counted in the trial ledger. Accepted in review on 27 December `[C1]` `[D1]` |
-| `EQ` | 09:34, plus quotes delivered by `decision_ts` | First eligible quote stamped strictly later than `order_live_ts`, with the four delay parts declared in advance `[D1]` | Quote data is licensed | Executable. Replaces the bar levels when available |
+| `E0` | 09:34 | `O[09:35]` | `Δ = 0`, which no system achieves | **Idealised.** Zero latency, next print. Not causally admissible from bar data. An idealised reference, not a bound: the real fill need not lie between `E0` and `E1`. Always reported; never the promotion result `[J1]` |
+| `E1` | 09:34 | `O[09:36]` | `0 < Δ < 60 s` | **Next-bar-open proxy, not a fill** `[J1]`. Causally admissible **because it reads nothing from bar 09:35**. Not a model of any real latency and not an estimate of a market order's fill. The bar-only result of record `[C1]` |
+| `E2` | 09:35 | `O[09:37]` | `0 < Δ < 60 s`, with `Δ` counted from 09:36:00, so the order is live strictly before 09:37:00 | Next-bar-open proxy, like `E1` `[J1]`. Causally admissible. Direction, stop and size are the same as `E1`; the only extra input is `C[09:35]`, used by the pre-submission check in §2.3. Class `sensitivity`: reported apart from the `E1` headline, never in place of it, and counted in the trial ledger. Accepted in review on 27 December `[C1]` `[D1]` |
+| `EQ` | 09:34, plus quotes delivered by `decision_ts` | First eligible quote stamped strictly later than `order_live_ts`, with the four delay parts declared in advance `[D1]` | Quote data is licensed | The only level that models an actual market-order fill `[J1]`. Replaces the bar levels when available |
 
-`E1` remains valid `[C1]`. Its limits:
+`E1` remains causally admissible `[C1]`. Its limits:
 - The 60-second bound belongs to the model; it is not a measurement. A feed that delivers the 09:34 bar more than 60 seconds late cannot run `E1`, and a 15-minute-delayed feed cannot run any of these levels live.
-- When the true delay is a few seconds, the real fill falls inside bar 09:35 at a price bars cannot show. `E1` prices that order at the end of the delay band instead. The difference is part of `s_in` (§5.1).
+- A market order that is live inside bar 09:35 executes inside bar 09:35, at a price bars cannot show. `E1` does not estimate that price. It substitutes the 09:36 open, a later reference price. The difference is not covered by `s_in` and is not bounded `[J1]`.
 - `E1` assumes the archived 09:34 bar is what could be known at 09:35:00. Late or corrected prints that a vendor later folds into its bars cannot be separated out from bar data (§6, item 7).
 
-With bar data only, no result is called "executable". The evaluation result is the pair (`E0` bound, `E1` delayed), and both are published with that limitation stated.
+With bar data only, no result is called "executable" and no entry price is called a fill. The evaluation result is the pair (`E0` idealised reference, `E1` next-bar-open proxy), and both are published with that limitation stated `[J1]`.
+
+The suffix `-exec` and the words "executable specification" name the rule sets written with causal timing and declared costs. They do not describe the bar-only entry prices, which are proxies `[J1]`.
 
 To model sub-minute execution one needs: time-stamped trades and national best bid and offer quotes for the first minutes after 09:35, with exchange and consolidated-feed timestamps; the feed's delay; and a declared processing and transmission delay.
 
@@ -298,20 +311,36 @@ This replaces the provisional rule of revision 1. It applies to every `-exec` fi
 | `G-notrade` | A verified minute with no qualifying trade while the market was open | No halt record for the minute; the vendor's written convention that such minutes are omitted; and evidence that the feed was delivering in that minute |
 | `G-data` | A vendor outage, or any gap not shown to be one of the above | None. Every gap starts in this class |
 
-**Order lifetime (FILL-IN F-AX3).**
-- An *opening* order is any Strategy A entry and any Strategy B order that opens a position. It is live from `order_live_ts`. If no fill has been modelled by the end of the fill-reference minute, at `entry_expiry_ts = fill_ref_bar_start_ts + 60 s`, the strategy cancels it. The specification of record fills no opening order after that.
+**Order lifetime (FILL-IN F-AX3). Pending your decision H-11 `[J4]`.**
+- An *opening* order is any Strategy A entry and any Strategy B order that opens a position. It is live from `order_live_ts`. In the bar model it can be priced only at an eligible print inside the fill-reference minute. If none exists by `entry_expiry_ts = fill_ref_bar_start_ts + 60 s`, the specification of record models no fill and treats the order as cancelled at that time. It fills no opening order after that.
+- This is the lifetime of the *modelled* order. A real market order that was live in a trading market would already have executed, at a price bars do not show (§2.1) `[J1]`.
 - A *closing* order is the exit after a fill at or beyond the stop and any Strategy B order that closes a position. It does not expire: the model never abandons a position.
 - A Strategy B reversal is one closing order and one opening order. Each follows its own table.
 - No opening order is sent while a halt the strategy knows of is in force. Closing orders are always sent.
+
+**The two sensitivities override the expiry `[J2]`.** `SG-reopen` and `SG-nextbar` do not price the order of record differently. Each replaces F-AX3 with a longer lifetime, so each is a different order instruction: an order left working after the fill-reference minute.
+
+| Sensitivity | `lifetime_rule` | Extended `entry_expiry_ts` | Proxy price |
+|---|---|---|---|
+| `SG-reopen` | `SG-reopen` | End of the first bar after the recorded resumption, same session only. If trading does not resume in the session there is no fill | Open of that bar |
+| `SG-nextbar` | `SG-nextbar` | End of the next bar that exists, same session only. If no later bar exists there is no fill | Open of that bar |
+
+- The specification of record always carries `lifetime_rule = F-AX3`. A sensitivity never changes the result of record.
+- Every order row in the event ledger carries `lifetime_rule` and the `entry_expiry_ts` that rule gives (ARCH §6). Every trial-ledger row carries the same `lifetime_rule` (VAL §8.4).
+- Direction, stop and size are not recomputed for the later price. A sensitivity fill at or beyond the stop is treated as in §2.3.
+- Both prices are bar-open proxies, as in §2.1.
+- Closing orders never expire, so they need no override.
 
 **Opening orders.**
 
 | Case | Order | What the engine may infer | Result of record | Sensitivity |
 |---|---|---|---|---|
 | `G-halt`, known at the decision | Not sent (F-AX3). The halt notice is an input like any other, with its own `data_available_ts` (recorded halt start plus the declared `δ_feed`), and counts as known only if that is at or before `decision_ts` | That trading was halted and that the strategy could have known | No trade; zero return; `no_order_halt`; counted | None |
-| `G-halt`, not known at the decision: the halt begins later, or its notice arrives later | Sent | That an order was sent and no eligible print exists in its lifetime. Not whether it executed before the halt, was held, or was cancelled | No return recorded; `execution_unobservable`; reported separately | `SG-reopen`: fill at the open of the first bar after the recorded resumption, same session only |
-| `G-notrade` | Sent; live through the fill-reference minute; cancelled at expiry | That no qualifying trade printed. Not that a real market order would have gone unfilled: it would execute against the quote, at a price bars do not show | No modelled fill; zero return; `entry_expired_no_print`; counted; reported separately | `SG-nextbar`: fill at the open of the next bar that exists |
+| `G-halt`, not known at the decision: the halt begins later, or its notice arrives later | Sent | That an order was sent and no eligible print exists in its lifetime. Not whether it executed before the halt, was held, or was cancelled | No return recorded; `execution_unobservable`; reported separately | `SG-reopen`: extended lifetime; fill at the open of the first bar after the recorded resumption, same session only `[J2]` |
+| `G-notrade` | Sent; live through the fill-reference minute; cancelled at expiry | That no qualifying trade printed. Not that a real market order would have gone unfilled: it would execute against the quote, at a price bars do not show | No modelled fill; zero return; `entry_expired_no_print`; counted; reported separately. Pending your decision H-12 `[J4]` | `SG-nextbar`: extended lifetime; fill at the open of the next bar that exists `[J2]` |
 | `G-data` | Sent | Nothing about the market | No return recorded; `data_quality_unresolved`; reported separately. The next observed bar's open is not treated as the first executable price | None |
+
+The zero in the `G-notrade` row is a convention of the modelled order, which found no proxy price inside its lifetime. It is not an observation that a real order went unfilled. It is the one place where this register enters a return for a session whose real outcome is unknown, which is why it is a pending decision (H-12) with "no return recorded" among the alternatives `[J4]`.
 
 **Closing orders.** The position exists, so it must be closed in the model.
 
@@ -326,10 +355,10 @@ This replaces the provisional rule of revision 1. It applies to every `-exec` fi
 
 **Reporting.**
 - Every result table shows the number of sessions under each flag, the result under each sensitivity, and a note if the sign of the net result, or whether it meets the H-08 minimum effect, changes under a sensitivity.
-- A session with no return recorded is left out of the return series rather than entered as zero, and the count of such sessions is shown beside the result.
-- `SG-reopen` and `SG-nextbar` are class `sensitivity` and are counted in the trial ledger.
+- A session with no return recorded is never entered as zero. Leaving it out is not neutral either: the outcomes are not missing at random, and a mean or Sharpe ratio computed without them can be biased. The handling, and the rule for classing an evaluation as incomplete, are in VAL §8.5 `[J3]`. Pending your decision H-13 `[J4]`.
+- `SG-reopen` and `SG-nextbar` are class `sensitivity`, are counted in the trial ledger, and are recorded there with their own `lifetime_rule` `[J2]`.
 
-**Data quality.** VAL gate R2 already requires that no gap in the sample is unexplained. A `G-data` gap whose cause is later confirmed as a vendor outage satisfies R2 but stays unpriced: the market traded and the prices are missing. Only bars from a second licensed source can price it, recorded as such.
+**Data quality.** VAL gate R2 already requires that no gap in the sample is unexplained. A `G-data` gap whose cause is later confirmed as a vendor outage satisfies R2 but stays unpriced: the market traded and the prices are missing. Only bars from a second licensed source can price it. Recovery from that source is attempted for every such gap, before any strategy run and without regard to any result; a recovered session carries `recovered_second_source` (VAL §8.5) `[J3]`.
 
 **Scope.** This subsection covers fill references. Gaps inside a holding period, away from a fill reference, stay with the R2 audit and the existing rule that a bar opening beyond the stop exits at that open.
 
@@ -480,11 +509,13 @@ No B rule reads the bar that starts at `τ`, and B has no pre-submission check. 
 
 For B the decision bar ends at `τ`, so `decision_bar_end_ts = τ`, `fill_ref_bar_start_ts = τ + 60 s` and `Δ = order_live_ts − τ`. The timing condition of §2.1 applies unchanged: `order_live_ts` is strictly earlier than `τ + 60 s` `[D1]`.
 
+As in §2.1, B's `E1` is a next-bar-open proxy. A market order that is live before `τ + 60 s` executes inside the bar that starts at `τ`, at a price bars do not show. The open of bar `τ + 1 min` is a later reference price, not that fill. This holds for every B position change: opening, closing and reversing `[J1]`.
+
 | Level | Decision bar | Fill reference | Valid when | Status |
 |---|---|---|---|---|
-| `E0` | Ends at `τ` | `O` of bar `τ` | `Δ = 0` | Idealised next print; optimistic bound |
-| `E1` | Ends at `τ` | `O` of bar `τ + 1 min` | `0 < Δ < 60 s` | Causally admissible; coarse delay. Reads nothing from bar `τ` |
-| `EQ` | Ends at `τ`, plus quotes delivered by `decision_ts` | First eligible quote stamped strictly later than `order_live_ts` | Quote data is licensed | Executable |
+| `E0` | Ends at `τ` | `O` of bar `τ` | `Δ = 0` | Idealised next print; a reference, not a bound `[J1]` |
+| `E1` | Ends at `τ` | `O` of bar `τ + 1 min` | `0 < Δ < 60 s` | Next-bar-open proxy, not a fill `[J1]`. Causally admissible; reads nothing from bar `τ` |
+| `EQ` | Ends at `τ`, plus quotes delivered by `decision_ts` | First eligible quote stamped strictly later than `order_live_ts` | Quote data is licensed | The only level that models an actual market-order fill `[J1]` |
 
 - `E2` is not defined for B. A further one-minute delay would be a new `sensitivity` and is not registered here.
 - A position opened at one decision is filled at `τ + 1 min` and can first be closed at the next decision's fill, 30 minutes later. No B trade enters and exits on one print. A reversal is two orders on the same side at the same reference; neither is the exit of the other's entry.
@@ -515,7 +546,7 @@ Each run declares exactly one cost model. They are never combined.
 
 | Symbol | Unit | Covers | Does not cover |
 |---|---|---|---|
-| `s_in` | $/share | Entry: half-spread, drift between the reference print and the fill, impact at baseline size | Commission; the minute-scale delay (that is the entry level) |
+| `s_in` | $/share | Entry: half-spread, drift between the reference print and the fill, impact at baseline size | Commission; the minute-scale delay (that is the entry level); the difference between a bar proxy price and a real market-order fill (§2.1) `[J1]` |
 | `s_out` | $/share | Scheduled and signal exits: same items | Stop exits |
 | `s_stop` | $/share | Stop exits: half-spread plus slippage beyond the trigger | Never added to `s_out` |
 | `c` | $/share per side | Commission. A per-order minimum is applied only if the named broker's schedule has one | — |
@@ -535,7 +566,7 @@ Exit, scheduled or signal P_out = X − d · (s_out + I)             X = last re
 Net result                d · N · (P_out − P_in) − commission_in − commission_out − f · (shares sold)
 ```
 
-Each order pays exactly one of `s_in`, `s_out`, `s_stop`, or nothing (a limit fill). Spread is inside those terms and is charged once per order.
+Each order pays exactly one of `s_in`, `s_out`, `s_stop`, or nothing (a limit fill). Spread is inside those terms and is charged once per order. At `E1` and `E2`, `O_e` is a proxy price; adding `s_in` to it does not turn it into a fill `[J1]`.
 
 The second stop row applies when `R_real ≤ 0` (§2.3). In the first stop row, a stop that triggers in the fill bar belongs to an entry that was inside the stop, so `worse(S, O_b)` is `S`. No row uses the entry print as an exit price `[C2]`. Both figures in the second stop row are conditional scenarios, not fills (§2.3) `[D2]`.
 
@@ -570,7 +601,7 @@ Every result table shows Gross, Paper cost, `S1` and `S2` side by side, plus the
 
 ## 6. Unresolved before any spec can be frozen
 
-Which gate each item blocks `[C4]`: items 2 and 3 block the spec drafts and fixtures (gate S0). Item 10 is closed. Items 9 and 11 are needed at gate R2 and do not block Phase S, because fixtures supply their own gap classes and halt records. The rest block a Phase R gate or the freeze, not Phase S `[D3]`.
+Which gate each item blocks `[C4]`: items 2 and 3 block the spec drafts and fixtures (gate S0). Item 10 is closed. Items 9 and 11 are needed at gate R2 and do not block Phase S, because fixtures supply their own gap classes and halt records. Item 12 is needed before R4 and does not block Phase S, because each of its three choices is a declared parameter `[J4]`. The rest block a Phase R gate or the freeze, not Phase S `[D3]`.
 
 | # | Item | Needs |
 |---|---|---|
@@ -585,6 +616,7 @@ Which gate each item blocks `[C4]`: items 2 and 3 block the spec drafts and fixt
 | 9 | An official source of trading-halt records, and its terms `[D3]` | Not yet identified or read. Needed to place any gap in class `G-halt` (§2.5) |
 | 10 | Whether `E2` is carried `[C1]` | Closed: accepted in review on 27 December as a Strategy A sensitivity |
 | 11 | Each vendor's written convention for a minute with no qualifying trade, and evidence of feed coverage `[D3]` | Vendor answer; already among the drafted questions. Needed to place any gap in class `G-notrade` |
+| 12 | Order lifetime (F-AX3), the result of record for a no-trade minute, and the treatment of sessions with no recorded return `[J4]` | Your decisions H-11, H-12 and H-13. None is approved |
 
 ---
 
@@ -599,6 +631,8 @@ Public pages only were read. No account was opened, no key was created, no API c
 Evidence labels: **DIRECT** (I read the passage), **AGENT** (a research helper read the page and saved its text; I spot-checked the key passages), **NOT FOUND**, **NOT VERIFIED**. Source kinds: **Contract**, **Docs**, **Price page**, **Help/marketing**.
 
 **Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`. Two changes only: one row added in §2 and one question extended in §6. No finding about any vendor changed.
+
+**Revision 3, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R3.md`; tags `[J1]` to `[J4]`. Revision 2 is kept in `revision_2_2026-12-27/`. Two rows in §2 reworded. No finding about any vendor changed.
 
 ---
 
@@ -622,8 +656,8 @@ All of the above are recommendations pending your decisions H-01 to H-04 and H-1
 | A documented bar convention | Causality | Stamp at bar start or end; which trades form the open, high, low and close; what happens in a minute with no trade |
 | Corporate actions | TQQQ splits; SPY dividends for the code specs | Dates and ratios from the fund sponsor or a documented table |
 | Trading-halt records | Classing a missing bar at a fill reference (SPEC §2.5) | An official source giving start and resumption times. Not yet identified or read `[D3]` |
-| A second, independently sourced vendor on an overlap | Reconciliation | At least the most recent two years |
-| Quotes or trades around decision times | Executable fills | Optional (H-04) |
+| A second, independently sourced vendor on an overlap | Reconciliation; and the only way to price a `G-data` gap at a fill reference (VAL §8.5) `[J3]` | At least the most recent two years. A gap on a date outside the overlap cannot be recovered |
+| Quotes or trades around decision times | Executable fills. This is the only way to model an actual market-order fill; every bar-based entry price is a proxy (SPEC §2.1) `[J1]` | Optional (H-04) |
 | Rights, in writing | Everything | Storage, a second account or machine, AI-assisted processing of each output tier, retention after cancellation |
 
 A single-exchange feed is not adequate: Alpaca's documentation describes its IEX feed as about 2.5% of market volume (Docs, DIRECT). Opening-range highs, lows and direction built from it would not be the strategy the papers describe.
@@ -819,6 +853,8 @@ This file supersedes `ARCHITECTURE_PROPOSAL.md` (Medium) and Part 1 of `HIGH_ARC
 
 **Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`. Only §6 changed.
 
+**Revision 3, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R3.md`; tags `[J1]` to `[J4]`. Revision 2 is kept in `revision_2_2026-12-27/`. Only §6 changed.
+
 Evidence labels: **DIRECT** (I read the saved documentation page), **AGENT** (a research helper read it earlier), **INFERENCE** (my reasoning from how the operating system works; not tested on your machine).
 
 ---
@@ -988,19 +1024,20 @@ One row per signal input and per order, written by the engine inside the run zon
 | `order_live_ts` | When the order can take part in trading at the venue: `order_submit_ts` plus the declared transmission delay `[C1]` |
 | `total_delay` | `order_live_ts − decision_bar_end_ts`. Zero for `E0`; strictly between 0 and 60 s for `E1` and `E2`. In a bar-only run it is the sum of the declared parts, not a measurement. Replaces `delay_band` `[D1]` |
 | `fill_ref_bar_start_ts` | `decision_bar_end_ts` plus 60 s. `order_live_ts` must be strictly earlier `[D1]` |
-| `entry_expiry_ts` | Opening orders only: `fill_ref_bar_start_ts` plus 60 s `[D3]` |
+| `lifetime_rule` | Opening orders only: `F-AX3` for the specification of record; `SG-reopen` or `SG-nextbar` for a sensitivity that overrides the expiry `[J2]` |
+| `entry_expiry_ts` | Opening orders only. Under `F-AX3`: `fill_ref_bar_start_ts` plus 60 s. Under an `SG` rule: the extended time SPEC §2.5 gives `[D3]` `[J2]` |
 | `exit_live_ts`, `stop_exit_delay` | Closing order after a fill at or beyond the stop: when it is live, and `λ_stop = exit_live_ts − fill_ts` `[D2]` |
 | `gap_class` | For a missing fill-reference bar: `G-halt`, `G-notrade` or `G-data`, with a reference to the evidence `[D3]` |
-| `fill_ts` | When the fill is assumed to occur |
+| `fill_ts` | When the modelled fill occurs. For a `next_bar_open_proxy` row it is the time of the proxy price, not of an execution `[J1]` |
 | `fill_price_source` | `bar_open`, `bar_close`, `stop_level`, `limit_level`, `quote_bid`, `quote_ask` |
 | `stop_exit_ref` | For stop exits: `resting_level`, `gap_open`, `next_bar_open_scenario` (entry fill at or beyond the stop, bars), `quote` `[C2]` `[D2]` |
 | `entry_level` | `E0`, `E1`, `E2`, `EQ` `[C1]` |
-| `fill_class` | `idealised` (with sub-label), `causal_bar_approx`, `quote_based`, or `conditional_bar_scenario` for an exit priced by `SX-next` or `SX-adv`, or by a priced closing-order row of SPEC §2.5 `[D2]` `[D3]` |
+| `fill_class` | `idealised` (with sub-label); `next_bar_open_proxy` for the bar levels `E1` and `E2`, a reference price that is never reported as a fill (replaces `causal_bar_approx`) `[J1]`; `quote_based`, the only class that models an actual market-order fill; or `conditional_bar_scenario` for an exit priced by `SX-next` or `SX-adv`, or by a priced closing-order row of SPEC §2.5 `[D2]` `[D3]` |
 | `event_seq` | Strict order for events sharing a timestamp |
 | `window_source_dates` | Strategy B: the 14 session dates used for the band at this decision, and a substitution flag |
-| `flags` | `ambiguous_bar`, `filled_through_stop`, `skipped_through_stop`, `no_order_zero_risk`, `no_order_halt`, `execution_unobservable`, `entry_expired_no_print`, `data_quality_unresolved`, `exit_after_halt`, `exit_ref_delayed`, `scheduled_exit_approx`, `short_restriction`, `cap_bound` `[C1]` `[C2]` `[C3]` `[D3]` |
+| `flags` | `ambiguous_bar`, `filled_through_stop`, `skipped_through_stop`, `no_order_zero_risk`, `no_order_halt`, `execution_unobservable`, `entry_expired_no_print`, `data_quality_unresolved`, `exit_after_halt`, `exit_ref_delayed`, `recovered_second_source`, `scheduled_exit_approx`, `short_restriction`, `cap_bound` `[C1]` `[C2]` `[C3]` `[D3]` `[J3]` |
 
-The assertions on these fields are in VAL §3.
+The assertions on these fields are in VAL §3. The trial ledger (VAL §8.4) repeats `lifetime_rule` for each run and adds two cell-level fields: the count of unpriced sessions and the completeness class of VAL §8.5 `[J2]` `[J3]`.
 
 ---
 
@@ -1072,6 +1109,8 @@ This file supersedes `VALIDATION_PROTOCOL.md` (Medium) and Part 2 of `HIGH_ARCHI
 
 **Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`.
 
+**Revision 3, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R3.md`; tags `[J1]` to `[J4]`. Revision 2 is kept in `revision_2_2026-12-27/`.
+
 ---
 
 ## 1. Gates
@@ -1095,6 +1134,7 @@ Which decisions each gate needs `[C4]`:
 - **S6 and R1 (the run zone)** need H-09. H-09 is not needed for S0 to S5.
 - **H-05 is not needed for any Phase S gate.** `cap_d` is a parameter that the fixtures set directly, and `M-1x` and `M-maint-ref` run side by side with no broker named. H-05 is needed when the margin dimension of the grid is fixed, before R4, and before any result is called achievable.
 - H-01 to H-04 and H-10 belong to Phase R.
+- **H-11, H-12 and H-13 are not needed for any Phase S gate** `[J4]`. Each is a declared parameter, and the fixtures state the expected output under each setting. They are needed before R4, the first `-exec` run on real data. None is approved.
 
 **Phase R — real data. Blocked until the rights gate and the run zone exist.**
 
@@ -1102,7 +1142,7 @@ Which decisions each gate needs `[C4]`:
 |---|---|---|---|
 | R0 | Data rights in writing | Vendor answers on use, storage, AI exposure, derived outputs, deletion | Covers the output tier you intend to use |
 | R1 | Run zone built | ARCH §3 checklist | Every reachability test passes |
-| R2 | Data contract and quality audit | Manifest, audit report, bar-convention proof per vendor, halt records and the gap-class table of SPEC §2.5 `[D3]` | No unexplained gaps in the sample; every gap at a fill reference has a class |
+| R2 | Data contract and quality audit | Manifest, audit report, bar-convention proof per vendor, halt records and the gap-class table of SPEC §2.5 `[D3]`, and a recovery attempt from a second licensed source for every `G-data` gap at a fill reference `[J3]` | No unexplained gaps in the sample; every gap at a fill reference has a class |
 | R3 | Source reconciliation and baseline replication (window W1) | Reconciliation report (§4) | Steps 1–2 exact; the rest explained |
 | R4 | Cost and execution stress | Full grid (§5) | Every cell reported |
 | R5 | Pre-registered neighbourhood | Full response surface (§6) | Every cell reported |
@@ -1154,10 +1194,14 @@ Hand-built one-minute series with known answers. Each fixture stores one expecte
 | A-27 | 09:34 close equal to the range extreme on the side away from the stop (long: `C[09:34] = H1`; short: `C[09:34] = L1`), well-formed bars | Ordinary trade; `R_plan > 0` `[C3]` |
 | A-28 | Change every field of bar 09:35 | `E1`: order, size, fill and result identical. `E2`: only the pre-submission check can change. `E0`: the fill follows `O[09:35]`; the size is unchanged `[C1]` |
 | A-29 | Fill-reference bar missing; `G-halt` known at the decision (notice available by `decision_ts`) | No order; `no_order_halt`; zero return `[D3]` |
-| A-30 | Fill-reference bar missing; `G-halt` not known at the decision: one case where it begins later, one where its notice arrives after `decision_ts` | Order sent; `execution_unobservable`; no return recorded. `SG-reopen` output: fill at the open of the first bar after the recorded resumption `[D3]` |
-| A-31 | Fill-reference bar missing; `G-notrade` | Order cancelled at `entry_expiry_ts`; `entry_expired_no_print`; zero return. `SG-nextbar` output: fill at the open of the next bar that exists `[D3]` |
+| A-30 | Fill-reference bar missing; `G-halt` not known at the decision: one case where it begins later, one where its notice arrives after `decision_ts` | Order sent; `execution_unobservable`; no return recorded. `SG-reopen` output: `lifetime_rule = SG-reopen`, the extended `entry_expiry_ts`, and a fill at the open of the first bar after the recorded resumption `[D3]` `[J2]` |
+| A-31 | Fill-reference bar missing; `G-notrade` | Order cancelled at `entry_expiry_ts`; `entry_expired_no_print`; zero return. `SG-nextbar` output: `lifetime_rule = SG-nextbar`, the extended `entry_expiry_ts`, and a fill at the open of the next bar that exists. Each other H-12 setting has its own expected output: next-bar fill of record, and no return recorded `[D3]` `[J2]` `[J4]` |
 | A-32 | Fill-reference bar missing; `G-data`, and the same gap with no class supplied | `data_quality_unresolved`; no return recorded; no output fills at the next observed bar `[D3]` |
 | A-33 | Declared delays at `E1` and `E2`: a total of exactly 60 s; a total of zero; a `δ_wait` that alone takes the total past 60 s; and a valid set with `δ_wait > 0` | The first three manifests are refused. The fourth runs, with `order_live_ts` strictly earlier than `fill_ref_bar_start_ts` `[D1]` |
+| A-34 | `SG-reopen` where trading does not resume in the session; `SG-nextbar` where no later bar exists in the session | No fill under the sensitivity either. The output of record is unchanged and carries `lifetime_rule = F-AX3` `[J2]` |
+| A-35 | A `G-data` gap at a fill reference: one that a second licensed source covers, one that it does not | Covered: priced by the ordinary rules from the second source, `recovered_second_source`. Not covered: `data_quality_unresolved`, no return recorded, never zero `[J3]` |
+| A-36 | A result series with unpriced sessions where neither imputation of §8.5 changes the sign or the H-08 comparison | Cell classed `conclusion_unaffected`; metrics labelled "priced sessions only", both imputed figures beside them `[J3]` |
+| A-37 | The same series, altered so that one imputation changes the sign or the H-08 comparison | Cell classed `incomplete`; no headline metric; not eligible for a promotion proposal `[J3]` |
 | A-Q1 | Only if `CM-quote` is ever built: synthetic quote stream with an entry fill beyond the stop | Exit at the first eligible quote stamped later than `fill_ts + λ_stop`; never the quote that filled the entry. `λ_stop` is the declared time from the entry fill to the closing order being live `[C2]` `[D2]` |
 
 **Strategy B**
@@ -1184,6 +1228,7 @@ Hand-built one-minute series with known answers. Each fixture stores one expecte
 | B-18 | Bar `τ + 1 min` missing when the order opens a position | Four expected outputs, as A-29 to A-32 `[D3]` |
 | B-19 | Bar `τ + 1 min` missing when the order closes a position, and on a reversal | Closing order: three expected outputs, as A-23. Reversal: the closing leg follows the closing-order table and the opening leg the opening-order table `[D3]` |
 | B-20 | Declared delays at `E1`, as A-33, with `Δ` counted from `τ` | Same refusals; the valid set has `order_live_ts` strictly earlier than `τ + 60 s` `[D1]` |
+| B-21 | As A-34 to A-37, for Strategy B opening orders and cells | Same expected outputs `[J2]` `[J3]` |
 
 Fixtures that involve a missing bar carry their own gap-class table and halt records. The engine is given the class; it never infers one from the gap `[D3]`.
 
@@ -1197,13 +1242,15 @@ Assertions:
 1. For every input, `data_available_ts ≤ decision_ts`, where `data_available_ts` is the bar's end plus `δ_feed`. Equality is allowed: the 09:34 bar is available at 09:35:00. Equality does not make the next bar's open reachable; assertion 4 governs that `[C1]`.
 2. For every order that is not idealised: `decision_bar_end_ts ≤ data_available_ts ≤ decision_ts ≤ order_submit_ts ≤ order_live_ts`, and `total_delay = order_live_ts − decision_bar_end_ts > 0`. For a bar-based fill, `order_live_ts < fill_ref_bar_start_ts ≤ fill_ts`, the first inequality strict. This holds for `E1` and `E2` in A and `E1` in B, each from its own decision bar `[C1]` `[D1]`.
 3. Events sharing a timestamp are ordered by `event_seq`. Equal timestamps alone never establish that an order took part in a print.
-4. A fill with `fill_class = causal_bar_approx` takes its price from the open of a bar that starts at or after `fill_ref_bar_start_ts`, which is 60 seconds after the end of the latest bar its decision read `[D1]`. No field of that bar, or of any bar between it and the decision bar, is an input to the decision, the size, or whether the order was sent. A `quote_based` fill takes a quote stamped strictly later than `order_live_ts` `[C1]`.
-5. `E0` fills and paper fills carry `fill_class = idealised` with a sub-label (`zero_latency_next_print` for A paper and all `E0`; `same_print_as_decision` for B paper). They are reported as bounds or replications and never as executable results.
+4. A fill with `fill_class = next_bar_open_proxy` takes its price from the open of a bar that starts at or after `fill_ref_bar_start_ts`, which is 60 seconds after the end of the latest bar its decision read `[D1]`. No field of that bar, or of any bar between it and the decision bar, is an input to the decision, the size, or whether the order was sent. A `quote_based` fill takes a quote stamped strictly later than `order_live_ts` `[C1]`.
+5. `E0` fills and paper fills carry `fill_class = idealised` with a sub-label (`zero_latency_next_print` for A paper and all `E0`; `same_print_as_decision` for B paper). They are reported as idealised references or replications and never as executable results `[J1]`.
 6. Order size depends on nothing with `data_available_ts > decision_ts`.
 7. No price observation is both the entry fill and an exit fill of the same trade. Every exit has a `fill_ts` strictly later than its entry's. In bars, an exit that is not at a resting order's level (`S` or `T`) takes its price from a bar that starts after the entry's fill bar starts `[C2]`.
 8. No order exists for a session where `R_plan ≤ 0`; the session carries `no_order_zero_risk` `[C3]`.
 9. A closing order after a fill at or beyond the stop has `exit_live_ts − fill_ts = λ_stop > 0`. With bars, its price carries `fill_class = conditional_bar_scenario` and is never reported as a fill or as a bound `[D2]`.
-10. Every missing fill-reference bar carries a `gap_class` with its evidence reference. In the specification of record no opening order has a fill at or after its `entry_expiry_ts`, and a `G-data` gap yields no fill price and no recorded return `[D3]`.
+10. Every missing fill-reference bar carries a `gap_class` with its evidence reference. Every opening order carries a `lifetime_rule`. Under `F-AX3`, the specification of record, no opening order has a fill at or after its `entry_expiry_ts`. Under `SG-reopen` or `SG-nextbar` the row carries that rule and its extended `entry_expiry_ts`, and the fill is before it. A `G-data` gap yields no fill price and no recorded return under any rule `[D3]` `[J2]`.
+11. An `E1` or `E2` entry, in A or B, carries `fill_class = next_bar_open_proxy`. No output calls its price a fill, an executed price or an executable estimate. Only a `quote_based` row models an actual market-order fill `[J1]`.
+12. Every evaluation cell carries its count of unpriced sessions and a completeness class (§8.5). No unpriced session has a return of zero, and no headline metric is produced for a cell classed `incomplete` `[J3]`.
 
 Tests:
 - **Future perturbation.** Randomise every price and volume after a time `T`; everything stamped at or before `T` must be identical. At least 200 values of `T`, including mid-session.
@@ -1211,6 +1258,7 @@ Tests:
 - **Fill-bar perturbation.** Change only the fill bar's open, then only its volume. No size changes in any `-exec` spec.
 - **Delay boundary `[D1]`.** A manifest whose declared delays give `order_live_ts ≥ fill_ref_bar_start_ts`, or a total delay of zero, is refused for `E1` and `E2`.
 - **Gap class `[D3]`.** Remove a fill-reference bar and supply each gap class in turn, then none. The outputs must differ only as SPEC §2.5 says, and with no class supplied the gap is treated as `G-data`.
+- **Lifetime rule `[J2]`.** Run one missing-bar fixture under `F-AX3`, `SG-reopen` and `SG-nextbar`. Only a row whose `lifetime_rule` is an `SG` rule may have a fill at or after the F-AX3 expiry.
 - **Intervening-bar perturbation `[C1]`.** Change every field of the bar between the decision bar and the fill-reference bar: bar 09:35 for A at `E1`, bar `τ` for B at `E1`. The order, its size, its fill and the trade's result must be identical.
 - **Bar-stamp convention.** Per vendor, a test proving whether a bar stamped 09:30 covers 09:30:00–09:30:59.
 - **Adjusted-data leak.** Sizing and cents-based costs use as-traded prices; adjusted series are derived views.
@@ -1242,9 +1290,9 @@ Formulas are in SPEC §5. The grid is fixed before the run and every cell is rep
 
 | Dimension | Levels |
 |---|---|
-| Entry level | `E0`, `E1`; for Strategy A also `E2`, class `sensitivity` `[C1]`; `EQ` with declared delays only if quote data is licensed |
+| Entry level | `E0`, `E1`; for Strategy A also `E2`, class `sensitivity` `[C1]`; `EQ` with declared delays only if quote data is licensed. The bar levels are proxies, not fills (SPEC §2.1) `[J1]` |
 | Fill at or beyond the stop | Scenarios `SX-next` (the result of record) and `SX-adv` (SPEC §2.3), both reported in every cell and labelled conditional `[C2]` `[D2]` |
-| Missing fill reference | Classes and results of record as SPEC §2.5; sensitivities `SG-reopen` and `SG-nextbar` reported beside them `[D3]` |
+| Missing fill reference | Classes and results of record as SPEC §2.5; sensitivities `SG-reopen` and `SG-nextbar` reported beside them, each under its own extended order lifetime `[D3]` `[J2]` |
 | Cost model | `CM-bar`; `CM-quote` only with quote data. Never both in one run |
 | `s_in = s_out` | 0, 0.25, 0.5, 1, 1.5, 2, 3¢ |
 | `s_stop` | Same levels, varied separately |
@@ -1258,7 +1306,7 @@ Formulas are in SPEC §5. The grid is fixed before the run and every cell is rep
 Reporting rules:
 - Gross, paper cost, `S1` and `S2` appear side by side in every table, with the break-even all-in cost per share.
 - `S1` and `S2` are provisional stress points. Neither is called the expected or realistic cost.
-- With bars only, every result carries this sentence: fills are approximated from bar opens; no result is an executable estimate.
+- With bars only, every result carries this sentence: entry and exit prices are bar-open proxies, not fills; no result is an executable estimate `[J1]`.
 - Before any promotion, the cost model is anchored either to licensed quote or trade data for the decision windows, or the conclusion is explicitly limited to the bar-only range tested.
 
 Data-cleaning policy: rules that change the data come only from the exchange calendar and documented vendor conventions and are fixed before any strategy run. No bar is removed or repaired because of its effect on a result. Suspect prints are flagged and shown as a sensitivity.
@@ -1302,7 +1350,7 @@ For every `execution_evaluation` result, at each reported cost scenario:
 
 | Item | Use | Limit |
 |---|---|---|
-| Unit of observation | Daily net portfolio return, zero on no-trade days | Trade-level statistics overstate evidence in B, where trades within a day are dependent |
+| Unit of observation | Daily net portfolio return, zero on no-trade days. A session with no recorded return is not a no-trade day and is never entered as zero (§8.5) `[J3]` | Trade-level statistics overstate evidence in B, where trades within a day are dependent |
 | Stationary block bootstrap | Intervals for mean daily return, Sharpe, drawdown; power simulation | Needs a block-length choice; report several |
 | HAC (Newey–West) errors | Alpha and beta regressions; mean return under serial correlation | Asymptotic; weak with heavy tails |
 | Sharpe standard error with skew, kurtosis and autocorrelation terms | Reporting | Approximation |
@@ -1338,10 +1386,40 @@ Verdicts are supported, inconclusive or contradicted. Inconclusive is acceptable
 ### 8.4 Trial accounting
 
 - A trial is any run whose results someone could look at: every spec, vendor, cost cell and sensitivity cell, and every failed or abandoned run.
-- Each ledger row has: trial ID, run class, spec hash, data hash, code commit, window, who or what launched it, whether results were viewed.
+- Each ledger row has: trial ID, run class, spec hash, data hash, code commit, window, who or what launched it, whether results were viewed, the order-lifetime rule (`lifetime_rule`), the count of unpriced sessions and the completeness class of §8.5 `[J2]` `[J3]`.
 - Counts are kept per class. `source_reconciliation` and `baseline_replication` runs are counted and are not treated as newly discovered strategies. `sensitivity` cells are counted and flagged as non-selective.
-- `E2`, `SG-reopen` and `SG-nextbar` runs are `sensitivity` cells: counted, flagged as non-selective, reported apart from the `E1` headline and never in place of it `[D1]` `[D3]`.
+- `E2`, `SG-reopen` and `SG-nextbar` runs are `sensitivity` cells: counted, flagged as non-selective, reported apart from the `E1` headline and never in place of it `[D1]` `[D3]`. An `SG` row differs from the row of record in its order lifetime as well as its price, and its `lifetime_rule` records that `[J2]`.
 - The deflated Sharpe diagnostic uses the `execution_evaluation` and `new_hypothesis` counts as its base case, and all runs as its conservative case.
+
+### 8.5 Sessions with no recorded return `[J3]`
+
+Pending your decision H-13. Until you decide, this is the default the documents are drafted on. It is not approved.
+
+A session has no recorded return when its outcome exists in the market but cannot be priced from the data held: flags `execution_unobservable` and `data_quality_unresolved` (SPEC §2.5). These are called *unpriced sessions* here.
+
+**Why leaving them out is not neutral.**
+- A session is unpriced because of what happened in it: a halt, or a feed that failed. Both can be more common on disorderly days. The missing outcomes are therefore not a random sample of all outcomes (INFERENCE).
+- A mean daily return, a Sharpe ratio or a drawdown computed on the priced sessions alone can be biased, in either direction. The size of the bias cannot be estimated from the priced sessions.
+- Entering zero is not a remedy. It invents an outcome and understates dispersion. An unknown return is never replaced by zero.
+
+**Order of handling.**
+1. *Recover.* For every `G-data` gap at a fill reference, look for the bar in a second licensed source. This is done for all such gaps at R2, before any strategy run, and never by reference to a result. The second source must have its own bar-convention proof. A recovered session is priced by the ordinary rules and carries `recovered_second_source`. A gap on a date the second source does not cover cannot be recovered. A halt case (`execution_unobservable`) is not a data fault and no bar source can resolve it; quote data could (H-04).
+2. *Disclose.* Every cell shows the sessions in the window, the priced sessions, the unpriced sessions by flag with their dates, and the recovered sessions. Every metric computed without unpriced sessions is labelled "priced sessions only, n of N".
+3. *Describe the missing sessions.* Their dates are listed with the opening-range size and the overnight gap, which exist even when the fill reference does not, beside the same figures for priced sessions. This is description, not a test.
+4. *Test whether they could change the conclusion.* Each metric is recomputed twice with the unpriced sessions filled in: once giving every unpriced session the lowest daily net return among the priced sessions of the same cell, once the highest. These two extreme-case imputations are fixed here, in advance. They are not bounds, because a real outcome can lie outside the priced range, and neither is ever reported as a result.
+5. *Classify.*
+
+| Class | When | What may be reported |
+|---|---|---|
+| `complete` | No unpriced session | Headline metrics |
+| `complete_recovered` | Every gap was recovered in step 1 | Headline metrics, with the recovered count |
+| `conclusion_unaffected` | Unpriced sessions remain, and under both imputations the sign of the net result and whether it meets the H-08 minimum effect are the same as on the priced sessions | Metrics labelled "priced sessions only", with both imputed figures beside them |
+| `incomplete` | Unpriced sessions remain, and either imputation changes the sign of the net result or whether it meets the H-08 minimum effect | No headline metric. The cell is shown as incomplete, with the priced-only and imputed figures in a table marked as such |
+
+- Where the H-08 minimum effect has not yet been declared, only the sign is tested, and the class is set again once it has been.
+- An `incomplete` cell cannot support a promotion proposal (§10). Any statistic derived from it (§8.1, §8.3) carries the same label.
+- No count or percentage of unpriced sessions is used as a threshold. The test is whether the unknown outcomes could change the conclusion.
+- Nothing in the classification is chosen after results are seen: the two imputation values and the two conclusions tested are fixed here.
 
 ---
 
@@ -1367,8 +1445,9 @@ Verdicts are supported, inconclusive or contradicted. Inconclusive is acceptable
 A candidate may be proposed for prospective tracking only if all of the following hold `[C5]` `[D4]`:
 - gates through R9 exist;
 - your H-08 record exists: the minimum effect, its unit, and the cost scenario it applies to (§8.2);
-- on W1, at `E1`, under that cost scenario, the net result in that unit is at or above the minimum effect. This is the result of record: fills at or beyond the stop priced by `SX-next` (SPEC §2.3) and missing fill references handled as in SPEC §2.5. A positive result below the minimum effect does not qualify;
-- shown beside it: the same result under `SX-adv`, under `SG-reopen` and under `SG-nextbar`; the `E0` result and, for Strategy A, the `E2` result; the W3 result; and the number of sessions with no return recorded. If the result falls below the minimum effect under `SX-adv` or either `SG` sensitivity, the proposal says so;
+- on W1, at `E1`, under that cost scenario, the net result in that unit is at or above the minimum effect. This is the result of record: fills at or beyond the stop priced by `SX-next` (SPEC §2.3) and missing fill references handled as in SPEC §2.5. Its entry prices are next-bar-open proxies, not fills (SPEC §2.1) `[J1]`. A positive result below the minimum effect does not qualify;
+- that W1 evaluation is not classed `incomplete` (§8.5) `[J3]`;
+- shown beside it: the same result under `SX-adv`, under `SG-reopen` and under `SG-nextbar`; the `E0` result and, for Strategy A, the `E2` result; the W3 result; the number of sessions with no return recorded; and both imputed figures of §8.5. If the result falls below the minimum effect under `SX-adv` or either `SG` sensitivity, the proposal says so;
 - the power statement, the trial counts, the number of sessions in the evaluated window and the concentration figures of §7 are disclosed beside the result;
 - the limitation sentence in §5 is attached;
 - you approve in writing.
@@ -1384,7 +1463,8 @@ If you ever want a numeric condition on either, you set it as part of H-08. It i
 Prohibited:
 - Choosing between spec readings, vendors or target rules by which performs better.
 - Adding a filter after seeing a drawdown. That is a new hypothesis.
-- Calling an `E0` or paper result executable.
+- Calling an `E0` or paper result executable, or calling an `E1` or `E2` price an actual fill or an executable estimate `[J1]`.
+- Entering an unknown return as zero, or reporting a headline metric from a series that silently omits unpriced sessions `[J3]`.
 - Calling any margin ratio broker-feasible without a broker's written schedule.
 - A second run of W3, or an unscheduled look at W4, without recording it as such.
 - Any model-produced "confidence" in position size.
@@ -1410,7 +1490,7 @@ Carried from the Medium protocol; not re-read in this pass.
 
 # FINAL_USER_DECISIONS.md
 
-**Final reconciliation — the ten decisions that are yours.** Prepared 26 December 2026.
+**Final reconciliation — the thirteen decisions that are yours.** Prepared 26 December 2026. Ten were issued then; H-11 to H-13 were added in revision 3 `[J4]`.
 
 Nothing in this file is approved. Each decision has a recommended default and a **provisional planning assumption** (PA) used only so the architecture and specifications can be drafted. A PA is not your approval and is replaced by your answer.
 
@@ -1421,6 +1501,8 @@ Names used here (`E0`, `E1`, `S1`, `S2`, `M-1x`, `M-maint-ref`, `M-broker-writte
 **Revision 1, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM.md`. Changed passages carry a tag from `[C1]` to `[C5]`. The text as issued on 26 December is kept in `as_issued_2026-12-26/`.
 
 **Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`.
+
+**Revision 3, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R3.md`; tags `[J1]` to `[J4]`. Revision 2 is kept in `revision_2_2026-12-27/`.
 
 ---
 
@@ -1438,6 +1520,9 @@ Names used here (`E0`, `E1`, `S1`, `S2`, `M-1x`, `M-maint-ref`, `M-broker-writte
 | 8 | H-04 Quote data | Decides whether any result can be called executable |
 | 9 | H-06 Strategy B signal | One extra trial against an unforced choice |
 | 10 | H-07 Missing-minute rule | Small effect; must be fixed before the first B run |
+| 11 | H-13 Sessions with no recorded return | Decides when a result may be shown as a headline at all `[J4]` |
+| 12 | H-11 Order lifetime | Changes results only on sessions with a missing fill-reference bar `[J4]` |
+| 13 | H-12 No-trade minute | Expected to affect very few sessions, possibly none `[J4]` |
 
 When each decision is needed `[C4]`:
 
@@ -1446,6 +1531,7 @@ When each decision is needed `[C4]`:
 | Specifications are finalised and fixtures written (gate S0) | H-06, H-07, the structure of H-08 |
 | The run zone is built (gate S6, then R1) | H-09 |
 | The cost and margin grid is fixed (gate R4), and before any result is called achievable | H-05. Until then the two reference scenarios run side by side with no broker named |
+| The first `-exec` run on real data (gate R4) | H-11, H-12, H-13. In Phase S each is a declared parameter and the fixtures cover every setting `[J4]` |
 | Any real data (gates R0 onward) | H-01, H-02, H-03, H-04, H-10 |
 | Statistics and any confirmatory run (gate R7) | The H-08 numbers |
 
@@ -1492,11 +1578,11 @@ When each decision is needed `[C4]`:
 
 | | |
 |---|---|
-| Research resolves | With bars only, the entry can only be bracketed between `E0` (idealised) and `E1` (one-minute delay). No bar-only result is an executable estimate |
+| Research resolves | With bars only, the entry is represented by two reference prices: `E0` (idealised) and `E1` (a next-bar-open proxy). Neither is a fill, and the real fill need not lie between them. No bar-only result is an executable estimate `[J1]` |
 | Needs you | Whether that limitation is acceptable for a first pass; budget if not |
 | Recommended default | Bars only for the first pass, with the limitation sentence attached to every result. Revisit only for a candidate that survives the cost grid at `E1` |
 | Alternatives | Licensed historical quotes for the decision windows: allows `EQ` fills and `CM-quote`; costs money and usually carries a deletion duty |
-| Depends on / blocks | H-01. Without quotes, the cost model stays an assumption |
+| Depends on / blocks | H-01. Without quotes, the cost model stays an assumption and every entry price stays a proxy `[J1]` |
 | PA-4 | Bars only |
 | **Question** | **Do you accept bars-only for the first pass, knowing no result will be called executable?** |
 
@@ -1570,15 +1656,51 @@ When each decision is needed `[C4]`:
 | PA-10 | O1 only; plan assumed to be the least favourable case for planning |
 | **Question** | **Which Claude plan are you on, and is the model-training setting on or off? And do you accept aggregates-only until a vendor says otherwise in writing?** |
 
+## H-11 — Order lifetime when a fill-reference bar is missing (F-AX3) · NOT APPROVED
+
+| | |
+|---|---|
+| Research resolves | With bars, an opening order can be priced only at a print. If the fill-reference minute has none, the model needs a rule for how long the order stays eligible. The papers and the public code are silent (FILL-IN F-AX3, `FINAL_STRATEGY_SPEC_REGISTER.md` §2.5) |
+| Needs you | Whether a modelled opening order lapses at the end of the fill-reference minute, and whether an opening order is withheld during a halt the strategy knows of |
+| Recommended default | F-AX3 as written: the modelled order lapses at the end of the fill-reference minute; no opening order during a known halt; closing orders never lapse. Longer lifetimes are run as the sensitivities `SG-reopen` and `SG-nextbar` |
+| Alternatives | An order left working to the end of the session: makes the `SG` fills the result of record, and prices orders long after the signal that produced them. An order left working for a stated number of minutes: needs a number nobody has a basis for |
+| Consequence of the default | On an affected session the result of record is "no fill" or "no return recorded", and the later-fill figures appear only as sensitivities |
+| PA-11 | F-AX3 as written. Not approved |
+| **Question** | **Should a modelled opening order lapse at the end of the fill-reference minute, with longer lifetimes shown only as sensitivities?** |
+
+## H-12 — Result of record for a verified no-trade minute · NOT APPROVED
+
+| | |
+|---|---|
+| Research resolves | A real market order in an open market would execute against the quote even in a minute with no trade, and bars show no price for it. The true outcome of such a session is therefore unknown, and any result of record is a convention (`FINAL_STRATEGY_SPEC_REGISTER.md` §2.5). For SPY, QQQ and TQQQ near the open the case should be rare; that is expected, not verified |
+| Needs you | Which convention is the result of record |
+| Recommended default | No modelled fill and a zero return for the session, flagged `entry_expired_no_print`, listed, with the `SG-nextbar` figure beside it. This is the revision 2 rule, unchanged |
+| Alternatives | (a) The reverse: next-bar fill of record, no-fill as the sensitivity. (b) No return recorded: the session is treated as unpriced and handled under H-13. Option (b) is the strictest reading, because the default enters a zero for an outcome that is in fact unknown |
+| Consequence of the default | A zero is entered for a session whose real outcome is unknown. If the R2 audit finds this class is not close to empty, revisit this before R4 |
+| PA-12 | No fill, zero return, `SG-nextbar` shown. Not approved |
+| **Question** | **For a verified no-trade minute, should the result of record be "no fill, zero return", the next-bar fill, or "no return recorded"?** |
+
+## H-13 — Sessions with no recorded return · NOT APPROVED
+
+| | |
+|---|---|
+| Research resolves | Such sessions are not missing at random, so leaving them out can bias the mean and the Sharpe ratio, and entering zero invents an outcome (`FINAL_VALIDATION_PROTOCOL.md` §8.5). Research cannot say how large the bias is |
+| Needs you | How strict the rule is for showing a headline result when some outcomes are unknown |
+| Recommended default | `FINAL_VALIDATION_PROTOCOL.md` §8.5: recover from a second licensed source where one covers the date; never enter zero; show the count and the dates; recompute under two extreme-case imputations; class the evaluation `incomplete`, with no headline metric and no promotion proposal, when either imputation changes the sign or the H-08 comparison |
+| Alternatives | Stricter: any unpriced session makes the evaluation incomplete. Simple, and can leave a long sample without a headline because of one fault. Weaker: leave them out and show the count only (the revision 2 text). That hides a possible bias behind a count |
+| Consequence of the default | Recovery depends on a second source, which the data plan has only for an overlap period (`FINAL_DATA_AND_LICENCE_DECISION.md` §2). Older gaps cannot be recovered and go to the imputation test |
+| PA-13 | `FINAL_VALIDATION_PROTOCOL.md` §8.5 as written. Not approved |
+| **Question** | **Do you accept the §8.5 rule, or do you want the stricter or the weaker alternative?** |
+
 ---
 
 ## Not decisions — settled unless you object
 
-- `E0` is an idealised bound and never the promotion result; `E1` is the bar-only headline.
-- `E1` reads nothing from bar 09:35 (A) or from the bar that starts at the decision time (B). It is valid for a total delay under 60 seconds, counted from the end of the decision bar to the order being live `[C1]` `[D1]`.
+- `E0` is an idealised reference and never the promotion result; `E1` is the bar-only result of record. Both are reference prices, not fills `[J1]`.
+- `E1` reads nothing from bar 09:35 (A) or from the bar that starts at the decision time (B). It is causally admissible for a total delay under 60 seconds, counted from the end of the decision bar to the order being live `[C1]` `[D1]`. It is a next-bar-open proxy: a market order live in the intervening minute would execute earlier, at a price bars do not show `[J1]`.
 - `E2` (Strategy A only: check on the 09:35 close, fill at the 09:37 open) is a sensitivity, accepted in review on 27 December. It is reported apart from the `E1` headline and counted in the trial ledger `[C1]` `[D1]`.
 - A fill at or beyond the stop stands and is not rejected after the fact. It is closed at a later price, never at the entry print. With bars the exit is priced by two conditional scenarios, the next bar's open (the result of record) and an adverse one; neither is called a fill or a bound `[C2]` `[D2]`.
-- A missing bar at a fill reference is classed as a verified halt, a verified no-trade minute, or a data gap. A data gap is never priced at the next observed bar `[D3]`.
+- A missing bar at a fill reference is classed as a verified halt, a verified no-trade minute, or a data gap. A data gap is never priced at the next observed bar `[D3]`. Three choices inside that rule are **not** settled and are not on this list: they are H-11, H-12 and H-13 `[J4]`.
 - To be proposed for prospective tracking a candidate must meet your H-08 minimum effect on the published sample. A merely positive result is not enough `[D4]`.
 - Planned risk of zero or less sends no order, logged `[C3]`.
 - No minimum number of days, sessions or trades is a promotion condition `[C5]`.
@@ -1606,6 +1728,8 @@ Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 **Revision 1, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM.md`. Changed passages carry a tag from `[C1]` to `[C5]`. The text as issued on 26 December is kept in `as_issued_2026-12-26/`.
 
 **Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`.
+
+**Revision 3, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R3.md`; tags `[J1]` to `[J4]`. Revision 2 is kept in `revision_2_2026-12-27/`.
 
 ---
 
@@ -1681,15 +1805,16 @@ Stage 3 writes code. This document does not authorise it.
 | 4.6 | Fix the margin scenario before the R4 grid is fixed; obtain `M-broker-written` if any result is to be called achievable (H-05). Until then `M-1x` and `M-maint-ref` run side by side `[C4]` | — | You; Broker (2.6) |
 | 4.7 | Fix the short-sale restriction rule and locate assumption | — | Broker for the locate part |
 | 4.8 | Any purchase | — | You. Not recommended until 2.3 is answered |
+| 4.9 | Answer H-11, H-12 and H-13: order lifetime, the no-trade minute, sessions with no recorded return. Until then each is a declared parameter and none is approved `[J4]` | — | You |
 
 ## Stage 5 — Real data, inside the run zone only (Phase R)
 
 | # | Item | Gate | Blocked by |
 |---|---|---|---|
 | 5.1 | Finish and re-verify the run zone with the data vendor's network route as the only outbound path | R1 | 3.7, 4.5 |
-| 5.2 | Ingest; data contract; bar-convention proof; halt records and gap classes (SPEC §2.5); quality audit `[D3]` | R2 | 5.1, 2.8 |
+| 5.2 | Ingest; data contract; bar-convention proof; halt records and gap classes (SPEC §2.5); quality audit; a recovery attempt from the second source for every `G-data` gap at a fill reference `[D3]` `[J3]` | R2 | 5.1, 2.8 |
 | 5.3 | Source reconciliation and baseline replication on W1 | R3 | 5.2 |
-| 5.4 | Cost and execution stress on W1 | R4 | 5.3 |
+| 5.4 | Cost and execution stress on W1. Bar-level entry prices are proxies, not fills `[J1]` | R4 | 5.3, 4.9 |
 | 5.5 | **Set the H-08 numbers** (hurdle, cost range, horizon). The hurdle is also the promotion bar in VAL §10 `[D4]` | — | 5.4, You |
 | 5.6 | Neighbourhood, breakdowns, statistics and the power statement | R5–R7 | 5.5 |
 | 5.7 | Read-only audit | R8 | 5.6 |
@@ -1717,6 +1842,7 @@ Broker connection, order code of any kind (paper or live), position sizing for r
 - Final files: REPORT, SPEC, DATA, ARCH, VAL, DEC, CHECK (the `FINAL_` files by their middle word).
 - **Revision 1, 27 December 2026.** Section L, at the end, lists the corrections made after a second independent review. Sections A to K are as issued. Rows B1, B3 and B4 are qualified by L1 and L2; the full text is in `FINAL_CORRECTION_ADDENDUM.md`.
 - **Revision 2, 27 December 2026.** Section M lists four further corrections after a third review; the full text is in `FINAL_CORRECTION_ADDENDUM_R2.md`. Rows L1, L2 and L6 are qualified by M1 to M3.
+- **Revision 3, 27 December 2026.** Section N lists four final corrections after a fourth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R3.md`. Rows L1, M1 and M3 are qualified by N1 to N4.
 
 ---
 
@@ -1887,3 +2013,16 @@ The third review accepted C3, C4 and C5 as resolved and accepted `E2` as a Strat
 | M5 `[D1]` | `E2` awaited acceptance | Accepted in review; reported apart from the headline; counted in the trial ledger | Refine · Review | SPEC §2.2, §6; VAL §8.4; DEC |
 
 Unchanged by revision 2: every paper and notebook rule, direction, stop, target and sizing, the `E0`, `E1` and `E2` fill references, the cost parameters and grid, the margin scenarios, every vendor and licence finding, the statistical methods, the windows, the gate order, and all ten user decisions.
+
+## N. Revision 3 — final corrections after the fourth review
+
+The fourth review accepted D2 and D4, and the arithmetic of D1. It asked for four more corrections. Each tag matches `FINAL_CORRECTION_ADDENDUM_R3.md`. The tags run `J1` to `J4`: the letters E to I already name entry levels, fill-ins, gap classes, decisions and the impact term.
+
+| # | Revision 2 | Revision 3 | Type · Origin | Where |
+|---|---|---|---|---|
+| N1 `[J1]` | `E1` and `E2` required the order to be live before the fill-reference bar and then took that bar's open as the fill. A market order live in the intervening minute would execute earlier | `E1` and `E2` (A) and `E1` (B) are defined as next-bar-open proxies: causally admissible reference prices, not estimates of a market order's fill. `EQ` is the only level that models an actual fill. `fill_class` value renamed `next_bar_open_proxy`. `E0` is called an idealised reference, no longer a bound | Error · Review | SPEC §0.1, §2.1, §2.2, §4.6, §5.1, §5.2; VAL §3, §5, §10; ARCH §6; DEC H-04; DATA §2; REPORT §1, issue 2 |
+| N2 `[J2]` | F-AX3 expired opening orders at the end of the fill-reference minute, while `SG-reopen` and `SG-nextbar` filled later with no stated lifetime | Both sensitivities are defined as overriding F-AX3 with an extended lifetime. `lifetime_rule` and the extended expiry are recorded in the event ledger and the trial ledger. The result of record is unchanged | Conflict · Review | SPEC §2.5; VAL §2, §3, §5, §8.4; ARCH §6 |
+| N3 `[J3]` | Sessions with no recorded return were left out of the return series, with a count | The text states that this is a non-random missing-data problem that can bias the mean and Sharpe. Order of handling: recover from a second licensed source, disclose, test under two extreme-case imputations, and class the evaluation `incomplete` when the unknown outcomes could change the conclusion. Never zero | Refine · Review | VAL §1, §2, §3, §8.1, §8.4, §8.5, §10; SPEC §2.5; ARCH §6; DATA §2; CHECK 5.2 |
+| N4 `[J4]` | F-AX3, the no-trade result of record and the treatment of unpriced sessions were listed for acceptance in the addendum only | Each is a numbered pending decision, H-11 to H-13, marked not approved, with its own provisional assumption and question | Refine · Review | DEC; SPEC §2.5, §6; VAL §1; CHECK 4.9, 5.4; REPORT §1 |
+
+Unchanged by revision 3: every paper and notebook rule, direction, stop, target and sizing, every fill reference and timestamp condition, the stop-exit scenarios (D2), the gap classes and every result of record in SPEC §2.5, the promotion bar (D4), the cost parameters and grid, the margin scenarios, every vendor and licence finding, the statistical methods of VAL §8.1 to §8.4, the windows, the gate order and the Phase S prerequisites, and decisions H-01 to H-10.

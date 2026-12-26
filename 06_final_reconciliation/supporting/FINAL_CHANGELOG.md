@@ -10,6 +10,7 @@
 - Final files: REPORT, SPEC, DATA, ARCH, VAL, DEC, CHECK (the `FINAL_` files by their middle word).
 - **Revision 1, 27 December 2026.** Section L, at the end, lists the corrections made after a second independent review. Sections A to K are as issued. Rows B1, B3 and B4 are qualified by L1 and L2; the full text is in `FINAL_CORRECTION_ADDENDUM.md`.
 - **Revision 2, 27 December 2026.** Section M lists four further corrections after a third review; the full text is in `FINAL_CORRECTION_ADDENDUM_R2.md`. Rows L1, L2 and L6 are qualified by M1 to M3.
+- **Revision 3, 27 December 2026.** Section N lists four final corrections after a fourth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R3.md`. Rows L1, M1 and M3 are qualified by N1 to N4.
 
 ---
 
@@ -180,3 +181,16 @@ The third review accepted C3, C4 and C5 as resolved and accepted `E2` as a Strat
 | M5 `[D1]` | `E2` awaited acceptance | Accepted in review; reported apart from the headline; counted in the trial ledger | Refine · Review | SPEC §2.2, §6; VAL §8.4; DEC |
 
 Unchanged by revision 2: every paper and notebook rule, direction, stop, target and sizing, the `E0`, `E1` and `E2` fill references, the cost parameters and grid, the margin scenarios, every vendor and licence finding, the statistical methods, the windows, the gate order, and all ten user decisions.
+
+## N. Revision 3 — final corrections after the fourth review
+
+The fourth review accepted D2 and D4, and the arithmetic of D1. It asked for four more corrections. Each tag matches `FINAL_CORRECTION_ADDENDUM_R3.md`. The tags run `J1` to `J4`: the letters E to I already name entry levels, fill-ins, gap classes, decisions and the impact term.
+
+| # | Revision 2 | Revision 3 | Type · Origin | Where |
+|---|---|---|---|---|
+| N1 `[J1]` | `E1` and `E2` required the order to be live before the fill-reference bar and then took that bar's open as the fill. A market order live in the intervening minute would execute earlier | `E1` and `E2` (A) and `E1` (B) are defined as next-bar-open proxies: causally admissible reference prices, not estimates of a market order's fill. `EQ` is the only level that models an actual fill. `fill_class` value renamed `next_bar_open_proxy`. `E0` is called an idealised reference, no longer a bound | Error · Review | SPEC §0.1, §2.1, §2.2, §4.6, §5.1, §5.2; VAL §3, §5, §10; ARCH §6; DEC H-04; DATA §2; REPORT §1, issue 2 |
+| N2 `[J2]` | F-AX3 expired opening orders at the end of the fill-reference minute, while `SG-reopen` and `SG-nextbar` filled later with no stated lifetime | Both sensitivities are defined as overriding F-AX3 with an extended lifetime. `lifetime_rule` and the extended expiry are recorded in the event ledger and the trial ledger. The result of record is unchanged | Conflict · Review | SPEC §2.5; VAL §2, §3, §5, §8.4; ARCH §6 |
+| N3 `[J3]` | Sessions with no recorded return were left out of the return series, with a count | The text states that this is a non-random missing-data problem that can bias the mean and Sharpe. Order of handling: recover from a second licensed source, disclose, test under two extreme-case imputations, and class the evaluation `incomplete` when the unknown outcomes could change the conclusion. Never zero | Refine · Review | VAL §1, §2, §3, §8.1, §8.4, §8.5, §10; SPEC §2.5; ARCH §6; DATA §2; CHECK 5.2 |
+| N4 `[J4]` | F-AX3, the no-trade result of record and the treatment of unpriced sessions were listed for acceptance in the addendum only | Each is a numbered pending decision, H-11 to H-13, marked not approved, with its own provisional assumption and question | Refine · Review | DEC; SPEC §2.5, §6; VAL §1; CHECK 4.9, 5.4; REPORT §1 |
+
+Unchanged by revision 3: every paper and notebook rule, direction, stop, target and sizing, every fill reference and timestamp condition, the stop-exit scenarios (D2), the gap classes and every result of record in SPEC §2.5, the promotion bar (D4), the cost parameters and grid, the margin scenarios, every vendor and licence finding, the statistical methods of VAL §8.1 to §8.4, the windows, the gate order and the Phase S prerequisites, and decisions H-01 to H-10.
