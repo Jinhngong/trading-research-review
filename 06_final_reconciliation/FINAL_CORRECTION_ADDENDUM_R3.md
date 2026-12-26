@@ -4,6 +4,8 @@
 
 A final narrow correction pass on the four matters raised by the fourth independent review. The review accepted D2 and D4, and the arithmetic of D1. Nothing accepted was reopened. This was a document correction only: no code, no fixture files, no tests, no backtests, no data, no vendor contact, no purchase. The package is a research blueprint in draft. Nothing in it claims that either strategy works.
 
+**Later revision.** `FINAL_CORRECTION_ADDENDUM_R4.md` (revision 4, the same day) changes three things recorded below. The class `conclusion_unaffected` and the "extreme-case imputations" of J3 are withdrawn: any unpriced session now makes an evaluation incomplete. `EQ` is described as a quote-based simulated estimate, not as modelling an actual fill (J1). The general disclaimer sentence is reworded. It also adds H-14. Where the two differ, revision 4 governs. The quoted blocks below are the text as it stood at revision 3, kept in `revision_3_2026-12-27/`.
+
 How to read this file:
 - Each correction has a tag, `J1` to `J4`. The same tag marks every changed passage inside the final files. The letters E to I were skipped because they already name entry levels, fill-ins, gap classes, decisions and the impact term.
 - A quoted block is revised text, word for word as it now stands in the named file. The blocks were cut from the files by script.

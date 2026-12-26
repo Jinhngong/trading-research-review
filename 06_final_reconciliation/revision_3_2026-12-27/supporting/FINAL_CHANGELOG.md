@@ -1,0 +1,196 @@
+# FINAL_CHANGELOG.md
+
+**Final reconciliation — every substantive change from the High package.** Prepared 26 December 2026.
+
+- The High and Medium files are unchanged. Each row names the High location, what it said, what the final package says instead, why, and the evidence.
+- Type: **Error** (High was wrong), **Conflict** (High contradicted itself), **Refine** (right in substance; wording or scope tightened), **Gap** (High missed it or left it unverified), **Withdrawn** (a High recommendation no longer made).
+- Origin: **Review** (raised by the reconciliation review and verified here), **Own** (found in this pass), **Both**.
+- Evidence labels: DIRECT, AGENT, INFERENCE as defined in `FINAL_RECONCILIATION_REPORT.md` §2.
+- Abbreviations for High files: H-SPEC = `HIGH_STRATEGY_SPEC_CORRECTIONS.md`; H-ARCH = `HIGH_ARCHITECTURE_AND_VALIDATION_REVISIONS.md`; H-DATA = `HIGH_DATA_AND_LICENCE_REVIEW.csv`; H-DEC = `HIGH_OPEN_DECISIONS.md`; H-VER = `HIGH_SOURCE_AND_CODE_VERIFICATION.md`; H-AUDIT = `HIGH_SECOND_PASS_AUDIT.md`.
+- Final files: REPORT, SPEC, DATA, ARCH, VAL, DEC, CHECK (the `FINAL_` files by their middle word).
+- **Revision 1, 27 December 2026.** Section L, at the end, lists the corrections made after a second independent review. Sections A to K are as issued. Rows B1, B3 and B4 are qualified by L1 and L2; the full text is in `FINAL_CORRECTION_ADDENDUM.md`.
+- **Revision 2, 27 December 2026.** Section M lists four further corrections after a third review; the full text is in `FINAL_CORRECTION_ADDENDUM_R2.md`. Rows L1, L2 and L6 are qualified by M1 to M3.
+- **Revision 3, 27 December 2026.** Section N lists four final corrections after a fourth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R3.md`. Rows L1, M1 and M3 are qualified by N1 to N4.
+
+---
+
+## A. Margin and leverage
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| A1 | H-SPEC: scenario `M-rule-min`, described as a rule-minimum inference | Renamed `M-maint-ref`, "maintenance-only reference ratio" | Refine · Review | The amended rule sets no multiple and no position cap. A trade beyond the ratio creates a deficit to be satisfied; it is not prohibited. Rule 4210(a)(17)–(19), (d)(2), DIRECT |
+| A2 | H-DEC H-05: `M-rule-min` recommended as the headline | No multiplier selected. `M-1x` and `M-maint-ref` side by side; nothing called broker-feasible without `M-broker-written` | Withdrawn · Review | Broker, entity, account type and jurisdiction are unknown; a firm may be on either regime until 20 Oct 2027 and may set house rates. Rule 4210(d)(1), DIRECT; SEC order 91 FR 20735, DIRECT passage |
+| A3 | Regulation T not read | Read. 50% long, 150% short; computed on the day's combined transactions; no intraday requirement; silent on leveraged funds | Gap · Own | 12 CFR 220.4(c)(1), 220.12, DIRECT passages; rest AGENT |
+| A4 | Old regime described loosely | Under the old regime the limit was four times the **previous day's** maintenance excess, with no long/short split. 1.333 for a 3× long fund is stated in the 2009 notice. 3.33× and 1.11× appear in no regulator text | Refine · Own | Regulatory Notice 09-53, DIRECT passage; deleted rule text, AGENT |
+| A5 | Short ratios given without conditions | 3.33× holds only where 30% exceeds the $5-a-share floor (above about $16.67). Whether the floor scales for leveraged funds: not found | Gap · Own | Rule 4210(c)(3), DIRECT; interpretation 4210(c)/13, DIRECT passage |
+| A6 | Closing the trade the same day not addressed | It does not cancel a deficit | Gap · Own | Rule 4210(d)(2)(B)(iv)b., (C)(ii), DIRECT |
+| A7 | Scope for non-US customers not addressed | No residence rule found. The duty follows the carrying member firm (INFERENCE). One broker's FAQ shows it depends on the carrying entity. US figures are not presumed | Gap · Review | Rule 4210(a)(3), AGENT; broker FAQ, DIRECT passage |
+| A8 | Short-sale rules mentioned, not read | Locate requirement and the 10% price-test trigger read | Gap · Own | 17 CFR 242.203(b)(1), 242.201(b), DIRECT passages |
+| A9 | — | Draft questions for a broker added | Gap · Own | REPORT §4 |
+
+## B. Execution timing and fills
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| B1 | H-SPEC: `E0` (09:35 open) is the baseline of `A1-exec`. H-ARCH: the 09:35 open is `paper_idealised` and barred from evaluation | `E0` is idealised: an optimistic bound, always reported, never the promotion result. `E1` (09:36 open) is the bar-only headline | Conflict · Review | The first print at or after 09:35:00 can precede an order that depends on the 09:34 close. Timing logic |
+| B2 | "Executable" used for bar-based results | With bars only nothing is called executable. Fill classes are `idealised`, `causal_bar_approx`, `quote_based` | Refine · Own | Same |
+| B3 | H-SPEC: at the `E1` fill, a trade already through the stop "is rejected and logged". The review asked the same for `E0` and `E1` | **Not adopted.** A pre-submission check on the last completed bar; if a fill still lands beyond the stop the trade stands as an immediate stop-out, flagged and counted | Error · Own | Rejecting on the fill price uses information available only after the fill and removes the worst fills. INFERENCE |
+| B4 | Strategy B `-exec`: fill at the open of the bar stamped at the decision time | B has `E0` and `E1` too | Gap · Own | Same defect as B1. Neither High nor the review raised it |
+| B5 | `EQ` not named | Quote-based level `EQ` defined, with the data it needs | Refine · Review | SPEC §2.2 |
+| B6 | End-of-day exit at the last close less `s` | Labelled `scheduled_exit_approx`; sensitivity at the last bar's open | Refine · Own | The last print cannot be assumed for a market order. INFERENCE |
+| B7 | Short-sale restriction days not handled | Flagged sessions; default no short entry; sensitivity | Gap · Own | 17 CFR 242.201 |
+
+## C. Costs
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| C1 | One all-in `s` plus `s_stop`; formulas partly in prose | One formula per order type; separate `s_in`, `s_out`, `s_stop`; each order pays exactly one or none | Refine · Both | Prevents double counting. SPEC §5 |
+| C2 | 1¢ "central", 2¢ "pessimistic" | `S1` and `S2`, provisional stress points; never called expected or realistic | Refine · Review | No independent cost measurement exists in the material |
+| C3 | — | Gross, paper cost, `S1`, `S2` and the break-even cost per share shown together in every table | Gap · Review | VAL §5 |
+| C4 | Target fill not tied to the cost model | Limit fill at the target pays no spread term and needs a trade through by one tick | Refine · Own | SPEC §5.2 |
+| C5 | Impact and regulatory fees unstated | Explicit terms: impact zero at baseline as a labelled assumption; fees zero and flagged until a broker schedule exists | Gap · Own | SPEC §5.1 |
+| C6 | H-DEC H-08: Sharpe 0.5 at 1¢ recommended as the threshold | No number fixed. Structure agreed first; numbers after the cost feasibility review | Withdrawn · Review | The hurdle is a preference, and the cost level is unknown |
+
+## D. Strategy A specifications
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| D1 | Bar source of the opening range not stated | Both notebooks build it from one-minute bars, by row count. Final specs use five one-minute bars by clock time; row counting stays in the notebook specs; native five-minute bars are a reconciliation comparison | Gap · Review | Notebook cells, DIRECT |
+| D2 | `A1-paper`, `A1-paper-strict` | Renamed `A1-paper.touch`, `A1-paper.through`; `A2-paper` gets the same pair | Refine · Own | Symmetry; neither is preferred |
+| D3 | Status of the notebooks relative to the paper not stated explicitly | Described as later educational implementations on other data: reconciliation targets, not the paper's private code | Refine · Review | Notebook text, DIRECT |
+| D4 | H-VER: ORB paper has 23 pages | 18 pages. Pinpoints were correct | Error · Own | PDF metadata and extracted text, DIRECT |
+| D5 | Fill-ins listed in prose | Numbered fill-in table F-A1 to F-A11 | Refine · Own | SPEC §1.1 |
+
+## E. Strategy B specifications
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| E1 | `W-substitute` as default for all specs | It is the public code's behaviour. In paper and executable specs it is a declared implementation assumption; `W-strict` is a pre-declared sensitivity; your choice (H-07) | Refine · Review | The paper states no rule. Paper p.6, DIRECT; Python cell 7, DIRECT |
+| E2 | — | The 14 source dates are recorded at every band calculation; no forward-fill in the canonical data layer | Gap · Review | ARCH §6; VAL §3 |
+| E3 | `B1-exec`, `B2-exec` with the signal left to H-06 | Written as `.text` and `.code` variants with every other rule common | Refine · Review | SPEC §4.6 |
+| E4 | Order of operations in `B1-paper` implicit | Stated as fill-in F-B4: exit check first; no same-direction re-entry at that decision; alternation counted | Gap · Own | Paper pp.9, 13, DIRECT |
+| E5 | B0 and B1 share-count rounding inferred | Floor confirmed from the rendered page | Refine · Own | Paper p.10, DIRECT (image) |
+| E6 | Paper's slippage study cited as support for the executable fill | Kept as author evidence for SPY only, at the authors' size; says nothing about QQQ or TQQQ | Refine · Own | Paper p.25, DIRECT |
+
+## F. Validation and statistics
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| F1 | 1,225 sessions presented as the requirement for 80% power | Illustration only, with a range of about 1,100 to 1,370. No sample-size threshold | Refine · Review | Depends on normality, independence and an in-sample gross effect |
+| F2 | Minimum effect proposed in the decisions file | Chosen by you, after the cost review, before any confirmatory run; procedure in VAL §8.2 | Refine · Review | — |
+| F3 | Runs counted without classes | Five run classes; all counted; counts kept per class | Gap · Review | SPEC §0.1; VAL §8.4 |
+| F4 | Agreement of two implementations treated as the replication gate | Necessary, not sufficient | Refine · Review | Shared spec errors survive it |
+| F5 | Gates G-1 to G11 in one list | Split into Phase S (synthetic, no data) and Phase R (real data) | Refine · Own | Makes clear what can proceed now. VAL §1 |
+| F6 | Fixture for entry through the stop: "rejected" in `-exec` | Fixtures A-3, A-15, A-16 follow B3 | Error · Own | Consequence of B3 |
+| F7 | — | Reconciliation step added: one-minute-built against native five-minute opening range | Gap · Review | VAL §4 |
+| F8 | — | Data-cleaning policy: rules fixed before any strategy run; none chosen by effect on results | Gap · Own | The authors' own update shows cleaning choices moving results. AUTHOR |
+
+## G. Data and licences
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| G1 | H-DEC H-03: buy the Kibot set "if you are willing to spend about $145" | **Withdrawn.** No purchase recommended until provenance and bar rules are answered in writing | Withdrawn · Review | Upstream source and trade-condition rules are not published. Vendor pages, DIRECT and AGENT |
+| G2 | H-DEC H-03: on a 2016 start "three quarters of the B sample is untested" | About half | Error · Own | May 2007 to Dec 2015 is about 8.7 of 17 years |
+| G3 | Alpaca free plan treated as giving consolidated history | Its documentation pages disagree on this; added to the written questions. If not available, no adequate cost-free source is confirmed | Gap · Own | Three documentation pages, DIRECT |
+| G4 | FirstRate: "AI permitted" | The permission is in the FAQ; the licence text speaks only of service providers | Refine · Own | Licence and FAQ, AGENT |
+| G5 | IQFeed terms "not found" | General DTN terms found (14 Apr 2026): internal use, licences end on termination. The IQFeed subscriber agreement itself is still not public | Refine · Own | AGENT; termination passage DIRECT |
+| G6 | Databento: consolidated set starts 30 Jun 2025 | Confirmed for every schema; nothing in its US-equity list starts before 1 May 2018; use rights end on termination | Refine · Own | AGENT; termination clause DIRECT |
+| G7 | Massive Developer "misses most of 2016" | Today its rolling window reaches back to about late December 2016; quotes exist only at the $199 tier | Refine · Own | Knowledge-base page, DIRECT passage |
+| G8 | Institutional access listed as an option without terms | Published terms: institutions only; academic, non-commercial research. Whether this use qualifies is for the institution | Gap · Review | Terms of use, DIRECT passage. No specific institution was looked up |
+| G9 | Bar conventions per vendor not recorded | Kibot, FirstRate and Alpaca all state start-of-bar stamps and omit no-trade minutes | Gap · Own | Vendor pages, DIRECT and AGENT |
+| G10 | Vendor questions as a CSV column | Full, paste-ready questions per vendor, including output tiers, second account, retention | Refine · Review | DATA §6 |
+| G11 | A single-exchange feed not ruled out explicitly | Stated as inadequate for these strategies | Gap · Own | Vendor documentation gives its share as about 2.5% of volume, DIRECT |
+
+## H. Architecture
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| H1 | H-DEC H-09: recommended a virtual machine or container holding key, data and runner | A container or local VM controlled by the assistant's own account is **not** a boundary. Minimum: a second standard account passing eight reachability checks. Stronger: a separate machine | Refine · Own | High required "no route from the assistant's environment" but did not say that a same-account container or VM fails that test. Whoever controls the runtime, image file or mounts controls the contents. Claude Code documentation, DIRECT; operating-system reasoning, INFERENCE |
+| H2 | Second account described as "lighter and adequate only if…" | Conditions made into a checklist that is a gate (R1) | Refine · Own | ARCH §3.2 |
+| H3 | Signed release required | The signature must need your presence; a key held in an agent in the research account does not qualify | Gap · Own | INFERENCE |
+| H4 | Manifests and allow-list implied | Runner contract written out: manifest fields, allow-list contents, refusal conditions, single-use windows | Gap · Review | ARCH §5 |
+| H5 | Tier O1 included daily returns and the equity curve | O1 is aggregates only. Daily returns and equity curves are O2 until a vendor permits them | Refine · Both | One vendor's agreement counts derived data as market data. Contract §1, DIRECT |
+| H6 | Hash-chained log "with external anchor" | Stated limits: tamper-evident back to the anchor, never tamper-proof; nothing protects against the owner | Refine · Review | ARCH §7, §8 |
+| H7 | Independent implementer sees "the frozen spec and the fixtures" | Sees spec text and the data contract only, and writes its own fixtures. Never the engine, its outputs, its expected results or the main session's reasoning | Refine · Review | ARCH §4 |
+| H8 | — | Table of what each mechanism does and does not do, including Keychain, environment variables and network limits | Gap · Review | ARCH §2 |
+| H9 | — | Threat table T1–T6 with what is and is not achievable for a personal project | Gap · Review | ARCH §1, §8 |
+
+## I. Decisions
+
+| # | High | Final | Type · Origin |
+|---|---|---|---|
+| I1 | Each decision had one recommended option | Each has: what research resolves, what needs you, default, alternatives, dependencies, one exact question, and a labelled provisional planning assumption | Refine · Review |
+| I2 | H-02 recommended Alpaca, else Kibot | Alpaca only if its written answer permits; no purchase recommended | Withdrawn · Review |
+| I3 | H-05 recommended a headline scenario | None selected | Withdrawn · Review |
+| I4 | H-08 recommended numbers | Structure now, numbers later | Withdrawn · Review |
+| I5 | H-09 recommended VM or container | Second standard account or separate machine | Refine · Own |
+| I6 | H-10 allowed O3 under two licences | O1 until each vendor answers the specific question | Refine · Review |
+| I7 | Decisions listed H-01 to H-10 | Same numbering, with an order of consequence and which ones unblock synthetic work | Refine · Own |
+
+## J. What did not change
+
+- Source hierarchy: paper, then authors' code, then authors' later commentary, then independent sources, then anecdote.
+- Two target rules for the ORB paper specs; no mirrored stop outside the notebook specs; no minimum stop distance; no fill-bar volume in sizing.
+- The SPY absolute-move formula, band anchors, decision clock and sampled stops.
+- Separate paper, Python and MATLAB specifications for Strategy B.
+- Windows W1 to W4 and the signed freeze.
+- No numeric replication tolerance; no universal trade-count rule.
+- DSR as a diagnostic, PBO only when selecting, CPCV not used.
+- One small custom runner; no framework stack; no agent swarm.
+- Reddit: nothing collected; manual reading only if ever.
+- No broker connection and no order code in this phase.
+
+## K. Still unverified after three passes
+
+| Item | Status |
+|---|---|
+| The ORB paper's private code and its original data | Unavailable |
+| Sharpe and trade-count conventions in both papers | Unknown |
+| TQQQ split dates from the fund sponsor | Relayed only |
+| Any broker's actual margin treatment | No broker named or asked |
+| Every vendor point listed in DATA §5 | Needs written answers |
+| Real trading costs at 09:35 and at the half-hours | No quote data examined |
+| Operating-system isolation on your machine | Not tested |
+| The sec.gov copy of the SEC order; SEC Rule 15c6-1 | Not read |
+
+## L. Revision 1 — corrections to the 26 December final package
+
+These rows change the final package itself, not the High package. Origin is the second independent review unless marked Own. Each tag matches `FINAL_CORRECTION_ADDENDUM.md`.
+
+| # | Final package, 26 December | Revision 1, 27 December | Type · Origin | Where |
+|---|---|---|---|---|
+| L1 `[C1]` | `E1` filled at the 09:36 open while its pre-submission check read the 09:35 close | `E1` reads nothing from bar 09:35 and stays at the 09:36 open, valid for a total delay under 60 seconds. One admissibility rule for all bar-based fills. The check on the 09:35 close moves to a new sensitivity level `E2`, filled at the 09:37 open. Strategy B audited: no change needed | Error · Review | SPEC §2.1–§2.3, §4.6; VAL §2, §3, §5; ARCH §6 |
+| L2 `[C2]` | A fill beyond the stop closed "in the fill bar", which priced entry and exit off the same opening print | The trade stands and is closed at a later price. Quotes: first eligible quote after the fill plus a declared delay. Bars: next bar's open as the central figure, with an adverse bound shown beside it | Error · Review | SPEC §2.3, §5.2, §5.3; VAL §2, §3, §5, §10 |
+| L3 `[C3]` | `R_plan` "> 0 by construction"; the `E0` check "always passes" | `R_plan ≤ 0` sends no order, logged. Positive planned risk holds only for well-formed bars, and the spec no longer relies on it | Refine · Review | SPEC §2.3; VAL §2, §3 |
+| L4 `[C4]` | Three different lists of decisions needed before synthetic work (VAL S0, CHECK Stage 1, DEC) | One list. S0: H-06, H-07, H-08 structure. H-09 before the run zone (S6, R1). H-05 not needed in Phase S; needed before R4 | Conflict · Review | VAL §1; CHECK Stages 0, 1, 3, 4; DEC; REPORT §1; SPEC §6; ARCH §9 |
+| L5 `[C5]` | Promotion required "a pre-declared number of days", defined nowhere | Removed. Sample length and concentration are disclosed, not thresholded. A numeric condition exists only if you set one under H-08 | Error · Review | VAL §10 |
+| L6 `[C1]` | `-exec` files: any missing bar among 09:30–09:35 meant no trade | A missing fill-reference bar provisionally fills at the next bar that exists, flagged. Pending your acceptance | Refine · Own | SPEC §2.3, §6; VAL §2 (A-11) |
+
+Unchanged by revision 1: every strategy rule in the paper and notebook specs, the cost parameters and scenario values, the margin scenarios, the data and licence findings, the statistical methods, the windows, and all ten user decisions.
+
+## M. Revision 2 — further corrections after the third review
+
+The third review accepted C3, C4 and C5 as resolved and accepted `E2` as a Strategy A sensitivity, kept apart from the `E1` headline and counted in the trial ledger. It asked for four more corrections. Each tag matches `FINAL_CORRECTION_ADDENDUM_R2.md`.
+
+| # | Revision 1 | Revision 2 | Type · Origin | Where |
+|---|---|---|---|---|
+| M1 `[D1]` | Total delay was the sum of feed, processing and transmission delay. The time between a bar arriving and the rule being evaluated was left out | Total delay is defined directly as `order_live_ts − decision_bar_end_ts`, with a four-part breakdown that includes the wait. `order_live_ts` must be strictly earlier than the start of the fill-reference bar. Applied to A `E1`, A `E2` and B `E1` | Error · Review | SPEC §2.1, §2.2, §4.6; VAL §2, §3; ARCH §6 |
+| M2 `[D2]` | The exit after a fill beyond the stop had a "central figure" and an "adverse bound"; `λ_stop` was undefined; the text assumed how a stop order behaves | `λ_stop` is the whole time from the entry fill to the closing order being live. The two conditions the figures depend on are stated. Both figures are labelled conditional bar-based scenarios, `SX-next` and `SX-adv`. The favourable figure and the broker-behaviour sentence are withdrawn | Refine · Review | SPEC §2.3, §5.2; VAL §2, §3, §5; ARCH §6 |
+| M3 `[D3]` | A missing fill-reference bar filled at the next bar that exists, whatever the reason | Three classes, set by evidence outside the bars: verified halt, verified no-trade minute, data gap. Opening orders expire at the end of the fill-reference minute. A data gap is never priced. Next-bar and reopening fills are sensitivities only | Error · Review | SPEC §2.3, §2.5, §4.6, §6; VAL §1, §2, §3, §5, §8.4; ARCH §6; DATA §2, §6; CHECK 2.8, 5.2 |
+| M4 `[D4]` | Promotion required only a positive net result, while VAL §8.2 required a declared minimum effect | The minimum effect is the promotion bar. No other threshold is added. The text says that meeting it on W1 is a consistency condition, not evidence | Conflict · Review | VAL §8.2, §10; DEC H-08; CHECK 5.5; REPORT §1 |
+| M5 `[D1]` | `E2` awaited acceptance | Accepted in review; reported apart from the headline; counted in the trial ledger | Refine · Review | SPEC §2.2, §6; VAL §8.4; DEC |
+
+Unchanged by revision 2: every paper and notebook rule, direction, stop, target and sizing, the `E0`, `E1` and `E2` fill references, the cost parameters and grid, the margin scenarios, every vendor and licence finding, the statistical methods, the windows, the gate order, and all ten user decisions.
+
+## N. Revision 3 — final corrections after the fourth review
+
+The fourth review accepted D2 and D4, and the arithmetic of D1. It asked for four more corrections. Each tag matches `FINAL_CORRECTION_ADDENDUM_R3.md`. The tags run `J1` to `J4`: the letters E to I already name entry levels, fill-ins, gap classes, decisions and the impact term.
+
+| # | Revision 2 | Revision 3 | Type · Origin | Where |
+|---|---|---|---|---|
+| N1 `[J1]` | `E1` and `E2` required the order to be live before the fill-reference bar and then took that bar's open as the fill. A market order live in the intervening minute would execute earlier | `E1` and `E2` (A) and `E1` (B) are defined as next-bar-open proxies: causally admissible reference prices, not estimates of a market order's fill. `EQ` is the only level that models an actual fill. `fill_class` value renamed `next_bar_open_proxy`. `E0` is called an idealised reference, no longer a bound | Error · Review | SPEC §0.1, §2.1, §2.2, §4.6, §5.1, §5.2; VAL §3, §5, §10; ARCH §6; DEC H-04; DATA §2; REPORT §1, issue 2 |
+| N2 `[J2]` | F-AX3 expired opening orders at the end of the fill-reference minute, while `SG-reopen` and `SG-nextbar` filled later with no stated lifetime | Both sensitivities are defined as overriding F-AX3 with an extended lifetime. `lifetime_rule` and the extended expiry are recorded in the event ledger and the trial ledger. The result of record is unchanged | Conflict · Review | SPEC §2.5; VAL §2, §3, §5, §8.4; ARCH §6 |
+| N3 `[J3]` | Sessions with no recorded return were left out of the return series, with a count | The text states that this is a non-random missing-data problem that can bias the mean and Sharpe. Order of handling: recover from a second licensed source, disclose, test under two extreme-case imputations, and class the evaluation `incomplete` when the unknown outcomes could change the conclusion. Never zero | Refine · Review | VAL §1, §2, §3, §8.1, §8.4, §8.5, §10; SPEC §2.5; ARCH §6; DATA §2; CHECK 5.2 |
+| N4 `[J4]` | F-AX3, the no-trade result of record and the treatment of unpriced sessions were listed for acceptance in the addendum only | Each is a numbered pending decision, H-11 to H-13, marked not approved, with its own provisional assumption and question | Refine · Review | DEC; SPEC §2.5, §6; VAL §1; CHECK 4.9, 5.4; REPORT §1 |
+
+Unchanged by revision 3: every paper and notebook rule, direction, stop, target and sizing, every fill reference and timestamp condition, the stop-exit scenarios (D2), the gap classes and every result of record in SPEC §2.5, the promotion bar (D4), the cost parameters and grid, the margin scenarios, every vendor and licence finding, the statistical methods of VAL §8.1 to §8.4, the windows, the gate order and the Phase S prerequisites, and decisions H-01 to H-10.

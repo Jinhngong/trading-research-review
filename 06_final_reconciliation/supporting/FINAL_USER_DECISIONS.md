@@ -1,6 +1,6 @@
 # FINAL_USER_DECISIONS.md
 
-**Final reconciliation — the thirteen decisions that are yours.** Prepared 26 December 2026. Ten were issued then; H-11 to H-13 were added in revision 3 `[J4]`.
+**Final reconciliation — the fourteen decisions that are yours.** Prepared 26 December 2026. Ten were issued then; H-11 to H-13 were added in revision 3 `[J4]` and H-14 in revision 4 `[K3]`.
 
 Nothing in this file is approved. Each decision has a recommended default and a **provisional planning assumption** (PA) used only so the architecture and specifications can be drafted. A PA is not your approval and is replaced by your answer.
 
@@ -13,6 +13,8 @@ Names used here (`E0`, `E1`, `S1`, `S2`, `M-1x`, `M-maint-ref`, `M-broker-writte
 **Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`.
 
 **Revision 3, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R3.md`; tags `[J1]` to `[J4]`. Revision 2 is kept in `revision_2_2026-12-27/`.
+
+**Revision 4, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R4.md`; tags `[K1]` to `[K4]`. Revision 3 is kept in `revision_3_2026-12-27/`.
 
 ---
 
@@ -27,12 +29,13 @@ Names used here (`E0`, `E1`, `S1`, `S2`, `M-1x`, `M-maint-ref`, `M-broker-writte
 | 5 | H-08 Economic hurdle, costs, horizon | Decides what "worth continuing" means; must precede evaluation |
 | 6 | H-03 Strategy B history | Decides whether Table 3 of the SPY paper can be reconciled at all |
 | 7 | H-02 Strategy A source | Follows from H-01 |
-| 8 | H-04 Quote data | Decides whether any result can be called executable |
+| 8 | H-04 Quote data | Decides whether any result can rest on a quote-based execution estimate instead of a bar proxy `[K2]` |
 | 9 | H-06 Strategy B signal | One extra trial against an unforced choice |
 | 10 | H-07 Missing-minute rule | Small effect; must be fixed before the first B run |
 | 11 | H-13 Sessions with no recorded return | Decides when a result may be shown as a headline at all `[J4]` |
 | 12 | H-11 Order lifetime | Changes results only on sessions with a missing fill-reference bar `[J4]` |
 | 13 | H-12 No-trade minute | Expected to affect very few sessions, possibly none `[J4]` |
+| 14 | H-14 Missing bar in an open position | Ranks with H-13 in consequence: together they decide how often an evaluation is incomplete. Numbered last because it was added last `[K3]` |
 
 When each decision is needed `[C4]`:
 
@@ -41,7 +44,7 @@ When each decision is needed `[C4]`:
 | Specifications are finalised and fixtures written (gate S0) | H-06, H-07, the structure of H-08 |
 | The run zone is built (gate S6, then R1) | H-09 |
 | The cost and margin grid is fixed (gate R4), and before any result is called achievable | H-05. Until then the two reference scenarios run side by side with no broker named |
-| The first `-exec` run on real data (gate R4) | H-11, H-12, H-13. In Phase S each is a declared parameter and the fixtures cover every setting `[J4]` |
+| The first `-exec` run on real data (gate R4) | H-11, H-12, H-13, H-14. In Phase S each is a declared parameter and the fixtures cover every setting `[J4]` `[K3]` |
 | Any real data (gates R0 onward) | H-01, H-02, H-03, H-04, H-10 |
 | Statistics and any confirmatory run (gate R7) | The H-08 numbers |
 
@@ -91,7 +94,7 @@ When each decision is needed `[C4]`:
 | Research resolves | With bars only, the entry is represented by two reference prices: `E0` (idealised) and `E1` (a next-bar-open proxy). Neither is a fill, and the real fill need not lie between them. No bar-only result is an executable estimate `[J1]` |
 | Needs you | Whether that limitation is acceptable for a first pass; budget if not |
 | Recommended default | Bars only for the first pass, with the limitation sentence attached to every result. Revisit only for a candidate that survives the cost grid at `E1` |
-| Alternatives | Licensed historical quotes for the decision windows: allows `EQ` fills and `CM-quote`; costs money and usually carries a deletion duty |
+| Alternatives | Licensed historical quotes for the decision windows: allows the quote-based fill model (`EQ`, `CM-quote`), a simulated execution estimate that is better than a bar proxy and is still not an observed fill `[K2]`; costs money and usually carries a deletion duty |
 | Depends on / blocks | H-01. Without quotes, the cost model stays an assumption and every entry price stays a proxy `[J1]` |
 | PA-4 | Bars only |
 | **Question** | **Do you accept bars-only for the first pass, knowing no result will be called executable?** |
@@ -194,13 +197,26 @@ When each decision is needed `[C4]`:
 
 | | |
 |---|---|
-| Research resolves | Such sessions are not missing at random, so leaving them out can bias the mean and the Sharpe ratio, and entering zero invents an outcome (`FINAL_VALIDATION_PROTOCOL.md` §8.5). Research cannot say how large the bias is |
-| Needs you | How strict the rule is for showing a headline result when some outcomes are unknown |
-| Recommended default | `FINAL_VALIDATION_PROTOCOL.md` §8.5: recover from a second licensed source where one covers the date; never enter zero; show the count and the dates; recompute under two extreme-case imputations; class the evaluation `incomplete`, with no headline metric and no promotion proposal, when either imputation changes the sign or the H-08 comparison |
-| Alternatives | Stricter: any unpriced session makes the evaluation incomplete. Simple, and can leave a long sample without a headline because of one fault. Weaker: leave them out and show the count only (the revision 2 text). That hides a possible bias behind a count |
-| Consequence of the default | Recovery depends on a second source, which the data plan has only for an overlap period (`FINAL_DATA_AND_LICENCE_DECISION.md` §2). Older gaps cannot be recovered and go to the imputation test |
+| Research resolves | Such sessions are not missing at random, so leaving them out can bias the mean and the Sharpe ratio, and entering zero invents an outcome (`FINAL_VALIDATION_PROTOCOL.md` §8.5). No bound on a missing return can be justified from the evidence held, so no test can show that the missing outcomes could not change a conclusion `[K1]` |
+| Needs you | Whether any unpriced session makes an evaluation incomplete |
+| Recommended default | `FINAL_VALIDATION_PROTOCOL.md` §8.5: recover from an independent licensed source where one covers the date; never enter zero; if any session is still unpriced, class the evaluation `incomplete`, with no headline metric of any kind and no promotion proposal. Priced-session metrics, the dates and two observed-range scenarios are still shown, labelled descriptive `[K1]` |
+| Alternatives | (a) Let an evaluation keep a headline when it survives the two observed-range scenarios. This was the revision 3 text. It is withdrawn: the scenarios are not bounds, so surviving them proves nothing. (b) Leave unpriced sessions out and show the count only. That hides a possible bias behind a count. (c) An ex-ante bound on a missing return, built from a named broker's written margin terms and the exchange price-limit rules. Not available now: it needs H-05 and sources that have not been read |
+| Consequence of the default | One unrecovered session leaves the whole evaluation without a headline and unable to support promotion. Recovery depends on a second source, which the data plan has only for an overlap period (`FINAL_DATA_AND_LICENCE_DECISION.md` §2) |
 | PA-13 | `FINAL_VALIDATION_PROTOCOL.md` §8.5 as written. Not approved |
-| **Question** | **Do you accept the §8.5 rule, or do you want the stricter or the weaker alternative?** |
+| **Question** | **Do you accept that any unpriced session makes the evaluation incomplete, or do you want one of the alternatives?** |
+
+## H-14 — A missing bar while a position is open (F-AX4, F-BX1) · NOT APPROVED
+
+| | |
+|---|---|
+| Research resolves | Gate R2 requires gaps to be explained, not absent, so a missing minute can fall inside a holding period and can conceal a stop or a target (`FINAL_STRATEGY_SPEC_REGISTER.md` §2.6). Research cannot reconstruct what happened in a minute with no data `[K3]` |
+| Needs you | Whether the §2.6 treatment is the rule: carry the position through a verified halt or a verified no-trade minute, and record no return across a data gap |
+| Recommended default | §2.6 as written. For Strategy B, the close of the latest existing bar stands in for a decision price lost to a verified halt or no-trade minute |
+| Alternatives | Stricter: record no return for any session with a missing bar while a position is open, whatever the class. Simpler, and discards sessions where the evidence shows nothing traded. Looser: carry the position across a data gap and test the next bar. That infers no stop or target was reached, which is the inference this rule exists to prevent; not recommended |
+| Also for you | F-A1 and F-B1 record a no-trade day at zero when an opening-range bar or the 09:30 bar is missing. Where the cause is a data gap, that zero stands for an unknown outcome. Not changed in this pass. Say if those days should be unpriced instead |
+| Consequence of the default | Together with H-13, one unrecovered data gap during an open position makes the whole evaluation incomplete. On a long one-minute sample that may be the usual result until a second source is licensed. That is a statement about the data, not about the strategy |
+| PA-14 | §2.6 as written. Not approved |
+| **Question** | **Do you accept the §2.6 treatment of a missing bar while a position is open? And should F-A1 and F-B1 days caused by a data gap be unpriced rather than zero?** |
 
 ---
 
@@ -210,7 +226,7 @@ When each decision is needed `[C4]`:
 - `E1` reads nothing from bar 09:35 (A) or from the bar that starts at the decision time (B). It is causally admissible for a total delay under 60 seconds, counted from the end of the decision bar to the order being live `[C1]` `[D1]`. It is a next-bar-open proxy: a market order live in the intervening minute would execute earlier, at a price bars do not show `[J1]`.
 - `E2` (Strategy A only: check on the 09:35 close, fill at the 09:37 open) is a sensitivity, accepted in review on 27 December. It is reported apart from the `E1` headline and counted in the trial ledger `[C1]` `[D1]`.
 - A fill at or beyond the stop stands and is not rejected after the fact. It is closed at a later price, never at the entry print. With bars the exit is priced by two conditional scenarios, the next bar's open (the result of record) and an adverse one; neither is called a fill or a bound `[C2]` `[D2]`.
-- A missing bar at a fill reference is classed as a verified halt, a verified no-trade minute, or a data gap. A data gap is never priced at the next observed bar `[D3]`. Three choices inside that rule are **not** settled and are not on this list: they are H-11, H-12 and H-13 `[J4]`.
+- A missing bar at a fill reference is classed as a verified halt, a verified no-trade minute, or a data gap. A data gap is never priced at the next observed bar `[D3]`. Three choices inside that rule are **not** settled and are not on this list: they are H-11, H-12 and H-13 `[J4]`. The handling of a missing bar while a position is open is H-14, also not settled `[K3]`.
 - To be proposed for prospective tracking a candidate must meet your H-08 minimum effect on the published sample. A merely positive result is not enough `[D4]`.
 - Planned risk of zero or less sends no order, logged `[C3]`.
 - No minimum number of days, sessions or trades is a promotion condition `[C5]`.

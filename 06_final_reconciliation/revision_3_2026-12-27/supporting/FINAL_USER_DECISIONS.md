@@ -1,0 +1,222 @@
+# FINAL_USER_DECISIONS.md
+
+**Final reconciliation — the thirteen decisions that are yours.** Prepared 26 December 2026. Ten were issued then; H-11 to H-13 were added in revision 3 `[J4]`.
+
+Nothing in this file is approved. Each decision has a recommended default and a **provisional planning assumption** (PA) used only so the architecture and specifications can be drafted. A PA is not your approval and is replaced by your answer.
+
+Items marked **USER DECISION** depend on your budget, broker, account, risk tolerance or Claude plan. I have not inferred any of them.
+
+Names used here (`E0`, `E1`, `S1`, `S2`, `M-1x`, `M-maint-ref`, `M-broker-written`, `W-substitute`, `W-strict`, tiers O1–O3) are defined in `FINAL_STRATEGY_SPEC_REGISTER.md` and `FINAL_ARCHITECTURE_AND_THREAT_MODEL.md`.
+
+**Revision 1, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM.md`. Changed passages carry a tag from `[C1]` to `[C5]`. The text as issued on 26 December is kept in `as_issued_2026-12-26/`.
+
+**Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`.
+
+**Revision 3, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R3.md`; tags `[J1]` to `[J4]`. Revision 2 is kept in `revision_2_2026-12-27/`.
+
+---
+
+## Order of consequence
+
+| Rank | Decision | Why it ranks here |
+|---|---|---|
+| 1 | H-01 Data rights | Blocks every real-data step |
+| 2 | H-09 Run zone | Blocks the run-zone prototype (S6) and every real-data step; cheap to settle now `[C4]` |
+| 3 | H-10 Output tier and your Claude plan | Determines what the assistant may ever see |
+| 4 | H-05 Broker and margin | Decides whether any result can be called achievable |
+| 5 | H-08 Economic hurdle, costs, horizon | Decides what "worth continuing" means; must precede evaluation |
+| 6 | H-03 Strategy B history | Decides whether Table 3 of the SPY paper can be reconciled at all |
+| 7 | H-02 Strategy A source | Follows from H-01 |
+| 8 | H-04 Quote data | Decides whether any result can be called executable |
+| 9 | H-06 Strategy B signal | One extra trial against an unforced choice |
+| 10 | H-07 Missing-minute rule | Small effect; must be fixed before the first B run |
+| 11 | H-13 Sessions with no recorded return | Decides when a result may be shown as a headline at all `[J4]` |
+| 12 | H-11 Order lifetime | Changes results only on sessions with a missing fill-reference bar `[J4]` |
+| 13 | H-12 No-trade minute | Expected to affect very few sessions, possibly none `[J4]` |
+
+When each decision is needed `[C4]`:
+
+| Needed before | Decisions |
+|---|---|
+| Specifications are finalised and fixtures written (gate S0) | H-06, H-07, the structure of H-08 |
+| The run zone is built (gate S6, then R1) | H-09 |
+| The cost and margin grid is fixed (gate R4), and before any result is called achievable | H-05. Until then the two reference scenarios run side by side with no broker named |
+| The first `-exec` run on real data (gate R4) | H-11, H-12, H-13. In Phase S each is a declared parameter and the fixtures cover every setting `[J4]` |
+| Any real data (gates R0 onward) | H-01, H-02, H-03, H-04, H-10 |
+| Statistics and any confirmatory run (gate R7) | The H-08 numbers |
+
+---
+
+## H-01 — Data-rights route, before any download · USER DECISION
+
+| | |
+|---|---|
+| Research resolves | What each vendor's public terms say (see `FINAL_DATA_AND_LICENCE_DECISION.md`). It cannot resolve which Alpaca agreement governs a data-only or paper-only login, or how any vendor treats outputs shown to an AI assistant |
+| Needs you | Whether you are willing to write to vendors and wait; whether you have university or employer access to a research database |
+| Recommended default | No download from any source until its rights are confirmed in writing for: raw bars, derived features, trade lists with and without prices, daily returns, equity curves, AI-assisted processing, retention, deletion, and use on a second account or machine. You send the questions; I do not contact vendors |
+| Alternatives | (b) Rely on my reading of public terms: faster, and risks breaching a clause I read wrongly. (c) Use only a source whose licence text already permits AI tools and permanent retention: avoids waiting, costs money, and leaves provenance open |
+| Depends on / blocks | Blocks gates R0 onward. Does not block synthetic work |
+| PA-1 | No real data is planned for until written answers exist |
+| **Question** | **Will you send the prepared written questions to Alpaca and to one archive vendor and wait for answers before any download? And do you have access to WRDS or a similar research database through a university or employer?** |
+
+## H-02 — Primary source for Strategy A (QQQ, TQQQ; 2016 onward) · USER DECISION
+
+| | |
+|---|---|
+| Research resolves | Coverage, bar conventions and published terms per vendor |
+| Needs you | Budget; tolerance for a deletion duty; H-01 outcome |
+| Recommended default | The free Alpaca route **only if** its written answer permits your intended use; cross-checked against a second, independently sourced vendor on an overlapping period. No source is recommended for purchase at this point |
+| Alternatives | A one-off archive purchase: most permissive published licence, upstream source not documented, so not acceptable as the only source. A monthly subscription with full history: quotes available, nothing retained after cancelling |
+| Depends on / blocks | H-01. Blocks R2 for Strategy A |
+| PA-2 | Design assumes one-minute bars stamped at bar start, regular session, unadjusted, from a source to be named |
+| **Question** | **If Alpaca's written answer is acceptable, do you accept it as the primary source for Strategy A? If it is not, do you want to consider a paid source, and up to what amount?** |
+
+## H-03 — Strategy B history · USER DECISION
+
+| | |
+|---|---|
+| Research resolves | No free source reaching 2007 was found in the sources reviewed. The paper's sample is May 2007 to April 2024 |
+| Needs you | Whether a partial replication is acceptable; budget for the optional 2007–2015 path |
+| Recommended default | Start with the cost-free path: SPY from 2016 onward, every result labelled **partial replication**. Defer any purchase for 2007–2015 until provenance, history, adjustment and licence are documented in writing |
+| Alternatives | Buy an archive now: gives the full sample, resting on one vendor of undocumented provenance. Institutional access, if you have it: best provenance, governed by the institution's terms |
+| Consequences of the default | About half of the paper's sample, including 2008, is untested. Table 3 cannot be reconciled; only the 2016–2024 portion can be compared |
+| Depends on / blocks | H-01. Blocks the full-sample B replication only |
+| PA-3 | B is planned as 2016 onward, partial |
+| **Question** | **Is a 2016-onward partial replication of Strategy B acceptable as the starting point, with the 2007–2015 history deferred?** |
+
+## H-04 — Quote or trade data · USER DECISION
+
+| | |
+|---|---|
+| Research resolves | With bars only, the entry is represented by two reference prices: `E0` (idealised) and `E1` (a next-bar-open proxy). Neither is a fill, and the real fill need not lie between them. No bar-only result is an executable estimate `[J1]` |
+| Needs you | Whether that limitation is acceptable for a first pass; budget if not |
+| Recommended default | Bars only for the first pass, with the limitation sentence attached to every result. Revisit only for a candidate that survives the cost grid at `E1` |
+| Alternatives | Licensed historical quotes for the decision windows: allows `EQ` fills and `CM-quote`; costs money and usually carries a deletion duty |
+| Depends on / blocks | H-01. Without quotes, the cost model stays an assumption and every entry price stays a proxy `[J1]` |
+| PA-4 | Bars only |
+| **Question** | **Do you accept bars-only for the first pass, knowing no result will be called executable?** |
+
+## H-05 — Broker and margin · USER DECISION
+
+| | |
+|---|---|
+| Research resolves | What the FINRA rule and Regulation T say; that the 4.00×, 3.33×, 1.33× and 1.11× figures are maintenance-only reference ratios, not buying power and not caps (`FINAL_RECONCILIATION_REPORT.md`, issue 1) |
+| Needs you | Which broker, which legal entity of that broker, which account type, and your country of residence as the broker treats it. I have assumed none of these. US rules should not be presumed to apply to an account carried by a non-US entity |
+| Recommended default | Report executable results under `M-1x` and `M-maint-ref` side by side. Select no multiplier. Call nothing broker-feasible until `M-broker-written` exists |
+| Alternatives | Name a broker now and obtain its schedule: the only route to a feasible figure. `M-1x` only: simplest; removes leverage from the question |
+| Depends on / blocks | Blocks any statement that a result is achievable. Needed before the grid is fixed at R4. Does not block replication, and is not needed for any Phase S gate `[C4]` |
+| PA-5 | `M-1x` and `M-maint-ref` side by side; `M-broker-written` unset |
+| **Question** | **Do you have a broker and account type in mind? If yes, which broker entity and account type, so the written margin questions can be addressed to it? If no, do you accept the two reference scenarios side by side with no feasibility claim?** |
+
+## H-06 — Which Strategy B signal is evaluated
+
+| | |
+|---|---|
+| Research resolves | The paper text enters on the band alone; all public code also requires price beyond VWAP. Both are fully specified (`B1-exec.text`, `B1-exec.code`) |
+| Needs you | Only whether to spend one extra trial |
+| Recommended default | Both, as two registered candidates, both reported. Neither is chosen by result |
+| Alternatives | One only: saves a trial and requires choosing without evidence |
+| PA-6 | Both |
+| **Question** | **Evaluate both readings of the Strategy B signal as two registered candidates?** |
+
+## H-07 — Missing-minute rule for the Strategy B bands
+
+| | |
+|---|---|
+| Research resolves | The paper does not state a rule. The public code substitutes an older session without recording it |
+| Needs you | Which rule is the default in the paper and executable files |
+| Recommended default | `W-substitute`, flagged on every affected decision with the 14 source dates recorded, and `W-strict` as a pre-declared sensitivity. Both reported |
+| Alternatives | `W-strict` as default: closer to a literal reading of "previous 14 days"; moves the trade list away from what the authors ran |
+| PA-7 | `W-substitute` flagged; `W-strict` sensitivity |
+| **Question** | **Accept flagged substitution as the default with the strict rule reported beside it?** |
+
+## H-08 — Economic hurdle, cost range and horizon · USER DECISION
+
+| | |
+|---|---|
+| Research resolves | How the hurdle is used (`FINAL_VALIDATION_PROTOCOL.md` §8.2), the power procedure, and that 1¢ and 2¢ are provisional stress points |
+| Needs you | The smallest net result worth your continued time and capital, the cost scenario it applies to, and how long you are prepared to wait for an answer. These are preferences, not research findings |
+| Recommended default | Decide the **structure** now: one hurdle per candidate, stated in one unit, recorded before any confirmatory run, and used as the bar a candidate must meet to be proposed for prospective tracking (`FINAL_VALIDATION_PROTOCOL.md` §10) `[D4]`. Decide the **numbers** after the cost feasibility review, not before. Provisional prospective looks at 1, 2 and 3 years, descriptive only |
+| Alternatives | Fix numbers now (earlier drafts suggested net Sharpe 0.5 at 1¢): simpler, and risks anchoring on a cost that later proves wrong |
+| Consequence to accept | A three-year prospective window will most likely end inconclusive unless the true effect is close to the published one |
+| PA-8 | No hurdle fixed; `S1` and `S2` are stress points only; looks at 1, 2, 3 years |
+| **Question** | **Do you agree to set the hurdle and cost range after the cost feasibility review, in the structure described? And what is the longest prospective horizon you are prepared to commit to?** |
+
+## H-09 — Run zone · USER DECISION
+
+| | |
+|---|---|
+| Research resolves | Which mechanisms are boundaries and which are guard-rails (`FINAL_ARCHITECTURE_AND_THREAT_MODEL.md` §2). A container or virtual machine controlled by the same account as the assistant is not a boundary |
+| Needs you | What hardware you have; whether you will demote your everyday account to a standard account; how much friction you accept |
+| Recommended default | A second standard macOS account as the run zone, with the eight reachability checks passed and recorded. A separate machine if you have one |
+| Alternatives | Separate machine: strongest; more carrying of files. Same account with rules and hooks only: gives no licence protection and no credible prospective window |
+| Depends on / blocks | Blocks S6 and R1. Does not block specifications, fixtures or the engines (S0 to S5). Once answered, the zone can be built and tested with synthetic data `[C4]` |
+| PA-9 | Second standard account on the same machine |
+| **Question** | **Will the run zone be a second account on this machine, or a separate machine? And is your everyday account an administrator account that you are willing to change to standard?** |
+
+## H-10 — Output tier, and your Claude plan · USER DECISION
+
+| | |
+|---|---|
+| Research resolves | Anything the assistant reads is sent to the model provider; a training opt-out is not a vendor licence |
+| Needs you | Which Claude plan you use and whether model training is enabled. I have not inspected this and will not infer it |
+| Recommended default | Tier O1 only (aggregates) until a vendor's written answer allows more. Daily returns and equity curves are treated as O2 until then |
+| Alternatives | O2 or O3 where a vendor permits in writing: makes trade-level reconciliation by the assistant possible |
+| Consequence of the default | Trade-level reconciliation is done inside the run zone by you and deterministic tooling; the assistant sees counts and attributions |
+| PA-10 | O1 only; plan assumed to be the least favourable case for planning |
+| **Question** | **Which Claude plan are you on, and is the model-training setting on or off? And do you accept aggregates-only until a vendor says otherwise in writing?** |
+
+## H-11 — Order lifetime when a fill-reference bar is missing (F-AX3) · NOT APPROVED
+
+| | |
+|---|---|
+| Research resolves | With bars, an opening order can be priced only at a print. If the fill-reference minute has none, the model needs a rule for how long the order stays eligible. The papers and the public code are silent (FILL-IN F-AX3, `FINAL_STRATEGY_SPEC_REGISTER.md` §2.5) |
+| Needs you | Whether a modelled opening order lapses at the end of the fill-reference minute, and whether an opening order is withheld during a halt the strategy knows of |
+| Recommended default | F-AX3 as written: the modelled order lapses at the end of the fill-reference minute; no opening order during a known halt; closing orders never lapse. Longer lifetimes are run as the sensitivities `SG-reopen` and `SG-nextbar` |
+| Alternatives | An order left working to the end of the session: makes the `SG` fills the result of record, and prices orders long after the signal that produced them. An order left working for a stated number of minutes: needs a number nobody has a basis for |
+| Consequence of the default | On an affected session the result of record is "no fill" or "no return recorded", and the later-fill figures appear only as sensitivities |
+| PA-11 | F-AX3 as written. Not approved |
+| **Question** | **Should a modelled opening order lapse at the end of the fill-reference minute, with longer lifetimes shown only as sensitivities?** |
+
+## H-12 — Result of record for a verified no-trade minute · NOT APPROVED
+
+| | |
+|---|---|
+| Research resolves | A real market order in an open market would execute against the quote even in a minute with no trade, and bars show no price for it. The true outcome of such a session is therefore unknown, and any result of record is a convention (`FINAL_STRATEGY_SPEC_REGISTER.md` §2.5). For SPY, QQQ and TQQQ near the open the case should be rare; that is expected, not verified |
+| Needs you | Which convention is the result of record |
+| Recommended default | No modelled fill and a zero return for the session, flagged `entry_expired_no_print`, listed, with the `SG-nextbar` figure beside it. This is the revision 2 rule, unchanged |
+| Alternatives | (a) The reverse: next-bar fill of record, no-fill as the sensitivity. (b) No return recorded: the session is treated as unpriced and handled under H-13. Option (b) is the strictest reading, because the default enters a zero for an outcome that is in fact unknown |
+| Consequence of the default | A zero is entered for a session whose real outcome is unknown. If the R2 audit finds this class is not close to empty, revisit this before R4 |
+| PA-12 | No fill, zero return, `SG-nextbar` shown. Not approved |
+| **Question** | **For a verified no-trade minute, should the result of record be "no fill, zero return", the next-bar fill, or "no return recorded"?** |
+
+## H-13 — Sessions with no recorded return · NOT APPROVED
+
+| | |
+|---|---|
+| Research resolves | Such sessions are not missing at random, so leaving them out can bias the mean and the Sharpe ratio, and entering zero invents an outcome (`FINAL_VALIDATION_PROTOCOL.md` §8.5). Research cannot say how large the bias is |
+| Needs you | How strict the rule is for showing a headline result when some outcomes are unknown |
+| Recommended default | `FINAL_VALIDATION_PROTOCOL.md` §8.5: recover from a second licensed source where one covers the date; never enter zero; show the count and the dates; recompute under two extreme-case imputations; class the evaluation `incomplete`, with no headline metric and no promotion proposal, when either imputation changes the sign or the H-08 comparison |
+| Alternatives | Stricter: any unpriced session makes the evaluation incomplete. Simple, and can leave a long sample without a headline because of one fault. Weaker: leave them out and show the count only (the revision 2 text). That hides a possible bias behind a count |
+| Consequence of the default | Recovery depends on a second source, which the data plan has only for an overlap period (`FINAL_DATA_AND_LICENCE_DECISION.md` §2). Older gaps cannot be recovered and go to the imputation test |
+| PA-13 | `FINAL_VALIDATION_PROTOCOL.md` §8.5 as written. Not approved |
+| **Question** | **Do you accept the §8.5 rule, or do you want the stricter or the weaker alternative?** |
+
+---
+
+## Not decisions — settled unless you object
+
+- `E0` is an idealised reference and never the promotion result; `E1` is the bar-only result of record. Both are reference prices, not fills `[J1]`.
+- `E1` reads nothing from bar 09:35 (A) or from the bar that starts at the decision time (B). It is causally admissible for a total delay under 60 seconds, counted from the end of the decision bar to the order being live `[C1]` `[D1]`. It is a next-bar-open proxy: a market order live in the intervening minute would execute earlier, at a price bars do not show `[J1]`.
+- `E2` (Strategy A only: check on the 09:35 close, fill at the 09:37 open) is a sensitivity, accepted in review on 27 December. It is reported apart from the `E1` headline and counted in the trial ledger `[C1]` `[D1]`.
+- A fill at or beyond the stop stands and is not rejected after the fact. It is closed at a later price, never at the entry print. With bars the exit is priced by two conditional scenarios, the next bar's open (the result of record) and an adverse one; neither is called a fill or a bound `[C2]` `[D2]`.
+- A missing bar at a fill reference is classed as a verified halt, a verified no-trade minute, or a data gap. A data gap is never priced at the next observed bar `[D3]`. Three choices inside that rule are **not** settled and are not on this list: they are H-11, H-12 and H-13 `[J4]`.
+- To be proposed for prospective tracking a candidate must meet your H-08 minimum effect on the published sample. A merely positive result is not enough `[D4]`.
+- Planned risk of zero or less sends no order, logged `[C3]`.
+- No minimum number of days, sessions or trades is a promotion condition `[C5]`.
+- Target rule kept as two paper specs (touch, through); executable spec requires trade-through.
+- No mirrored stop, no minimum stop distance, no fill-bar volume in sizing.
+- No numeric replication tolerance; no fixed trade-count threshold.
+- DSR as a diagnostic; PBO only if selecting among variants; CPCV not used.
+- The independent implementer sees spec text only.
+- No broker connection, no live or paper order code, no Reddit collection in this phase.

@@ -1,0 +1,110 @@
+# FINAL_PREIMPLEMENTATION_CHECKLIST.md
+
+**Final reconciliation — prerequisites in dependency order.** Prepared 26 December 2026.
+
+Nothing on this list has been started. Completing this list is not approval to implement; each stage needs your go-ahead.
+
+Legend for the "Blocked by" column: **—** nothing; **You** a decision in `FINAL_USER_DECISIONS.md`; **Vendor** a written vendor answer; **Broker** a written broker answer.
+
+Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
+
+**Revision 1, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM.md`. Changed passages carry a tag from `[C1]` to `[C5]`. The text as issued on 26 December is kept in `as_issued_2026-12-26/`.
+
+**Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`.
+
+**Revision 3, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R3.md`; tags `[J1]` to `[J4]`. Revision 2 is kept in `revision_2_2026-12-27/`.
+
+---
+
+## Stage 0 — Review of this package
+
+| # | Item | Who | Blocked by |
+|---|---|---|---|
+| 0.1 | Send the eight `FINAL_` files for external review | You | — |
+| 0.2 | Record corrections from that review in a dated addendum that gives every revised passage. Then update the affected passages in place, each tagged, and keep the as-issued copies `[C4]` | Assistant | 0.1 |
+
+## Stage 1 — Decisions that unblock synthetic work `[C4]`
+
+**1A. Needed to finalise the specifications and write fixtures (gate S0).**
+
+| # | Item | Who | Blocked by |
+|---|---|---|---|
+| 1.1 | Answer H-06 (both B signals?) | You | — |
+| 1.2 | Answer H-07 (missing-minute default) | You | — |
+| 1.3 | Agree the structure of H-08 (numbers come later) | You | — |
+| 1.5 | Record the answers to 1.1–1.3 in a dated decisions file (gate S0) | Assistant | 1.1–1.3 |
+
+**1B. Needed only before the run zone is built (gate S6, then R1). Does not hold up 1A or items 3.1–3.6.**
+
+| # | Item | Who | Blocked by |
+|---|---|---|---|
+| 1.4 | Answer H-09 (second account or separate machine) | You | — |
+| 1.6 | Record the H-09 answer in the same decisions file | Assistant | 1.4 |
+
+H-05 is not in Stage 1. The two reference margin scenarios run in parallel with no broker named; H-05 is item 4.6.
+
+## Stage 2 — Letters you may send in parallel (no data, no purchase)
+
+Drafts are in `FINAL_DATA_AND_LICENCE_DECISION.md` §6 and `FINAL_RECONCILIATION_REPORT.md` §4. I do not send them.
+
+| # | Item | Who | Blocked by |
+|---|---|---|---|
+| 2.1 | Answer H-01 (will you write and wait?) | You | — |
+| 2.2 | Send the Alpaca questions | You | 2.1 |
+| 2.3 | Send the archive-vendor questions (provenance, bar construction, licence date) | You | 2.1 |
+| 2.4 | Check whether you have institutional access to a research database | You | — |
+| 2.5 | Tell me your Claude plan and training setting (H-10) | You | — |
+| 2.6 | If you have a broker in mind (H-05), send the margin questions to it | You | H-05 |
+| 2.7 | Confirm the TQQQ split dates from the fund sponsor's own page | Assistant, reading a public page | — |
+| 2.8 | Identify an official source of trading-halt records and read its terms (SPEC §2.5) `[D3]` | Assistant, reading public pages | — |
+
+## Stage 3 — Possible with no market data at all (Phase S)
+
+| # | Item | Gate | Who | Blocked by |
+|---|---|---|---|---|
+| 3.1 | Split the spec register into one versioned file per spec ID; hash each | S1 | Assistant drafts, you review | 1.5 |
+| 3.2 | Write the evidence register and the trial-ledger schema with the five run classes | — | Assistant | — |
+| 3.3 | Author synthetic fixtures and expected outputs from the spec text | S2 | A session that will not write the engine | 3.1 |
+| 3.4 | Build the engine against the fixtures | S3 | Main session | 3.1, your go-ahead to write code |
+| 3.5 | Build the independent implementation from spec text only | S4 | Independent implementer, blind | 3.1, your go-ahead |
+| 3.6 | Run the causality tests on synthetic data | S5 | Main session | 3.4 |
+| 3.7 | Create the run zone and pass the eight reachability checks | part of R1 | You, with instructions from me | 1.6 `[C4]` |
+| 3.8 | Build the runner with manifest validation and refusals; exercise it on synthetic data only | S6 | Main session writes; you install in the run zone | 3.4, 3.7 |
+| 3.9 | Set up release signing with a key that needs your presence | — | You | 3.7 |
+| 3.10 | Set up the run log, hash chain and an external anchor location | — | You | 3.7 |
+| 3.11 | Read-only audit of specs, engine and fixtures | — | Auditor session | 3.4, 3.5 |
+
+Stage 3 writes code. This document does not authorise it.
+
+## Stage 4 — Blocked by written answers or by your decisions
+
+| # | Item | Gate | Blocked by |
+|---|---|---|---|
+| 4.1 | Choose the Strategy A source (H-02) | — | Vendor (2.2 or 2.3), You |
+| 4.2 | Decide Strategy B history: partial from 2016, or the optional paid 2007–2015 path (H-03) | — | You; Vendor for the paid path |
+| 4.3 | Decide on quote data (H-04) | — | You; Vendor |
+| 4.4 | Fix the permitted output tier per source (H-10) | — | Vendor (2.2, 2.3), You (2.5) |
+| 4.5 | Record the rights answers | R0 | 4.1–4.4 |
+| 4.6 | Fix the margin scenario before the R4 grid is fixed; obtain `M-broker-written` if any result is to be called achievable (H-05). Until then `M-1x` and `M-maint-ref` run side by side `[C4]` | — | You; Broker (2.6) |
+| 4.7 | Fix the short-sale restriction rule and locate assumption | — | Broker for the locate part |
+| 4.8 | Any purchase | — | You. Not recommended until 2.3 is answered |
+| 4.9 | Answer H-11, H-12 and H-13: order lifetime, the no-trade minute, sessions with no recorded return. Until then each is a declared parameter and none is approved `[J4]` | — | You |
+
+## Stage 5 — Real data, inside the run zone only (Phase R)
+
+| # | Item | Gate | Blocked by |
+|---|---|---|---|
+| 5.1 | Finish and re-verify the run zone with the data vendor's network route as the only outbound path | R1 | 3.7, 4.5 |
+| 5.2 | Ingest; data contract; bar-convention proof; halt records and gap classes (SPEC §2.5); quality audit; a recovery attempt from the second source for every `G-data` gap at a fill reference `[D3]` `[J3]` | R2 | 5.1, 2.8 |
+| 5.3 | Source reconciliation and baseline replication on W1 | R3 | 5.2 |
+| 5.4 | Cost and execution stress on W1. Bar-level entry prices are proxies, not fills `[J1]` | R4 | 5.3, 4.9 |
+| 5.5 | **Set the H-08 numbers** (hurdle, cost range, horizon). The hurdle is also the promotion bar in VAL §10 `[D4]` | — | 5.4, You |
+| 5.6 | Neighbourhood, breakdowns, statistics and the power statement | R5–R7 | 5.5 |
+| 5.7 | Read-only audit | R8 | 5.6 |
+| 5.8 | Single W3 run from a pre-registered manifest | R9 | 5.7 |
+| 5.9 | Freeze record; anchor the log head | R10 | 5.8, You |
+| 5.10 | Prospective tracking | R11 | Separate approval; later phase |
+
+## Not on this list
+
+Broker connection, order code of any kind (paper or live), position sizing for real money, Reddit collection, futures versions of either strategy, and any strategy variant beyond the registered specs.

@@ -11,6 +11,7 @@
 - **Revision 1, 27 December 2026.** Section L, at the end, lists the corrections made after a second independent review. Sections A to K are as issued. Rows B1, B3 and B4 are qualified by L1 and L2; the full text is in `FINAL_CORRECTION_ADDENDUM.md`.
 - **Revision 2, 27 December 2026.** Section M lists four further corrections after a third review; the full text is in `FINAL_CORRECTION_ADDENDUM_R2.md`. Rows L1, L2 and L6 are qualified by M1 to M3.
 - **Revision 3, 27 December 2026.** Section N lists four final corrections after a fourth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R3.md`. Rows L1, M1 and M3 are qualified by N1 to N4.
+- **Revision 4, 27 December 2026.** Section O lists four narrow corrections after a fifth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R4.md`. Rows N1 and N3 are qualified by O1, O2 and O4; row M3 by O3.
 
 ---
 
@@ -194,3 +195,16 @@ The fourth review accepted D2 and D4, and the arithmetic of D1. It asked for fou
 | N4 `[J4]` | F-AX3, the no-trade result of record and the treatment of unpriced sessions were listed for acceptance in the addendum only | Each is a numbered pending decision, H-11 to H-13, marked not approved, with its own provisional assumption and question | Refine · Review | DEC; SPEC §2.5, §6; VAL §1; CHECK 4.9, 5.4; REPORT §1 |
 
 Unchanged by revision 3: every paper and notebook rule, direction, stop, target and sizing, every fill reference and timestamp condition, the stop-exit scenarios (D2), the gap classes and every result of record in SPEC §2.5, the promotion bar (D4), the cost parameters and grid, the margin scenarios, every vendor and licence finding, the statistical methods of VAL §8.1 to §8.4, the windows, the gate order and the Phase S prerequisites, and decisions H-01 to H-10.
+
+## O. Revision 4 — narrow corrections after the fifth review
+
+The fifth review accepted J1, J2 and J4. It raised three substantive points and one of wording. Each tag matches `FINAL_CORRECTION_ADDENDUM_R4.md`.
+
+| # | Revision 3 | Revision 4 | Type · Origin | Where |
+|---|---|---|---|---|
+| O1 `[K1]` | An evaluation with unpriced sessions could be classed `conclusion_unaffected` if two "extreme-case imputations" left the sign and the H-08 comparison unchanged. The same text said the imputations were not bounds | Any session still unpriced after the recovery attempt makes the evaluation `incomplete`, for every metric. The two figures are renamed observed-range scenarios (`OR-low`, `OR-high`), shown as description only. `conclusion_unaffected` is withdrawn. No bound is proposed | Error · Review | VAL §2, §3, §8.5, §10; DEC H-13 |
+| O2 `[K2]` | `EQ` was called the only level that models an actual market-order fill | `EQ` and `CM-quote` are a quote-based fill model whose output is a simulated execution estimate. "Observed fill" and "actual execution" are reserved for broker execution records. The model's assumptions on quote freshness, displayed size, partial fills, impact and routing are listed, with what quote data can and cannot establish | Refine · Review | SPEC §2.1, §2.2, §4.6, §5.3; VAL §3, §10; ARCH §6; DATA §2; DEC H-04; REPORT issue 2 |
+| O3 `[K3]` | A missing bar while a position was open was left to gate R2 | R2 requires gaps to be explained, not absent, so it does not keep them out. New SPEC §2.6 defines the handling by gap class for Strategy A, Strategy B and the scheduled exit. A data gap is never read as "no stop or target reached"; the session has no recorded return. New pending decision H-14 | Error · Review | SPEC §2.5, §2.6, §6; VAL §1, §2, §3, §5, §8.5; ARCH §6; DATA §2; DEC H-14; CHECK 4.9, 5.2 |
+| O4 `[K4]` | Every bar-only result carried "entry and exit prices are bar-open proxies, not fills" | "Prices are bar-based modelled prices, not observed broker executions; `E1` and `E2` entries are next-bar-open proxies." SPEC §5.2 lists the four kinds of bar-based price | Refine · Review | VAL §5; SPEC §5.2 |
+
+Unchanged by revision 4: every paper and notebook rule, direction, stop, target and sizing, every fill reference and timestamp condition (D1), the stop-exit scenarios (D2), the gap classes and every result of record in SPEC §2.5 (D3), the promotion bar (D4), the proxy definition of the bar levels (J1), the sensitivity order lifetimes (J2), decisions H-11 and H-12 (J4), the cost parameters and grid, the margin scenarios, every vendor and licence finding, the statistical methods of VAL §8.1 to §8.4, the windows, the gate order and the Phase S prerequisites, and decisions H-01 to H-10.
