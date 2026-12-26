@@ -7,6 +7,8 @@ This file supersedes `VALIDATION_PROTOCOL.md` (Medium) and Part 2 of `HIGH_ARCHI
 
 **Revision 1, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM.md`. Changed passages carry a tag from `[C1]` to `[C5]`. The text as issued on 26 December is kept in `as_issued_2026-12-26/`.
 
+**Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`.
+
 ---
 
 ## 1. Gates
@@ -37,7 +39,7 @@ Which decisions each gate needs `[C4]`:
 |---|---|---|---|
 | R0 | Data rights in writing | Vendor answers on use, storage, AI exposure, derived outputs, deletion | Covers the output tier you intend to use |
 | R1 | Run zone built | ARCH §3 checklist | Every reachability test passes |
-| R2 | Data contract and quality audit | Manifest, audit report, bar-convention proof per vendor | No unexplained gaps in the sample |
+| R2 | Data contract and quality audit | Manifest, audit report, bar-convention proof per vendor, halt records and the gap-class table of SPEC §2.5 `[D3]` | No unexplained gaps in the sample; every gap at a fill reference has a class |
 | R3 | Source reconciliation and baseline replication (window W1) | Reconciliation report (§4) | Steps 1–2 exact; the rest explained |
 | R4 | Cost and execution stress | Full grid (§5) | Every cell reported |
 | R5 | Pre-registered neighbourhood | Full response surface (§6) | Every cell reported |
@@ -70,25 +72,30 @@ Hand-built one-minute series with known answers. Each fixture stores one expecte
 | A-8 | High exactly equals the target | `.touch` and `A-nb2026`: fill. `.through` and `A-nb2025` (with a target set): no fill. `-exec`: no fill |
 | A-9 | Bar opens beyond the target | Paper and notebooks: bar open. `-exec`: the limit price |
 | A-10 | Early-close session, with vendor bars after 13:00 present | Paper and `-exec`: exit at the calendar close, later bars ignored. `A-nb2025`: uses them |
-| A-11 | A one-minute bar missing among 09:30–09:35 | Missing among 09:30–09:34: paper and `-exec` no trade; notebooks use the next rows. Bar 09:35 missing: paper files no trade; `E1` unaffected; `E0` fills at the open of the next bar that exists, `fill_ref_delayed`; `E2` sends no order. A missing 09:36 at `E1` is treated the same way as `E0` `[C1]` |
+| A-11 | A one-minute bar missing among 09:30–09:35 | Missing among 09:30–09:34: paper and `-exec` no trade; notebooks use the next rows. Bar 09:35 missing: paper files no trade; `E1` unaffected, because it does not read that bar; `E2` sends no order; at `E0` it is the fill reference and follows SPEC §2.5. A missing 09:36 at `E1` also follows SPEC §2.5 (A-29 to A-32) `[C1]` `[D3]` |
 | A-12 | Split day for TQQQ | Sizing on as-traded prices; no phantom gap |
 | A-13 | Change only `O[09:35]` | `-exec` share count unchanged |
 | A-14 | Change only the volume of the fill bar | No order size changes in any spec |
 | A-15 | Bar 09:35 closes beyond the stop | `E1`: bar 09:35 is not an input, so the order is sent and fills at `O[09:36]`. Two cases: `O[09:36]` inside the stop gives an ordinary trade; beyond it gives A-16. `E2`: no order; `skipped_through_stop` `[C1]` |
-| A-16 | `E1` fill at `O[09:36]` beyond the stop | Fill stands; `filled_through_stop`. Central exit at `O[09:37]` less `s_stop`; adverse bound from `min(L[09:36], O[09:37])` for a long and `max(H[09:36], O[09:37])` for a short. The entry and exit reference prints differ `[C2]` |
+| A-16 | `E1` fill at `O[09:36]` beyond the stop | Fill stands; `filled_through_stop`. `SX-next` at `O[09:37]` less `s_stop`; `SX-adv` from `min(L[09:36], O[09:37])` for a long and `max(H[09:36], O[09:37])` for a short. Both carry `fill_class = conditional_bar_scenario`. The entry and exit reference prints differ `[C2]` `[D2]` |
 | A-17 | Short entry on a flagged short-sale-restriction session | Default rule: no entry |
 | A-18 | Long and short mirrors of A-3 to A-9 | — |
 | A-19 | Cap binds for a long but a lower cap binds for a short | Share counts follow the side's cap |
 | A-20 | Fill exactly at the stop (`R_real = 0`), long and short | Same treatment as A-16 `[C2]` |
-| A-21 | Fill beyond the stop in a fill bar that has one print (`O = H = L = C`) | Exit at the next bar's open. The result is not a zero-move round trip `[C2]` |
-| A-22 | Fill beyond the stop; the next bar opens back inside the stop | Exit still at the next bar's open; the position is not re-opened; the result may be a gain; flag kept `[C2]` |
-| A-23 | Fill beyond the stop; the next bar is missing | Exit at the open of the next bar that exists; `stop_exit_delayed` `[C2]` |
+| A-21 | Fill beyond the stop in a fill bar that has one print (`O = H = L = C`) | `SX-next` at the next bar's open. The result is not a zero-move round trip `[C2]` |
+| A-22 | Fill beyond the stop; the next bar opens back inside the stop | `SX-next` still at the next bar's open; the position is not re-opened; the result may be a gain; flag kept `[C2]` |
+| A-23 | Fill beyond the stop; the next bar is missing | One expected output per gap class, from the closing-order table of SPEC §2.5. `G-halt`: exit at the open of the first bar after the recorded resumption, `exit_after_halt`. `G-notrade`: the next bar that exists, `exit_ref_delayed`. `G-data`: no exit price, no return recorded, `data_quality_unresolved` `[C2]` `[D3]` |
 | A-24 | Long with `R_plan = 0`: `C[09:34] = L1` while `C[09:34] > O[09:30]`. Needs an opening bar whose open lies below its own low | `-exec`: no order; `no_order_zero_risk`. Paper files: F-A3 applied to their own entry price. Notebooks: as coded `[C3]` |
 | A-25 | Short with `R_plan = 0`: `C[09:34] = H1` while `C[09:34] < O[09:30]` | Mirror of A-24 `[C3]` |
 | A-26 | `R_plan < 0`, long and short, by the same construction | `-exec`: no order; `no_order_zero_risk` `[C3]` |
 | A-27 | 09:34 close equal to the range extreme on the side away from the stop (long: `C[09:34] = H1`; short: `C[09:34] = L1`), well-formed bars | Ordinary trade; `R_plan > 0` `[C3]` |
 | A-28 | Change every field of bar 09:35 | `E1`: order, size, fill and result identical. `E2`: only the pre-submission check can change. `E0`: the fill follows `O[09:35]`; the size is unchanged `[C1]` |
-| A-Q1 | Only if `CM-quote` is ever built: synthetic quote stream with an entry fill beyond the stop | Exit at the first eligible quote stamped later than `fill_ts + λ_stop`; never the quote that filled the entry `[C2]` |
+| A-29 | Fill-reference bar missing; `G-halt` known at the decision (notice available by `decision_ts`) | No order; `no_order_halt`; zero return `[D3]` |
+| A-30 | Fill-reference bar missing; `G-halt` not known at the decision: one case where it begins later, one where its notice arrives after `decision_ts` | Order sent; `execution_unobservable`; no return recorded. `SG-reopen` output: fill at the open of the first bar after the recorded resumption `[D3]` |
+| A-31 | Fill-reference bar missing; `G-notrade` | Order cancelled at `entry_expiry_ts`; `entry_expired_no_print`; zero return. `SG-nextbar` output: fill at the open of the next bar that exists `[D3]` |
+| A-32 | Fill-reference bar missing; `G-data`, and the same gap with no class supplied | `data_quality_unresolved`; no return recorded; no output fills at the next observed bar `[D3]` |
+| A-33 | Declared delays at `E1` and `E2`: a total of exactly 60 s; a total of zero; a `δ_wait` that alone takes the total past 60 s; and a valid set with `δ_wait > 0` | The first three manifests are refused. The fourth runs, with `order_live_ts` strictly earlier than `fill_ref_bar_start_ts` `[D1]` |
+| A-Q1 | Only if `CM-quote` is ever built: synthetic quote stream with an entry fill beyond the stop | Exit at the first eligible quote stamped later than `fill_ts + λ_stop`; never the quote that filled the entry. `λ_stop` is the declared time from the entry fill to the closing order being live `[C2]` `[D2]` |
 
 **Strategy B**
 
@@ -111,6 +118,11 @@ Hand-built one-minute series with known answers. Each fixture stores one expecte
 | B-15 | `E0` against `E1` | Fill from bar `τ` or bar `τ + 1 min`; never the decision bar's close in `-exec`. The decision reads only bars that end at or before `τ` `[C1]` |
 | B-16 | Long cap and short cap differ | Share count changes on a reversal |
 | B-17 | Change every field of bar `τ`, the bar that starts at the decision time | `E1`: decision, size, order and fill identical. `E0`: the fill follows `O` of bar `τ` `[C1]` |
+| B-18 | Bar `τ + 1 min` missing when the order opens a position | Four expected outputs, as A-29 to A-32 `[D3]` |
+| B-19 | Bar `τ + 1 min` missing when the order closes a position, and on a reversal | Closing order: three expected outputs, as A-23. Reversal: the closing leg follows the closing-order table and the opening leg the opening-order table `[D3]` |
+| B-20 | Declared delays at `E1`, as A-33, with `Δ` counted from `τ` | Same refusals; the valid set has `order_live_ts` strictly earlier than `τ + 60 s` `[D1]` |
+
+Fixtures that involve a missing bar carry their own gap-class table and halt records. The engine is given the class; it never infers one from the gap `[D3]`.
 
 ---
 
@@ -120,18 +132,22 @@ Every signal input and every order records the ledger fields listed in ARCH §6.
 
 Assertions:
 1. For every input, `data_available_ts ≤ decision_ts`, where `data_available_ts` is the bar's end plus `δ_feed`. Equality is allowed: the 09:34 bar is available at 09:35:00. Equality does not make the next bar's open reachable; assertion 4 governs that `[C1]`.
-2. `decision_ts ≤ order_submit_ts ≤ order_live_ts < fill_ts`. The total delay from the end of the decision bar to `order_live_ts` is strictly positive `[C1]`.
+2. For every order that is not idealised: `decision_bar_end_ts ≤ data_available_ts ≤ decision_ts ≤ order_submit_ts ≤ order_live_ts`, and `total_delay = order_live_ts − decision_bar_end_ts > 0`. For a bar-based fill, `order_live_ts < fill_ref_bar_start_ts ≤ fill_ts`, the first inequality strict. This holds for `E1` and `E2` in A and `E1` in B, each from its own decision bar `[C1]` `[D1]`.
 3. Events sharing a timestamp are ordered by `event_seq`. Equal timestamps alone never establish that an order took part in a print.
-4. A fill with `fill_class = causal_bar_approx` takes its price from the open of a bar that starts at least 60 seconds after the end of the latest bar its decision read. No field of that bar, or of any bar between it and the decision bar, is an input to the decision, the size, or whether the order was sent. A `quote_based` fill takes a quote stamped strictly later than `order_live_ts` `[C1]`.
+4. A fill with `fill_class = causal_bar_approx` takes its price from the open of a bar that starts at or after `fill_ref_bar_start_ts`, which is 60 seconds after the end of the latest bar its decision read `[D1]`. No field of that bar, or of any bar between it and the decision bar, is an input to the decision, the size, or whether the order was sent. A `quote_based` fill takes a quote stamped strictly later than `order_live_ts` `[C1]`.
 5. `E0` fills and paper fills carry `fill_class = idealised` with a sub-label (`zero_latency_next_print` for A paper and all `E0`; `same_print_as_decision` for B paper). They are reported as bounds or replications and never as executable results.
 6. Order size depends on nothing with `data_available_ts > decision_ts`.
 7. No price observation is both the entry fill and an exit fill of the same trade. Every exit has a `fill_ts` strictly later than its entry's. In bars, an exit that is not at a resting order's level (`S` or `T`) takes its price from a bar that starts after the entry's fill bar starts `[C2]`.
 8. No order exists for a session where `R_plan ≤ 0`; the session carries `no_order_zero_risk` `[C3]`.
+9. A closing order after a fill at or beyond the stop has `exit_live_ts − fill_ts = λ_stop > 0`. With bars, its price carries `fill_class = conditional_bar_scenario` and is never reported as a fill or as a bound `[D2]`.
+10. Every missing fill-reference bar carries a `gap_class` with its evidence reference. In the specification of record no opening order has a fill at or after its `entry_expiry_ts`, and a `G-data` gap yields no fill price and no recorded return `[D3]`.
 
 Tests:
 - **Future perturbation.** Randomise every price and volume after a time `T`; everything stamped at or before `T` must be identical. At least 200 values of `T`, including mid-session.
 - **Truncation.** Trades from data ending on day `D` must be a prefix of trades from data ending on `D + k`.
 - **Fill-bar perturbation.** Change only the fill bar's open, then only its volume. No size changes in any `-exec` spec.
+- **Delay boundary `[D1]`.** A manifest whose declared delays give `order_live_ts ≥ fill_ref_bar_start_ts`, or a total delay of zero, is refused for `E1` and `E2`.
+- **Gap class `[D3]`.** Remove a fill-reference bar and supply each gap class in turn, then none. The outputs must differ only as SPEC §2.5 says, and with no class supplied the gap is treated as `G-data`.
 - **Intervening-bar perturbation `[C1]`.** Change every field of the bar between the decision bar and the fill-reference bar: bar 09:35 for A at `E1`, bar `τ` for B at `E1`. The order, its size, its fill and the trade's result must be identical.
 - **Bar-stamp convention.** Per vendor, a test proving whether a bar stamped 09:30 covers 09:30:00–09:30:59.
 - **Adjusted-data leak.** Sizing and cents-based costs use as-traded prices; adjusted series are derived views.
@@ -164,7 +180,8 @@ Formulas are in SPEC §5. The grid is fixed before the run and every cell is rep
 | Dimension | Levels |
 |---|---|
 | Entry level | `E0`, `E1`; for Strategy A also `E2`, class `sensitivity` `[C1]`; `EQ` with declared delays only if quote data is licensed |
-| Fill at or beyond the stop | Central figure and adverse bound (SPEC §2.3), both reported in every cell `[C2]` |
+| Fill at or beyond the stop | Scenarios `SX-next` (the result of record) and `SX-adv` (SPEC §2.3), both reported in every cell and labelled conditional `[C2]` `[D2]` |
+| Missing fill reference | Classes and results of record as SPEC §2.5; sensitivities `SG-reopen` and `SG-nextbar` reported beside them `[D3]` |
 | Cost model | `CM-bar`; `CM-quote` only with quote data. Never both in one run |
 | `s_in = s_out` | 0, 0.25, 0.5, 1, 1.5, 2, 3¢ |
 | `s_stop` | Same levels, varied separately |
@@ -240,6 +257,7 @@ None of these repairs look-ahead, wrong fills, wrong costs or a contaminated win
 2. It is stated in one of: annualised net Sharpe; net `R_budget` per day; or net annual return against a named benchmark.
 3. It is recorded before R7, R9 or W4. It is not revised after any of them.
 4. No figure is fixed in this document. A net Sharpe of 0.5 appeared in earlier drafts as a suggestion only.
+5. The minimum effect is also the bar a candidate must meet to be proposed for prospective tracking (§10). Because you declare it after seeing the R4 results on W1, meeting it on W1 is a consistency condition and not evidence `[D4]`.
 
 ### 8.3 Power
 
@@ -259,6 +277,7 @@ Verdicts are supported, inconclusive or contradicted. Inconclusive is acceptable
 - A trial is any run whose results someone could look at: every spec, vendor, cost cell and sensitivity cell, and every failed or abandoned run.
 - Each ledger row has: trial ID, run class, spec hash, data hash, code commit, window, who or what launched it, whether results were viewed.
 - Counts are kept per class. `source_reconciliation` and `baseline_replication` runs are counted and are not treated as newly discovered strategies. `sensitivity` cells are counted and flagged as non-selective.
+- `E2`, `SG-reopen` and `SG-nextbar` runs are `sensitivity` cells: counted, flagged as non-selective, reported apart from the `E1` headline and never in place of it `[D1]` `[D3]`.
 - The deflated Sharpe diagnostic uses the `execution_evaluation` and `new_hypothesis` counts as its base case, and all runs as its conservative case.
 
 ---
@@ -282,13 +301,18 @@ Verdicts are supported, inconclusive or contradicted. Inconclusive is acceptable
 
 ## 10. Promotion and prohibited shortcuts
 
-A candidate may be proposed for prospective tracking only if all of the following hold `[C5]`:
+A candidate may be proposed for prospective tracking only if all of the following hold `[C5]` `[D4]`:
 - gates through R9 exist;
-- the net result is positive at `E1` under the cost range you declared, with fills at or beyond the stop priced at the central figure (SPEC §2.3);
-- the same result under the adverse bound is shown beside it;
+- your H-08 record exists: the minimum effect, its unit, and the cost scenario it applies to (§8.2);
+- on W1, at `E1`, under that cost scenario, the net result in that unit is at or above the minimum effect. This is the result of record: fills at or beyond the stop priced by `SX-next` (SPEC §2.3) and missing fill references handled as in SPEC §2.5. A positive result below the minimum effect does not qualify;
+- shown beside it: the same result under `SX-adv`, under `SG-reopen` and under `SG-nextbar`; the `E0` result and, for Strategy A, the `E2` result; the W3 result; and the number of sessions with no return recorded. If the result falls below the minimum effect under `SX-adv` or either `SG` sensitivity, the proposal says so;
 - the power statement, the trial counts, the number of sessions in the evaluated window and the concentration figures of §7 are disclosed beside the result;
 - the limitation sentence in §5 is attached;
 - you approve in writing.
+
+The minimum effect is the only numeric bar, and it is yours (H-08). Nothing else is added: no significance level, no condition on an interval, and no pass mark on W3, which is run once and is not independent evidence.
+
+What meeting it does and does not show: you declare the minimum effect after seeing the R4 results on W1 (§8.2), so meeting it on W1 shows only that the proposal is consistent with what you said was worth continuing. It is not evidence that the effect is real. That is left to W4, whose power statement (§8.3) is built on the same minimum effect.
 
 No minimum number of days, sessions or trades is a promotion condition. The 26 December text named a "pre-declared number of days" that no document defined; it is removed. Sample length is addressed by the power statement (§8.3) and concentration by §7. Both are disclosed, and your written approval is where they are weighed.
 

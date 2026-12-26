@@ -9,6 +9,7 @@
 - Abbreviations for High files: H-SPEC = `HIGH_STRATEGY_SPEC_CORRECTIONS.md`; H-ARCH = `HIGH_ARCHITECTURE_AND_VALIDATION_REVISIONS.md`; H-DATA = `HIGH_DATA_AND_LICENCE_REVIEW.csv`; H-DEC = `HIGH_OPEN_DECISIONS.md`; H-VER = `HIGH_SOURCE_AND_CODE_VERIFICATION.md`; H-AUDIT = `HIGH_SECOND_PASS_AUDIT.md`.
 - Final files: REPORT, SPEC, DATA, ARCH, VAL, DEC, CHECK (the `FINAL_` files by their middle word).
 - **Revision 1, 27 December 2026.** Section L, at the end, lists the corrections made after a second independent review. Sections A to K are as issued. Rows B1, B3 and B4 are qualified by L1 and L2; the full text is in `FINAL_CORRECTION_ADDENDUM.md`.
+- **Revision 2, 27 December 2026.** Section M lists four further corrections after a third review; the full text is in `FINAL_CORRECTION_ADDENDUM_R2.md`. Rows L1, L2 and L6 are qualified by M1 to M3.
 
 ---
 
@@ -165,3 +166,17 @@ These rows change the final package itself, not the High package. Origin is the 
 | L6 `[C1]` | `-exec` files: any missing bar among 09:30–09:35 meant no trade | A missing fill-reference bar provisionally fills at the next bar that exists, flagged. Pending your acceptance | Refine · Own | SPEC §2.3, §6; VAL §2 (A-11) |
 
 Unchanged by revision 1: every strategy rule in the paper and notebook specs, the cost parameters and scenario values, the margin scenarios, the data and licence findings, the statistical methods, the windows, and all ten user decisions.
+
+## M. Revision 2 — further corrections after the third review
+
+The third review accepted C3, C4 and C5 as resolved and accepted `E2` as a Strategy A sensitivity, kept apart from the `E1` headline and counted in the trial ledger. It asked for four more corrections. Each tag matches `FINAL_CORRECTION_ADDENDUM_R2.md`.
+
+| # | Revision 1 | Revision 2 | Type · Origin | Where |
+|---|---|---|---|---|
+| M1 `[D1]` | Total delay was the sum of feed, processing and transmission delay. The time between a bar arriving and the rule being evaluated was left out | Total delay is defined directly as `order_live_ts − decision_bar_end_ts`, with a four-part breakdown that includes the wait. `order_live_ts` must be strictly earlier than the start of the fill-reference bar. Applied to A `E1`, A `E2` and B `E1` | Error · Review | SPEC §2.1, §2.2, §4.6; VAL §2, §3; ARCH §6 |
+| M2 `[D2]` | The exit after a fill beyond the stop had a "central figure" and an "adverse bound"; `λ_stop` was undefined; the text assumed how a stop order behaves | `λ_stop` is the whole time from the entry fill to the closing order being live. The two conditions the figures depend on are stated. Both figures are labelled conditional bar-based scenarios, `SX-next` and `SX-adv`. The favourable figure and the broker-behaviour sentence are withdrawn | Refine · Review | SPEC §2.3, §5.2; VAL §2, §3, §5; ARCH §6 |
+| M3 `[D3]` | A missing fill-reference bar filled at the next bar that exists, whatever the reason | Three classes, set by evidence outside the bars: verified halt, verified no-trade minute, data gap. Opening orders expire at the end of the fill-reference minute. A data gap is never priced. Next-bar and reopening fills are sensitivities only | Error · Review | SPEC §2.3, §2.5, §4.6, §6; VAL §1, §2, §3, §5, §8.4; ARCH §6; DATA §2, §6; CHECK 2.8, 5.2 |
+| M4 `[D4]` | Promotion required only a positive net result, while VAL §8.2 required a declared minimum effect | The minimum effect is the promotion bar. No other threshold is added. The text says that meeting it on W1 is a consistency condition, not evidence | Conflict · Review | VAL §8.2, §10; DEC H-08; CHECK 5.5; REPORT §1 |
+| M5 `[D1]` | `E2` awaited acceptance | Accepted in review; reported apart from the headline; counted in the trial ledger | Refine · Review | SPEC §2.2, §6; VAL §8.4; DEC |
+
+Unchanged by revision 2: every paper and notebook rule, direction, stop, target and sizing, the `E0`, `E1` and `E2` fill references, the cost parameters and grid, the margin scenarios, every vendor and licence finding, the statistical methods, the windows, the gate order, and all ten user decisions.

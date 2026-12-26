@@ -10,6 +10,8 @@ Names used here (`E0`, `E1`, `S1`, `S2`, `M-1x`, `M-maint-ref`, `M-broker-writte
 
 **Revision 1, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM.md`. Changed passages carry a tag from `[C1]` to `[C5]`. The text as issued on 26 December is kept in `as_issued_2026-12-26/`.
 
+**Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`.
+
 ---
 
 ## Order of consequence
@@ -128,7 +130,7 @@ When each decision is needed `[C4]`:
 |---|---|
 | Research resolves | How the hurdle is used (`FINAL_VALIDATION_PROTOCOL.md` §8.2), the power procedure, and that 1¢ and 2¢ are provisional stress points |
 | Needs you | The smallest net result worth your continued time and capital, the cost scenario it applies to, and how long you are prepared to wait for an answer. These are preferences, not research findings |
-| Recommended default | Decide the **structure** now: one hurdle per candidate, stated in one unit, recorded before any confirmatory run. Decide the **numbers** after the cost feasibility review, not before. Provisional prospective looks at 1, 2 and 3 years, descriptive only |
+| Recommended default | Decide the **structure** now: one hurdle per candidate, stated in one unit, recorded before any confirmatory run, and used as the bar a candidate must meet to be proposed for prospective tracking (`FINAL_VALIDATION_PROTOCOL.md` §10) `[D4]`. Decide the **numbers** after the cost feasibility review, not before. Provisional prospective looks at 1, 2 and 3 years, descriptive only |
 | Alternatives | Fix numbers now (earlier drafts suggested net Sharpe 0.5 at 1¢): simpler, and risks anchoring on a cost that later proves wrong |
 | Consequence to accept | A three-year prospective window will most likely end inconclusive unless the true effect is close to the published one |
 | PA-8 | No hurdle fixed; `S1` and `S2` are stress points only; looks at 1, 2, 3 years |
@@ -163,9 +165,11 @@ When each decision is needed `[C4]`:
 ## Not decisions — settled unless you object
 
 - `E0` is an idealised bound and never the promotion result; `E1` is the bar-only headline.
-- `E1` reads nothing from bar 09:35 (A) or from the bar that starts at the decision time (B). It is valid for a total delay under 60 seconds `[C1]`.
-- `E2` (Strategy A only: check on the 09:35 close, fill at the 09:37 open) is a sensitivity, new in revision 1. Say so if you would rather not carry it `[C1]`.
-- A fill at or beyond the stop stands and is not rejected after the fact. It is closed at a later price, never at the entry print: with bars, the next bar's open, shown beside an adverse bound `[C2]`.
+- `E1` reads nothing from bar 09:35 (A) or from the bar that starts at the decision time (B). It is valid for a total delay under 60 seconds, counted from the end of the decision bar to the order being live `[C1]` `[D1]`.
+- `E2` (Strategy A only: check on the 09:35 close, fill at the 09:37 open) is a sensitivity, accepted in review on 27 December. It is reported apart from the `E1` headline and counted in the trial ledger `[C1]` `[D1]`.
+- A fill at or beyond the stop stands and is not rejected after the fact. It is closed at a later price, never at the entry print. With bars the exit is priced by two conditional scenarios, the next bar's open (the result of record) and an adverse one; neither is called a fill or a bound `[C2]` `[D2]`.
+- A missing bar at a fill reference is classed as a verified halt, a verified no-trade minute, or a data gap. A data gap is never priced at the next observed bar `[D3]`.
+- To be proposed for prospective tracking a candidate must meet your H-08 minimum effect on the published sample. A merely positive result is not enough `[D4]`.
 - Planned risk of zero or less sends no order, logged `[C3]`.
 - No minimum number of days, sessions or trades is a promotion condition `[C5]`.
 - Target rule kept as two paper specs (touch, through); executable spec requires trade-through.

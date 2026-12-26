@@ -4,6 +4,8 @@
 
 A narrow correction pass on five issues raised by a second independent review of the 26 December package. No broad research was repeated and no settled finding was reopened. This was a document correction only: no code, no fixture files, no tests or backtests, no data, no vendor contact, no purchase, no account. **The package remains a draft pending your approval.**
 
+**Later revision.** `FINAL_CORRECTION_ADDENDUM_R2.md` (revision 2, the same day) changes four things recorded below: the delay definition in C1, the exit figures in C2, the missing-bar rule (U1), and the promotion bar. Where the two differ, revision 2 governs. The quoted blocks below are the text as it stood at revision 1, kept in `revision_1_2026-12-27/`.
+
 How to read this file:
 - Each correction has a tag, `C1` to `C5`. The same tag marks every changed passage inside the final files.
 - A quoted block is revised text, word for word as it now stands in the named file. The blocks were cut from the files by script, so they cannot differ from them.

@@ -7,6 +7,8 @@ This file supersedes `ARCHITECTURE_PROPOSAL.md` (Medium) and Part 1 of `HIGH_ARC
 
 **Revision 1, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM.md`. Changed passages carry a tag from `[C1]` to `[C5]`. The text as issued on 26 December is kept in `as_issued_2026-12-26/`. Only §6 and §9 changed.
 
+**Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`. Only §6 changed.
+
 Evidence labels: **DIRECT** (I read the saved documentation page), **AGENT** (a research helper read it earlier), **INFERENCE** (my reasoning from how the operating system works; not tested on your machine).
 
 ---
@@ -169,19 +171,24 @@ One row per signal input and per order, written by the engine inside the run zon
 | Field | Meaning |
 |---|---|
 | `bar_start_ts`, `bar_end_ts` | The interval the bar covers |
+| `decision_bar_end_ts` | End of the last bar the decision read `[D1]` |
 | `data_available_ts` | When the completed bar could have been known: `bar_end_ts` plus the declared feed delay |
-| `decision_ts` | When the rule was evaluated |
+| `decision_ts` | When the rule was evaluated: `data_available_ts` plus the declared wait, which may be zero `[D1]` |
 | `order_submit_ts` | When the order is assumed to leave |
 | `order_live_ts` | When the order can take part in trading at the venue: `order_submit_ts` plus the declared transmission delay `[C1]` |
-| `delay_band` | For bar-based fills, the range of total delay the entry level stands for: `0` for `E0`; `(0, 60 s)` for `E1` and `E2` `[C1]` |
+| `total_delay` | `order_live_ts − decision_bar_end_ts`. Zero for `E0`; strictly between 0 and 60 s for `E1` and `E2`. In a bar-only run it is the sum of the declared parts, not a measurement. Replaces `delay_band` `[D1]` |
+| `fill_ref_bar_start_ts` | `decision_bar_end_ts` plus 60 s. `order_live_ts` must be strictly earlier `[D1]` |
+| `entry_expiry_ts` | Opening orders only: `fill_ref_bar_start_ts` plus 60 s `[D3]` |
+| `exit_live_ts`, `stop_exit_delay` | Closing order after a fill at or beyond the stop: when it is live, and `λ_stop = exit_live_ts − fill_ts` `[D2]` |
+| `gap_class` | For a missing fill-reference bar: `G-halt`, `G-notrade` or `G-data`, with a reference to the evidence `[D3]` |
 | `fill_ts` | When the fill is assumed to occur |
 | `fill_price_source` | `bar_open`, `bar_close`, `stop_level`, `limit_level`, `quote_bid`, `quote_ask` |
-| `stop_exit_ref` | For stop exits: `resting_level`, `gap_open`, `next_bar_open_approx` (entry fill at or beyond the stop, bars), `quote` `[C2]` |
+| `stop_exit_ref` | For stop exits: `resting_level`, `gap_open`, `next_bar_open_scenario` (entry fill at or beyond the stop, bars), `quote` `[C2]` `[D2]` |
 | `entry_level` | `E0`, `E1`, `E2`, `EQ` `[C1]` |
-| `fill_class` | `idealised` (with sub-label) or `causal_bar_approx` or `quote_based` |
+| `fill_class` | `idealised` (with sub-label), `causal_bar_approx`, `quote_based`, or `conditional_bar_scenario` for an exit priced by `SX-next` or `SX-adv`, or by a priced closing-order row of SPEC §2.5 `[D2]` `[D3]` |
 | `event_seq` | Strict order for events sharing a timestamp |
 | `window_source_dates` | Strategy B: the 14 session dates used for the band at this decision, and a substitution flag |
-| `flags` | `ambiguous_bar`, `filled_through_stop`, `skipped_through_stop`, `no_order_zero_risk`, `fill_ref_delayed`, `stop_exit_delayed`, `scheduled_exit_approx`, `short_restriction`, `cap_bound` `[C1]` `[C2]` `[C3]` |
+| `flags` | `ambiguous_bar`, `filled_through_stop`, `skipped_through_stop`, `no_order_zero_risk`, `no_order_halt`, `execution_unobservable`, `entry_expired_no_print`, `data_quality_unresolved`, `exit_after_halt`, `exit_ref_delayed`, `scheduled_exit_approx`, `short_restriction`, `cap_bound` `[C1]` `[C2]` `[C3]` `[D3]` |
 
 The assertions on these fields are in VAL §3.
 

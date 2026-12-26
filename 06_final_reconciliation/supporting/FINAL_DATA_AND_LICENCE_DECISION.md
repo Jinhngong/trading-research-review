@@ -6,6 +6,8 @@ Public pages only were read. No account was opened, no key was created, no API c
 
 Evidence labels: **DIRECT** (I read the passage), **AGENT** (a research helper read the page and saved its text; I spot-checked the key passages), **NOT FOUND**, **NOT VERIFIED**. Source kinds: **Contract**, **Docs**, **Price page**, **Help/marketing**.
 
+**Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`. Two changes only: one row added in §2 and one question extended in §6. No finding about any vendor changed.
+
 ---
 
 ## 1. Decision summary
@@ -27,6 +29,7 @@ All of the above are recommendations pending your decisions H-01 to H-04 and H-1
 | One-minute bars, regular session, unadjusted, consolidated across exchanges | A and B | QQQ and TQQQ from 1 Jan 2016; SPY from mid-April 2007 for the full B sample (14 sessions before May 2007), or from 2016 for the partial one |
 | A documented bar convention | Causality | Stamp at bar start or end; which trades form the open, high, low and close; what happens in a minute with no trade |
 | Corporate actions | TQQQ splits; SPY dividends for the code specs | Dates and ratios from the fund sponsor or a documented table |
+| Trading-halt records | Classing a missing bar at a fill reference (SPEC §2.5) | An official source giving start and resumption times. Not yet identified or read `[D3]` |
 | A second, independently sourced vendor on an overlap | Reconciliation | At least the most recent two years |
 | Quotes or trades around decision times | Executable fills | Optional (H-04) |
 | Rights, in writing | Everything | Storage, a second account or machine, AI-assisted processing of each output tier, retention after cancellation |
@@ -143,7 +146,7 @@ I do not send these. Wording is ready to paste. Send only to vendors you are act
 1. What is the upstream source of your one-minute history for SPY, QQQ and TQQQ, and did it change between 2007 and today? Is it the consolidated tape?
 2. How are one-minute bars built: which trade conditions set the open, high, low, close and volume; are odd lots, late, out-of-sequence, corrected or cancelled trades included; are off-exchange prints included?
 3. Are bars stamped with the start of the minute in US Eastern time, and is a minute with no trades simply absent?
-4. How are early-close days and exchange halts represented?
+4. How are early-close days and exchange halts represented? How can a minute with no trades be told apart from a gap in your own data?
 5. Is an unadjusted series supplied, and where can I see the split and dividend table used for the adjusted one? (FirstRate only: your FAQ and dataset card differ on how volume is adjusted; which is correct?)
 6. What is the effective date or version of the licence that would apply to a purchase today?
 7. I use an AI coding assistant running on my computer that sends what it reads to a cloud service. Does the licence permit that assistant to read (a) aggregate results, (b) trade lists with prices, (c) rows of the bar data itself? (FirstRate only: is such an assistant a "service provider" under the licence?)

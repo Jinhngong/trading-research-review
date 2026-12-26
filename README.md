@@ -32,12 +32,14 @@ Trading Research/
 ├── 05_final_reconciliation_inputs/    what the final reconciliation was asked to resolve
 │   ├── CLAUDE_FINAL_RECONCILIATION_PROMPT.md
 │   └── high_results_reconciliation_review.md
-└── 06_final_reconciliation/           final reconciliation before implementation (revision 1)
+└── 06_final_reconciliation/           final reconciliation before implementation (revision 2)
     ├── FINAL_RECONCILIATION_REPORT.md       main report and issue register
-    ├── FINAL_CORRECTION_ADDENDUM.md         27 Dec: five corrections, with every revised passage
+    ├── FINAL_CORRECTION_ADDENDUM.md         27 Dec, revision 1: five corrections, with every revised passage
+    ├── FINAL_CORRECTION_ADDENDUM_R2.md      27 Dec, revision 2: four further corrections and a consistency check
     ├── FINAL_SUPPORTING_FILES_COMBINED.md   the seven supporting files in one document
     ├── supporting/                          the same seven files individually
-    └── as_issued_2026-12-26/                the package exactly as issued, before revision 1
+    ├── as_issued_2026-12-26/                the package exactly as issued, before revision 1
+    └── revision_1_2026-12-27/               the package as it stood at revision 1
 ```
 
 ## What to send for review
@@ -46,14 +48,15 @@ Trading Research/
 |---|---|
 | Medium (first pass) | `02_medium_review/DECISION_REVIEW_REPORT.md` and `02_medium_review/SUPPORTING_FILES_COMBINED.md` |
 | High (second pass) | `04_high_second_pass/HIGH_SECOND_PASS_AUDIT.md` and `04_high_second_pass/HIGH_SUPPORTING_FILES_COMBINED.md` |
-| Final reconciliation, revision 1 | `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM.md`, `06_final_reconciliation/FINAL_RECONCILIATION_REPORT.md` and `06_final_reconciliation/FINAL_SUPPORTING_FILES_COMBINED.md` |
+| Final reconciliation, revision 2 | `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R2.md`, `06_final_reconciliation/FINAL_RECONCILIATION_REPORT.md` and `06_final_reconciliation/FINAL_SUPPORTING_FILES_COMBINED.md`. Add `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM.md` if the reviewer has not seen revision 1 |
 
 Each combined file is a word-for-word copy of the files in the neighbouring `supporting/` folder, so only one of the two forms needs sending.
 
 ## Where to start reading
 
 1. `06_final_reconciliation/FINAL_RECONCILIATION_REPORT.md` — current verdict and the issue register.
-   `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM.md` — what revision 1 changed in the final package, and what is still open.
+   `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R2.md` — what revision 2 changed, the consistency check, and what is still open.
+   `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM.md` — what revision 1 changed.
 2. `06_final_reconciliation/supporting/FINAL_USER_DECISIONS.md` — the ten decisions still needed, with the exact questions.
 3. `06_final_reconciliation/supporting/FINAL_CHANGELOG.md` — what changed from the High package and why.
 4. `04_high_second_pass/HIGH_SECOND_PASS_AUDIT.md` and `02_medium_review/DECISION_REVIEW_REPORT.md` — the earlier passes, unchanged. Where passes disagree, the latest takes precedence.

@@ -10,6 +10,8 @@ Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 
 **Revision 1, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM.md`. Changed passages carry a tag from `[C1]` to `[C5]`. The text as issued on 26 December is kept in `as_issued_2026-12-26/`.
 
+**Revision 2, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R2.md`; tags `[D1]` to `[D4]`. Revision 1 is kept in `revision_1_2026-12-27/`.
+
 ---
 
 ## Stage 0 — Review of this package
@@ -52,6 +54,7 @@ Drafts are in `FINAL_DATA_AND_LICENCE_DECISION.md` §6 and `FINAL_RECONCILIATION
 | 2.5 | Tell me your Claude plan and training setting (H-10) | You | — |
 | 2.6 | If you have a broker in mind (H-05), send the margin questions to it | You | H-05 |
 | 2.7 | Confirm the TQQQ split dates from the fund sponsor's own page | Assistant, reading a public page | — |
+| 2.8 | Identify an official source of trading-halt records and read its terms (SPEC §2.5) `[D3]` | Assistant, reading public pages | — |
 
 ## Stage 3 — Possible with no market data at all (Phase S)
 
@@ -89,10 +92,10 @@ Stage 3 writes code. This document does not authorise it.
 | # | Item | Gate | Blocked by |
 |---|---|---|---|
 | 5.1 | Finish and re-verify the run zone with the data vendor's network route as the only outbound path | R1 | 3.7, 4.5 |
-| 5.2 | Ingest; data contract; bar-convention proof; quality audit | R2 | 5.1 |
+| 5.2 | Ingest; data contract; bar-convention proof; halt records and gap classes (SPEC §2.5); quality audit `[D3]` | R2 | 5.1, 2.8 |
 | 5.3 | Source reconciliation and baseline replication on W1 | R3 | 5.2 |
 | 5.4 | Cost and execution stress on W1 | R4 | 5.3 |
-| 5.5 | **Set the H-08 numbers** (hurdle, cost range, horizon) | — | 5.4, You |
+| 5.5 | **Set the H-08 numbers** (hurdle, cost range, horizon). The hurdle is also the promotion bar in VAL §10 `[D4]` | — | 5.4, You |
 | 5.6 | Neighbourhood, breakdowns, statistics and the power statement | R5–R7 | 5.5 |
 | 5.7 | Read-only audit | R8 | 5.6 |
 | 5.8 | Single W3 run from a pre-registered manifest | R9 | 5.7 |
