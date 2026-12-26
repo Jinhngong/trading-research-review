@@ -1,0 +1,318 @@
+# FINAL_VALIDATION_PROTOCOL.md
+
+**Final reconciliation — validation protocol.** Prepared 26 December 2026.
+A proposal for review. Nothing here has been run.
+
+This file supersedes `VALIDATION_PROTOCOL.md` (Medium) and Part 2 of `HIGH_ARCHITECTURE_AND_VALIDATION_REVISIONS.md` (High) as the working draft; those files are unchanged. Spec IDs, entry levels (`E0`, `E1`, `EQ`), cost models (`CM-bar`, `CM-quote`), scenario labels (`S1`, `S2`), margin scenarios and run classes are defined once, in `FINAL_STRATEGY_SPEC_REGISTER.md` (cited as SPEC §n). The run zone and event-ledger fields are defined in `FINAL_ARCHITECTURE_AND_THREAT_MODEL.md` (cited as ARCH §n).
+
+**Revision 1, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM.md`. Changed passages carry a tag from `[C1]` to `[C5]`. The text as issued on 26 December is kept in `as_issued_2026-12-26/`.
+
+---
+
+## 1. Gates
+
+A gate is passed only when its artefact exists. A later gate never repairs an earlier one.
+
+**Phase S — synthetic only. No market data, no vendor, no key.**
+
+| # | Gate | Artefact | Pass condition |
+|---|---|---|---|
+| S0 | Specification decisions recorded `[C4]` | Your answers to H-06, H-07 and the H-08 structure, written down | Exists |
+| S1 | Spec drafts reviewed | One file per spec ID, hashed | You have reviewed them. Not yet a freeze |
+| S2 | Fixtures written | Synthetic bar files and one expected trade list per spec per fixture | Written from the spec text by someone who has not seen the engine |
+| S3 | Engine matches fixtures | Test report | Exact match |
+| S4 | Independent implementation matches fixtures | Test report | Exact match, and trade lists identical to the engine's on a larger synthetic set |
+| S5 | Causality tests on synthetic data | Perturbation and ledger report | All assertions in §3 hold |
+| S6 | Run-zone prototype `[C4]` | Your answer to H-09, written down. A runner with no vendor connection that refuses out-of-range manifests | H-09 is on record before the zone is created; refusals demonstrated |
+
+Which decisions each gate needs `[C4]`:
+- **S0 to S5 (specifications, fixtures, engines, causality tests)** need H-06, H-07 and the H-08 structure, and nothing else. The H-08 structure changes no fixture; it is taken here because the cost-scenario labels in every `-exec` file are reviewed at S1.
+- **S6 and R1 (the run zone)** need H-09. H-09 is not needed for S0 to S5.
+- **H-05 is not needed for any Phase S gate.** `cap_d` is a parameter that the fixtures set directly, and `M-1x` and `M-maint-ref` run side by side with no broker named. H-05 is needed when the margin dimension of the grid is fixed, before R4, and before any result is called achievable.
+- H-01 to H-04 and H-10 belong to Phase R.
+
+**Phase R — real data. Blocked until the rights gate and the run zone exist.**
+
+| # | Gate | Artefact | Pass condition |
+|---|---|---|---|
+| R0 | Data rights in writing | Vendor answers on use, storage, AI exposure, derived outputs, deletion | Covers the output tier you intend to use |
+| R1 | Run zone built | ARCH §3 checklist | Every reachability test passes |
+| R2 | Data contract and quality audit | Manifest, audit report, bar-convention proof per vendor | No unexplained gaps in the sample |
+| R3 | Source reconciliation and baseline replication (window W1) | Reconciliation report (§4) | Steps 1–2 exact; the rest explained |
+| R4 | Cost and execution stress | Full grid (§5) | Every cell reported |
+| R5 | Pre-registered neighbourhood | Full response surface (§6) | Every cell reported |
+| R6 | Breakdown, concentration, capacity | Report (§7) | Exists |
+| R7 | Statistics and power statement | Report (§8) | Published before W3 or W4 is opened |
+| R8 | Read-only audit | Findings memo | No open blocking finding |
+| R9 | Historical implementation check (window W3) | One run from a pre-registered manifest | Run once |
+| R10 | Freeze record | One signed tag over specs, engine, protocol and data contract | Exists; W4 starts at the next session |
+| R11 | Prospective evaluation (window W4) | Scheduled reports | Separate approval; later phase |
+
+Passing S4 or R3 step 2 is necessary and not sufficient. Two implementations written from the same spec can share the same conceptual error. Source reconciliation, synthetic edge cases and event-time audits remain separate gates.
+
+---
+
+## 2. Synthetic fixtures
+
+Hand-built one-minute series with known answers. Each fixture stores one expected trade list **per spec ID**. Where a spec's rule does not apply, the expected output says so.
+
+**Strategy A**
+
+| # | Situation | What differs by spec |
+|---|---|---|
+| A-1 | Up first candle, down first candle, flat first candle | All: long, short, no trade |
+| A-2 | Open equals close but high differs from low | All: no trade |
+| A-3 | 09:35 open at or beyond the stop | Paper files: no trade, logged. Notebook files: mirrored stop, trade taken. `-exec` at `E0`: fill stands; flag `filled_through_stop`; exit priced at `O[09:36]` less `s_stop`, never at `O[09:35]` `[C2]` |
+| A-4 | One-cent stop distance | All: size set by the cap; no minimum-distance rejection |
+| A-5 | Stop reached inside a bar | Paper: exit at the stop. `-exec`: stop less `s_stop` |
+| A-6 | Bar opens beyond the stop | All: bar open (then `s_stop` for `-exec`) |
+| A-7 | Stop and target in one bar | All: stop; flag |
+| A-8 | High exactly equals the target | `.touch` and `A-nb2026`: fill. `.through` and `A-nb2025` (with a target set): no fill. `-exec`: no fill |
+| A-9 | Bar opens beyond the target | Paper and notebooks: bar open. `-exec`: the limit price |
+| A-10 | Early-close session, with vendor bars after 13:00 present | Paper and `-exec`: exit at the calendar close, later bars ignored. `A-nb2025`: uses them |
+| A-11 | A one-minute bar missing among 09:30–09:35 | Missing among 09:30–09:34: paper and `-exec` no trade; notebooks use the next rows. Bar 09:35 missing: paper files no trade; `E1` unaffected; `E0` fills at the open of the next bar that exists, `fill_ref_delayed`; `E2` sends no order. A missing 09:36 at `E1` is treated the same way as `E0` `[C1]` |
+| A-12 | Split day for TQQQ | Sizing on as-traded prices; no phantom gap |
+| A-13 | Change only `O[09:35]` | `-exec` share count unchanged |
+| A-14 | Change only the volume of the fill bar | No order size changes in any spec |
+| A-15 | Bar 09:35 closes beyond the stop | `E1`: bar 09:35 is not an input, so the order is sent and fills at `O[09:36]`. Two cases: `O[09:36]` inside the stop gives an ordinary trade; beyond it gives A-16. `E2`: no order; `skipped_through_stop` `[C1]` |
+| A-16 | `E1` fill at `O[09:36]` beyond the stop | Fill stands; `filled_through_stop`. Central exit at `O[09:37]` less `s_stop`; adverse bound from `min(L[09:36], O[09:37])` for a long and `max(H[09:36], O[09:37])` for a short. The entry and exit reference prints differ `[C2]` |
+| A-17 | Short entry on a flagged short-sale-restriction session | Default rule: no entry |
+| A-18 | Long and short mirrors of A-3 to A-9 | — |
+| A-19 | Cap binds for a long but a lower cap binds for a short | Share counts follow the side's cap |
+| A-20 | Fill exactly at the stop (`R_real = 0`), long and short | Same treatment as A-16 `[C2]` |
+| A-21 | Fill beyond the stop in a fill bar that has one print (`O = H = L = C`) | Exit at the next bar's open. The result is not a zero-move round trip `[C2]` |
+| A-22 | Fill beyond the stop; the next bar opens back inside the stop | Exit still at the next bar's open; the position is not re-opened; the result may be a gain; flag kept `[C2]` |
+| A-23 | Fill beyond the stop; the next bar is missing | Exit at the open of the next bar that exists; `stop_exit_delayed` `[C2]` |
+| A-24 | Long with `R_plan = 0`: `C[09:34] = L1` while `C[09:34] > O[09:30]`. Needs an opening bar whose open lies below its own low | `-exec`: no order; `no_order_zero_risk`. Paper files: F-A3 applied to their own entry price. Notebooks: as coded `[C3]` |
+| A-25 | Short with `R_plan = 0`: `C[09:34] = H1` while `C[09:34] < O[09:30]` | Mirror of A-24 `[C3]` |
+| A-26 | `R_plan < 0`, long and short, by the same construction | `-exec`: no order; `no_order_zero_risk` `[C3]` |
+| A-27 | 09:34 close equal to the range extreme on the side away from the stop (long: `C[09:34] = H1`; short: `C[09:34] = L1`), well-formed bars | Ordinary trade; `R_plan > 0` `[C3]` |
+| A-28 | Change every field of bar 09:35 | `E1`: order, size, fill and result identical. `E2`: only the pre-submission check can change. `E0`: the fill follows `O[09:35]`; the size is unchanged `[C1]` |
+| A-Q1 | Only if `CM-quote` is ever built: synthetic quote stream with an entry fill beyond the stop | Exit at the first eligible quote stamped later than `fill_ts + λ_stop`; never the quote that filled the entry `[C2]` |
+
+**Strategy B**
+
+| # | Situation | What differs by spec |
+|---|---|---|
+| B-1 | 14 identical prior sessions | Bands equal the reference price times one plus or minus the known constant |
+| B-2 | Gap up; gap down | Upper band anchored to the higher of open and prior close; lower band to the lower |
+| B-3 | Band crossed at 10:17 and held | Entry at the 10:30 decision, not before |
+| B-4 | Outside at 10:30, inside at 10:42, outside at 11:00 | Position held throughout in every baseline |
+| B-5 | Above the band, below VWAP | `B1-paper`: enters, then alternates. `B1-code`: no entry. `B0`: enters and holds |
+| B-6 | Above the upper band at 11:00, below the lower at 11:30 | `B0`: one-step reversal. `B1`: close then open; two orders |
+| B-7 | Close exactly on the band; exactly on VWAP | No signal |
+| B-8 | Fewer than 14 prior sessions | Paper and `-exec`: no trading. Code files: trading starts with 13 |
+| B-9 | Half-day inside the window | Three expected outputs, one per missing-minute rule; substitution flag and the 14 source dates checked |
+| B-10 | Known daily returns | Three share counts: paper (14 to `t−1`, floor), MATLAB (15, round), Python (14 to `t−2`, round) |
+| B-11 | Daily volatility undefined | Paper and `-exec`: no trade. Code files: 4× |
+| B-12 | Ex-dividend day | Band anchor differs between paper and code readings |
+| B-13 | 09:30 bar missing | Paper and `-exec`: no trading that session. Code files: first available bar |
+| B-14 | Early-close session with later vendor bars | Calendar bounds in paper and `-exec` |
+| B-15 | `E0` against `E1` | Fill from bar `τ` or bar `τ + 1 min`; never the decision bar's close in `-exec`. The decision reads only bars that end at or before `τ` `[C1]` |
+| B-16 | Long cap and short cap differ | Share count changes on a reversal |
+| B-17 | Change every field of bar `τ`, the bar that starts at the decision time | `E1`: decision, size, order and fill identical. `E0`: the fill follows `O` of bar `τ` `[C1]` |
+
+---
+
+## 3. Causality tests and the event ledger
+
+Every signal input and every order records the ledger fields listed in ARCH §6.
+
+Assertions:
+1. For every input, `data_available_ts ≤ decision_ts`, where `data_available_ts` is the bar's end plus `δ_feed`. Equality is allowed: the 09:34 bar is available at 09:35:00. Equality does not make the next bar's open reachable; assertion 4 governs that `[C1]`.
+2. `decision_ts ≤ order_submit_ts ≤ order_live_ts < fill_ts`. The total delay from the end of the decision bar to `order_live_ts` is strictly positive `[C1]`.
+3. Events sharing a timestamp are ordered by `event_seq`. Equal timestamps alone never establish that an order took part in a print.
+4. A fill with `fill_class = causal_bar_approx` takes its price from the open of a bar that starts at least 60 seconds after the end of the latest bar its decision read. No field of that bar, or of any bar between it and the decision bar, is an input to the decision, the size, or whether the order was sent. A `quote_based` fill takes a quote stamped strictly later than `order_live_ts` `[C1]`.
+5. `E0` fills and paper fills carry `fill_class = idealised` with a sub-label (`zero_latency_next_print` for A paper and all `E0`; `same_print_as_decision` for B paper). They are reported as bounds or replications and never as executable results.
+6. Order size depends on nothing with `data_available_ts > decision_ts`.
+7. No price observation is both the entry fill and an exit fill of the same trade. Every exit has a `fill_ts` strictly later than its entry's. In bars, an exit that is not at a resting order's level (`S` or `T`) takes its price from a bar that starts after the entry's fill bar starts `[C2]`.
+8. No order exists for a session where `R_plan ≤ 0`; the session carries `no_order_zero_risk` `[C3]`.
+
+Tests:
+- **Future perturbation.** Randomise every price and volume after a time `T`; everything stamped at or before `T` must be identical. At least 200 values of `T`, including mid-session.
+- **Truncation.** Trades from data ending on day `D` must be a prefix of trades from data ending on `D + k`.
+- **Fill-bar perturbation.** Change only the fill bar's open, then only its volume. No size changes in any `-exec` spec.
+- **Intervening-bar perturbation `[C1]`.** Change every field of the bar between the decision bar and the fill-reference bar: bar 09:35 for A at `E1`, bar `τ` for B at `E1`. The order, its size, its fill and the trade's result must be identical.
+- **Bar-stamp convention.** Per vendor, a test proving whether a bar stamped 09:30 covers 09:30:00–09:30:59.
+- **Adjusted-data leak.** Sizing and cents-based costs use as-traded prices; adjusted series are derived views.
+- **Calendar.** Daylight-saving changes, holidays, early closes, unscheduled closes and market-wide halts each have an expected-behaviour row.
+- **No silent fallback.** A missing bar in the canonical layer raises a logged event. Any derived fill is a named view.
+
+---
+
+## 4. Reconciliation, in place of numeric tolerances
+
+| Step | Compare | Gate |
+|---|---|---|
+| 1 | Engine against fixtures, per spec | Exact |
+| 2 | Engine against the independent implementation on the same real data | Identical trade lists |
+| 3 | Coverage: sessions, early closes, bars per session, first and last bar, against the calendar | Reported |
+| 4 | Opening range built from one-minute bars against the vendor's native five-minute bar, where both are licensed | Reported; differences listed by date |
+| 5 | Signals: direction per session (A); signal and band values per decision (B); across vendors; against the dated examples the authors published | Reported |
+| 6 | Entry, stop, target and exit, each separately, per trade | Reported |
+| 7 | Attribution of every differing trade to one cause: feed or venue coverage, bar construction, timestamp convention, calendar, corporate action, fill model, spec reading, **unexplained** | The unexplained set is listed in full and investigated |
+| 8 | Metric bridge from the published figure to ours, as a waterfall by cause, shown as a range across vendors and readings | Reported |
+
+A difference from a paper is a replication finding. It neither supports nor contradicts the trading hypothesis.
+
+---
+
+## 5. Cost and execution stress
+
+Formulas are in SPEC §5. The grid is fixed before the run and every cell is reported.
+
+| Dimension | Levels |
+|---|---|
+| Entry level | `E0`, `E1`; for Strategy A also `E2`, class `sensitivity` `[C1]`; `EQ` with declared delays only if quote data is licensed |
+| Fill at or beyond the stop | Central figure and adverse bound (SPEC §2.3), both reported in every cell `[C2]` |
+| Cost model | `CM-bar`; `CM-quote` only with quote data. Never both in one run |
+| `s_in = s_out` | 0, 0.25, 0.5, 1, 1.5, 2, 3¢ |
+| `s_stop` | Same levels, varied separately |
+| Commission | Paper value, $0.0035, $0.005; a minimum per order only from a named broker's schedule |
+| Margin scenario | `M-1x`, `M-maint-ref`; `M-broker-written` once it exists |
+| Same-bar ambiguity | Stop first |
+| Short side | Default restriction rule; entry-taken sensitivity |
+| Scheduled exit | Last regular close; last regular bar's open |
+| Account size | $25,000 baseline; larger sizes with realised participation reported and the prior-sessions median cap |
+
+Reporting rules:
+- Gross, paper cost, `S1` and `S2` appear side by side in every table, with the break-even all-in cost per share.
+- `S1` and `S2` are provisional stress points. Neither is called the expected or realistic cost.
+- With bars only, every result carries this sentence: fills are approximated from bar opens; no result is an executable estimate.
+- Before any promotion, the cost model is anchored either to licensed quote or trade data for the decision windows, or the conclusion is explicitly limited to the bar-only range tested.
+
+Data-cleaning policy: rules that change the data come only from the exchange calendar and documented vendor conventions and are fixed before any strategy run. No bar is removed or repaired because of its effect on a result. Suspect prints are flagged and shown as a sensitivity.
+
+---
+
+## 6. Parameter neighbourhood
+
+No optimisation. Class `sensitivity`. Every cell is reported and counted.
+
+| Candidate | Parameter | Published | Neighbourhood |
+|---|---|---|---|
+| A | Opening range length | 5 min | 3, 5, 10, 15 |
+| A | Target, as a multiple of the stop distance | 10 | 5, 10, none |
+| A | Risk budget | 1% | 0.5%, 1% |
+| B | Lookback | 14 sessions | 7, 10, 14, 20, 30 |
+| B | Band multiplier | 1.0 | 0.8, 1.0, 1.2, 1.5 |
+| B | Decision spacing | 30 min | 15, 30, 60 |
+| B2 | Volatility target | 2% | 1%, 2% |
+| B | Missing-minute rule | — | `W-substitute`, `W-strict` |
+
+Reading the surface: the published cell should not be an isolated peak, and the sign of the net result should be stable across neighbours. This is descriptive. No cell replaces the published one.
+
+---
+
+## 7. Breakdowns, concentration, capacity
+
+For every `execution_evaluation` result, at each reported cost scenario:
+- By year, side, weekday, volatility tercile and overnight-gap tercile.
+- Share of total result from the best 1, 5, 10 and 20 days, and the result without them; longest time without a new equity high; worst rolling 12 months.
+- Beta and correlation to buy-and-hold on daily returns, with HAC standard errors.
+- Realised participation: median and 5th percentile of fill-bar volume to order size.
+- Which rule set the size (risk budget or cap), as a share of trades.
+- The compounded result always appears beside the fixed-fraction, non-compounded result.
+
+---
+
+## 8. Statistics
+
+### 8.1 Unit and estimators
+
+| Item | Use | Limit |
+|---|---|---|
+| Unit of observation | Daily net portfolio return, zero on no-trade days | Trade-level statistics overstate evidence in B, where trades within a day are dependent |
+| Stationary block bootstrap | Intervals for mean daily return, Sharpe, drawdown; power simulation | Needs a block-length choice; report several |
+| HAC (Newey–West) errors | Alpha and beta regressions; mean return under serial correlation | Asymptotic; weak with heavy tails |
+| Sharpe standard error with skew, kurtosis and autocorrelation terms | Reporting | Approximation |
+| Direction-randomisation placebo | Does direction carry information beyond the exit structure? | Descriptive |
+| Deflated Sharpe ratio | Diagnostic for our own trial count, shown under several assumed counts | The authors' and the community's trials cannot be counted. Not a pass mark |
+| PBO by CSCV | Only if we ever choose among variants | Undefined for a single fixed rule |
+| CPCV | Not used | Built for fitted models with overlapping labels. Never a substitute for chronological evaluation of fixed rules |
+| Chronological prospective test | The only clean evidence | Slow |
+
+None of these repairs look-ahead, wrong fills, wrong costs or a contaminated window.
+
+### 8.2 Minimum effect, chosen before confirmatory evaluation
+
+1. After the cost feasibility review (R4 on W1, or licensed quote evidence), you state, per candidate, the smallest net result that would make it worth continuing, and the cost scenario it applies to.
+2. It is stated in one of: annualised net Sharpe; net `R_budget` per day; or net annual return against a named benchmark.
+3. It is recorded before R7, R9 or W4. It is not revised after any of them.
+4. No figure is fixed in this document. A net Sharpe of 0.5 appeared in earlier drafts as a suggestion only.
+
+### 8.3 Power
+
+The illustration from the High pass is kept as an illustration: with the paper's published volatility (about 1.83 `R_budget` a day) and independent, normal daily results, detecting 0.13 `R_budget` at one-sided 5% and 80% power needs about 1,225 sessions; rounding of the inputs moves this between about 1,100 and 1,370. Equivalently about 6.2 ÷ Sharpe² years. This is not a required sample size, not a pass threshold and not a universal minimum. The payoff is skewed, exposure changes when caps bind, results may be dependent, and the 0.13 is gross and in-sample.
+
+Procedure once our own returns exist:
+1. Take daily net returns from W1 under the declared cost scenario. Keep their dispersion, skew and dependence; remove their mean.
+2. Add the declared minimum effect.
+3. Resample with a stationary block bootstrap at several block lengths.
+4. Report power at horizons of 1, 2, 3 and 5 years, with the assumptions listed.
+5. Publish before W3 or W4 is opened.
+
+Verdicts are supported, inconclusive or contradicted. Inconclusive is acceptable and, for horizons of one to three years, likely.
+
+### 8.4 Trial accounting
+
+- A trial is any run whose results someone could look at: every spec, vendor, cost cell and sensitivity cell, and every failed or abandoned run.
+- Each ledger row has: trial ID, run class, spec hash, data hash, code commit, window, who or what launched it, whether results were viewed.
+- Counts are kept per class. `source_reconciliation` and `baseline_replication` runs are counted and are not treated as newly discovered strategies. `sensitivity` cells are counted and flagged as non-selective.
+- The deflated Sharpe diagnostic uses the `execution_evaluation` and `new_hypothesis` counts as its base case, and all runs as its conservative case.
+
+---
+
+## 9. Time windows
+
+| Label | Strategy A | Strategy B | Supports |
+|---|---|---|---|
+| **W1** Published-sample replication | 1 Jan 2016 → 17 Feb 2023 | May 2007 → Apr 2024, or 2016 → Apr 2024 labelled partial | A replication finding |
+| **W2** Publicly reported post-publication period | 18 Feb 2023 → freeze | May 2024 → freeze | Description only. Outcomes are already public and are why these strategies were picked |
+| **W3** Historical implementation check | A slice of W2 not yet run by us, fixed in a manifest beforehand | Same | Whether our engine and costs behave on data we did not tune on. Not independent evidence |
+| **W4** Prospective | First session after the freeze record | Same | The only clean evidence |
+
+- No historical window is called a holdout.
+- The freeze record is one signed tag covering spec hashes, engine commit, protocol version and data contract. W4 begins at the next NYSE session after its timestamp.
+- Interim looks at W4 are scheduled in advance, logged by the runner, and descriptive only. No spec, cost or threshold changes after a look.
+- The final confirmatory horizon is declared in the freeze record. It is your decision (H-08).
+- W3 runs once. A second run requires a new candidate version and is reported as a second look.
+
+---
+
+## 10. Promotion and prohibited shortcuts
+
+A candidate may be proposed for prospective tracking only if all of the following hold `[C5]`:
+- gates through R9 exist;
+- the net result is positive at `E1` under the cost range you declared, with fills at or beyond the stop priced at the central figure (SPEC §2.3);
+- the same result under the adverse bound is shown beside it;
+- the power statement, the trial counts, the number of sessions in the evaluated window and the concentration figures of §7 are disclosed beside the result;
+- the limitation sentence in §5 is attached;
+- you approve in writing.
+
+No minimum number of days, sessions or trades is a promotion condition. The 26 December text named a "pre-declared number of days" that no document defined; it is removed. Sample length is addressed by the power statement (§8.3) and concentration by §7. Both are disclosed, and your written approval is where they are weighed.
+
+If you ever want a numeric condition on either, you set it as part of H-08. It is written into the same dated record as the minimum effect (§8.2), before R7, and is not revised afterwards. None is proposed here.
+
+Prohibited:
+- Choosing between spec readings, vendors or target rules by which performs better.
+- Adding a filter after seeing a drawdown. That is a new hypothesis.
+- Calling an `E0` or paper result executable.
+- Calling any margin ratio broker-feasible without a broker's written schedule.
+- A second run of W3, or an unscheduled look at W4, without recording it as such.
+- Any model-produced "confidence" in position size.
+- Reporting compounded dollar outcomes alone.
+
+---
+
+## References (methods)
+
+Carried from the Medium protocol; not re-read in this pass.
+
+- Bailey and López de Prado (2014), The Deflated Sharpe Ratio. <https://ssrn.com/abstract=2460551>
+- Bailey, Borwein, López de Prado and Zhu (2017), The Probability of Backtest Overfitting. <https://doi.org/10.21314/JCF.2016.322>
+- López de Prado (2018), Advances in Financial Machine Learning, ch. 7 and 12.
+- Lo (2002), The Statistics of Sharpe Ratios. <https://doi.org/10.2469/faj.v58.n4.2453>
+- Politis and Romano (1994), The Stationary Bootstrap. <https://doi.org/10.1080/01621459.1994.10476870>
+- Harvey, Liu and Zhu (2016). <https://doi.org/10.1093/rfs/hhv059>
+- McLean and Pontiff (2016). <https://doi.org/10.1111/jofi.12365>

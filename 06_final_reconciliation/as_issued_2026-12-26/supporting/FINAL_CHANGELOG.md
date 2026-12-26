@@ -1,0 +1,151 @@
+# FINAL_CHANGELOG.md
+
+**Final reconciliation — every substantive change from the High package.** Prepared 26 December 2026.
+
+- The High and Medium files are unchanged. Each row names the High location, what it said, what the final package says instead, why, and the evidence.
+- Type: **Error** (High was wrong), **Conflict** (High contradicted itself), **Refine** (right in substance; wording or scope tightened), **Gap** (High missed it or left it unverified), **Withdrawn** (a High recommendation no longer made).
+- Origin: **Review** (raised by the reconciliation review and verified here), **Own** (found in this pass), **Both**.
+- Evidence labels: DIRECT, AGENT, INFERENCE as defined in `FINAL_RECONCILIATION_REPORT.md` §2.
+- Abbreviations for High files: H-SPEC = `HIGH_STRATEGY_SPEC_CORRECTIONS.md`; H-ARCH = `HIGH_ARCHITECTURE_AND_VALIDATION_REVISIONS.md`; H-DATA = `HIGH_DATA_AND_LICENCE_REVIEW.csv`; H-DEC = `HIGH_OPEN_DECISIONS.md`; H-VER = `HIGH_SOURCE_AND_CODE_VERIFICATION.md`; H-AUDIT = `HIGH_SECOND_PASS_AUDIT.md`.
+- Final files: REPORT, SPEC, DATA, ARCH, VAL, DEC, CHECK (the `FINAL_` files by their middle word).
+
+---
+
+## A. Margin and leverage
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| A1 | H-SPEC: scenario `M-rule-min`, described as a rule-minimum inference | Renamed `M-maint-ref`, "maintenance-only reference ratio" | Refine · Review | The amended rule sets no multiple and no position cap. A trade beyond the ratio creates a deficit to be satisfied; it is not prohibited. Rule 4210(a)(17)–(19), (d)(2), DIRECT |
+| A2 | H-DEC H-05: `M-rule-min` recommended as the headline | No multiplier selected. `M-1x` and `M-maint-ref` side by side; nothing called broker-feasible without `M-broker-written` | Withdrawn · Review | Broker, entity, account type and jurisdiction are unknown; a firm may be on either regime until 20 Oct 2027 and may set house rates. Rule 4210(d)(1), DIRECT; SEC order 91 FR 20735, DIRECT passage |
+| A3 | Regulation T not read | Read. 50% long, 150% short; computed on the day's combined transactions; no intraday requirement; silent on leveraged funds | Gap · Own | 12 CFR 220.4(c)(1), 220.12, DIRECT passages; rest AGENT |
+| A4 | Old regime described loosely | Under the old regime the limit was four times the **previous day's** maintenance excess, with no long/short split. 1.333 for a 3× long fund is stated in the 2009 notice. 3.33× and 1.11× appear in no regulator text | Refine · Own | Regulatory Notice 09-53, DIRECT passage; deleted rule text, AGENT |
+| A5 | Short ratios given without conditions | 3.33× holds only where 30% exceeds the $5-a-share floor (above about $16.67). Whether the floor scales for leveraged funds: not found | Gap · Own | Rule 4210(c)(3), DIRECT; interpretation 4210(c)/13, DIRECT passage |
+| A6 | Closing the trade the same day not addressed | It does not cancel a deficit | Gap · Own | Rule 4210(d)(2)(B)(iv)b., (C)(ii), DIRECT |
+| A7 | Scope for non-US customers not addressed | No residence rule found. The duty follows the carrying member firm (INFERENCE). One broker's FAQ shows it depends on the carrying entity. US figures are not presumed | Gap · Review | Rule 4210(a)(3), AGENT; broker FAQ, DIRECT passage |
+| A8 | Short-sale rules mentioned, not read | Locate requirement and the 10% price-test trigger read | Gap · Own | 17 CFR 242.203(b)(1), 242.201(b), DIRECT passages |
+| A9 | — | Draft questions for a broker added | Gap · Own | REPORT §4 |
+
+## B. Execution timing and fills
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| B1 | H-SPEC: `E0` (09:35 open) is the baseline of `A1-exec`. H-ARCH: the 09:35 open is `paper_idealised` and barred from evaluation | `E0` is idealised: an optimistic bound, always reported, never the promotion result. `E1` (09:36 open) is the bar-only headline | Conflict · Review | The first print at or after 09:35:00 can precede an order that depends on the 09:34 close. Timing logic |
+| B2 | "Executable" used for bar-based results | With bars only nothing is called executable. Fill classes are `idealised`, `causal_bar_approx`, `quote_based` | Refine · Own | Same |
+| B3 | H-SPEC: at the `E1` fill, a trade already through the stop "is rejected and logged". The review asked the same for `E0` and `E1` | **Not adopted.** A pre-submission check on the last completed bar; if a fill still lands beyond the stop the trade stands as an immediate stop-out, flagged and counted | Error · Own | Rejecting on the fill price uses information available only after the fill and removes the worst fills. INFERENCE |
+| B4 | Strategy B `-exec`: fill at the open of the bar stamped at the decision time | B has `E0` and `E1` too | Gap · Own | Same defect as B1. Neither High nor the review raised it |
+| B5 | `EQ` not named | Quote-based level `EQ` defined, with the data it needs | Refine · Review | SPEC §2.2 |
+| B6 | End-of-day exit at the last close less `s` | Labelled `scheduled_exit_approx`; sensitivity at the last bar's open | Refine · Own | The last print cannot be assumed for a market order. INFERENCE |
+| B7 | Short-sale restriction days not handled | Flagged sessions; default no short entry; sensitivity | Gap · Own | 17 CFR 242.201 |
+
+## C. Costs
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| C1 | One all-in `s` plus `s_stop`; formulas partly in prose | One formula per order type; separate `s_in`, `s_out`, `s_stop`; each order pays exactly one or none | Refine · Both | Prevents double counting. SPEC §5 |
+| C2 | 1¢ "central", 2¢ "pessimistic" | `S1` and `S2`, provisional stress points; never called expected or realistic | Refine · Review | No independent cost measurement exists in the material |
+| C3 | — | Gross, paper cost, `S1`, `S2` and the break-even cost per share shown together in every table | Gap · Review | VAL §5 |
+| C4 | Target fill not tied to the cost model | Limit fill at the target pays no spread term and needs a trade through by one tick | Refine · Own | SPEC §5.2 |
+| C5 | Impact and regulatory fees unstated | Explicit terms: impact zero at baseline as a labelled assumption; fees zero and flagged until a broker schedule exists | Gap · Own | SPEC §5.1 |
+| C6 | H-DEC H-08: Sharpe 0.5 at 1¢ recommended as the threshold | No number fixed. Structure agreed first; numbers after the cost feasibility review | Withdrawn · Review | The hurdle is a preference, and the cost level is unknown |
+
+## D. Strategy A specifications
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| D1 | Bar source of the opening range not stated | Both notebooks build it from one-minute bars, by row count. Final specs use five one-minute bars by clock time; row counting stays in the notebook specs; native five-minute bars are a reconciliation comparison | Gap · Review | Notebook cells, DIRECT |
+| D2 | `A1-paper`, `A1-paper-strict` | Renamed `A1-paper.touch`, `A1-paper.through`; `A2-paper` gets the same pair | Refine · Own | Symmetry; neither is preferred |
+| D3 | Status of the notebooks relative to the paper not stated explicitly | Described as later educational implementations on other data: reconciliation targets, not the paper's private code | Refine · Review | Notebook text, DIRECT |
+| D4 | H-VER: ORB paper has 23 pages | 18 pages. Pinpoints were correct | Error · Own | PDF metadata and extracted text, DIRECT |
+| D5 | Fill-ins listed in prose | Numbered fill-in table F-A1 to F-A11 | Refine · Own | SPEC §1.1 |
+
+## E. Strategy B specifications
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| E1 | `W-substitute` as default for all specs | It is the public code's behaviour. In paper and executable specs it is a declared implementation assumption; `W-strict` is a pre-declared sensitivity; your choice (H-07) | Refine · Review | The paper states no rule. Paper p.6, DIRECT; Python cell 7, DIRECT |
+| E2 | — | The 14 source dates are recorded at every band calculation; no forward-fill in the canonical data layer | Gap · Review | ARCH §6; VAL §3 |
+| E3 | `B1-exec`, `B2-exec` with the signal left to H-06 | Written as `.text` and `.code` variants with every other rule common | Refine · Review | SPEC §4.6 |
+| E4 | Order of operations in `B1-paper` implicit | Stated as fill-in F-B4: exit check first; no same-direction re-entry at that decision; alternation counted | Gap · Own | Paper pp.9, 13, DIRECT |
+| E5 | B0 and B1 share-count rounding inferred | Floor confirmed from the rendered page | Refine · Own | Paper p.10, DIRECT (image) |
+| E6 | Paper's slippage study cited as support for the executable fill | Kept as author evidence for SPY only, at the authors' size; says nothing about QQQ or TQQQ | Refine · Own | Paper p.25, DIRECT |
+
+## F. Validation and statistics
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| F1 | 1,225 sessions presented as the requirement for 80% power | Illustration only, with a range of about 1,100 to 1,370. No sample-size threshold | Refine · Review | Depends on normality, independence and an in-sample gross effect |
+| F2 | Minimum effect proposed in the decisions file | Chosen by you, after the cost review, before any confirmatory run; procedure in VAL §8.2 | Refine · Review | — |
+| F3 | Runs counted without classes | Five run classes; all counted; counts kept per class | Gap · Review | SPEC §0.1; VAL §8.4 |
+| F4 | Agreement of two implementations treated as the replication gate | Necessary, not sufficient | Refine · Review | Shared spec errors survive it |
+| F5 | Gates G-1 to G11 in one list | Split into Phase S (synthetic, no data) and Phase R (real data) | Refine · Own | Makes clear what can proceed now. VAL §1 |
+| F6 | Fixture for entry through the stop: "rejected" in `-exec` | Fixtures A-3, A-15, A-16 follow B3 | Error · Own | Consequence of B3 |
+| F7 | — | Reconciliation step added: one-minute-built against native five-minute opening range | Gap · Review | VAL §4 |
+| F8 | — | Data-cleaning policy: rules fixed before any strategy run; none chosen by effect on results | Gap · Own | The authors' own update shows cleaning choices moving results. AUTHOR |
+
+## G. Data and licences
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| G1 | H-DEC H-03: buy the Kibot set "if you are willing to spend about $145" | **Withdrawn.** No purchase recommended until provenance and bar rules are answered in writing | Withdrawn · Review | Upstream source and trade-condition rules are not published. Vendor pages, DIRECT and AGENT |
+| G2 | H-DEC H-03: on a 2016 start "three quarters of the B sample is untested" | About half | Error · Own | May 2007 to Dec 2015 is about 8.7 of 17 years |
+| G3 | Alpaca free plan treated as giving consolidated history | Its documentation pages disagree on this; added to the written questions. If not available, no adequate cost-free source is confirmed | Gap · Own | Three documentation pages, DIRECT |
+| G4 | FirstRate: "AI permitted" | The permission is in the FAQ; the licence text speaks only of service providers | Refine · Own | Licence and FAQ, AGENT |
+| G5 | IQFeed terms "not found" | General DTN terms found (14 Apr 2026): internal use, licences end on termination. The IQFeed subscriber agreement itself is still not public | Refine · Own | AGENT; termination passage DIRECT |
+| G6 | Databento: consolidated set starts 30 Jun 2025 | Confirmed for every schema; nothing in its US-equity list starts before 1 May 2018; use rights end on termination | Refine · Own | AGENT; termination clause DIRECT |
+| G7 | Massive Developer "misses most of 2016" | Today its rolling window reaches back to about late December 2016; quotes exist only at the $199 tier | Refine · Own | Knowledge-base page, DIRECT passage |
+| G8 | Institutional access listed as an option without terms | Published terms: institutions only; academic, non-commercial research. Whether this use qualifies is for the institution | Gap · Review | Terms of use, DIRECT passage. No specific institution was looked up |
+| G9 | Bar conventions per vendor not recorded | Kibot, FirstRate and Alpaca all state start-of-bar stamps and omit no-trade minutes | Gap · Own | Vendor pages, DIRECT and AGENT |
+| G10 | Vendor questions as a CSV column | Full, paste-ready questions per vendor, including output tiers, second account, retention | Refine · Review | DATA §6 |
+| G11 | A single-exchange feed not ruled out explicitly | Stated as inadequate for these strategies | Gap · Own | Vendor documentation gives its share as about 2.5% of volume, DIRECT |
+
+## H. Architecture
+
+| # | High | Final | Type · Origin | Why and evidence |
+|---|---|---|---|---|
+| H1 | H-DEC H-09: recommended a virtual machine or container holding key, data and runner | A container or local VM controlled by the assistant's own account is **not** a boundary. Minimum: a second standard account passing eight reachability checks. Stronger: a separate machine | Refine · Own | High required "no route from the assistant's environment" but did not say that a same-account container or VM fails that test. Whoever controls the runtime, image file or mounts controls the contents. Claude Code documentation, DIRECT; operating-system reasoning, INFERENCE |
+| H2 | Second account described as "lighter and adequate only if…" | Conditions made into a checklist that is a gate (R1) | Refine · Own | ARCH §3.2 |
+| H3 | Signed release required | The signature must need your presence; a key held in an agent in the research account does not qualify | Gap · Own | INFERENCE |
+| H4 | Manifests and allow-list implied | Runner contract written out: manifest fields, allow-list contents, refusal conditions, single-use windows | Gap · Review | ARCH §5 |
+| H5 | Tier O1 included daily returns and the equity curve | O1 is aggregates only. Daily returns and equity curves are O2 until a vendor permits them | Refine · Both | One vendor's agreement counts derived data as market data. Contract §1, DIRECT |
+| H6 | Hash-chained log "with external anchor" | Stated limits: tamper-evident back to the anchor, never tamper-proof; nothing protects against the owner | Refine · Review | ARCH §7, §8 |
+| H7 | Independent implementer sees "the frozen spec and the fixtures" | Sees spec text and the data contract only, and writes its own fixtures. Never the engine, its outputs, its expected results or the main session's reasoning | Refine · Review | ARCH §4 |
+| H8 | — | Table of what each mechanism does and does not do, including Keychain, environment variables and network limits | Gap · Review | ARCH §2 |
+| H9 | — | Threat table T1–T6 with what is and is not achievable for a personal project | Gap · Review | ARCH §1, §8 |
+
+## I. Decisions
+
+| # | High | Final | Type · Origin |
+|---|---|---|---|
+| I1 | Each decision had one recommended option | Each has: what research resolves, what needs you, default, alternatives, dependencies, one exact question, and a labelled provisional planning assumption | Refine · Review |
+| I2 | H-02 recommended Alpaca, else Kibot | Alpaca only if its written answer permits; no purchase recommended | Withdrawn · Review |
+| I3 | H-05 recommended a headline scenario | None selected | Withdrawn · Review |
+| I4 | H-08 recommended numbers | Structure now, numbers later | Withdrawn · Review |
+| I5 | H-09 recommended VM or container | Second standard account or separate machine | Refine · Own |
+| I6 | H-10 allowed O3 under two licences | O1 until each vendor answers the specific question | Refine · Review |
+| I7 | Decisions listed H-01 to H-10 | Same numbering, with an order of consequence and which ones unblock synthetic work | Refine · Own |
+
+## J. What did not change
+
+- Source hierarchy: paper, then authors' code, then authors' later commentary, then independent sources, then anecdote.
+- Two target rules for the ORB paper specs; no mirrored stop outside the notebook specs; no minimum stop distance; no fill-bar volume in sizing.
+- The SPY absolute-move formula, band anchors, decision clock and sampled stops.
+- Separate paper, Python and MATLAB specifications for Strategy B.
+- Windows W1 to W4 and the signed freeze.
+- No numeric replication tolerance; no universal trade-count rule.
+- DSR as a diagnostic, PBO only when selecting, CPCV not used.
+- One small custom runner; no framework stack; no agent swarm.
+- Reddit: nothing collected; manual reading only if ever.
+- No broker connection and no order code in this phase.
+
+## K. Still unverified after three passes
+
+| Item | Status |
+|---|---|
+| The ORB paper's private code and its original data | Unavailable |
+| Sharpe and trade-count conventions in both papers | Unknown |
+| TQQQ split dates from the fund sponsor | Relayed only |
+| Any broker's actual margin treatment | No broker named or asked |
+| Every vendor point listed in DATA §5 | Needs written answers |
+| Real trading costs at 09:35 and at the half-hours | No quote data examined |
+| Operating-system isolation on your machine | Not tested |
+| The sec.gov copy of the SEC order; SEC Rule 15c6-1 | Not read |
