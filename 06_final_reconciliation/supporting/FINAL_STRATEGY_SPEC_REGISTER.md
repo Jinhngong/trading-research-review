@@ -21,6 +21,8 @@ This file supersedes `STRATEGY_SPEC_AUDIT.md` (Medium) and `HIGH_STRATEGY_SPEC_C
 
 **Revision 8, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R8.md`; tags `[Y1]` and `[Y2]`. Revision 7 is kept in `revision_7_2026-12-27/`.
 
+**Revision 9, 28 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R9.md` after an audit of the whole package; tags `[Z1]` to `[Z7]`. Revision 8 is kept in `revision_8_2026-12-27/`.
+
 Evidence labels: **DIRECT** (I read the page, code or rule myself), **AGENT** (a research helper read it and returned pinpoints), **AUTHOR** (authors' claim), **INFERENCE** (my reasoning), **FILL-IN** (a rule the source does not state, which the spec must state anyway).
 
 ---
@@ -35,7 +37,7 @@ Evidence labels: **DIRECT** (I read the page, code or rule myself), **AGENT** (a
 | `A` | Account equity at the previous session's close, in the file's own simulation. It has a value only while `equity_status = known`; §0.3 says what happens when it has none `[U3]` |
 | `d` | Trade side: `+1` long, `−1` short |
 | tick | $0.01 |
-| Opening range | Always built from the five one-minute bars 09:30 to 09:34 by clock time. Both author notebooks build it from one-minute bars (DIRECT); the paper's own bar source is not stated |
+| Opening range | Always built from the five one-minute bars 09:30 to 09:34 by clock time. Both author notebooks build it from one-minute bars (DIRECT). The paper names its data source, "aggregated data" from Interactive Brokers (p.6, DIRECT), and does not state the bar size `[Z7]` |
 
 ### 0.1 Run classes
 
@@ -64,7 +66,7 @@ No spec is preferred because it gives a higher Sharpe or a closer match.
 | `A2-exec` | execution_evaluation | TQQQ | §2, written out separately | see §2.2 |
 | `B0-paper` | baseline_replication | SPY | SPY paper Table 1 rules | idealised |
 | `B1-paper` | baseline_replication | SPY | SPY paper text: band-only entry | idealised |
-| `B1-code` | source_reconciliation | SPY | Public code: band-and-VWAP entry | idealised |
+| `B1-code-py`, `B1-code-matlab` (together `B1-code`) | source_reconciliation | SPY | Public code, one file for each listing, with the listing's switch `sizing_type` set to `full_notional`: band-and-VWAP entry (§4.2) `[Z3]` | idealised |
 | `B2-paper` | baseline_replication | SPY | `B1-paper` signal plus the p.15 sizing formula | idealised |
 | `B2-code-py` | source_reconciliation | SPY | Python notebook exactly | idealised |
 | `B2-code-matlab` | source_reconciliation | SPY | MATLAB code exactly | idealised |
@@ -93,6 +95,8 @@ Pending your decision H-17. Not approved. FILL-IN F-X1. It applies to every pape
 | `unknown` | Anything | No value; `unknown` |
 
 Once the status is `unknown` it stays `unknown` to the end of the run. Nothing inside a run restores it.
+
+**A share count of zero or less `[Z2]`.** While `A` is known, a share count that comes out as zero or less sends no order. The session is a zero-return day, recorded, with flag `no_order_zero_size`, and `equity_status` stays `known`. That covers a size too small for one share, and an equity of zero or less, for which neither paper gives a rule. No margin call, liquidation or added capital is modelled. The notebooks give a zero share count the same result (§1.3). It is listed with the points that are settled unless you object (DEC). When `A` is unknown the case is rule 4 below, not this one.
 
 **What is never done.**
 - The last known equity is not carried forward. That would size the later sessions as if the unpriced session had returned zero, and an unknown outcome is never entered as zero (VAL §8.5).
@@ -124,8 +128,8 @@ What is and is not known in such a session (INFERENCE from the sizing formulas; 
 - Three situations are kept apart. A processed day writes its row, whatever the status of its inputs, and the next day reads it. A day the listing skips keeps the starting capital in its row, so the day after it is sized from the starting capital, even when the last processed day had reached a different equity. A calendar session absent from the file has no row, and the day after it reads the row of the previous day present.
 - The two listings skip on different tests: Python when every `sigma_open` of the day is missing, MATLAB when the first one is.
 - In a complete file (§4.10) the skipped rows are days 2 to 14, before the first processed day, where the starting capital is the right figure. Revision 7 said that with finite prices no other day is skipped. That was too strong (§4.10).
-- Outside the reconciliation table the cases are handled by rule 7 of §4.10. A session with `literal_input_status = unresolved`, a day skipped after the first processed day, and a session absent other than by a verified market fact are unpriced. Rules 3 and 4 above then decide how the later sessions of the run count. No literal figure is changed, and none is replaced by the rule of this section.
-- The Strategy A notebook files reproduce the notebooks, equity arithmetic included. They have no unpriced sessions of their own (§2.7), so this section changes nothing in them. How each notebook carries equity from day to day was not read again in this pass.
+- Outside the reconciliation table the cases are handled by rule 7 of §4.10. That part is F-B12. It waits on its own confirmation under H-17, which an answer to question (a) or (b) does not give `[Z1]`. A session with `literal_input_status = unresolved`, a day skipped after the first processed day, and a session absent other than by a verified market fact are unpriced. Rules 3 and 4 above then decide how the later sessions of the run count. No literal figure is changed, and none is replaced by the rule of this section.
+- The Strategy A notebook files reproduce the notebooks, equity arithmetic included. They have no unpriced sessions of their own (§2.7), so this section changes nothing in them. How each notebook carries equity was read for revision 9 (DIRECT; static reading, nothing was run) `[Z2]`. Each sets the first row's equity to the starting capital and loops from the second day of the file. A day with a trade writes the previous row's equity plus the day's net result. Every no-trade branch copies the previous row's equity forward. Neither notebook restarts from the starting capital. A calendar session absent from the file has no row, so the next day reads the last row present.
 
 **Companion analysis: fixed reference equity.** Listed here so that it cannot appear later unregistered. It is not registered unless your answer to H-17 registers it.
 - Parameter `equity_rule`. The value of record is `compound`, the rule above. The companion is `fre`.
@@ -186,6 +190,12 @@ Fill-ins. The paper states none of these.
 | F-A10 | Early closes | Calendar close | Paper silent; it traded all 1,795 sessions |
 | F-A11 | Minimum stop distance | **None** | Not in the paper or either notebook |
 
+Points the table left unstated, added in revision 9 `[Z2]`:
+- *Losses and gains beyond the level.* The paper says of its daily results that the largest loss was capped at −1R, a little more with commissions, and that gains were capped at 10R (p.8, DIRECT). Read literally, that is an exit at the stop or the target level. F-A5 and F-A7 price a bar that opens beyond the level at that bar's open, so a loss can exceed 1R and a gain can exceed 10R. Their basis is the two notebooks, and neither is the paper's code (§1.3). How the paper's own backtest priced such a bar is not stated: SOURCE LIMITATION. F-A5 and F-A7 are kept. A fill at the level is the alternative. It is not registered. The R3 reconciliation counts the exits that F-A5 and F-A7 price away from the level, so the size of the difference is known.
+- *Three readings in the block above are fill-ins.* The share count is rounded down: the paper's formula takes the integer part (`int`, p.5), which is the same thing for a positive number. The first session of the sample is traded; both notebooks skip theirs. The exit scan reads one-minute bars and includes the entry bar. None of the three is stated on p.5.
+- *1,795.* The paper gives 1,795 as its number of trades (p.8). A calendar count of the sample's sessions gives the same number (INFERENCE). That is why F-A10 reads it as a trade on every session.
+- *A bar missing after the entry.* §2.6 was written for the `-exec` files. Until revision 9 no rule said what a paper file does when a bar is missing during the exit scan or at the last regular bar. The provisional rule is in §2.6 (FILL-IN F-AX6), pending your decision H-18.
+
 ### 1.2 `A2-paper` (both target variants)
 
 Identical rules, written out in full in its own file, with every price from TQQQ's own one-minute bars, including the direction. The 4× cap is kept because the paper used it. As-traded prices; splits handled through a corporate-action table (five forward splits fall in or after the sample; dates are relayed and must be confirmed from ProShares before freezing).
@@ -205,6 +215,12 @@ Both are TQQQ only and neither is the paper's code.
 | First day | Skipped (L245) | Skipped (L26) |
 | Other | Stop on touch; tie to stop; gap fills at bar open; last bar's close; commission 0.0005; floor | Same |
 
+Read again for revision 9 `[Z2]` (DIRECT; static reading, nothing was run):
+- *Levels are rebuilt from a ratio.* Both notebooks compute `stop = abs(low / entry − 1)` for a long and then `stop_price = entry * (1 − stop)` and `target_price = entry * (1 + target_R * stop)`, in double-precision arithmetic. The rebuilt level can differ from the decimal level in the last binary digit: with an entry of 100 and a low of 99 the coded target is 110.00000000000001 (arithmetic checked for this revision; no strategy code was run). A notebook file reproduces these expressions in doubles, in the coded order. A high exactly at the decimal target can therefore fail the 2026 notebook's touch test. Fixtures for notebook files state each level as the coded expression gives it (VAL A-8).
+- *Text against code in the 2026 notebook.* Its description says there is no profit target. Its code sets `target_R_HL = 10`. The code governs for `A-nb2026`.
+- *What the 2025 notebook says of itself.* It says it was written to replicate the original MATLAB code (AUTHOR). This package has not verified that.
+- *Their Sharpe ratio.* Both compute the mean daily return over the population standard deviation (`ddof=0`), times √252. The 2025 notebook subtracts a risk-free term first; the 2026 notebook does not. VAL §8.1 says how this package reports beside it `[Z4]`.
+
 ### 1.4 Replication targets (AUTHOR)
 
 | | QQQ | TQQQ |
@@ -217,14 +233,19 @@ Both are TQQQ only and neither is the paper's code.
 
 An exact match is not expected: the original Interactive Brokers data is unavailable and the authors' own vendor runs differ widely.
 
+Further points read from the paper for revision 9 `[Z7]` (DIRECT):
+- The text and Table 2 do not agree everywhere. The text gives a total return of 675% (pp.6, 14), a Sharpe ratio of 1.12 and a yearly return of 31% for QQQ (p.8) and 46% for TQQQ (p.11). Table 2 (p.13) gives 676%, 1.13, and a yearly return of 33% and 48%, which are the figures the text gives for the annualised alpha. The table figures stay the targets. The text figures are recorded so that a match to either is recognised.
+- Secondary targets: 51% of the 1,795 trades were long (p.8); the leverage cap held the exposure below the 1% size on about 60% of QQQ trades (p.10) and on about 10% of TQQQ days (p.11).
+- 0.13 and 0.18 are net of the paper's commission, which is its only cost.
+
 ### 1.5 Two R units
 
 | Name | Definition | Use |
 |---|---|---|
-| `R_budget` | `(A_today − A) / (0.01 · A)` | The paper's unit (p.8). Used for comparison with 0.13 and 0.18 and for power calculations |
+| `R_budget` | `(A_today − A) / (0.01 · A)` | The paper's unit (p.8, where daily results are normalised by `$R`; that this is 1% of the equity at the previous close follows from the sizing rule and is INFERENCE `[Z7]`). Used for comparison with 0.13 and 0.18 and for power calculations |
 | `R_stop` | `( d·(P_exit − P_fill) − costs per share ) / R_real` | Per-trade diagnostic. Undefined when `R_real ≤ 0` |
 
-They coincide only when the leverage cap does not bind. No document in this package uses a bare "R".
+They coincide, up to the rounding of the share count, only when the leverage cap does not bind `[Z7]`. No document in this package uses a bare "R".
 
 ---
 
@@ -279,7 +300,7 @@ The 26 December text broke rule 3: it filled `E1` at the 09:36 open while checki
 | `EQ` | 09:34, plus quotes delivered by `decision_ts` | First eligible quote stamped strictly later than `order_live_ts`, with the four delay parts declared in advance `[D1]` | Quote data is licensed | Quote-based simulated execution estimate, not an observed fill `[K2]`. Replaces the bar levels when available |
 
 `E1` remains causally admissible `[C1]`. Its limits:
-- The 60-second bound belongs to the model; it is not a measurement. A feed that delivers the 09:34 bar more than 60 seconds late cannot run `E1`, and a 15-minute-delayed feed cannot run any of these levels live.
+- The 60-second bound belongs to the model; it is not a measurement. A feed that delivers the 09:34 bar 60 seconds late or more cannot run `E1` `[Z7]`, and a 15-minute-delayed feed cannot run any of these levels live.
 - A market order that is live inside bar 09:35 executes inside bar 09:35, at a price bars cannot show. `E1` does not estimate that price. It substitutes the 09:36 open, a later reference price. The difference is not covered by `s_in` and is not bounded `[J1]`.
 - `E1` assumes the archived 09:34 bar is what could be known at 09:35:00. Late or corrected prints that a vendor later folds into its bars cannot be separated out from bar data (§6, item 7).
 
@@ -314,7 +335,7 @@ Size              N = floor( min( 0.01·A / R_plan , cap_d · A / P_ref ) )     
 **Bars that must exist `[C1]` `[D3]`.** Bars 09:30 to 09:34 must all exist or no order is sent (F-A1). A missing fill-reference bar is handled by §2.5, which replaces the provisional rule of revision 1. Paper files are unchanged.
 
 **Fill at or beyond the stop `[C2]`.** A market order cannot be un-filled, so rejecting a trade because of its own fill price would be a look-ahead. The causal treatment:
-- The trade stands and is kept in the trade ledger. `R_real = d · (P_fill − S)` is recorded and is zero or negative.
+- The trade stands and is kept in the trade ledger. `R_real = d · (P_fill − S)` is recorded and is zero or negative. `P_fill` is the fill reference price of the entry level, `O_e` of §5.2, before `s_in` and `I` are added. It is the same in every use below `[Z2]`.
 - On learning of the fill, the strategy closes the position with a market order. That order is a later event than the entry. **The entry print is never used as the exit price.** How a broker handles a stop order whose trigger is already through the market differs from broker to broker and is not assumed here `[D2]`.
 - **Exit delay `[D2]`.** `λ_stop = exit_live_ts − fill_ts`: the whole time from the entry fill to the closing order being live at the venue. It covers the fill report reaching the strategy, recognising that the fill is at or beyond `S`, processing, submission and transmission. It is strictly positive and has not been measured.
 - Exit price under `CM-quote`: the first eligible bid (long) or ask (short) stamped strictly later than `fill_ts + λ_stop`, with `λ_stop` declared in advance.
@@ -333,11 +354,11 @@ Size              N = floor( min( 0.01·A / R_plan , cap_d · A / P_ref ) )     
 - The trade is flagged `filled_through_stop`, counted in P&L and `R_budget`, and excluded from `R_stop` statistics. Every result table reports the number of such trades, their share of the net result, and the net result under `SX-next` and under `SX-adv`. If the two differ in sign, the summary says so.
 - The reconciliation review of 26 December asked for these trades to be rejected. That version is recorded as a non-causal alternative and is not used.
 
-**Risk fields on every trade.** `P_ref`, `R_plan`, `N`, entry level, `P_fill`, `R_real`, realised account risk at the stop `N · (R_real + s_stop) / A`, which rule set the size (risk or cap), exit type, `stop_exit_ref`, `R_budget`, `R_stop`.
+**Risk fields on every trade.** `P_ref`, `R_plan`, `N`, entry level, `P_fill`, `R_real`, realised account risk at the stop `N · (R_real + s_in + I + s_stop + 2c + f) / A`, which is the modelled net loss of a stop exit at `S` over `A` under §5.2, with `f` charged once, on the sale `[Z2]`, which rule set the size (risk or cap), exit type, `stop_exit_ref`, `R_budget`, `R_stop`.
 
-**Target.** Resting limit at `T = P_fill + 10 · d · R_real` when `R_real > 0`. Filled at `T` only if a bar trades through `T` by at least one tick. A bar opening beyond `T` still fills at `T`.
+**Target.** Resting limit at `T = P_fill + 10 · d · R_real` when `R_real > 0`. Filled at `T` only if a bar trades through `T` by at least one tick. A bar opening beyond `T` still fills at `T`. The scan starts at the fill bar, as for the stop `[Z2]`.
 
-**Stop.** Stop-market order at `S`, resting from the fill. Scan starts at the fill bar. When the fill itself is at or beyond `S`, the paragraph above applies instead `[C2]`.
+**Stop.** Stop-market order at `S`, resting from the fill. Scan starts at the fill bar. It triggers in the first bar that trades at or through `S`: long `L[b] ≤ S`, short `H[b] ≥ S`. That is the test of §1.1 and of the order type; §2.3 had left it unwritten. The price is in §5.2 `[Z2]`. When the fill itself is at or beyond `S`, the paragraph above applies instead `[C2]`.
 
 **Same bar reaches both.** Stop first; flag `ambiguous_bar`.
 
@@ -345,17 +366,17 @@ Size              N = floor( min( 0.01·A / R_plan , cap_d · A / P_ref ) )     
 
 **Participation.** No volume-based sizing. Realised participation `N / V[fill bar]` is reported afterwards and never feeds back. In the account-size stress only, a cap may use the median volume of the same minute over the previous 20 sessions.
 
-**Short side.** Sessions under a short-sale price restriction are flagged from a rule fixed before the run (default: no short entry that session; sensitivity: entry taken). Locate availability is assumed and flagged as unverified.
+**Short side.** Sessions under a short-sale price restriction are flagged from a rule fixed before the run (default: no short entry that session; sensitivity: entry taken). The flag counts for a session only if it could be known at the decision: the restriction was carried over from the previous session, or it was triggered in the current session at a time that, with `δ_feed` added, is not later than `decision_ts`. A restriction triggered after the decision does not remove an entry already decided. A session in which the default sends no short order is a zero-return day with flag `short_restriction` `[Z2]`. Locate availability is assumed and flagged as unverified.
 
 ### 2.4 `A2-exec` differences that matter
 
 - Cost in cents is a larger fraction of the stop distance than on QQQ; the cost grid is the primary outcome.
-- The authors report a direction flip from a two-cent difference in the first bar's open between vendors (AUTHOR).
+- The authors report a direction flip from a two-cent difference in the first bar's open between vendors (AUTHOR, relayed from an earlier pass; the page was not read again for revision 9, so NOT VERIFIED here `[Z7]`).
 - Under any cap near 1.33×, the cap rather than the 1% rule sets the size on most days (INFERENCE), so the file reports which rule set each size.
 
 ### 2.5 A missing bar at a fill reference `[D3]`
 
-This replaces the provisional rule of revision 1. It applies to every `-exec` file, A and B, wherever a rule prices an order at a bar's open: the entry levels, Strategy B's position changes, and the exit after a fill at or beyond the stop. Paper and notebook files are unchanged.
+This replaces the provisional rule of revision 1. It applies to every `-exec` file, A and B, wherever a rule prices an order at a bar's open: the entry levels, Strategy B's position changes, and the exit after a fill at or beyond the stop. Paper and notebook files are unchanged. The one exception is a paper file under `paper_gap_rule` (§2.6): where §2.6 sends a decision or an exit of a paper file to this section, it is handled as this section says `[Z2]`.
 
 **What a missing bar shows.** Only that the vendor delivered no bar for that minute. It does not show why. The engine may not infer a halt, an empty minute or a fault from the gap itself. The reason has to come from evidence outside the bars, recorded in the data contract before any strategy run.
 
@@ -371,6 +392,8 @@ This replaces the provisional rule of revision 1. It applies to every `-exec` fi
 - A *closing* order is the exit after a fill at or beyond the stop and any Strategy B order that closes a position. It does not expire: the model never abandons a position.
 - A Strategy B reversal is one closing order and one opening order. Each follows its own table.
 - No opening order is sent while a halt the strategy knows of is in force. Closing orders are always sent.
+- That holds whether or not the fill-reference bar exists. A halt known at the decision that ends before the fill-reference minute still sends no opening order, with the result of the first row of the opening-order table below (VAL A-53) `[Z2]`. "Known at the decision" is tested at `decision_ts`, which depends on the declared `δ_feed` and `δ_wait`. A declaration can therefore change whether an order is sent. It never changes a proxy price (§2.1) `[Z2]`.
+- `lifetime_rule` is written in the specification file, so the spec hash in the trial ledger covers it `[Z6]`.
 
 **The two sensitivities override the expiry `[J2]`.** `SG-reopen` and `SG-nextbar` do not price the order of record differently. Each replaces F-AX3 with a longer lifetime, so each is a different order instruction: an order left working after the fill-reference minute.
 
@@ -396,6 +419,8 @@ This replaces the provisional rule of revision 1. It applies to every `-exec` fi
 
 The zero in the `G-notrade` row is a convention of the modelled order, which found no proxy price inside its lifetime. It is not an observation that a real order went unfilled. Here this register enters a return for a session whose real outcome is unknown, which is why it is a pending decision (H-12). A second such case, found in revision 4, was a no-trade day caused by a data gap in an opening bar. §2.7 removes it `[P2]`. The decision is recorded with "no return recorded" among the alternatives `[J4]`.
 
+Parameter `notrade_record` `[Z5]`. The three results of record that H-12 chooses between now have names: `zero_no_fill`, the default in the table above; `nextbar_fill`, the `SG-nextbar` fill as the result of record; and `unpriced`, no return recorded. Under `nextbar_fill` the order of record for that session carries `lifetime_rule = SG-nextbar` and its extended `entry_expiry_ts`. The statement above, that the specification of record always carries `F-AX3`, describes the other two settings. Fixture A-31 already states the expected output of each. The setting is written in the specification file.
+
 **Closing orders.** The position exists, so it must be closed in the model.
 
 | Case | Result of record | Flag |
@@ -418,7 +443,9 @@ The zero in the `G-notrade` row is a convention of the modelled order, which fou
 
 ### 2.6 A missing bar while a position is open, or at a decision `[K3]`
 
-Pending your decision H-14. Not approved. FILL-IN F-AX4 for Strategy A and F-BX1 for Strategy B. It applies to every `-exec` file. Paper and notebook files are unchanged.
+Pending your decision H-14. Not approved. FILL-IN F-AX4 for Strategy A and F-BX1 for Strategy B. It applies to every `-exec` file. Notebook and code files are unchanged: they read the rows present.
+
+**Paper files `[Z2]` `[Z3]`.** Pending your decision H-18. Not approved. FILL-IN F-AX6 for Strategy A and F-BX4 for Strategy B. Until revision 9 no rule said what a paper file does when a bar is missing after its entry: during the exit scan of Strategy A, at a decision or inside the VWAP sum of Strategy B, or at the last regular bar. §2.7 covers a paper file's opening bars only. The papers are silent. The notebooks and the listings read the rows that exist, which treats a missing bar as a minute in which nothing was reached. Provisional rule: the tables of this section apply to a paper file as they do to an `-exec` file. A price taken from a bar that exists is the paper file's own (the stop, target and last close of §1.1; `p[τ]` of §4.1) and stays `idealised`. A price or an order outcome that this section or §2.5 supplies in place of a missing bar is used as those sections give it, with their flag and fill class, and is not `idealised`. A row applies to a file only if the file reads what is missing: `B0-paper` reads no VWAP, so a bar that is only a VWAP input does not affect it and is logged. The rule is the text of these tables as they stand in revision 9. It does not wait for H-14, which is needed later, and a later answer to H-14 changes the paper files only if you say so. Parameter `paper_gap_rule`, with one defined setting, `as_exec`, written in the specification file. The alternatives are in DEC H-18. None is registered and none has a fixture output.
 
 **Does gate R2 keep such gaps out?** No. R2 passes when no gap in the sample is unexplained. An explained gap is still a gap: a confirmed vendor outage passes R2 and the minute is still missing. R2 guarantees a recorded cause, not a complete series. The handling is therefore defined here.
 
@@ -518,9 +545,10 @@ A named parameter of every `-exec` file. None of these is a statement of what an
 What `M-maint-ref` is (rule text DIRECT; arithmetic INFERENCE): the largest single position that creates no intraday margin deficit under FINRA Rule 4210(d)(2) at the minimum maintenance rates, in an all-cash account with no other positions and no house add-on. Above it, the member firm must determine a deficit and require it to be met; closing the position the same day does not cancel it. It is **not** buying power, **not** a guaranteed limit, and a firm may set a lower one, block earlier, or still be on the pre-June-2026 regime.
 
 Further limits on these ratios:
-- The short figures assume the 30% rate exceeds the $5-per-share floor, which holds above about $16.67 a share. Whether that floor is scaled for leveraged funds was not found in any text read.
+- The short figures assume the 30% rate exceeds the $5-per-share floor, which holds above about $16.67 a share at the 30% rate, and above about $5.56 at the 90% rate used for a 3× fund `[Z7]`. Whether that floor is scaled for leveraged funds was not found in any text read.
 - The 75% and 90% rates for a 3× fund come from a FINRA interpretation, not the rule text.
 - A position still open at the close is separately subject to initial margin (Regulation T: 50% long, 150% short). These strategies close every position the same day.
+- `cap_d` limits the planned notional at the sizing price: `P_ref` in §2.3, `Oday` in §4.3. The notional at the fill reference can be higher, so the realised leverage can exceed `cap_d` by the move between the two prices. Every entry records its notional at the fill reference over `A` (ARCH §6, `notional_at_fill`). No buffer is applied. A buffer would be a new parameter and is not registered `[Z4]`.
 
 Detail and sources are in `FINAL_RECONCILIATION_REPORT.md`, issue 1.
 
@@ -531,6 +559,8 @@ Provisional planning assumption, not an approval: executable results are shown u
 ## 4. Strategy B — specifications
 
 **Source.** SPY paper, version dated 22 September 2025, 43 PDF pages. Sample May 2007 to April 2024, IQFeed data (p.6). Formulas on pp.6, 7, 10, 13, 15 (rendered pages viewed, DIRECT). Public code: Python notebook (read cell by cell), MATLAB (page text), a third Python version (page text). The Python and MATLAB listings printed on the authors' pages were read again on 27 December 2026 for §4.9 and §4.10 (AGENT) `[Q3]`.
+
+**What the public listings are `[Z3]`.** The paper says the authors shared the MATLAB and Python code used to backtest the strategy, and that users can change, among other things, its slippage assumption (p.30, AUTHOR). Neither listing read for this register has a slippage term, the two listings differ from each other (§4.10), and each differs from the paper's text (§4.4). The paper also says that on about 20% of days its backtest paid a lower commission because of a volume tier (p.24, AUTHOR); neither listing has a tier. So neither listing is shown to be the code behind the paper's tables: SOURCE LIMITATION. Matching a listing reconciles this package with that listing, not with the paper.
 
 ### 4.1 Shared definitions
 
@@ -549,7 +579,7 @@ Final exit      C of the last regular bar
 - `PC[t]` is the previous session's last regular one-minute close. Paper: raw. Code: less the cash dividend on the ex-dividend date. Which bar that is, and what happens when it is missing or invalid, is in §4.8 `[P1]`.
 - Which 14 sessions enter `σ[t, m]`, and what happens when one of them lacks a value, is in §4.5 `[Q1]`.
 - VWAP uses regular-hours bars only (p.13 footnote 2); the typical-price form is from the code (FILL-IN F-B8 for paper files).
-- Comparisons are strict: a close exactly on a band or on VWAP gives no signal (FILL-IN F-B3; the code uses strict comparisons).
+- Comparisons are strict: a close exactly on a band or on VWAP gives no signal (FILL-IN F-B3; the code uses strict comparisons). For a position already held, that has a different effect in each file `[Z3]`. In the code files and in `.code` the signal at that decision is 0, so the position is closed. In `B0-paper` the position is unchanged. In `B1-paper` and `.text` the stop test `p[τ] < long stop` is not met at equality, so the position is held.
 - Twelve decisions a day. The paper says trading happens at HH:00 and HH:30 and that the first position is at 10:00 (pp.9, 21).
 - Stops are checked only at decisions (p.9; all code). The p.13 wording "as soon as" is not implemented anywhere.
 
@@ -566,6 +596,8 @@ A long reverses directly to short when price is below the lower band. No return 
 p[τ] > UB and p[τ] > VWAP → +1 ;  p[τ] < LB and p[τ] < VWAP → −1 ;  otherwise 0
 ```
 
+`B1-code` is two files, `B1-code-py` and `B1-code-matlab` `[Z3]`. Both listings are printed with `sizing_type = "vol_target"`. Each `B1-code` file is its listing with that switch set to `full_notional`, the branch the MATLAB comment calls the initial version in the paper (AGENT; lines checked against the saved page copies). The position rule above is the same in both. The two files differ where the listings differ (§4.10): the test that skips a day, how `sigma_open` is formed, and how a share count exactly halfway between two integers is rounded. Until revision 9 the register held one `B1-code` ID and did not say which listing it reproduced. Each file now reproduces its own listing, as the two `B2-code` files already do. Nothing is chosen between them. Elsewhere in this package `B1-code` means both files.
+
 **`B1-paper`** — band-only entry with the p.13 trailing stop:
 ```
 Long stop  = max( UB, VWAP )      Short stop = min( LB, VWAP )
@@ -581,7 +613,7 @@ The order of steps and the no-same-decision re-entry are FILL-IN F-B4. The paper
 | Spec | Shares | Source |
 |---|---|---|
 | `B0-paper`, `B1-paper` | `floor( A / Oday )` | p.10, floor brackets visible on the rendered page |
-| `B1-code` | `round( A / Oday )` | Python cell 9 L70 |
+| `B1-code-py`, `B1-code-matlab` | `round( A / Oday )` | The `full_notional` branch of each listing: `shares = round(previous_aum / open_price)`; `shares = round(strat.AUM(d-1)/open,0);` `[Z3]` |
 | `B2-paper` | `floor( A · min(4, 0.02 / σd) / Oday )`, `σd` = sample standard deviation (divisor 13) of the 14 daily returns ending at `t−1` | p.15 |
 | `B2-code-matlab` | `round(…)`, 15 returns ending at `t−1`, divisor 14 | MATLAB |
 | `B2-code-py` | `round(…)`, 14 returns ending at `t−2`, divisor 13 | Python cell 7 L48–49 |
@@ -592,7 +624,7 @@ Daily return, paper and `-exec` files: the daily close over the daily close of t
 
 | Point | Paper files | Code files |
 |---|---|---|
-| Window length | Strict 14 | 14, but 13 on the first tradable day (Python cell 7 L59–60) |
+| Window length | Exactly 14 observations; which sessions supply them is `window_rule`, §4.5 `[Z7]` | 14, but 13 on the first tradable day (Python cell 7 L59–60) |
 | Missing minute in the window | By cause, §4.5 (FILL-IN F-B2) `[Q1]` | The next older row for that minute is used, whatever the cause, with no record (same lines; MATLAB the same). The session's inputs are audited under §4.10 `[Q3]` |
 | Undefined daily volatility | Undefined by rule: no trade (FILL-IN F-B5). Unknown because of a data gap: no recorded return if a position would be opened, §4.9 `[Q2]` | 4× (Python cell 9 L64–65; MATLAB through `min`). With finite prices in every kept row, this branch is reached only on the 15th and 16th days of a file. An absent bar or day never triggers it; a value that is not finite in a kept row can (§4.10) `[Q3]` |
 | Missing 09:30 bar | No trading that session (FILL-IN F-B1). Recorded by cause, §2.7 `[P2]` | First available bar's open is used (cell 7 L41) |
@@ -602,8 +634,10 @@ Daily return, paper and `-exec` files: the daily close over the daily close of t
 | A reversal | Two orders (FILL-IN F-B6) | Two |
 | Fill | `p[τ]`, the decision bar's own close | Same |
 | Early closes | Calendar close; last decision is the last half-hour at least one bar before it (FILL-IN F-B7) | None; any bars a vendor reports after the close are used |
+| Price exactly on a band or on VWAP, with a position held `[Z3]` | `B0-paper`: unchanged. `B1-paper`: held, because its stop test is strict | The signal is 0, so the position is closed |
+| A bar missing inside session `t`, after the 09:30 bar `[Z3]` | No rule before revision 9. Provisional: by cause, as §2.6 (FILL-IN F-BX4, pending H-18) | The row does not exist. At a decision minute no decision is taken and the position stands. Elsewhere the one-row lag and the price difference run across the gap. The session's inputs are audited under §4.10 |
 
-Fill-ins used by the Strategy B paper and executable files, in one place:
+Strategy B fill-ins, in one place `[Z7]`. F-BX1 and F-BX2 are written in §2.6 and §2.7 and are listed here by reference:
 
 | # | Point | Rule used |
 |---|---|---|
@@ -618,8 +652,11 @@ Fill-ins used by the Strategy B paper and executable files, in one place:
 | F-B9 | Previous-session close missing, invalid, or after an early close | §4.8 `[P1]` |
 | F-B10 | A close missing from the daily-volatility window of `B2` | By cause; its own parameter `vol_window_rule`, with one registered setting, `V-consecutive`: 14 returns, each between two consecutive calendar sessions, §4.9 `[Q2]` `[U1]` |
 | F-B11 | An open position at a decision whose band is undefined by a market fact. `W-strict` only | Parameter `strict_undefined_action`; stated treatment `exit`, §4.5 `[U2]` |
-| F-B12 | Code files only. How a session counts outside the reconciliation table: a processed day with unresolved inputs, a day the listing skips, a session absent from the file | Literal figures unchanged. A day skipped after the first processed day has no recorded return; rules 3 and 4 of §0.3 decide the later sessions, §4.10 rule 7 `[Y1]` |
+| F-B12 | Code files only. How a session counts outside the reconciliation table: a processed day with unresolved inputs, a day the listing skips, a session absent from the file | Literal figures unchanged. A day skipped after the first processed day has no recorded return; rules 3 and 4 of §0.3 decide the later sessions, §4.10 rule 7 `[Y1]`. Pending the separate F-B12 confirmation under H-17 `[Z1]` |
 | F-BX3 | A code file's literal result when one of its inputs is unknown | Kept as coded; the session counts as unpriced, §4.10 `[Q3]` |
+| F-BX1 | `-exec` files: a bar missing at a decision, in the VWAP sum or at the scheduled exit | By cause, §2.6. Pending H-14 `[K3]` |
+| F-BX2 | Paper and `-exec` files: how a session with a missing 09:30 bar is recorded | By cause, §2.7. Pending H-15 `[P2]` |
+| F-BX4 | Paper files: a bar missing inside the session, after the 09:30 bar | By cause, as §2.6. Pending H-18 `[Z3]` |
 
 ### 4.5 The 14-session window when a value is missing `[Q1]`
 
@@ -650,7 +687,7 @@ The paper says "previous 14 days" and nothing more (p.6). Revision 5 defined `W-
 - From `history_start` on, every calendar session is in the history and the table above applies to it. A session missing from the data on or after `history_start` is a gap like any other.
 - A window that cannot be filled from the history, even if every gap in it were recovered, has status `insufficient_history`. The tables below say exactly when.
 
-**The two settings.** Parameter `window_rule`. The default is `W-substitute`. `W-strict` is the pre-declared `sensitivity` for every paper and `-exec` B file, as before. The parameter governs the band window only. The daily-volatility window of `B2` has its own rule (§4.9) `[U1]`.
+**The two settings.** Parameter `window_rule`, written in the specification file `[Z6]`. The default is `W-substitute`. `W-strict` is the pre-declared `sensitivity` for every paper and `-exec` B file, as before. The parameter governs the band window only. The daily-volatility window of `B2` has its own rule (§4.9) `[U1]`.
 
 | Setting | Rule | Window status |
 |---|---|---|
@@ -676,7 +713,7 @@ Parameter `strict_undefined_action`. It is read only at a decision with `band_wi
 | Setting | Flat at the decision | Long or short at the decision | Later decisions of the session |
 |---|---|---|---|
 | `exit`. The stated treatment of the `W-strict` sensitivity | No order. Flag `band_undefined_market_fact` | One closing order, sent and priced like any other closing order of that file (§4.2, §4.6, §2.5). No reversal. Flags `band_undefined_market_fact` and `closed_band_undefined` | A decision with a defined band is taken by the ordinary rules, starting from flat, and may open a position. A decision with an undefined band sends no order and carries `band_undefined_market_fact` |
-| `hold`. The alternative. Not registered | No order. Flag `band_undefined_market_fact` | No order. No stop check and no entry check is made. The position is unchanged. Flags `band_undefined_market_fact` and `held_band_undefined` | The next decision with a defined band applies the ordinary rules to the position held. If none follows, the scheduled final exit closes it |
+| `hold`. The alternative. Not registered: the engine implements it so that fixtures B-49 and B-50 can state its output, and no run on market data uses it unless H-07 part (c) registers it `[Z5]` | No order. Flag `band_undefined_market_fact` | No order. No stop check and no entry check is made. The position is unchanged. Flags `band_undefined_market_fact` and `held_band_undefined` | The next decision with a defined band applies the ordinary rules to the position held. If none follows, the scheduled final exit closes it |
 
 - Both settings are assumptions. `exit` removes exposure that the paper's rule might have kept. `hold` keeps exposure through decisions at which the paper's stop would have been checked. They are materially different. After an early close, `exit` ends the positions of each of the next 14 sessions at 13:30. `hold` leaves a position that is open at 13:00 without a stop check until the close.
 - `exit` is the stated treatment for two reasons. It is what a stateless position rule gives, and what the public code does, when a band is missing. And it never carries a position past a decision at which the file cannot check its own stop.
@@ -699,7 +736,7 @@ Parameter `strict_undefined_action`. It is read only at a decision with `band_wi
 Signal reading:
 - `.text` takes the `B1-paper` position rule and raw previous close.
 - `.code` takes the `B1-code` position rule and the dividend-adjusted previous close.
-- Everything else is common to both: strict 14-session window, the missing-minute parameter, `floor`, the paper's daily-volatility window for B2, no trade when volatility is undefined by rule (§4.9) `[Q2]`, calendar session bounds.
+- Everything else is common to both: a band window of 14 observations and never 13, with `window_rule` (§4.5) deciding which sessions supply them `[Z7]`, `floor`, the paper's daily-volatility window for B2, no trade when volatility is undefined by rule (§4.9) `[Q2]`, calendar session bounds.
 
 Timing has the same problem as Strategy A. The decision uses the close of the bar ending at `τ`; the open of bar `τ` can print before an order exists.
 
@@ -728,9 +765,9 @@ As in §2.1, B's `E1` is a next-bar-open proxy. A market order that is live befo
 - A position opened at one decision is filled at `τ + 1 min` and can first be closed at the next decision's fill, 30 minutes later. No B trade enters and exits on one print. A reversal is two orders on the same side at the same reference; neither is the exit of the other's entry.
 - If the fill-reference bar is missing, §2.5 applies. An order that opens a position follows the opening-order table; an order that closes one follows the closing-order table; a reversal is one of each `[D3]`.
 
-The paper's own slippage figure was measured against the open of the minute in which scheduled test orders were sent (p.25, AUTHOR: about 1,000 orders, April 2024). That is evidence about SPY fills at the top of a minute at the authors' size; it is not independent and says nothing about QQQ or TQQQ at 09:35.
+The paper's own slippage figure compares the executed price with the open of minute HH:MM, for test orders sent a few milliseconds before that minute began (p.25, AUTHOR: about 1,000 orders, April 2024) `[Z7]`. That is evidence about SPY fills at the top of a minute at the authors' size; it is not independent and says nothing about QQQ or TQQQ at 09:35.
 
-Other rules: every position change is a market order; a reversal is two orders; there are no resting stop orders; the final exit is a scheduled market exit as in §2.3; share count is fixed for the day from `A` and `Oday`, both known before the first decision; the leverage cap in B2 is `cap_d` from §3, so long and short share counts can differ.
+Other rules: every position change is a market order; a reversal is two orders; there are no resting stop orders; the final exit is a scheduled market exit as in §2.3; share count is fixed for the day from `A` and `Oday`, both known before the first decision; the leverage cap in B2 is `cap_d` from §3, so long and short share counts can differ. `cap_d` is applied at `Oday`; the notional at each fill reference over `A` is recorded (§3) `[Z4]`.
 
 ### 4.7 Replication targets (AUTHOR; Tables 1–4)
 
@@ -741,7 +778,9 @@ Other rules: every position change is a market order; a reversal is two orders; 
 | Max drawdown | 21% | 12% | 25% |
 | Trades | 5,494 | 7,668 | 7,668 |
 
-How the paper counted a reversal is unknown; both conventions are reported. Which of `B1-paper` and `B1-code` lands nearer 7,668 trades identifies what the authors ran. It does not select the evaluation candidate.
+How the paper counted a reversal is unknown; both conventions are reported. Which of `B1-paper` and `B1-code` lands nearer 7,668 trades is evidence about what the authors ran, and no more than that `[Z7]`. It does not select the evaluation candidate.
+
+**What the Python page prints `[Z3]`.** The Python page prints results for its own run: 9 May 2022 to 22 April 2024, unadjusted Polygon bars, `vol_target` sizing. Total return 79.0%, annualised return 35.8%, annualised volatility 13.0%, Sharpe ratio 2.42, hit rate 50.0%, maximum drawdown 6.0%, alpha 30.66%, beta 0.07 (AUTHOR; read from the saved copy of the page for revision 9). They are a reference for `B2-code-py` on that sample and vendor. They are not a pass mark: the data behind them cannot be assumed identical to any data held later. Figures the paper gives in its answers to readers' questions are for other samples and are not targets.
 
 ### 4.8 The previous-session close `PC` `[P1]`
 
@@ -778,7 +817,7 @@ Pending your decision H-16. Not approved. FILL-IN F-B9. It closes item 14 of §6
 - A forward-filled value. The canonical data layer stores none (§4.5).
 - A bar after the calendar close, a pre-market price or an after-hours price.
 - The official daily close or closing-auction price as a stand-in. It is a different definition. Using it would be a separate registered reading with its own daily source, not a fallback.
-- An adjusted series. `PC_raw` always comes from the unadjusted series. The dividend step is applied once, to the raw value, from the corporate-action record. If an ex-dividend date has no dividend amount in that record, `PC` is undefined for code files and `.code` only, as case 3.
+- An adjusted series. `PC_raw` always comes from the unadjusted series. The dividend step is applied once, to the raw value, from the corporate-action record. If an ex-dividend date has no dividend amount in that record, `PC` is undefined for `.code` only, as case 3. A code file does what the listings do: both treat a missing amount as zero and trade (`df['dividend'].fillna(0)`; a vector of zeros filled from the record). Its literal figure is kept, and the session has `literal_input_status = unresolved` under rule 2 of §4.10. Revision 8 said `PC` was undefined for code files as well, which contradicted rule 1 of §4.10 `[Z3]`.
 
 **One source has the close and the other does not.**
 
@@ -889,7 +928,7 @@ What follows from the rule:
 
 ### 4.10 Code files: the literal result and the status of its inputs `[Q3]`
 
-Pending your decision H-07, part (a). Not approved. FILL-IN F-BX3. It applies to `B1-code`, `B2-code-py` and `B2-code-matlab`.
+Pending your decision H-07, part (a). Not approved. FILL-IN F-BX3. It applies to the four code files: `B1-code-py`, `B1-code-matlab`, `B2-code-py` and `B2-code-matlab` `[Z3]`.
 
 **What the public code does.** Both listings were read again on 27 December 2026, as printed on the authors' pages (AGENT; static reading, nothing was run). The Python points agree with the notebook read in the High pass. The two were not compared line by line in this pass. For revision 7 both listings were read a third time, for the loop bounds, the array indices and the equity arithmetic set out below `[U4]`.
 
@@ -934,6 +973,26 @@ The lines the table rests on (AGENT, read 27 December 2026 from the authors' pag
 - For any day `k` from 17 on: Python uses the returns of days `k − 15` to `k − 2`, MATLAB those of days `k − 15` to `k − 1`, and the paper those of days `k − 14` to `k − 1`.
 - The code's band on day 15 has 13 observations because the move of day 1 is never computed. The paper band on day 15 has 14, because a paper file does compute it.
 - The two listings are not made to agree. The Python window leaves out the day before `t`; the MATLAB window has 15 returns. Each code file keeps its own.
+
+**From signal to position and result `[Z3]`.** Read from the saved copies of both pages for revision 9 (AGENT; static reading, nothing was run). Whitespace inside a quoted line is normalised.
+
+| Step | Python | MATLAB |
+|---|---|---|
+| Decision rows | `trade_indices = np.where(current_day_data["min_from_open"] % trade_freq == 0)[0]` | `idx_trade = find(mod(min_from_open,trade_freq)==0);` |
+| Position between decisions | A loop carries the last decision's value forward and stops carrying at a zero | `exposure = fillmissing(exposure, 'previous');` |
+| Lag | `.shift(1).fillna(0)` | `exposure = lag_TS(exposure,1);` then `exposure(isnan(exposure)) = 0;` |
+| Result | `gross_pnl = np.sum(exposure * change_1m) * shares`, with `change_1m = current_close_prices.diff()` | `gross_pnl = sum(exposure.*change_1m,'omitmissing')*shares;`, with `change_1m = [NaN; diff(ohlc(:,4))];` |
+| Orders counted | `trades_count = np.sum(np.abs(np.diff(np.append(exposure, 0))))` | `trades_count = sum(abs(diff([exposure; 0])),'omitmissing');` |
+| Commission | `commission_paid = trades_count * max(min_comm_per_order, commission * shares)` | `commission_paid = trades_count*max(min_comm_per_order,commission*shares);` |
+
+What follows from those lines (INFERENCE; nothing was run):
+- A signal read on a row whose minute count is a multiple of 30 takes effect one row later and earns the close-to-close change from there. That is a fill at the decision row's own close, the entry in the table of §4.4.
+- The rows are the rows present. Where a decision row is absent no decision is taken and the position stands. Where another row is absent, the lag and the price difference run across it.
+- The last row of a full day, bar 15:59, is a decision row. A signal read there has no later row and earns nothing.
+- The appended zero in the order count closes whatever position the last row holds. A reversal changes the position by two and counts as two orders. The minimum commission applies to each order.
+- A share count exactly halfway between two integers is rounded to the even integer by Python's `round` and away from zero by MATLAB's `round(x, 0)`. That is language behaviour and was not read from the documentation for this revision: NOT VERIFIED here, and confirmed with item 21 of §6. Fixtures avoid an exact half (VAL B-10).
+- Each page prints its code twice (below). In the MATLAB fragment the result line multiplies by the unlagged signal (`gross_pnl = sum(signal .* change_1m, 'omitmissing') * shares;`), where the whole listing uses the lagged `exposure`. The whole listing is the printing this register reads as the code.
+- Other differences between the two listings were noticed and not traced: how the minute count is rounded, the benchmark and regression lines, and what each loader drops. As far as was read they do not enter a share count, a position or a daily result. NOT VERIFIED; listed so that the reconciliation at R3 looks for them.
 
 **Processed, skipped and absent sessions `[Y1]`.** Both pages were read again on 27 December 2026 for revision 8, for these lines only (AGENT; static reading, nothing was run). Whitespace inside a quoted line is normalised. What follows from the lines is INFERENCE.
 
@@ -987,18 +1046,18 @@ The three cases:
 
 **Rule.**
 1. A code file computes what the code computes, quirks included. Its class stays `source_reconciliation` (§0.1).
-2. Beside each session's literal result the engine records `literal_input_status`. It applies the statuses of §4.5, §4.8 and §4.9 to every observation the literal calculation used or passed over in that session: the band window, the day open, the previous close, the volatility window, and every bar of session `t` itself that the calculation read or passed over. Days before the first day of the file are outside the history, as in §4.5: reaching the start of the file does not make a session `unresolved`.
+2. Beside each session's literal result the engine records `literal_input_status`. It applies the statuses of §4.5, §4.8 and §4.9 to every observation the literal calculation used or passed over in that session: the band window, the day open, the previous close, the dividend amount when `t` is an ex-dividend date `[Z3]`, the volatility window, and every bar of session `t` itself that the calculation read or passed over. Days before the first day of the file are outside the history, as in §4.5: reaching the start of the file does not make a session `unresolved`.
 
 | `literal_input_status` | When |
 |---|---|
 | `resolved` | Every such observation is a value or a verified market-fact absence |
-| `unresolved` | At least one is `unknown`: a bar missing with class `G-data` or no class, an invalid price, or a calendar session that is absent from the file with no verified cause |
+| `unresolved` | At least one is `unknown`: a bar missing with class `G-data` or no class, an invalid price, a calendar session that is absent from the file with no verified cause, or a dividend amount missing from the record for an ex-dividend date `[Z3]` |
 
 3. A session with `unresolved` keeps its literal figure in the source-reconciliation table, labelled "literal, inputs unresolved". That table compares the engine with the code's own output and needs every figure the code would print.
 4. For every other purpose that session is unpriced: flag `literal_input_unresolved`. After a recovery attempt it makes the cell `incomplete`, with no headline metric and no headline conclusion (VAL §8.5). A number produced by passing over a gap does not make an evaluation complete.
 5. The 4× branch stays in the code files, on the days where the code applies it. No paper or `-exec` file applies it. Where a code file reaches it because of an invalid value in a kept row, the literal figure is kept and the session is `unresolved` under rule 4.
 6. `resolved` does not mean that the code and the calendar rule agree. After an early close the code may keep bars that the calendar excludes (§4.4). Those differences are code behaviour and are reported in the reconciliation, as before.
-7. Equity `[U3]` `[Y1]`. FILL-IN F-B12 for everything outside the reconciliation table. Pending your decision H-17. Not approved. A code file keeps the listing's equity arithmetic as it is, in all three cases above, and the rule of §0.3 is never put in its place. For each calendar session the engine records `literal_row`: `processed`, `skipped`, `absent`, or `not_in_loop` for the first day of the file, which neither loop visits. For a processed day it records `literal_aum_source`: `written` when the row its size was read from had been written by a processed day, `unwritten` when that row still held the starting capital.
+7. Equity `[U3]` `[Y1]`. FILL-IN F-B12 for everything outside the reconciliation table. Pending your separate confirmation of F-B12 under H-17. An answer to question (a) or (b) of H-17 does not give it `[Z1]`. Not approved. A code file keeps the listing's equity arithmetic as it is, in all three cases above, and the rule of §0.3 is never put in its place. For each calendar session the engine records `literal_row`: `processed`, `skipped`, `absent`, or `not_in_loop` for the first day of the file, which neither loop visits. For a processed day it records `literal_aum_source`: `written` when the row its size was read from had been written by a processed day, `unwritten` when that row still held the starting capital.
 
 | Case | In the reconciliation table: the literal output, unchanged | For every other purpose |
 |---|---|---|
@@ -1093,7 +1152,7 @@ Every result table shows Gross, Paper cost, `S1` and `S2` side by side, plus the
 
 ## 6. Unresolved before any spec can be frozen
 
-Which gate each item blocks `[C4]`: items 2 and 3, and the structure of item 4, block the spec drafts and fixtures (gate S0). Item 10 is closed. Items 9 and 11 are needed at gate R2 and do not block Phase S, because fixtures supply their own gap classes and halt records. Item 12 is needed before R4 and does not block Phase S, because each of its three choices is a declared parameter `[J4]`. Item 13 likewise `[K3]`. Items 14 and 15 are needed before R3 and do not block Phase S, for the same reason `[P1]` `[P2]`. Item 16 is written in §4.5, §4.9 and §4.10 and waits on item 3 `[Q1]`. Item 17 is needed at gate R2 and does not block Phase S `[Q4]`. Item 18 is written in §0.3 and waits on H-17. It blocks gate S0, and through it S1 to S5. Revision 6 said it blocked only some fixtures at S2, which understated it `[U3]`. Items 19 and 20 wait on H-07 and block S0 with item 3 `[U1]` `[U2]`. Item 21 blocks no gate `[U4]`. The rest block a Phase R gate or the freeze, not Phase S `[D3]`.
+Which gate each item blocks `[C4]`: items 2 and 3, and the structure of item 4, block the spec drafts and fixtures (gate S0). Item 10 is closed. Items 9 and 11 are needed at gate R2 and do not block Phase S, because fixtures supply their own gap classes and halt records. Item 12 is needed before R4, and its third choice (H-13) before R3, because a paper file can hold an unpriced session since revision 5 `[Z5]`. It does not block Phase S: H-11 and H-12 are declared parameters with a fixture output under each setting, and H-13 is specified at its default `[J4]` `[Z5]`. Item 13 (H-14) is needed before R4 and does not block Phase S; it is specified at its default `[K3]` `[Z5]`. Items 14 and 15 are needed before R3 and do not block Phase S, for the same reason `[P1]` `[P2]`. Item 16 is written in §4.5, §4.9 and §4.10 and waits on item 3 `[Q1]`. Item 17 is needed at gate R2 and does not block Phase S `[Q4]`. Item 18 is written in §0.3 and waits on H-17. It blocks gate S0, and through it S1 to S5. Revision 6 said it blocked only some fixtures at S2, which understated it `[U3]`. Items 19 and 20 wait on H-07 and block S0 with item 3 `[U1]` `[U2]`. Item 21 blocks no gate `[U4]`. The rest block a Phase R gate or the freeze, not Phase S `[D3]`. Item 22 is needed before R3 and is a declared parameter in Phase S. Items 23 to 25 do not block Phase S `[Z2]` `[Z4]`.
 
 | # | Item | Needs |
 |---|---|---|
@@ -1104,7 +1163,7 @@ Which gate each item blocks `[C4]`: items 2 and 3, and the structure of item 4, 
 | 5 | Short-sale restriction rule and locate assumption | Rule text confirmation; broker |
 | 6 | TQQQ split dates | ProShares page, read directly |
 | 7 | Vendor bar convention (start or end stamp, session filter, trade conditions, and whether late or corrected prints are folded into archived bars) | Proven per vendor before use |
-| 8 | Sharpe and trade-count conventions in both papers | Unknown; both conventions reported |
+| 8 | Sharpe and trade-count conventions in both papers | Unknown; both conventions reported. What the ORB notebooks compute is in §1.3. The estimator this package reports is defined in VAL §8.1 `[Z4]` |
 | 9 | An official source of trading-halt records, and its terms `[D3]` | Not yet identified or read. Needed to place any gap in class `G-halt` (§2.5) |
 | 10 | Whether `E2` is carried `[C1]` | Closed: accepted in review on 27 December as a Strategy A sensitivity |
 | 11 | Each vendor's written convention for a minute with no qualifying trade, and evidence of feed coverage `[D3]` | Vendor answer; already among the drafted questions. Needed to place any gap in class `G-notrade` |
@@ -1114,7 +1173,11 @@ Which gate each item blocks `[C4]`: items 2 and 3, and the structure of item 4, 
 | 15 | How a session with a missing opening bar is recorded (F-AX5, F-BX2), §2.7 `[P2]` | Your decision H-15. Not approved |
 | 16 | The 14-session window and the daily-volatility window when a value is missing. Rule written in §4.5 (F-B2), §4.9 (F-B10) and §4.10 (F-BX3) `[Q1]` `[Q2]` `[Q3]` | Your decision H-07. Not approved. It blocks gate S0 together with item 3 |
 | 17 | The first session the SPY paper trades, and the exchange's own record of early closes for each year of the sample `[Q4]` | Not established from the paper; no calendar source has been read. The warm-up dates in DATA §2 take the stricter reading |
-| 18 | Account equity `A` after a session with no recorded return, in A and B. Found in revision 6; the rule is now written in §0.3 (F-X1) `[U3]`. For code files, how skipped and absent sessions count outside the reconciliation table is F-B12, §4.10 rule 7 `[Y1]` | Your decision H-17. Not approved. It blocks gate S0: `A` is part of every spec file, and no engine is complete without the rule |
+| 18 | Account equity `A` after a session with no recorded return, in A and B. Found in revision 6; the rule is now written in §0.3 (F-X1) `[U3]`. For code files, how skipped and absent sessions count outside the reconciliation table is F-B12, §4.10 rule 7 `[Y1]` | Your decision H-17, questions (a) and (b); and, for F-B12, your separate confirmation under H-17, which a yes to (a) or (b) does not give `[Z1]`. Not approved. Questions (a) and (b) block gate S0: `A` is part of every spec file, and no engine is complete without the rule. The F-B12 confirmation holds up only what VAL §1 lists: the second output of fixture B-63, one clause of B-55, the other-output clause of assertion 21 and two sentences of VAL §8.5 |
 | 19 | The rule for the daily-volatility window of `B2`: `V-consecutive`, §4.9 `[U1]` | Your decision H-07, part (b). Not approved |
 | 20 | What a `W-strict` file does with an open position at a decision with no band (F-B11), §4.5 `[U2]` | Your decision H-07, part (c). Not approved |
 | 21 | The software releases the public listings were run on `[U4]` | Not stated on either page. The missing-value behaviour in §4.10 was read on MATLAB R2023a pages, the release the paper names for its own tests, and on current pandas pages. Confirmed against the code when the code files are first reconciled (R3) |
+| 22 | A bar missing after the entry in a paper file (F-AX6, F-BX4), §2.6 `[Z2]` `[Z3]` | Your decision H-18. Not approved. Needed before R3 |
+| 23 | How the papers' own backtests priced a bar that opens beyond the stop or the target (§1.1); whether the public SPY listings are the code behind the paper's tables, and the commission tier the SPY paper mentions (§4) `[Z2]` `[Z3]` | SOURCE LIMITATION. Not resolvable from the documents held. Reported as replication findings at R3 |
+| 24 | The test for the prospective window, the family of comparisons it belongs to, and what the cell of record still leaves open: the margin scenario, the `window_rule` setting and the account size. The window (W1) and the entry level (`E1`) are fixed in VAL §10, and the cost scenario comes with the hurdle `[Z4]` | Part of the H-08 numbers. Needed before R7 (VAL §8.2) |
+| 25 | Whether a market-wide halt in the sample, such as those of March 2020, leaves a Strategy A session without a print in the `E1` fill-reference minute `[Z4]` | Dates and times not read from an official record: NOT VERIFIED. Checked at R2 against the halt source of item 9. If one does, the `E1` cell of W1 is `incomplete` under the default of H-13, whatever the data quality (VAL §8.5) |

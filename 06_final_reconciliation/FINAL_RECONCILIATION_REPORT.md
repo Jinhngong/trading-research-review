@@ -20,11 +20,15 @@ Research and design only. In this pass no project code was written, no backtest 
 
 **Revision 8, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R8.md`; tags `[Y1]` and `[Y2]`. Revision 7 is kept in `revision_7_2026-12-27/`.
 
+**Revision 9, 28 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R9.md` after an audit of the whole package; tags `[Z1]`, `[Z2]`, `[Z5]` and `[Z7]`. Revision 8 is kept in `revision_8_2026-12-27/`.
+
 ---
 
 ## 1. Verdict
 
 **The design is not ready for specification freeze. It is ready for synthetic-specification and fixture work only, once you have answered H-06, H-07, H-17 and the structure of H-08. H-09 is needed before the run zone is built, not before specifications or fixtures. Everything that touches real market data remains blocked** by written vendor answers and by your decisions. `[C4]` `[U3]`
+
+**Revision 9 `[Z5]`.** The verdict above stands under the gates in force. An audit of the whole package (`FINAL_CORRECTION_ADDENDUM_R9.md`) found no defect that prevents a parameterised synthetic prototype. It proposes dividing gate S0 so that such a prototype could begin before those answers, with every open decision carried as a labelled setting and no result citable. That proposal is for your review and is not in force. There are now eighteen decisions: H-18 is new, and the F-B12 confirmation under H-17 is separate from its two questions `[Z1]`.
 
 What this pass settled:
 1. The four leverage figures in the High package (4.00×, 3.33×, 1.33×, 1.11×) are arithmetic from maintenance rates. They are not buying power and not legal caps. The scenario is renamed `M-maint-ref` and no result may be called broker-feasible without a broker's written schedule.
@@ -42,7 +46,7 @@ The companion files:
 | `FINAL_DATA_AND_LICENCE_DECISION.md` | Free path, optional paid path, vendor comparison, questions to send |
 | `FINAL_ARCHITECTURE_AND_THREAT_MODEL.md` | Zones, roles, runner contract, ledgers, audit trail |
 | `FINAL_VALIDATION_PROTOCOL.md` | Gates, fixtures, causality tests, reconciliation, statistics, windows |
-| `FINAL_USER_DECISIONS.md` | H-01 to H-17 with defaults and exact questions `[J4]` `[K3]` `[P1]` `[P2]` `[U3]`. H-07 was rewritten in revision 6 `[Q1]` and divided into three parts in revision 7 `[U1]` `[U2]` |
+| `FINAL_USER_DECISIONS.md` | H-01 to H-18 with defaults and exact questions `[J4]` `[K3]` `[P1]` `[P2]` `[U3]`. H-07 was rewritten in revision 6 `[Q1]` and divided into three parts in revision 7 `[U1]` `[U2]`. Revision 8 added the F-B12 row to H-17 `[Y1]`. Revision 9 set it apart as a separate confirmation and added H-18 `[Z1]` `[Z2]` |
 | `FINAL_PREIMPLEMENTATION_CHECKLIST.md` | Prerequisites in dependency order |
 | `FINAL_CORRECTION_ADDENDUM.md` | Revision 1, 27 December 2026: five corrections, with every revised passage |
 | `FINAL_CORRECTION_ADDENDUM_R2.md` | Revision 2, 27 December 2026: four further corrections, a consistency check, and what is still open |
@@ -52,6 +56,7 @@ The companion files:
 | `FINAL_CORRECTION_ADDENDUM_R6.md` | Revision 6, 27 December 2026: the rule for Strategy B's two historical windows when a value is missing, the code files' literal results, the warm-up dates, and one correction to the previous-close rule, with fixtures, a consistency check, and the remaining decisions |
 | `FINAL_CORRECTION_ADDENDUM_R7.md` | Revision 7, 27 December 2026: the `B2` volatility window on consecutive sessions, an open position under `W-strict`, account equity after an unpriced session, and the verified index table for the code's first days, with fixtures, a consistency check, and the remaining decisions |
 | `FINAL_CORRECTION_ADDENDUM_R8.md` | Revision 8, 27 December 2026: equity in the code files for processed, skipped and absent sessions, with the Python and MATLAB skip tests set apart; and the variance statement for simple returns, with fixtures, a consistency check, and the remaining decisions |
+| `FINAL_CORRECTION_ADDENDUM_R9.md` | Revision 9, 28 December 2026: an audit of the whole package; the corrections it justified, with before and after; one decision sheet; a proposed division of gate S0; and a recommendation on implementation readiness |
 | `FINAL_CHANGELOG.md` | Every substantive change from the High package |
 
 ---
@@ -174,10 +179,10 @@ Paper-replication leverage (`M-paper`, 4×) is kept only in the paper specs.
 | High | Read both notebooks. Removed `R_min` and the volume cap. Split the target rule into two paper specs. Showed that the notebooks mirror the stop when the entry is beyond the range |
 | Review | Accepts. Asks whether the opening range is built from one-minute or native five-minute bars, and that the notebooks be treated as reconciliation targets, not as the paper's code |
 | Evidence (DIRECT, both notebooks) | Opening range from the first five one-minute rows; direction from the fifth row's close against the first row's open; entry at the sixth row's open; stop distance taken as an absolute value, which mirrors the stop; no minimum distance beyond zero; stop on touch; target strictly through in 2025 and on touch in 2026; stop wins a tie; gaps fill at the bar open; exit at the last bar's close; early closes unhandled in 2025 and cleaned in 2026 |
-| Final determination | Named specs preserved (spec register §1). Opening range from five one-minute bars by clock time; the notebooks' row-counting is kept only in the notebook specs. The paper's own bar source is unknown, so a comparison against a vendor's native five-minute bar is a reconciliation step, not a spec choice. No mirrored stop outside the notebook specs. No `R_min`. No fill-bar volume in sizing. `R_budget` and `R_stop` are defined once and no document uses a bare "R" |
+| Final determination | Named specs preserved (spec register §1). Opening range from five one-minute bars by clock time; the notebooks' row-counting is kept only in the notebook specs. The paper names Interactive Brokers as its data source (p.6) and does not state the bar size `[Z7]`, so a comparison against a vendor's native five-minute bar is a reconciliation step, not a spec choice. No mirrored stop outside the notebook specs. No `R_min`. No fill-bar volume in sizing. `R_budget` and `R_stop` are defined once and no document uses a bare "R" |
 | Confidence | High on what the notebooks do; the paper's private implementation remains unknown |
 | Impact | Moderate; mainly affects replication |
-| Your approval | No |
+| Your approval | No for the baseline rules. A bar missing in a paper file is H-15 for the opening bars and, since revision 9, H-18 after the entry `[Z7]` |
 
 ### Issue 5 — Strategy B, paper against Python and MATLAB
 
@@ -193,7 +198,7 @@ Point by point:
 | Point | Paper | Python | MATLAB | Final |
 |---|---|---|---|---|
 | Move | Absolute move from the 09:30 open (p.6) | Same, from the first bar present | Same | Paper form; missing 09:30 bar means no trading (fill-in) |
-| Window | Previous 14 days (p.6) | 14 with a minimum of 13, then shifted one day | 14, ignoring missing values | Strict 14 in paper and executable specs |
+| Window | Previous 14 days (p.6) | 14 with a minimum of 13, then shifted one day | 14, ignoring missing values | Exactly 14 observations in paper and executable specs; which sessions supply them is `window_rule` (spec register §4.5) `[Z7]` |
 | Band anchors | Higher or lower of today's open and yesterday's close (p.7) | Same, with the close reduced by the dividend | Same as Python | Raw close in paper specs; adjusted in code specs |
 | Decision clock | HH:00 and HH:30; first position at 10:00 (pp.9, 21) | Minutes from open divisible by 30 | Same | Twelve decisions, 10:00 to 15:30 |
 | Stops | Semi-hourly only (p.9), although p.13 says "as soon as" | Sampled | Sampled | Sampled; continuous stops are a new hypothesis |
@@ -212,7 +217,7 @@ Every fill-in is labelled as such in the spec register. The executable specs car
 |---|---|
 | Confidence | High on what each source does. The order of operations inside `B1-paper` is my fill-in and is flagged |
 | Impact | Moderate |
-| Your approval | H-06, H-07 |
+| Your approval | H-06; H-07 (three parts); H-16; H-17 with its separate F-B12 confirmation; H-18 for the paper files `[Z7]` |
 
 ### Issue 6 — Data source and licensing
 

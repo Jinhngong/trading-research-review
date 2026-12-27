@@ -15,11 +15,13 @@ This file supersedes `ARCHITECTURE_PROPOSAL.md` (Medium) and Part 1 of `HIGH_ARC
 
 **Revision 5, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R5.md`; tags `[P1]` and `[P2]`. Revision 4 is kept in `revision_4_2026-12-27/`.
 
-**Revision 6, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R6.md`; tags `[Q1]` to `[Q5]`. Revision 5 is kept in `revision_5_2026-12-27/`. Only §6 changed.
+**Revision 6, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R6.md`; tags `[Q1]` to `[Q5]`. Revision 5 is kept in `revision_5_2026-12-27/`. §5.2 and §6 changed `[Z7]`.
 
 **Revision 7, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R7.md`; tags `[U1]` to `[U4]`. Revision 6 is kept in `revision_6_2026-12-27/`. Only §6 changed.
 
 **Revision 8, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R8.md`; tags `[Y1]` and `[Y2]`. Revision 7 is kept in `revision_7_2026-12-27/`. Only §6 changed.
+
+**Revision 9, 28 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R9.md` after an audit of the whole package; tags `[Z2]`, `[Z4]`, `[Z6]` and `[Z7]`. Revision 8 is kept in `revision_8_2026-12-27/`. §5.2, §5.3, §6 and §7 changed.
 
 Evidence labels: **DIRECT** (I read the saved documentation page), **AGENT** (a research helper read it earlier), **INFERENCE** (my reasoning from how the operating system works; not tested on your machine).
 
@@ -143,7 +145,9 @@ Notes:
 
 ### 5.2 How a manifest enters
 
-A manifest is a small declarative file: candidate (spec ID and hash), run class, window label, date range, data snapshot hash, for Strategy B the start of the history (`history_start`, SPEC §4.5) `[Q1]`, cost model and scenario, entry level, margin scenario, output tier. It contains no code.
+A manifest is a small declarative file: candidate (spec ID and hash), run class, window label, date range, data snapshot hash, the start of the history (`history_start`, SPEC §4.5: Strategy B files need it for their windows, and SPEC §0.3 reads it in every run) `[Q1]`, cost model and scenario, entry level, the four declared delay parts and `λ_stop` (SPEC §2.1, SPEC §2.3), margin scenario, output tier `[Z6]`. It contains no code.
+
+A setting that changes a rule is written in the specification file and not in the manifest, so the spec hash covers it: `window_rule`, `vol_window_rule`, `strict_undefined_action`, `lifetime_rule`, `notrade_record`, `opening_gap_record`, `pc_rule`, `paper_gap_rule`, `equity_rule` and `A_0` `[Z6]`.
 
 1. The assistant may draft it in `manifests/proposed/`.
 2. You read it and copy it to the run-zone inbox yourself.
@@ -158,7 +162,7 @@ A file in the run zone, edited only by you, stating:
 - the scheduled interim-look dates for W4;
 - the highest output tier permitted for each data source.
 
-The runner refuses, and logs the refusal, when: the spec hash is not listed; the date range exceeds the window; a single-use window is spent; a W4 run is requested off schedule; the output tier exceeds the permitted one; the manifest has unknown fields.
+The runner refuses, and logs the refusal, when: the spec hash is not listed; the date range exceeds the window; a single-use window is spent; a W4 run is requested off schedule; the output tier exceeds the permitted one; the declared delays do not satisfy the timing condition of SPEC §2.1 for the entry level `[Z6]`; the manifest has unknown fields.
 
 ### 5.4 Output tiers and screening
 
@@ -198,9 +202,9 @@ One row per signal input and per order, written by the engine inside the run zon
 | `pc_status` | Strategy B, once per session: `last_bar`, `carried`, `recovered` or `undefined`, with the date, time and source of the bar used and, for code files and `.code`, the dividend subtracted (SPEC §4.8) `[P1]` |
 | `fill_ts` | When the modelled fill occurs. For a `next_bar_open_proxy` row it is the time of the proxy price, not of an execution `[J1]` |
 | `fill_price_source` | `bar_open`, `bar_close`, `stop_level`, `limit_level`, `quote_bid`, `quote_ask` |
-| `stop_exit_ref` | For stop exits: `resting_level`, `gap_open`, `next_bar_open_scenario` (entry fill at or beyond the stop, bars), `quote` `[C2]` `[D2]` |
+| `stop_exit_ref` | For stop exits: `resting_level`, `gap_open`, `next_bar_open_scenario` (entry fill at or beyond the stop, bars), `quote` `[C2]` `[D2]`; `adverse_scenario` for `SX-adv`; `after_halt` and `delayed` for the two priced closing-order rows of SPEC §2.5 `[Z6]` |
 | `entry_level` | `E0`, `E1`, `E2`, `EQ` `[C1]` |
-| `fill_class` | `idealised` (with sub-label); `next_bar_open_proxy` for the bar levels `E1` and `E2`, a reference price that is never reported as a fill (replaces `causal_bar_approx`) `[J1]`; `quote_based`, a quote-based simulated execution estimate (SPEC §5.3), not an observed fill `[K2]`; or `conditional_bar_scenario` for an exit priced by `SX-next` or `SX-adv`, or by a priced closing-order row of SPEC §2.5 `[D2]` `[D3]` |
+| `fill_class` | `idealised` (with sub-label); `next_bar_open_proxy` for the bar levels `E1` and `E2`, a reference price that is never reported as a fill (replaces `causal_bar_approx`) `[J1]`; `quote_based`, a quote-based simulated execution estimate (SPEC §5.3), not an observed fill `[K2]`; or `conditional_bar_scenario` for an exit priced by `SX-next` or `SX-adv`, or by a priced closing-order row of SPEC §2.5 `[D2]` `[D3]`; `resting_order_level` for a stop or target exit priced at the order's own level, or at the bar's open when the bar opens beyond the stop; and `scheduled_close` for the scheduled exit at the last regular close. A Strategy B position change priced at the open of its entry-level bar is a proxy at a bar's open and carries `next_bar_open_proxy`. These two complete the four kinds of bar-based modelled price in SPEC §5.2 `[Z6]` |
 | `event_seq` | Strict order for events sharing a timestamp |
 | `window_source_dates` | Strategy B, at each decision: `window_rule`; the 14 session dates used for the band, each with its observation status and source; and every session passed over, with its status; under `W-strict`, also `strict_undefined_action` (SPEC §4.5) `[Q1]` `[U2]` |
 | `band_window_status` | Strategy B, at each decision: `complete`, `substituted`, `undefined_market_fact`, `insufficient_history` or `unresolved` (SPEC §4.5) `[Q1]` |
@@ -209,17 +213,21 @@ One row per signal input and per order, written by the engine inside the run zon
 | `literal_input_status` | Strategy B code files, once per session: `resolved` or `unresolved`, with the observation that decided it (SPEC §4.10) `[Q3]` |
 | `literal_row`, `literal_aum_source` | Strategy B code files. `literal_row`, once per calendar session: `processed`, `skipped`, `absent`, or `not_in_loop` for the first day of the file, as the listing treated it. `literal_aum_source`, for each processed day: `written` if the row its size was read from had been written by a processed day, `unwritten` if that row still held the starting capital (SPEC §4.10 rule 7) `[Y1]` |
 | `equity_status` | Once per session and on every order row: `known` or `unknown`, the status of account equity as that session reads it, with `A` when it is known. With it, `equity_rule`: `compound`, or `fre` for the companion analysis if it is registered; under `fre` the status is `known` throughout (SPEC §0.3) `[U3]` |
-| `flags` | `ambiguous_bar`, `filled_through_stop`, `skipped_through_stop`, `no_order_zero_risk`, `no_order_halt`, `execution_unobservable`, `entry_expired_no_print`, `data_quality_unresolved`, `exit_after_halt`, `exit_ref_delayed`, `carried_through_halt`, `carried_through_notrade`, `decision_price_carried`, `scheduled_exit_carried`, `no_trade_opening_verified`, `pc_carried`, `no_trade_pc_undefined`, `band_undefined_market_fact`, `closed_band_undefined`, `held_band_undefined`, `no_trade_vol_undefined`, `literal_input_unresolved`, `literal_skipped_row`, `equity_unknown`, `recovered_second_source`, `scheduled_exit_approx`, `short_restriction`, `cap_bound` `[C1]` `[C2]` `[C3]` `[D3]` `[J3]` `[K3]` `[P1]` `[P2]` `[Q1]` `[Q2]` `[Q3]` `[U2]` `[U3]` `[Y1]` |
+| `notional_at_fill` | Every entry: `N` times the fill reference price, over `A`. `cap_d` limits the planned notional at the sizing price, so this figure can exceed `cap_d` (SPEC §3) `[Z4]` |
+| `observation_status` | Strategy B, for every observation a window reads or passes over: the status SPEC §4.5, §4.8 and §4.9 give it, with the cause of an absence and the source of a recovered value. The values are those named there; this row adds none `[Z6]` |
+| `flags` | `ambiguous_bar`, `filled_through_stop`, `skipped_through_stop`, `no_order_zero_risk`, `no_order_halt`, `execution_unobservable`, `entry_expired_no_print`, `data_quality_unresolved`, `exit_after_halt`, `exit_ref_delayed`, `carried_through_halt`, `carried_through_notrade`, `decision_price_carried`, `scheduled_exit_carried`, `no_trade_opening_verified`, `pc_carried`, `no_trade_pc_undefined`, `band_undefined_market_fact`, `closed_band_undefined`, `held_band_undefined`, `no_trade_vol_undefined`, `literal_input_unresolved`, `literal_skipped_row`, `equity_unknown`, `recovered_second_source`, `scheduled_exit_approx`, `short_restriction`, `cap_bound`, `no_order_zero_size` `[Z2]` `[C1]` `[C2]` `[C3]` `[D3]` `[J3]` `[K3]` `[P1]` `[P2]` `[Q1]` `[Q2]` `[Q3]` `[U2]` `[U3]` `[Y1]` |
 
 The assertions on these fields are in VAL §3. The trial ledger (VAL §8.4) repeats `lifetime_rule` for each run and adds two cell-level fields: the count of unpriced sessions and the completeness class of VAL §8.5 `[J2]` `[J3]`. It also carries `equity_rule` `[U3]`.
 
 No value of `fill_class` denotes an observed fill. That term is reserved for a broker's execution record, and no broker is connected in this phase `[K2]`.
 
+`cap_bound` marks a trade whose size was set by the cap term and not by the risk term (SPEC §2.3, SPEC §2.4). `short_restriction` marks a session in which the default rule sent no short order (SPEC §2.3). `no_order_zero_size` marks a session in which a known `A` gave a share count of zero or less (SPEC §0.3). `gap_context` is recorded on every row that carries `gap_class`; a fixture asserts it only where it names it. The `idealised` sub-labels are in VAL §3, assertion 5 `[Z6]`.
+
 ---
 
 ## 7. Trial ledger and run log
 
-**Trial ledger** — one row per run, including refused, failed and abandoned runs: trial ID, run class, spec hash, engine commit, data snapshot hash, window, manifest hash, cost and entry settings, who approved, start and end, outcome (completed, refused, failed), output tier, whether results left the run zone, and for assistant-authored artefacts the model and session identifier.
+**Trial ledger** — one row per run, including refused, failed and abandoned runs: trial ID, run class, spec hash, engine commit, data snapshot hash, window, manifest hash, cost and entry settings, who approved, start and end, outcome (completed, refused, failed), output tier, whether results left the run zone, and for assistant-authored artefacts the model and session identifier. It also holds who or what launched the run, whether its results were viewed, `lifetime_rule`, `equity_rule`, the count of unpriced sessions and the completeness class of VAL §8.5. This is the one list of fields; VAL §8.4 refers to it `[Z6]`. A run on synthetic fixtures in Phase S is not a trial and has no row (VAL §8.4) `[Z4]`.
 
 **Run log** — append-only lines written by the runner: every manifest received, every refusal, every run, every output released.
 
