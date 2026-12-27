@@ -2,6 +2,8 @@
 
 **Revision 6 of the final reconciliation package.** Prepared 27 December 2026.
 
+**Later revision.** `FINAL_CORRECTION_ADDENDUM_R7.md` (revision 7, the same day) changes three things in this file. The daily-volatility window of `B2` no longer follows `window_rule`: it uses 14 returns between consecutive sessions and passes over nothing (§4 here). What a `W-strict` file does with an open position at a decision with no band is now a stated rule with a parameter (§3 here). Account equity after an unpriced session, left open as item 18, now has a rule and its own decision, H-17. Where the two files differ, revision 7 governs.
+
 This pass resolves the one known blocker left by revision 5, item 16 of SPEC §6: how Strategy B's two historical windows treat a missing value. It also examines each `B2` volatility calculation separately, calculates the history needed before the sample, and reviews case 5 of the previous-close rule. It was a document and specification task only: no engine code, no fixture files, no fixture runs, no tests, no backtests, no market data, no vendor contact, no purchase. Nothing in the package claims that either strategy is profitable or executable. Nothing in it is approved.
 
 How to read this file:

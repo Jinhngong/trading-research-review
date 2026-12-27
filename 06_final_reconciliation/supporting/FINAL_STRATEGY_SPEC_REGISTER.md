@@ -17,6 +17,8 @@ This file supersedes `STRATEGY_SPEC_AUDIT.md` (Medium) and `HIGH_STRATEGY_SPEC_C
 
 **Revision 6, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R6.md`; tags `[Q1]` to `[Q5]`. Revision 5 is kept in `revision_5_2026-12-27/`.
 
+**Revision 7, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R7.md`; tags `[U1]` to `[U4]`. Revision 6 is kept in `revision_6_2026-12-27/`.
+
 Evidence labels: **DIRECT** (I read the page, code or rule myself), **AGENT** (a research helper read it and returned pinpoints), **AUTHOR** (authors' claim), **INFERENCE** (my reasoning), **FILL-IN** (a rule the source does not state, which the spec must state anyway).
 
 ---
@@ -28,7 +30,7 @@ Evidence labels: **DIRECT** (I read the page, code or rule myself), **AGENT** (a
 | Time | US Eastern. A one-minute bar is named by its start: bar `09:30` covers 09:30:00.000 to 09:30:59.999 and is complete at 09:31:00 |
 | `O, H, L, C, V` | That bar's open, high, low, close and volume. Prices are as-traded (unadjusted) |
 | Session | A regular NYSE trading day from an exchange calendar. `T_close` is 16:00 or the early-close time. The last regular bar starts at `T_close − 1 min`. Bars a vendor reports outside the calendar session are excluded before anything is computed |
-| `A` | Account equity at the previous session's close |
+| `A` | Account equity at the previous session's close, in the file's own simulation. It has a value only while `equity_status = known`; §0.3 says what happens when it has none `[U3]` |
 | `d` | Trade side: `+1` long, `−1` short |
 | tick | $0.01 |
 | Opening range | Always built from the five one-minute bars 09:30 to 09:34 by clock time. Both author notebooks build it from one-minute bars (DIRECT); the paper's own bar source is not stated |
@@ -70,6 +72,66 @@ No spec is preferred because it gives a higher Sharpe or a closer match.
 Scope defaults that you may overrule:
 - `B0` is replication-only. It exists to reconcile the paper's Table 1; the paper itself replaces it with B1.
 - Outside every baseline, each needing registration as `new_hypothesis`: ATR stops, any futures version, the overnight-gap trade in the authors' third SPY implementation, continuous (unsampled) stops, any minimum-stop-distance filter, limit-protected entries, and the "slightly modified version" the SPY authors say they trade.
+
+### 0.3 Account equity after a session with no recorded return `[U3]`
+
+Pending your decision H-17. Not approved. FILL-IN F-X1. It applies to every paper and `-exec` file of both strategies; the last part says what code files do. It closes item 18 of §6.
+
+**Why a rule is needed.** Every share count is computed from `A` (§1.1, §2.3, §4.3). Both papers size from the equity at the end of the previous day. The ORB paper compounds from $25,000 (§1.1). The SPY paper writes `AUM` at the end of day `t − 1` in both sizing formulas and starts from $100,000 (pp.10, 15). A session with no recorded return (VAL §8.5) has an unknown profit or loss, so the equity at its close is unknown. Neither paper gives a rule for that, because neither expects a session without a result.
+
+**The state.** Every run of every file carries `equity_status`. It has one value per session: the status of `A` as that session reads it. `A_0` is the starting capital written in the specification file.
+- The table and the four rules below are for `equity_rule = compound`, the value of record. Under the companion `fre`, described at the end of this section, the sizing figure is the constant `A_ref`: `equity_status` is `known` in every session and no session carries `equity_unknown`.
+- The first session of a run is the first session of the date range written in its manifest (ARCH §5.2). Sessions between `history_start` and that session feed the windows only. The file sends no order in them, and they change neither `A` nor `equity_status`.
+
+| Session `t` is read with | What happens in session `t` | Session `t + 1` reads |
+|---|---|---|
+| `known`. The first session of a run reads `A = A_0` | A return is recorded, zero included | `A` plus the net profit or loss of `t`; `known` |
+| `known` | A warm-up session (§4.5): no order is sent | `A` unchanged; `known` |
+| `known` | No return is recorded, under any flag of VAL §8.5 | No value; `unknown` |
+| `unknown` | Anything | No value; `unknown` |
+
+Once the status is `unknown` it stays `unknown` to the end of the run. Nothing inside a run restores it.
+
+**What is never done.**
+- The last known equity is not carried forward. That would size the later sessions as if the unpriced session had returned zero, and an unknown outcome is never entered as zero (VAL §8.5).
+- Equity is not reset to `A_0`, or to any other figure, inside the file. A path that restarts is a different simulation with an arbitrary restart date.
+- Equity is not estimated from the observed-range scenarios of VAL §8.5. They are not bounds.
+
+**A session read with `unknown`.**
+1. Everything that does not depend on `A` is formed and recorded as usual: the opening range, the bands, VWAP, the window statuses, the direction, every decision, every reference price, the stop and target levels, and the result per share.
+2. No share count is formed. `N` is empty in every order row of the session. No dollar result and no equity figure is written.
+3. The session's return is zero, and is recorded, when no position is opened whatever `A` is. That covers no trade by rule or by a verified market fact (`d = 0` in §1.1, and the zero-return cases of §2.3, §2.5, §2.7, §4.8 and §4.9), a Strategy B session with no signal at any decision, and an opening order that ends without a fill by a known result of §2.5. The profit or loss is then zero at any share count, so it does not depend on the missing figure. The row keeps `equity_status = unknown`.
+4. In every other case the session has no recorded return: flag `equity_unknown`. It is an unpriced session and counts as one in VAL §8.5. A session that is also unpriced for a reason of its own carries that flag as well. A share count that might round to zero is not a case of rule 3: whether it does depends on `A`.
+
+What is and is not known in such a session (INFERENCE from the sizing formulas; nothing was run):
+
+| | Does not depend on `A` | Depends on `A` |
+|---|---|---|
+| Strategy A | Direction, `P_ref`, `R_plan`, stop, target, the fill reference, the exit, the result per share. Which term sets the size: `min(0.01·A / R_plan, cap_d·A / P_ref)` is `A` times a factor without `A` in it, so the smaller term is the same at any equity | `N`, the dollar result, `R_budget`, the return |
+| `B0`, `B1` | Bands, VWAP, every signal and decision price, the result per share | The share count `A / Oday`, rounded down or to nearest; the dollar result; the return |
+| `B2` | The same, and the leverage term `min(4, 0.02 / σd)` when `σd` exists; in an `-exec` file `cap_d` takes the place of 4 | The share count; the dollar result; the return |
+
+- The return of such a session would differ from the true one only through the rounding of the share count, and in the code files through the minimum commission. The register still records none. The share count is part of the result, and how far rounding moves it depends on the equity that is missing.
+
+**How far it reaches.** One session with no recorded return leaves every later session of that file, in that run, either a zero under rule 3 or unpriced under rule 4. The counts in §4.5 and §4.9 (14 and 15 sessions) are the sessions a gap touches through a window. Through equity the effect runs to the end of the run. The cell is `incomplete` in either case (VAL §8.5).
+
+**Recovery.** Recovery from the second licensed source is done at R2, before any strategy run (VAL §8.5). A recovered session is priced and never changes the status. A return recovered later, from a source licensed later, is not patched into a run that exists: the data snapshot hash changes, and a new run is registered (VAL §8.4).
+
+**Code files.**
+- The Strategy B code files reproduce the listings. Both set the equity column to the starting capital on every row and size each day from the previous row (Python `strat['AUM'] = AUM_0` and `strat.loc[prev_day, 'AUM']`; MATLAB `strat.AUM = AUM_0*ones(length(all_days),1)` and `strat.AUM(d-1)`). A day the listing's own test skips is never written, so the day after it is sized from the starting capital. AGENT, read 27 December 2026; nothing was run.
+- With finite prices in every kept row the listing skips only the days before its first trade, where the starting capital is the right figure (INFERENCE). A code file keeps this arithmetic as it is.
+- Under §4.10 a session with `literal_input_status = unresolved` counts as unpriced for every purpose except the reconciliation table. The sessions after it are sized from an equity that includes that figure. They keep their literal figures in the reconciliation table, labelled "literal, equity from an unresolved session". For every other purpose rules 3 and 4 apply to them.
+- The Strategy A notebook files reproduce the notebooks, equity arithmetic included. They have no unpriced sessions of their own (§2.7), so this section changes nothing in them. How each notebook carries equity from day to day was not read again in this pass.
+
+**Companion analysis: fixed reference equity.** Listed here so that it cannot appear later unregistered. It is not registered unless your answer to H-17 registers it.
+- Parameter `equity_rule`. The value of record is `compound`, the rule above. The companion is `fre`.
+- Under `fre` every session is sized from the constant `A_ref = A_0`. Equity is not compounded. A session's return is its net profit or loss over `A_ref`.
+- One session's result then never enters another session's size, so an unpriced session leaves the later sessions priced.
+- By the table above, a session's return under `fre` differs from its return in the compounding file only through the rounding of the share count, and in a code file through the minimum commission (INFERENCE; nothing was run). The dollar path and the equity curve are different, because nothing is compounded.
+- It is a different simulation from the papers'. Its share counts differ from the compounding file's as soon as equity has moved away from `A_0`. No output of it is reported as the result of the original strategy, and none fills a cell of the compounding file.
+- If registered: class `sensitivity` (§0.1), one trial-ledger row for each file it is run on, and its own completeness class under VAL §8.5. An unpriced session still makes its cell `incomplete`.
+
+**What is recorded.** `equity_status` once per session and on every order row, with `A` when it is known; the flag `equity_unknown`; and `equity_rule` (ARCH §6). `equity_rule` and `A_0` are written in the specification file, so the spec hash in the trial ledger covers them.
 
 ---
 
@@ -233,6 +295,7 @@ Size              N = floor( min( 0.01·A / R_plan , cap_d · A / P_ref ) )     
 ```
 
 - `cap_d` comes from the margin scenario (§3) and differs for long and short.
+- `A` has a value only while `equity_status = known`. When it has none, no `N` is formed and §0.3 applies `[U3]`.
 - Size uses nothing from the fill-reference bar or from any bar after 09:34: not its open, high, low, close or volume. This holds at `E2` as well `[C1]`.
 
 **Zero or negative planned risk (FILL-IN F-AX2) `[C3]`.** If `R_plan ≤ 0` no order is sent, for either reference price and either side. The session is logged `no_order_zero_risk` with `P_ref`, `S` and `d`, is counted, and carries a zero return.
@@ -390,6 +453,7 @@ Pending your decision H-14. Not approved. FILL-IN F-AX4 for Strategy A and F-BX1
 - A session left with no recorded return is unpriced, and the evaluation that contains it is `incomplete` (VAL §8.5).
 - Every ledger row affected carries `gap_class` and `gap_context` (ARCH §6).
 - Carried positions and carried prices are counted and listed in every result table.
+- The sessions that follow an unpriced session in the same run are governed by §0.3 `[U3]`.
 
 **Opening bars and the previous close.** A missing opening-range bar and a missing 09:30 bar are handled by §2.7. Strategy B's previous-session close is handled by §4.8 `[P1]` `[P2]`.
 
@@ -518,7 +582,7 @@ The order of steps and the no-same-decision re-entry are FILL-IN F-B4. The paper
 | `B2-code-matlab` | `round(…)`, 15 returns ending at `t−1`, divisor 14 | MATLAB |
 | `B2-code-py` | `round(…)`, 14 returns ending at `t−2`, divisor 13 | Python cell 7 L48–49 |
 
-Daily return, paper and `-exec` files: the daily close over the previous daily close, unadjusted. Code files: the close of the last bar present that day over the same on the previous day present in the file. Each window, the closes it needs and what happens when one is missing are in §4.9 and §4.10 `[Q2]` `[Q3]`.
+Daily return, paper and `-exec` files: the daily close over the daily close of the previous calendar session, unadjusted `[U1]`. Every row of the table needs `A`; when `equity_status = unknown` no share count is formed (§0.3) `[U3]`. Code files: the close of the last bar present that day over the same on the previous day present in the file. Each window, the closes it needs and what happens when one is missing are in §4.9 and §4.10 `[Q2]` `[Q3]`.
 
 ### 4.4 Paper against code, point by point
 
@@ -548,12 +612,13 @@ Fill-ins used by the Strategy B paper and executable files, in one place:
 | F-B7 | Early close | Calendar close; last decision at least one bar before it |
 | F-B8 | VWAP price | Typical price (high + low + close) ÷ 3, as in the code |
 | F-B9 | Previous-session close missing, invalid, or after an early close | §4.8 `[P1]` |
-| F-B10 | A close missing from the daily-volatility window of `B2` | By cause; the same `window_rule`, §4.9 `[Q2]` |
+| F-B10 | A close missing from the daily-volatility window of `B2` | By cause; its own parameter `vol_window_rule`, with one registered setting, `V-consecutive`: 14 returns, each between two consecutive calendar sessions, §4.9 `[Q2]` `[U1]` |
+| F-B11 | An open position at a decision whose band is undefined by a market fact. `W-strict` only | Parameter `strict_undefined_action`; stated treatment `exit`, §4.5 `[U2]` |
 | F-BX3 | A code file's literal result when one of its inputs is unknown | Kept as coded; the session counts as unpriced, §4.10 `[Q3]` |
 
 ### 4.5 The 14-session window when a value is missing `[Q1]`
 
-Pending your decision H-07. Not approved. FILL-IN F-B2. With §4.9 and §4.10 it closes item 16 of §6. It applies to every paper and `-exec` B file. Code files follow §4.10.
+Pending your decision H-07, part (a). Not approved. FILL-IN F-B2. With §4.9 and §4.10 it closes item 16 of §6. It applies to every paper and `-exec` B file. Code files follow §4.10.
 
 The paper says "previous 14 days" and nothing more (p.6). Revision 5 defined `W-substitute` as the 14 most recent sessions that contain the minute. A session with a data gap at that minute does not contain it either, so that wording passed over the gap and took an older session with no record. This section replaces it.
 
@@ -580,7 +645,7 @@ The paper says "previous 14 days" and nothing more (p.6). Revision 5 defined `W-
 - From `history_start` on, every calendar session is in the history and the table above applies to it. A session missing from the data on or after `history_start` is a gap like any other.
 - A window that cannot be filled from the history, even if every gap in it were recovered, has status `insufficient_history`. The tables below say exactly when.
 
-**The two settings.** Parameter `window_rule`. The default is `W-substitute`. `W-strict` is the pre-declared `sensitivity` for every paper and `-exec` B file, as before.
+**The two settings.** Parameter `window_rule`. The default is `W-substitute`. `W-strict` is the pre-declared `sensitivity` for every paper and `-exec` B file, as before. The parameter governs the band window only. The daily-volatility window of `B2` has its own rule (§4.9) `[U1]`.
 
 | Setting | Rule | Window status |
 |---|---|---|
@@ -590,16 +655,39 @@ The paper says "previous 14 days" and nothing more (p.6). Revision 5 defined `W-
 
 - Under `W-substitute` an `unknown` observation is never passed over, and no older session is taken in its place. One that is older than the fourteenth slot is never reached and has no effect.
 - Under `W-strict` a verified market-fact absence decides the outcome even when another of the 14 is `unknown`. The band would be undefined with complete data too.
-- `undefined_market_fact` is a known outcome. At that decision the file is flat: an open position is closed by the ordinary closing order and no position is opened. Flag `band_undefined_market_fact`. The session is priced.
-- `insufficient_history` marks warm-up. A session in which any decision has that status is a warm-up session of that file. The file sends no order in it. The session is outside the file's evaluated sample: it enters no metric and is counted neither as priced nor as unpriced. A longer history would have formed the band, so a zero there would not be a fact about the market. The count that defines the status never falls as `t` advances, so a file that has left warm-up does not return to it. §4.9 gives the history each file needs.
+- `undefined_market_fact` is a known outcome, and the session is priced. No position is opened at that decision. What the file does with a position that is already open is a rule of its own, stated below under *A decision with no band* `[U2]`.
+- `insufficient_history` marks warm-up. A session in which any decision has that status is a warm-up session of that file. The file sends no order in it. The session is outside the file's evaluated sample: it enters no metric and is counted neither as priced nor as unpriced. A longer history would have formed the band, so a zero there would not be a fact about the market. For each minute, the count that defines the status never falls as `t` advances. A file that has left warm-up could return to it only at a minute that the earlier sessions did not decide at, after early closes that no real calendar has within one window; a fixture can construct it (INFERENCE) `[U4]`. §4.9 gives the history each file needs.
+
+**A decision with no band (`W-strict` only) `[U2]`.** FILL-IN F-B11. Pending your decision H-07, part (c). Not approved.
+
+Under `W-strict` the band at a decision can be undefined by a market fact while the file holds a position that it opened at an earlier decision of the same session. This is not a rare case. After an early close it happens at the five decisions from 13:30 on, in each of the next 14 sessions. Revision 6 said only that the file is "flat" at such a decision. That word carried a rule of its own: a forced exit that no source states.
+
+*What the sources give.* The paper has no rule for a decision without a band. The three position rules of §4.2, read with an undefined band, do not agree with one another. `B0-paper` says "otherwise unchanged", which reads as holding. The stateless rule of `B1-code` gives zero, which is flat. The stop of `B1-paper`, `max(UB, VWAP)`, has no value. In the public code a comparison with a missing band is false, so the signal at that row is zero and the position is closed (§4.10; INFERENCE from the lines, nothing was run). That is what the code does with a band it could not form. It is not a rule the authors state. Any treatment here is therefore an assumption.
+
+*What can still be evaluated.* In `B0`, nothing. In `B1-paper`, half of the stop: a long with `p[τ] < VWAP` is below `max(UB, VWAP)` whatever `UB` is, so that exit is certain. With `p[τ] ≥ VWAP` the stop depends on the band and cannot be evaluated. No entry can be evaluated in any file, because every entry needs a band.
+
+Parameter `strict_undefined_action`. It is read only at a decision with `band_window_status = undefined_market_fact`. It is written in the specification file, so the spec hash in the trial ledger covers it.
+
+| Setting | Flat at the decision | Long or short at the decision | Later decisions of the session |
+|---|---|---|---|
+| `exit`. The stated treatment of the `W-strict` sensitivity | No order. Flag `band_undefined_market_fact` | One closing order, sent and priced like any other closing order of that file (§4.2, §4.6, §2.5). No reversal. Flags `band_undefined_market_fact` and `closed_band_undefined` | A decision with a defined band is taken by the ordinary rules, starting from flat, and may open a position. A decision with an undefined band sends no order and carries `band_undefined_market_fact` |
+| `hold`. The alternative. Not registered | No order. Flag `band_undefined_market_fact` | No order. No stop check and no entry check is made. The position is unchanged. Flags `band_undefined_market_fact` and `held_band_undefined` | The next decision with a defined band applies the ordinary rules to the position held. If none follows, the scheduled final exit closes it |
+
+- Both settings are assumptions. `exit` removes exposure that the paper's rule might have kept. `hold` keeps exposure through decisions at which the paper's stop would have been checked. They are materially different. After an early close, `exit` ends the positions of each of the next 14 sessions at 13:30. `hold` leaves a position that is open at 13:00 without a stop check until the close.
+- `exit` is the stated treatment for two reasons. It is what a stateless position rule gives, and what the public code does, when a band is missing. And it never carries a position past a decision at which the file cannot check its own stop.
+- Evaluating the VWAP half of the stop alone was considered: close when price is beyond VWAP, otherwise hold. It is a third rule, defined for `B1-paper` only. It is not registered.
+- The result of record is not affected. The default `W-substitute` never gives `undefined_market_fact`, because it draws on an older session. This parameter changes the `W-strict` sensitivity only. A complete window gives the same `σ` under both settings of `window_rule`. A `W-strict` run therefore differs from the default at these decisions, and at any decision where the older session that `W-substitute` draws on is itself `unknown` or lies before `history_start`.
+- Under `exit`, if a closing order from an earlier decision is still working (§2.5), no second order is sent.
+- The report of a `W-strict` run states how many decisions were closed or held under this rule.
+- The session is priced under either setting. In `B1-paper` the no-re-entry rule of F-B4 concerns the same decision only. It does not prevent an entry at a later decision.
 
 **An unresolved window.** `σ[t, m]` is unknown. A system holding the missing bar would have formed the band and may have traded on it. The decision that reads `σ[t, m]` cannot be evaluated, so the position's state from that decision is unknown, as in the `G-data` column of §2.6. Session `t` has no recorded return: `data_quality_unresolved`, `gap_context = band_window`. This holds whichever decision is affected, the last one included. It applies only where a decision of session `t` reads `σ[t, m]`. A session with no trading by a verified rule (§2.7, §4.8 case 5, F-B5 in §4.9), a warm-up session, and a decision bar at or after the session's own early close read no band and are not affected.
 
 **Recovery comes first.** Recovery from the second licensed source is done at R2 for every `G-data` gap in a regular session, before any strategy run and never by reference to a result (VAL §8.5). It covers the warm-up sessions before the sample as well as the sample. The window is formed on the table as it stands after recovery. A recovered bar is used only from an unadjusted series with its own bar-convention proof. A gap that cannot be recovered leaves the observation `unknown`.
 
-**How far one gap reaches.** One unrecovered `unknown` observation at decision bar `m` of session `s` leaves `σ[·, m]` unresolved for the 14 sessions after `s` under `W-substitute`, and for more than 14 if a market-fact absence falls among them. Under `W-strict` it is at most 14: a verified absence in the same window decides first. A data gap in bar 09:30 of `s` does this for all twelve decision bars. Each of those sessions that takes the decision is unpriced, and one of them makes the evaluation `incomplete` (VAL §8.5).
+**How far one gap reaches.** One unrecovered `unknown` observation at decision bar `m` of session `s` leaves `σ[·, m]` unresolved for the 14 sessions after `s` under `W-substitute`, and for more than 14 if a market-fact absence falls among them. Under `W-strict` it is at most 14: a verified absence in the same window decides first. A data gap in bar 09:30 of `s` does this for all twelve decision bars. Each of those sessions that takes the decision is unpriced, and one of them makes the evaluation `incomplete` (VAL §8.5). These counts are the sessions a gap touches through the window. Through account equity it reaches every later session of the run (§0.3) `[U3]`.
 
-**What is recorded.** At every decision: `window_rule`, `band_window_status`, the 14 source dates with the status and source of each, and every session passed over with its status (ARCH §6). The canonical data layer stores bars as delivered plus a table of missing bars; nothing is forward-filled there.
+**What is recorded.** At every decision: `window_rule`, `band_window_status`, the 14 source dates with the status and source of each, and every session passed over with its status; under `W-strict`, also `strict_undefined_action` `[U2]` (ARCH §6). The canonical data layer stores bars as delivered plus a table of missing bars; nothing is forward-filled there.
 
 ### 4.6 Executable B specifications
 
@@ -710,7 +798,7 @@ Pending your decision H-16. Not approved. FILL-IN F-B9. It closes item 14 of §6
 
 ### 4.9 The daily-volatility window of `B2` `[Q2]`
 
-Pending your decision H-07. Not approved. FILL-IN F-B10. F-B5 is kept for volatility that is undefined by rule. It applies to `B2-paper` and both `B2-exec` files. Code files follow §4.10.
+Pending your decision H-07, part (b). Not approved. FILL-IN F-B10. F-B5 is kept for volatility that is undefined by rule. It applies to `B2-paper` and both `B2-exec` files. Code files follow §4.10.
 
 **Three calculations, kept apart.**
 
@@ -724,7 +812,7 @@ The two code rows count days present in the data file, not calendar sessions (§
 
 **The daily close, paper and `-exec` files.**
 - `DC[s]`, the daily close of session `s`, is `PC_raw[s + 1]` of §4.8: the same bar, the same seven cases, the same `pc_status`. One definition of a session's close serves the bands and the volatility.
-- `ret[s] = DC[s] / DC[s′] − 1`, where `s′` is the session before `s` in the window. The paper writes `ret` and does not define it (p.15), so close over previous close is part of the fill-in.
+- `ret[s] = DC[s] / DC[s − 1] − 1`, where `s − 1` is the calendar session before `s`. Every return in the window covers exactly one session `[U1]`. The paper writes `ret` and does not define it (p.15), so close over previous close is part of the fill-in.
 - An early close is not a missing value. The session has a last regular bar, one minute before its calendar close, and that bar gives `DC`.
 - A day that is not a session on the exchange calendar is not in the window.
 
@@ -739,17 +827,31 @@ The two code rows count days present in the data file, not calendar sessions (§
 - The status is that of the raw close. The dividend step of §4.8 is not part of `DC`, so a missing dividend amount does not make a close `unknown` here.
 - The two kinds of `undefined` are told apart by the flag recorded with them: `no_trade_pc_undefined` for the verified kind, `data_quality_unresolved` for the unknown kind.
 
-**The two settings.** The parameter is `window_rule` of §4.5. One setting governs both windows.
+**The rule `[U1]`.** Parameter `vol_window_rule`. It is separate from `window_rule`, and one setting is registered: `V-consecutive`. It is written in the specification file, so the spec hash in the trial ledger covers it.
+
+Revision 6 let `window_rule` govern this window as well. Under `W-substitute` it passed over a session with no close and took a return between the closes on either side of it. That return covers two sessions or more. It was then entered, unadjusted, among one-session returns in a figure the paper calls daily volatility. That treatment is withdrawn.
 
 | Setting | Rule | Window status |
 |---|---|---|
-| `W-substitute` | Scan the calendar sessions backward from `t − 1`. A value takes the next slot. A market-fact absence is passed over and recorded. An `unknown` close stops the scan. The scan ends when 15 closes are held. The 14 returns are taken between neighbouring closes in that list, so a return can span a session that has no close | Tested in this order, as in §4.5. `insufficient_history` if fewer than 15 closes between `history_start` and `t − 1` are values or `unknown`. `unresolved` if the scan stopped at an `unknown` close. `substituted` if a session was passed over. `complete` otherwise |
-| `W-strict` | The 15 calendar sessions immediately before `t`, and no others. `σd` is defined only if all 15 closes are values | Tested in this order. `insufficient_history` if fewer than 15 calendar sessions lie between `history_start` and `t − 1`. `undefined_market_fact` if any of the 15 is a market-fact absence. `unresolved` if any is `unknown`. `complete` otherwise |
+| `V-consecutive` | The 15 calendar sessions immediately before `t`, and no others. `σd` is defined only if all 15 closes are values. The 14 returns are then `ret[t − 1]` to `ret[t − 14]`, each between the closes of two consecutive calendar sessions | Tested in this order. `insufficient_history` if fewer than 15 calendar sessions lie between `history_start` and `t − 1`. `undefined_market_fact` if any of the 15 closes is a market-fact absence. `unresolved` if any is `unknown`. `complete` otherwise |
+| `V-span` | The revision 6 default: pass over a session with no close and take the return between the neighbouring closes that are held, unadjusted | Not registered. Listed so it cannot appear later unregistered |
+| `V-scaled` | As `V-span`, with each return divided by the square root of the number of sessions it covers | Not registered. Listed for the same reason |
 
-- `undefined_market_fact`: `σd` is undefined by rule. F-B5 applies: no trade in session `t`, zero return, flag `no_trade_vol_undefined`. No system could have computed the figure from those 15 sessions.
+Why `V-consecutive`:
+- The paper indexes the returns by day, `ret[t − i]` for `i` from 1 to 14, and calls the result the daily volatility of SPY (p.15). Fourteen one-session returns is the only reading in which every term is what the formula names. The paper gives no rule for a session without a close.
+- A return over `k` sessions is not a draw from the same distribution as a one-session return. If one-session returns are independent with equal variance, its variance is `k` times as large. A sample standard deviation over a mixture of the two estimates neither horizon. With one two-session return among the 14, the expected sample variance is 15/14 of the one-session variance, so `σd` is about 3.5% too high on average and the leverage about 3.4% too low where the cap does not bind (INFERENCE; arithmetic under that assumption). In any one window the error can be far larger and of either sign, because one observation carries two sessions' movement.
+- The public code does form such a return when a whole day is absent from its file. A day's return is its last close over the last close of the previous day present, and the window counts rows (§4.10; INFERENCE from the lines, nothing was run). It does so because it keeps no calendar. The authors state no treatment. Code files keep that behaviour literally, with `literal_input_status`. It is not carried into a paper or `-exec` file.
+- `V-scaled` would need the assumption that variance grows in proportion to the number of sessions, across a session in which nothing printed. The paper does not make it. The figure would also no longer be the paper's: the mean `μ` in the formula grows with `k` and not with its square root. It would be a `new_hypothesis` (§0.1).
+- The band window is a different object. Each of its 14 observations is a move inside one session, from that session's open to minute `m`. Taking an older session in place of one that has no value at `m` changes which sessions are averaged. It leaves every observation the same kind of quantity. That is why `W-substitute` stays the default there and is not used here.
+
+What follows from the rule:
+- A weekend, a holiday or an announced closure is not a missing session. A return between two consecutive calendar sessions spans those days, as every daily return does. The session calendar decides which days are sessions: the exchange's own record of the days on which it opened for regular trading (DATA §2), and not the bars. A day on which the exchange did not open, whenever that was announced, is not a session. A day on which it opened and SPY did not print is a session with no close.
+- `undefined_market_fact`: `σd` is undefined by rule. F-B5 applies: no trade in session `t`, zero return, flag `no_trade_vol_undefined`. No older close is drawn on.
+- That outcome decides session `t` whatever else the session is missing. The file sends no order in it, so an unknown previous close (§4.8), a `G-data` opening bar (§2.7) or an unresolved band (§4.5) cannot change its result. This is the principle of §2.7: a system holding complete data would not have traded either. The session is a zero and is priced. A `B0` or `B1` file, which does not read `σd`, is not covered by this and follows its own rule.
+- A close is absent on verified evidence in two cases only: no trade printed in the whole session (§4.8 case 5), or, under `pc_rule = strict`, the last bar is missing with a verified cause. Neither is expected to be common for SPY. That is an expectation and has not been checked against data (NOT VERIFIED).
 - `insufficient_history`: session `t` is a warm-up session of the `B2` file, as in §4.5. The file sends no order, and the session is outside its evaluated sample. A longer history would have given a figure, so no zero is recorded as a result.
-- Passing over a session gives the window a return between two older closes. It does not give session `t` a previous close: `PC` is governed by §4.8, which never uses the close of `t − 2`.
 - If the 14 returns are all equal, `σd` is zero and the leverage term takes its cap. This is stated so that the case has one outcome.
+- The `W-strict` sensitivity of §4.5 changes the band window only. A `B2` file run under it uses the same `σd`.
 
 **An unresolved volatility window.** `σd` is unknown, so the share count is unknown.
 - F-B5 is not applied. It is for volatility that no system could compute. Here a system holding the missing close would have computed it and may have traded.
@@ -758,7 +860,7 @@ The two code rows count days present in the data file, not calendar sessions (§
 - Otherwise session `t` has no recorded return: `data_quality_unresolved`, `gap_context = vol_window`.
 - Recovery comes first, as in §4.5, under the two-source table of §4.8.
 
-**How far one gap reaches.** One unrecovered `unknown` close at session `s` makes `ret[s]` and the return after it unknown. At least one of them sits in the paper window of each of the 15 sessions after `s`. Session `s + 1` is already unpriced for every B file by §4.8.
+**How far one gap reaches.** One unrecovered `unknown` close at session `s` leaves `σd` unresolved for the 15 sessions after `s`: the windows of `s + 1` to `s + 15` hold that close. A close absent on verified evidence at `s` leaves `σd` undefined by rule for the same 15 sessions `[U1]`. A `B2` file does not trade in them, and each is a zero-return day, priced and listed. Session `s + 1` is already without a previous close for every B file by §4.8. Through account equity an unpriced session reaches every later session of the run (§0.3) `[U3]`.
 
 **History needed before the first session `[Q4]`.** `t0` is the first session to be evaluated with every input formed. Sessions are counted on the exchange calendar.
 
@@ -773,14 +875,14 @@ The two code rows count days present in the data file, not calendar sessions (§
 
 - Every registered B file is fully formed at `t0` only if the history starts at `t0 − 16`. Fourteen sessions form the band of the paper and `-exec` files, which is all that `B0` and `B1` need. They form no `B2` volatility.
 - With less history the files do not fail. A paper or `-exec` file is in warm-up until its windows can be formed, and those sessions are outside its evaluated sample. The code files trade from the 15th day of the file: they size at 4× on the 15th and 16th days and form the band from 13 observations on the 15th.
-- A market-fact absence inside the warm-up moves the `W-substitute` scan one session further back for each one. An unrecovered data gap inside the warm-up leaves the sessions whose windows reach it unpriced (§4.5).
+- A market-fact absence inside the warm-up moves the `W-substitute` scan of the band window one session further back for each one. It does not extend the volatility window: a close absent on verified evidence among the 15 sessions before `t0` leaves `σd` undefined by rule at `t0` `[U1]`. An unrecovered data gap inside the warm-up leaves the sessions whose windows reach it unpriced (§4.5).
 - The dates for the published sample are worked out in DATA §2.
 
 ### 4.10 Code files: the literal result and the status of its inputs `[Q3]`
 
-Pending your decision H-07. Not approved. FILL-IN F-BX3. It applies to `B1-code`, `B2-code-py` and `B2-code-matlab`.
+Pending your decision H-07, part (a). Not approved. FILL-IN F-BX3. It applies to `B1-code`, `B2-code-py` and `B2-code-matlab`.
 
-**What the public code does.** Both listings were read again on 27 December 2026, as printed on the authors' pages (AGENT; static reading, nothing was run). The Python points agree with the notebook read in the High pass. The two were not compared line by line in this pass.
+**What the public code does.** Both listings were read again on 27 December 2026, as printed on the authors' pages (AGENT; static reading, nothing was run). The Python points agree with the notebook read in the High pass. The two were not compared line by line in this pass. For revision 7 both listings were read a third time, for the loop bounds, the array indices and the equity arithmetic set out below `[U4]`.
 
 | Point | Python | MATLAB |
 |---|---|---|
@@ -790,13 +892,52 @@ Pending your decision H-07. Not approved. FILL-IN F-BX3. It applies to `B1-code`
 | Volatility window | §4.9 | §4.9 |
 | Undefined volatility | `if math.isnan(spx_vol):` sizes at the leverage cap, 4× | `min(target_vol/spx_vol, max_leverage)`. MATLAB's `min` ignores a missing value, so 4× |
 | A day is skipped | Only if every `sigma_open` of the day is missing | If `sigma_open` of the day's first bar is missing |
+| Equity `[U3]` | `strat['AUM'] = AUM_0` on every row. A day is sized from `strat.loc[prev_day, 'AUM']`. A skipped day is never written | `strat.AUM = AUM_0*ones(length(all_days),1)`. A day is sized from `strat.AUM(d-1)`. The same |
 
 What follows from those lines (INFERENCE; nothing was run):
 - The code holds no information about why a bar or a day is absent. It does not distinguish `G-halt`, `G-notrade` and `G-data`, and this register does not claim that it does.
-- An absent row for a minute is replaced by the next older row for that minute. An absent last bar is replaced by the last bar that exists that day. An absent day is replaced by the day before it: the daily return then spans two sessions, and both windows reach one day further back. The code records none of this.
-- The first return of a file is never set, and the move of a file's first day is never computed. Volatility is therefore undefined on the first 16 days of a file. The Python column starts as missing (`df['spy_dvol'] = np.nan`); in MATLAB `min` returns the cap whether the array starts as missing or as zero. The High pass recorded the same two days from the notebook (its code table, rows 7 and 15, counting days from zero). The code does not trade on the first 14, so with finite prices in every kept row the 4× branch is reached on the 15th and 16th days and nowhere else. An absent bar or day never leads to it. It produces a different number.
+- An absent row for a minute is replaced by the next older row for that minute. An absent last bar is replaced by the last bar that exists that day. An absent day is replaced by the day before it: the daily return then spans two sessions, and both windows reach one day further back. That return enters the standard deviation unadjusted `[U1]`. The code records none of this.
+- The first return of a file is never set, and the move of a file's first day is never computed. Volatility is therefore undefined on the first 16 days of a file. The Python column starts as missing (`df['spy_dvol'] = np.nan`). The independent reader of revision 7 reports that the MATLAB column is also created as missing (AGENT); `min` would return the cap either way. The High pass recorded the same two days from the notebook (its code table, rows 7 and 15, counting days from zero). The code does not trade on the first 14, so with finite prices in every kept row the 4× branch is reached on the 15th and 16th days and nowhere else. An absent bar or day never leads to it. It produces a different number.
 - A value that is not a finite number, in a row the code keeps, is a different case. A missing close in a day's last bar gives a missing daily return. The standard deviation over a window that holds it is then missing in both languages, and the 4× branch is taken on every day whose window holds it. In the band, the average is formed from the 13 values that remain. Whether either loader drops such a row first is NOT VERIFIED.
 - In the Python code, a day on which `sigma_open` is missing at some decision rows only is not skipped. The signal is zero at those rows and the position is flat until the next signal.
+
+**The first 17 days of a complete file `[U4]`.** Day `k` is the `k`-th day present in the file, with finite prices in every kept row. For the last two columns `history_start` is day 1. Python counts `d` from 0 and its slices leave out the end; MATLAB counts `d` from 1 and its ranges include both ends.
+
+| Day `k` | Python `d` | MATLAB `d` | Return of day `k` | Code `sigma_open` | Code trades | Python `spy_dvol` | MATLAB `spy_dvol` | Code size | Paper band, 14 sessions | `B2-paper` `σd` |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0 | 1 | Never set | Missing | Not in the loop | Missing | Missing | — | Warm-up | Warm-up |
+| 2 to 14 | 1 to 13 | 2 to 14 | Set | Missing | Skipped | Missing: guard false | Missing: guard false | — | Warm-up | Warm-up |
+| 15 | 14 | 15 | Set | 13 observations: days 2 to 14 | Yes | Missing: `d > 14` is false | Missing: `d > 15` is false | 4× | Days 1 to 14 | Warm-up: 14 closes held |
+| 16 | 15 | 16 | Set | 14: days 2 to 15 | Yes | Missing: `iloc[0:14]` holds day 1's unset return | Missing: `(1:15)` holds day 1's unset return | 4× | Days 2 to 15 | Closes of days 1 to 15; returns of days 2 to 15 |
+| 17 | 16 | 17 | Set | 14: days 3 to 16 | Yes | `iloc[1:15]`: returns of days 2 to 15; closes of days 1 to 15 | `(2:16)`: returns of days 2 to 16; closes of days 1 to 16 | From `σd` | Days 3 to 16 | Closes of days 2 to 16; returns of days 3 to 16 |
+
+The lines the table rests on (AGENT, read 27 December 2026 from the authors' pages; nothing was run):
+
+| Step | Python | MATLAB |
+|---|---|---|
+| Day loop, both passes | `for d in range(1, len(all_days)):` | `for d = 2:length(all_days)` |
+| Return array | `spy_ret = pd.Series(index=all_days, dtype=float)`: every entry starts missing | `spy_return = NaN(length(all_days), 1);` |
+| Volatility | `if d > 14:` then `spy_ret.iloc[d - 15:d - 1].std(skipna=False)` | `if d > 15` then `std(spy_return(d-15:d-1))` |
+| Band average | `rolling(window=14, min_periods=13).mean()` by minute of day, then `x.shift(1)` | `movmean(price, [window-1 0], 1, nanflag)` with `window = 14` and `'omitnan'`, then `y(1:window-1) = NaN;`, then a lag of one row |
+| Day skipped | `current_day_data['sigma_open'].isna().all()` | `isnan(spy_intra_data.sigma_open(idx(1)))` |
+| Size with no volatility | `if math.isnan(spx_vol):` then the cap | `min(target_vol/spx_vol,max_leverage)` |
+
+- For any day `k` from 17 on: Python uses the returns of days `k − 15` to `k − 2`, MATLAB those of days `k − 15` to `k − 1`, and the paper those of days `k − 14` to `k − 1`.
+- The code's band on day 15 has 13 observations because the move of day 1 is never computed. The paper band on day 15 has 14, because a paper file does compute it.
+- The two listings are not made to agree. The Python window leaves out the day before `t`; the MATLAB window has 15 returns. Each code file keeps its own.
+
+**The language behaviour this relies on `[U4]`.** Read from the vendors' documentation on 27 December 2026 (AGENT). The statements are paraphrased.
+
+| Behaviour | Documentation | What it says | Release of the page |
+|---|---|---|---|
+| MATLAB `std` over a range that holds a missing value | `std` reference page | Missing values are included by default, and the result is then missing. The default divisor is `N − 1` | R2023a and R2024a archive pages. The current-release page returned an error when fetched |
+| MATLAB `min` of a missing value and 4 | `min` reference page | Missing values are omitted by default. The page gives no worked two-argument example; that the result is 4 follows from the stated default (INFERENCE) | R2023a archive page and the current page (R2026b) |
+| MATLAB `movmean(A, [kb kf])` with `'omitnan'` | `movmean` reference page | The window is the current element, `kb` before it and `kf` after it. `'omitnan'` averages the values that remain; a window with none gives a missing result | R2023a archive page and the current page (R2026b) |
+| pandas `std(skipna=False)` | `Series.std` reference page; user guide, calculations with missing data | The default `ddof` is 1. Reductions skip missing values unless `skipna=False` is passed. The guide's own example of `std(skipna=False)` on a series holding a missing value returns a missing value. The reference page does not state that result in words | pandas 3.1.2 |
+| pandas `rolling(window=14, min_periods=13)` | `Series.rolling` reference page; user guide, windowing | `min_periods` is the smallest number of non-missing values a window must hold to give a result. The window ends at the current row | pandas 3.1.2 |
+| pandas `.iloc[a:b]` | `Series.iloc` reference page; user guide, indexing | Positions count from 0, the start is included and the end is left out | pandas 3.1.2 |
+
+- Which release the authors ran is known only in part. The paper says its backtests were run in MATLAB R2023a (p.6). The public MATLAB page names no release, and the public Python page names no pandas or Python version (AGENT). The MATLAB behaviour above was therefore read on the R2023a pages as well as later ones. No pandas page older than 3.1.2 was read, so for the authors' pandas version the two pandas rows are NOT VERIFIED.
 
 **Rule.**
 1. A code file computes what the code computes, quirks included. Its class stays `source_reconciliation` (§0.1).
@@ -811,6 +952,7 @@ What follows from those lines (INFERENCE; nothing was run):
 4. For every other purpose that session is unpriced: flag `literal_input_unresolved`. After a recovery attempt it makes the cell `incomplete`, with no headline metric and no headline conclusion (VAL §8.5). A number produced by passing over a gap does not make an evaluation complete.
 5. The 4× branch stays in the code files, on the days where the code applies it. No paper or `-exec` file applies it. Where a code file reaches it because of an invalid value in a kept row, the literal figure is kept and the session is `unresolved` under rule 4.
 6. `resolved` does not mean that the code and the calendar rule agree. After an early close the code may keep bars that the calendar excludes (§4.4). Those differences are code behaviour and are reported in the reconciliation, as before.
+7. Equity `[U3]`. A code file keeps the listing's equity arithmetic (§0.3). A session that follows one with `unresolved` keeps its literal figure in the reconciliation table, labelled "literal, equity from an unresolved session". For every other purpose rules 3 and 4 of §0.3 apply to it.
 
 ---
 
@@ -893,13 +1035,13 @@ Every result table shows Gross, Paper cost, `S1` and `S2` side by side, plus the
 
 ## 6. Unresolved before any spec can be frozen
 
-Which gate each item blocks `[C4]`: items 2 and 3 block the spec drafts and fixtures (gate S0). Item 10 is closed. Items 9 and 11 are needed at gate R2 and do not block Phase S, because fixtures supply their own gap classes and halt records. Item 12 is needed before R4 and does not block Phase S, because each of its three choices is a declared parameter `[J4]`. Item 13 likewise `[K3]`. Items 14 and 15 are needed before R3 and do not block Phase S, for the same reason `[P1]` `[P2]`. Item 16 is written in §4.5, §4.9 and §4.10 and waits on item 3 `[Q1]`. Item 17 is needed at gate R2 and does not block Phase S `[Q4]`. Item 18 does not block S0; it must be settled before any fixture is written in which a priced session follows an unpriced one (gate S2) `[Q1]`. The rest block a Phase R gate or the freeze, not Phase S `[D3]`.
+Which gate each item blocks `[C4]`: items 2 and 3, and the structure of item 4, block the spec drafts and fixtures (gate S0). Item 10 is closed. Items 9 and 11 are needed at gate R2 and do not block Phase S, because fixtures supply their own gap classes and halt records. Item 12 is needed before R4 and does not block Phase S, because each of its three choices is a declared parameter `[J4]`. Item 13 likewise `[K3]`. Items 14 and 15 are needed before R3 and do not block Phase S, for the same reason `[P1]` `[P2]`. Item 16 is written in §4.5, §4.9 and §4.10 and waits on item 3 `[Q1]`. Item 17 is needed at gate R2 and does not block Phase S `[Q4]`. Item 18 is written in §0.3 and waits on H-17. It blocks gate S0, and through it S1 to S5. Revision 6 said it blocked only some fixtures at S2, which understated it `[U3]`. Items 19 and 20 wait on H-07 and block S0 with item 3 `[U1]` `[U2]`. Item 21 blocks no gate `[U4]`. The rest block a Phase R gate or the freeze, not Phase S `[D3]`.
 
 | # | Item | Needs |
 |---|---|---|
 | 1 | Margin scenario for the executable files | Your decision H-05; a broker's written schedule for anything called feasible. Not needed in Phase S: `cap_d` is a parameter and the two reference scenarios run in parallel |
 | 2 | Whether both B signal readings are evaluated | Your decision H-06 |
-| 3 | The window rule for Strategy B: the default setting, and what a data gap in either window does (§4.5, §4.9, §4.10) `[Q1]` | Your decision H-07. Not approved |
+| 3 | The window rule for Strategy B: the default setting, and what a data gap in either window does (§4.5, §4.9, §4.10) `[Q1]` | Your decision H-07, part (a). Not approved |
 | 4 | Cost scenario range and the economic hurdle | Your decision H-08, after the cost feasibility review |
 | 5 | Short-sale restriction rule and locate assumption | Rule text confirmation; broker |
 | 6 | TQQQ split dates | ProShares page, read directly |
@@ -914,4 +1056,7 @@ Which gate each item blocks `[C4]`: items 2 and 3 block the spec drafts and fixt
 | 15 | How a session with a missing opening bar is recorded (F-AX5, F-BX2), §2.7 `[P2]` | Your decision H-15. Not approved |
 | 16 | The 14-session window and the daily-volatility window when a value is missing. Rule written in §4.5 (F-B2), §4.9 (F-B10) and §4.10 (F-BX3) `[Q1]` `[Q2]` `[Q3]` | Your decision H-07. Not approved. It blocks gate S0 together with item 3 |
 | 17 | The first session the SPY paper trades, and the exchange's own record of early closes for each year of the sample `[Q4]` | Not established from the paper; no calendar source has been read. The warm-up dates in DATA §2 take the stricter reading |
-| 18 | Account equity `A` on the session after an unpriced session, in A and B. Share counts are computed from `A` (§0). No rule says what `A` is when the previous session has no recorded return. Found in revision 6 while writing the window fixtures; not written in this pass `[Q1]` | A rule, to be drafted with your decision H-13. Until then the expected share counts of a priced session that follows an unpriced one cannot be written |
+| 18 | Account equity `A` after a session with no recorded return, in A and B. Found in revision 6; the rule is now written in §0.3 (F-X1) `[U3]` | Your decision H-17. Not approved. It blocks gate S0: `A` is part of every spec file, and no engine is complete without the rule |
+| 19 | The rule for the daily-volatility window of `B2`: `V-consecutive`, §4.9 `[U1]` | Your decision H-07, part (b). Not approved |
+| 20 | What a `W-strict` file does with an open position at a decision with no band (F-B11), §4.5 `[U2]` | Your decision H-07, part (c). Not approved |
+| 21 | The software releases the public listings were run on `[U4]` | Not stated on either page. The missing-value behaviour in §4.10 was read on MATLAB R2023a pages, the release the paper names for its own tests, and on current pandas pages. Confirmed against the code when the code files are first reconciled (R3) |

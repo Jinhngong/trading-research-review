@@ -32,7 +32,7 @@ Trading Research/
 ├── 05_final_reconciliation_inputs/    what the final reconciliation was asked to resolve
 │   ├── CLAUDE_FINAL_RECONCILIATION_PROMPT.md
 │   └── high_results_reconciliation_review.md
-└── 06_final_reconciliation/           final reconciliation before implementation (revision 6)
+└── 06_final_reconciliation/           final reconciliation before implementation (revision 7)
     ├── FINAL_RECONCILIATION_REPORT.md       main report and issue register
     ├── FINAL_CORRECTION_ADDENDUM.md         27 Dec, revision 1: five corrections, with every revised passage
     ├── FINAL_CORRECTION_ADDENDUM_R2.md      27 Dec, revision 2: four further corrections and a consistency check
@@ -40,6 +40,7 @@ Trading Research/
     ├── FINAL_CORRECTION_ADDENDUM_R4.md      27 Dec, revision 4: four narrow corrections, consistency check, what awaits approval
     ├── FINAL_CORRECTION_ADDENDUM_R5.md      27 Dec, revision 5: two specification gaps closed, fixtures, consistency check, remaining decisions
     ├── FINAL_CORRECTION_ADDENDUM_R6.md      27 Dec, revision 6: Strategy B window rules, warm-up dates, one correction, fixtures, consistency check
+    ├── FINAL_CORRECTION_ADDENDUM_R7.md      27 Dec, revision 7: B2 volatility window, open position under W-strict, equity after an unpriced session, index table
     ├── FINAL_SUPPORTING_FILES_COMBINED.md   the seven supporting files in one document
     ├── supporting/                          the same seven files individually
     ├── as_issued_2026-12-26/                the package exactly as issued, before revision 1
@@ -47,7 +48,8 @@ Trading Research/
     ├── revision_2_2026-12-27/               the package as it stood at revision 2
     ├── revision_3_2026-12-27/               the package as it stood at revision 3
     ├── revision_4_2026-12-27/               the package as it stood at revision 4
-    └── revision_5_2026-12-27/               the package as it stood at revision 5
+    ├── revision_5_2026-12-27/               the package as it stood at revision 5
+    └── revision_6_2026-12-27/               the package as it stood at revision 6
 ```
 
 ## What to send for review
@@ -56,20 +58,21 @@ Trading Research/
 |---|---|
 | Medium (first pass) | `02_medium_review/DECISION_REVIEW_REPORT.md` and `02_medium_review/SUPPORTING_FILES_COMBINED.md` |
 | High (second pass) | `04_high_second_pass/HIGH_SECOND_PASS_AUDIT.md` and `04_high_second_pass/HIGH_SUPPORTING_FILES_COMBINED.md` |
-| Final reconciliation, revision 6 | `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R6.md`, `06_final_reconciliation/FINAL_RECONCILIATION_REPORT.md` and `06_final_reconciliation/FINAL_SUPPORTING_FILES_COMBINED.md`. Add the earlier addenda if the reviewer has not seen them |
+| Final reconciliation, revision 7 | `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R7.md`, `06_final_reconciliation/FINAL_RECONCILIATION_REPORT.md` and `06_final_reconciliation/FINAL_SUPPORTING_FILES_COMBINED.md`. Add the earlier addenda if the reviewer has not seen them |
 
 Each combined file is a word-for-word copy of the files in the neighbouring `supporting/` folder, so only one of the two forms needs sending.
 
 ## Where to start reading
 
 1. `06_final_reconciliation/FINAL_RECONCILIATION_REPORT.md` — current verdict and the issue register.
-   `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R6.md` — what revision 6 changed, the evidence it rests on, the new fixtures, the consistency check, and the remaining decisions.
+   `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R7.md` — what revision 7 changed: three technical corrections to revision 6, the verified index table, the new fixtures, the consistency check, and the remaining decisions.
+   `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R6.md` — what revision 6 changed.
    `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R5.md` — what revision 5 changed.
    `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R4.md` — what revision 4 changed.
    `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R3.md` — what revision 3 changed.
    `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R2.md` — what revision 2 changed.
    `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM.md` — what revision 1 changed.
-2. `06_final_reconciliation/supporting/FINAL_USER_DECISIONS.md` — the sixteen decisions still needed, with the exact questions.
+2. `06_final_reconciliation/supporting/FINAL_USER_DECISIONS.md` — the seventeen decisions still needed, with the exact questions.
 3. `06_final_reconciliation/supporting/FINAL_CHANGELOG.md` — what changed from the High package and why.
 4. `04_high_second_pass/HIGH_SECOND_PASS_AUDIT.md` and `02_medium_review/DECISION_REVIEW_REPORT.md` — the earlier passes, unchanged. Where passes disagree, the latest takes precedence.
 

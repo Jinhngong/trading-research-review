@@ -20,6 +20,8 @@ Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 
 **Revision 6, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R6.md`; tags `[Q1]` to `[Q5]`. Revision 5 is kept in `revision_5_2026-12-27/`.
 
+**Revision 7, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R7.md`; tags `[U1]` to `[U4]`. Revision 6 is kept in `revision_6_2026-12-27/`.
+
 ---
 
 ## Stage 0 — Review of this package
@@ -36,9 +38,10 @@ Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 | # | Item | Who | Blocked by |
 |---|---|---|---|
 | 1.1 | Answer H-06 (both B signals?) | You | — |
-| 1.2 | Answer H-07 (the window rule for Strategy B, and what a data gap in either window does) `[Q1]` | You | — |
+| 1.2 | Answer H-07, all three parts: the band window and what a data gap in either window does; the `B2` volatility window; an open position at a `W-strict` decision with no band `[Q1]` `[U1]` `[U2]` | You | — |
 | 1.3 | Agree the structure of H-08 (numbers come later) | You | — |
-| 1.5 | Record the answers to 1.1–1.3 in a dated decisions file (gate S0) | Assistant | 1.1–1.3 |
+| 1.7 | Answer H-17 (account equity after a session with no recorded return; whether the fixed-reference companion is registered) `[U3]` | You | — |
+| 1.5 | Record the answers to 1.1–1.3 and 1.7 in a dated decisions file (gate S0) | Assistant | 1.1–1.3, 1.7 |
 
 **1B. Needed only before the run zone is built (gate S6, then R1). Does not hold up 1A or items 3.1–3.6.**
 
@@ -79,6 +82,8 @@ Drafts are in `FINAL_DATA_AND_LICENCE_DECISION.md` §6 and `FINAL_RECONCILIATION
 | 3.9 | Set up release signing with a key that needs your presence | — | You | 3.7 |
 | 3.10 | Set up the run log, hash chain and an external anchor location | — | You | 3.7 |
 | 3.11 | Read-only audit of specs, engine and fixtures | — | Auditor session | 3.4, 3.5 |
+
+Items 3.1 to 3.6 all stand behind item 1.5, and so behind H-17 as well as H-06, H-07 and the H-08 structure. The equity rule is part of every spec file (3.1), of the fixture set (3.3), of both engines (3.4, 3.5) and of the causality assertions (3.6) `[U3]`.
 
 Stage 3 writes code. This document does not authorise it.
 

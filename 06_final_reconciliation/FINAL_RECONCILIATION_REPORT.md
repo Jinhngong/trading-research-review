@@ -16,11 +16,13 @@ Research and design only. In this pass no project code was written, no backtest 
 
 **Revision 6, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R6.md`; tags `[Q1]` to `[Q5]`. Revision 5 is kept in `revision_5_2026-12-27/`.
 
+**Revision 7, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R7.md`; tags `[U1]` to `[U4]`. Revision 6 is kept in `revision_6_2026-12-27/`.
+
 ---
 
 ## 1. Verdict
 
-**The design is not ready for specification freeze. It is ready for synthetic-specification and fixture work only, once you have answered H-06, H-07 and the structure of H-08. H-09 is needed before the run zone is built, not before specifications or fixtures. Everything that touches real market data remains blocked** by written vendor answers and by your decisions. `[C4]`
+**The design is not ready for specification freeze. It is ready for synthetic-specification and fixture work only, once you have answered H-06, H-07, H-17 and the structure of H-08. H-09 is needed before the run zone is built, not before specifications or fixtures. Everything that touches real market data remains blocked** by written vendor answers and by your decisions. `[C4]` `[U3]`
 
 What this pass settled:
 1. The four leverage figures in the High package (4.00×, 3.33×, 1.33×, 1.11×) are arithmetic from maintenance rates. They are not buying power and not legal caps. The scenario is renamed `M-maint-ref` and no result may be called broker-feasible without a broker's written schedule.
@@ -38,7 +40,7 @@ The companion files:
 | `FINAL_DATA_AND_LICENCE_DECISION.md` | Free path, optional paid path, vendor comparison, questions to send |
 | `FINAL_ARCHITECTURE_AND_THREAT_MODEL.md` | Zones, roles, runner contract, ledgers, audit trail |
 | `FINAL_VALIDATION_PROTOCOL.md` | Gates, fixtures, causality tests, reconciliation, statistics, windows |
-| `FINAL_USER_DECISIONS.md` | H-01 to H-16 with defaults and exact questions `[J4]` `[K3]` `[P1]` `[P2]`. H-07 was rewritten in revision 6 `[Q1]` |
+| `FINAL_USER_DECISIONS.md` | H-01 to H-17 with defaults and exact questions `[J4]` `[K3]` `[P1]` `[P2]` `[U3]`. H-07 was rewritten in revision 6 `[Q1]` and divided into three parts in revision 7 `[U1]` `[U2]` |
 | `FINAL_PREIMPLEMENTATION_CHECKLIST.md` | Prerequisites in dependency order |
 | `FINAL_CORRECTION_ADDENDUM.md` | Revision 1, 27 December 2026: five corrections, with every revised passage |
 | `FINAL_CORRECTION_ADDENDUM_R2.md` | Revision 2, 27 December 2026: four further corrections, a consistency check, and what is still open |
@@ -46,6 +48,7 @@ The companion files:
 | `FINAL_CORRECTION_ADDENDUM_R4.md` | Revision 4, 27 December 2026: four narrow corrections, a consistency check, and what still awaits your approval |
 | `FINAL_CORRECTION_ADDENDUM_R5.md` | Revision 5, 27 December 2026: the previous-session close rule and the record for a missing opening bar, with fixtures, a consistency check, and the remaining decisions |
 | `FINAL_CORRECTION_ADDENDUM_R6.md` | Revision 6, 27 December 2026: the rule for Strategy B's two historical windows when a value is missing, the code files' literal results, the warm-up dates, and one correction to the previous-close rule, with fixtures, a consistency check, and the remaining decisions |
+| `FINAL_CORRECTION_ADDENDUM_R7.md` | Revision 7, 27 December 2026: the `B2` volatility window on consecutive sessions, an open position under `W-strict`, account equity after an unpriced session, and the verified index table for the code's first days, with fixtures, a consistency check, and the remaining decisions |
 | `FINAL_CHANGELOG.md` | Every substantive change from the High package |
 
 ---
@@ -195,7 +198,7 @@ Point by point:
 | Missing minute | Silent | Older session used, unrecorded | Missing values skipped | Declared parameter; a fill-in for paper specs |
 | Daily volatility | 14 returns to `t−1`, divisor 13 (p.15) | 14 returns to `t−2` | 15 returns to `t−1` | Three specs |
 | Share rounding | Floor (pp.10, 15) | Round | Round | As each source |
-| Undefined volatility | Silent | 4× | not checked | No trade in paper and executable specs (fill-in) |
+| Undefined volatility | Silent | 4× | 4×, read from the public listing in revision 6 `[U4]` | No trade in paper and executable specs (fill-in) |
 | Commission | $0.0035 a share (p.10) | Same with a $0.35 minimum | Same as Python | As each source |
 | Slippage | $0.001 a share (p.10) | None | None | As each source |
 | Early close | Silent | Not handled | Not handled | Calendar bounds (fill-in) |
