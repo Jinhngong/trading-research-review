@@ -4,6 +4,8 @@
 
 This pass closes the two specification gaps named by the sixth independent review. The review accepted K1 to K4 in principle; they were not reopened. This was a document correction only: no engine code, no fixture files, no fixture runs, no tests, no backtests, no data, no vendor contact, no purchase. The package is a research blueprint in draft. Nothing in it claims that either strategy is profitable or executable.
 
+**Later revision.** `FINAL_CORRECTION_ADDENDUM_R6.md` (revision 6, the same day) changes three things in this file. Case 5 of the previous-close rule now covers a whole session of verified no-trade minutes. The statement that the code's behaviour for an absent 15:59 bar is not verified is withdrawn: it was read from the code. The windows left open as item 16 now have a rule. Where the two files differ, revision 6 governs.
+
 How to read this file:
 - The two corrections have tags `P1` and `P2`. The same tag marks every changed passage inside the final files. The letter L was skipped because `L1` names the opening-range low; M, N and O name changelog rows; P matches the changelog section for this revision.
 - A quoted block is revised text, word for word as it now stands in the named file. The blocks were cut from the files by script.

@@ -1,6 +1,6 @@
 # FINAL_USER_DECISIONS.md
 
-**Final reconciliation — the sixteen decisions that are yours.** Prepared 26 December 2026. Ten were issued then; H-11 to H-13 were added in revision 3 `[J4]`, H-14 in revision 4 `[K3]`, and H-15 and H-16 in revision 5 `[P1]` `[P2]`.
+**Final reconciliation — the sixteen decisions that are yours.** Prepared 26 December 2026. Ten were issued then; H-11 to H-13 were added in revision 3 `[J4]`, H-14 in revision 4 `[K3]`, and H-15 and H-16 in revision 5 `[P1]` `[P2]`. Revision 6 rewrote H-07 and added one row each to H-03 and H-16 `[Q1]` `[Q4]` `[Q5]`.
 
 Nothing in this file is approved. Each decision has a recommended default and a **provisional planning assumption** (PA) used only so the architecture and specifications can be drafted. A PA is not your approval and is replaced by your answer.
 
@@ -18,6 +18,8 @@ Names used here (`E0`, `E1`, `S1`, `S2`, `M-1x`, `M-maint-ref`, `M-broker-writte
 
 **Revision 5, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R5.md`; tags `[P1]` and `[P2]`. Revision 4 is kept in `revision_4_2026-12-27/`.
 
+**Revision 6, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R6.md`; tags `[Q1]` to `[Q5]`. Revision 5 is kept in `revision_5_2026-12-27/`.
+
 ---
 
 ## Order of consequence
@@ -33,7 +35,7 @@ Names used here (`E0`, `E1`, `S1`, `S2`, `M-1x`, `M-maint-ref`, `M-broker-writte
 | 7 | H-02 Strategy A source | Follows from H-01 |
 | 8 | H-04 Quote data | Decides whether any result can rest on a quote-based execution estimate instead of a bar proxy `[K2]` |
 | 9 | H-06 Strategy B signal | One extra trial against an unforced choice |
-| 10 | H-07 Missing-minute rule | Small effect; must be fixed before the first B run |
+| 10 | H-07 Window rule for Strategy B | With H-13 to H-16 it decides how often a Strategy B evaluation is incomplete. It must be fixed before the first B fixture is written `[Q1]` |
 | 11 | H-13 Sessions with no recorded return | Decides when a result may be shown as a headline at all `[J4]` |
 | 12 | H-11 Order lifetime | Changes results only on sessions with a missing fill-reference bar `[J4]` |
 | 13 | H-12 No-trade minute | Expected to affect very few sessions, possibly none `[J4]` |
@@ -89,6 +91,7 @@ When each decision is needed `[C4]`:
 | Alternatives | Buy an archive now: gives the full sample, resting on one vendor of undocumented provenance. Institutional access, if you have it: best provenance, governed by the institution's terms |
 | Consequences of the default | About half of the paper's sample, including 2008, is untested. Table 3 cannot be reconciled; only the 2016–2024 portion can be compared |
 | Depends on / blocks | H-01. Blocks the full-sample B replication only |
+| Added in revision 6 | A full-sample run needs SPY bars from Monday 9 April 2007, which is 16 sessions before 1 May 2007, not 14. The calculation is in `FINAL_DATA_AND_LICENCE_DECISION.md` §2 `[Q4]` |
 | PA-3 | B is planned as 2016 onward, partial |
 | **Question** | **Is a 2016-onward partial replication of Strategy B acceptable as the starting point, with the 2007–2015 history deferred?** |
 
@@ -127,17 +130,17 @@ When each decision is needed `[C4]`:
 | PA-6 | Both |
 | **Question** | **Evaluate both readings of the Strategy B signal as two registered candidates?** |
 
-## H-07 — Missing-minute rule for the Strategy B bands
+## H-07 — The window rule for Strategy B when a value is missing · NOT APPROVED
 
 | | |
 |---|---|
-| Research resolves | The paper does not state a rule. The public code substitutes an older session without recording it |
-| Needs you | Which rule is the default in the paper and executable files |
-| Recommended default | `W-substitute`, flagged on every affected decision with the 14 source dates recorded, and `W-strict` as a pre-declared sensitivity. Both reported |
-| Alternatives | `W-strict` as default: closer to a literal reading of "previous 14 days"; moves the trade list away from what the authors ran |
-| Added in revision 5 | Neither setting yet says what happens when a window session lacks the minute because of a data gap, not an early close. The same holds for the daily-volatility window. Listed as item 16 of `FINAL_STRATEGY_SPEC_REGISTER.md` §6, to be drafted with this decision `[P2]` |
-| PA-7 | `W-substitute` flagged; `W-strict` sensitivity |
-| **Question** | **Accept flagged substitution as the default with the strict rule reported beside it?** |
+| Research resolves | The paper says "previous 14 days" and gives no rule for a missing value (p.6). The public code keeps no calendar: it takes the next older row whatever the reason a bar is absent, and records nothing (read again 27 December 2026). `FINAL_STRATEGY_SPEC_REGISTER.md` §4.5, §4.9 and §4.10 now give a rule for the band window, for the `B2` daily-volatility window and for the code files `[Q1]` `[Q2]` `[Q3]` |
+| Needs you | Three things. Which setting is the default in the paper and executable files. Whether an unrecovered data gap in either window leaves the session with no recorded return. Whether a code file's literal result may count toward a complete evaluation when it passed over such a gap |
+| Recommended default | (a) `W-substitute`, limited to verified market facts: an early close, a verified halt, a verified no-trade minute. Each is passed over, flagged, with the source dates recorded. `W-strict` is reported beside it as the pre-declared sensitivity. (b) The same setting governs the daily-volatility window. (c) A data gap, an unclassified gap or an invalid price in either window is never passed over. After a recovery attempt the session has no recorded return, except a `B2` session whose volatility alone is unresolved and in which no position is opened. (d) Code files keep the code's literal behaviour; a session whose literal inputs include such a gap counts as unpriced. (e) A session whose window would need data from before the declared start of the history is a warm-up session, outside the evaluated sample |
+| Alternatives | (1) `W-strict` as the default: closer to a literal reading of "previous 14 days". After every early close it then removes the five decisions from 13:30 on, for 14 sessions, instead of drawing on an older session, and the trade list moves away from what the authors' code does. (2) Pass over data gaps in every file, as the code does: gives a figure for every session, hides the gap, and contradicts the defaults of H-13 and H-15. Not recommended. (3) Give a verified halt or no-trade minute in the window a carried price: consistent with §2.6, but it matches neither the code nor a literal reading. Not registered |
+| Consequence of the default | One unrecovered gap at a decision bar leaves 14 sessions unpriced. One in a session's last regular bar leaves up to 15 `B2` sessions unpriced: those in which a position is opened. With H-13, any of these makes the evaluation incomplete. On a history held from one vendor only, such as 2007 to 2015 under H-03, no gap can be recovered |
+| PA-7 | `W-substitute` for verified market facts, flagged; `W-strict` as sensitivity; no recorded return for a data gap in either window; code files literal with an input status. Not approved |
+| **Question** | **Do you accept `W-substitute` limited to verified market facts as the default for both windows, with `W-strict` reported beside it; no recorded return when an unrecovered data gap sits in a window that a decision depends on; and a code file's literal figure not counting toward a complete evaluation in that case?** |
 
 ## H-08 — Economic hurdle, cost range and horizon · USER DECISION
 
@@ -246,6 +249,7 @@ When each decision is needed `[C4]`:
 | Alternatives | (a) `strict`: never carry. A missing last bar with verified evidence means no trading the next session, at zero. (b) The official daily close as the definition. It is a different number from the last one-minute close, needs a licensed daily source, and would be a separate registered reading, not a fallback. Not recommended as a substitute |
 | Source implications | The exchange calendar with early closes decides which bar is the close. Halt records decide whether carrying is allowed. Only an unadjusted second source can recover a close, and only on dates it covers. The dividend record is needed for the code reading. None of these sources has been licensed or read |
 | Consequence of the default | One data gap in the last regular minute of a session leaves the next session unpriced and, with H-13, the evaluation incomplete |
+| Added in revision 6 | Case 5 now covers a previous session in which no trade printed for any verified reason: a halt for the whole session, a whole session of verified no-trade minutes, or a mixture. Revision 5 named the halt only and sent the others to the data-gap case. One data-gap or unclassified minute still gives no recorded return. The register also now states what the public code does when the last bar or the whole day is absent, which revision 5 marked as not verified `[Q3]` `[Q5]` |
 | PA-16 | `carry_verified`, §4.8 as written. Not approved |
 | **Question** | **Do you accept the §4.8 rule for a missing or invalid previous-session close, including carrying the close from the same session under verified evidence?** |
 
@@ -257,7 +261,7 @@ When each decision is needed `[C4]`:
 - `E1` reads nothing from bar 09:35 (A) or from the bar that starts at the decision time (B). It is causally admissible for a total delay under 60 seconds, counted from the end of the decision bar to the order being live `[C1]` `[D1]`. It is a next-bar-open proxy: a market order live in the intervening minute would execute earlier, at a price bars do not show `[J1]`.
 - `E2` (Strategy A only: check on the 09:35 close, fill at the 09:37 open) is a sensitivity, accepted in review on 27 December. It is reported apart from the `E1` headline and counted in the trial ledger `[C1]` `[D1]`.
 - A fill at or beyond the stop stands and is not rejected after the fact. It is closed at a later price, never at the entry print. With bars the exit is priced by two conditional scenarios, the next bar's open (the result of record) and an adverse one; neither is called a fill or a bound `[C2]` `[D2]`.
-- A missing bar at a fill reference is classed as a verified halt, a verified no-trade minute, or a data gap. A data gap is never priced at the next observed bar `[D3]`. Three choices inside that rule are **not** settled and are not on this list: they are H-11, H-12 and H-13 `[J4]`. The handling of a missing bar while a position is open is H-14, also not settled `[K3]`. Nor are the record for a day with a missing opening bar (H-15) or the previous-close rule (H-16) `[P1]` `[P2]`.
+- A missing bar at a fill reference is classed as a verified halt, a verified no-trade minute, or a data gap. A data gap is never priced at the next observed bar `[D3]`. Three choices inside that rule are **not** settled and are not on this list: they are H-11, H-12 and H-13 `[J4]`. The handling of a missing bar while a position is open is H-14, also not settled `[K3]`. Nor are the record for a day with a missing opening bar (H-15) or the previous-close rule (H-16) `[P1]` `[P2]`. Nor is the window rule for Strategy B (H-07) `[Q1]`.
 - To be proposed for prospective tracking a candidate must meet your H-08 minimum effect on the published sample. A merely positive result is not enough `[D4]`.
 - Planned risk of zero or less sends no order, logged `[C3]`.
 - No minimum number of days, sessions or trades is a promotion condition `[C5]`.

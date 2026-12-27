@@ -12,7 +12,9 @@ Evidence labels: **DIRECT** (I read the passage), **AGENT** (a research helper r
 
 **Revision 4, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R4.md`; tags `[K1]` to `[K4]`. Revision 3 is kept in `revision_3_2026-12-27/`. Three rows in §2 reworded. No finding about any vendor changed.
 
-**Revision 5, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R5.md`; tags `[P1]` and `[P2]`. Revision 4 is kept in `revision_4_2026-12-27/`. One row added to §2 and two reworded. No finding about any vendor changed.
+**Revision 5, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R5.md`; tags `[P1]` and `[P2]`. Revision 4 is kept in `revision_4_2026-12-27/`.
+
+**Revision 6, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R6.md`; tags `[Q1]` to `[Q5]`. Revision 5 is kept in `revision_5_2026-12-27/`. One row added to §2 and two reworded. No finding about any vendor changed.
 
 ---
 
@@ -32,14 +34,32 @@ All of the above are recommendations pending your decisions H-01 to H-04 and H-1
 
 | Need | For | Minimum |
 |---|---|---|
-| One-minute bars, regular session, unadjusted, consolidated across exchanges | A and B | QQQ and TQQQ from 1 Jan 2016; SPY from mid-April 2007 for the full B sample (14 sessions before May 2007), or from 2016 for the partial one |
+| One-minute bars, regular session, unadjusted, consolidated across exchanges | A and B | QQQ and TQQQ from 1 Jan 2016. SPY for the full B sample: from Monday 9 April 2007, which is 16 sessions before 1 May 2007. SPY for the partial sample: 16 sessions before its first evaluated session. The calculation is below the table `[Q4]` |
 | A documented bar convention | Causality | Stamp at bar start or end; which trades form the open, high, low and close; what happens in a minute with no trade |
 | Corporate actions | TQQQ splits; SPY dividends for the code specs | Dates and ratios from the fund sponsor or a documented table |
-| Exchange calendar with early closes | Session bounds, and which bar is the last regular bar of a session. That bar gives Strategy B's previous close (SPEC §4.8) `[P1]` | An official exchange source for every year of the sample. Not yet identified or read |
-| Trading-halt records | Classing a missing bar at a fill reference, while a position is open, among the opening bars, or at the previous close (SPEC §2.5, SPEC §2.6, SPEC §2.7, SPEC §4.8) `[K3]` `[P1]` `[P2]` | An official source giving start and resumption times. Not yet identified or read `[D3]` |
-| A second, independently sourced vendor on an overlap | Reconciliation; and the only way to price a `G-data` gap, at a fill reference, while a position is open, among the opening bars, or at the previous close (VAL §8.5) `[J3]` `[K3]` `[P2]`. It must be unadjusted to recover a previous close (SPEC §4.8) `[P1]` | At least the most recent two years. A gap on a date outside the overlap cannot be recovered |
+| Exchange calendar with early closes | Session bounds, and which bar is the last regular bar of a session. That bar gives Strategy B's previous close (SPEC §4.8) `[P1]`. The calendar also decides which days take a slot in Strategy B's two windows (SPEC §4.5, SPEC §4.9) `[Q1]` | An official exchange source for every year of the sample. Not yet identified or read |
+| Trading-halt records | Classing a missing bar at a fill reference, while a position is open, among the opening bars, at the previous close, or in a Strategy B window (SPEC §2.5, SPEC §2.6, SPEC §2.7, SPEC §4.5, SPEC §4.8, SPEC §4.9) `[K3]` `[P1]` `[P2]` `[Q1]` | An official source giving start and resumption times. Not yet identified or read `[D3]` |
+| A second, independently sourced vendor on an overlap | Reconciliation; and the only way to price a `G-data` gap, at a fill reference, while a position is open, among the opening bars, or at the previous close (VAL §8.5) `[J3]` `[K3]` `[P2]`. It must be unadjusted to recover a previous close (SPEC §4.8) `[P1]` | At least the most recent two years. A gap on a date outside the overlap cannot be recovered. That includes a gap in a Strategy B window, which then leaves 14 or 15 sessions unpriced (SPEC §4.5, SPEC §4.9) `[Q1]` |
 | Quotes or trades around decision times | The quote-based fill model (`EQ`, `CM-quote`): a simulated execution estimate, better than a bar proxy and not an observed fill (SPEC §5.3). Every bar-based entry price is a proxy (SPEC §2.1) `[J1]` `[K2]` | Optional (H-04) |
 | Rights, in writing | Everything | Storage, a second account or machine, AI-assisted processing of each output tier, retention after cancellation |
+
+**Strategy B warm-up `[Q4]`.** Revision 5 gave this need as 14 sessions. That covers the band window of the paper files and nothing else. The full requirement is 16 sessions, counted below (SPEC §4.9).
+
+| Input | Returns | Closes or sessions | Earliest session for `t0` = Tuesday 1 May 2007 | Beyond the band window |
+|---|---|---|---|---|
+| Band window, paper and `-exec` files | — | 14 sessions | Wednesday 11 April 2007 | — |
+| `σd`, `B2-paper` and `B2-exec`: 14 returns ending at `t0 − 1` | 14 | 15 closes | Tuesday 10 April 2007 | 1 session |
+| `σd`, `B2-code-matlab`: 15 returns ending at `t0 − 1` | 15 | 16 closes | Monday 9 April 2007 | 2 sessions |
+| `σd`, `B2-code-py`: 14 returns ending at `t0 − 2` | 14 | 15 closes, the earliest at `t0 − 16` | Monday 9 April 2007 | 2 sessions |
+| Band window, code files with 14 observations | — | 15 earlier days in the file | Tuesday 10 April 2007 | 1 session |
+
+- The count. The 14 sessions before 1 May 2007 are 30, 27, 26, 25, 24, 23, 20, 19, 18, 17, 16, 13, 12 and 11 April. The 15th is 10 April and the 16th is 9 April. Friday 6 April 2007 was Good Friday and the exchanges were closed, so the 17th is Thursday 5 April.
+- Source for the closures: NASD Notice to Members 06-73, "2007 Trade Date — Settlement Date Schedule", published 29 December 2006, <https://www.finra.org/rules-guidance/notices/06-73>. Regulator notice; AGENT, read 27 December 2026. It lists Good Friday, 6 April 2007, and no other closure before Memorial Day, 28 May 2007. The weekdays were counted by me.
+- NOT VERIFIED: early closes. The notice does not cover them. None is expected in April 2007. The exchange's own calendar has not been read.
+- NOT VERIFIED: the first session the paper trades. It gives the data period as May 2007 to April 2024 (p.6) and a return for May 2007 (p.31). It does not say whether 1 May is the first session traded or the first session of data. The dates above take the stricter reading, in which every file is fully formed on 1 May.
+- The minimum for a full-sample replication is therefore SPY from Monday 9 April 2007. That holds if none of those 16 sessions has a verified absence or an unrecovered gap at a bar the windows read. Each verified absence moves the start one session earlier under `W-substitute` (SPEC §4.9). Beyond that, an earlier start is margin, not a requirement.
+- The partial sample needs the same 16 sessions before its first evaluated session. If bars are held from the first session of 2016 only, the first session on which every file is fully formed is the 17th session held.
+- The warm-up sessions are in scope for the gap classes and for recovery (VAL §8.5).
 
 A single-exchange feed is not adequate: Alpaca's documentation describes its IEX feed as about 2.5% of market volume (Docs, DIRECT). Opening-range highs, lows and direction built from it would not be the strategy the papers describe.
 

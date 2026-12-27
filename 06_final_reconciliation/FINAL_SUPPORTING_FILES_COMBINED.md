@@ -1,6 +1,6 @@
 # FINAL_SUPPORTING_FILES_COMBINED.md
 
-**Final reconciliation — the seven supporting files in one document.** Compiled 26 December 2026; recompiled 27 December 2026 from revision 5 (see the five correction addenda, of which `FINAL_CORRECTION_ADDENDUM_R5.md` is the latest).
+**Final reconciliation — the seven supporting files in one document.** Compiled 26 December 2026; recompiled 27 December 2026 from revision 6 (see the six correction addenda, of which `FINAL_CORRECTION_ADDENDUM_R6.md` is the latest).
 
 Each part below is a word-for-word copy of the file of the same name in `06_final_reconciliation/supporting/`. The main report, `FINAL_RECONCILIATION_REPORT.md`, is separate and is not included here.
 
@@ -34,6 +34,8 @@ This file supersedes `STRATEGY_SPEC_AUDIT.md` (Medium) and `HIGH_STRATEGY_SPEC_C
 **Revision 4, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R4.md`; tags `[K1]` to `[K4]`. Revision 3 is kept in `revision_3_2026-12-27/`.
 
 **Revision 5, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R5.md`; tags `[P1]` and `[P2]`. Revision 4 is kept in `revision_4_2026-12-27/`.
+
+**Revision 6, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R6.md`; tags `[Q1]` to `[Q5]`. Revision 5 is kept in `revision_5_2026-12-27/`.
 
 Evidence labels: **DIRECT** (I read the page, code or rule myself), **AGENT** (a research helper read it and returned pinpoints), **AUTHOR** (authors' claim), **INFERENCE** (my reasoning), **FILL-IN** (a rule the source does not state, which the spec must state anyway).
 
@@ -445,11 +447,11 @@ Strategy B's previous-session close is the subject of §4.8.
 - The setting is written in the specification file, so the spec hash in the trial ledger covers it.
 - The revision 4 behaviour, zero whatever the cause, is withdrawn. It is not a setting.
 
-**Code files.** They exist to reproduce the notebooks, which use the next rows (A) or the first available bar's open (B) when an opening bar is absent (§1.3, §4.4). That behaviour is kept. A code-file session that touched a missing opening bar is listed with its gap class beside the replication result.
+**Code files.** They exist to reproduce the notebooks, which use the next rows (A) or the first available bar's open (B) when an opening bar is absent (§1.3, §4.4). That behaviour is kept. A code-file session that touched a missing opening bar is listed with its gap class beside the replication result. For the Strategy B code files, §4.10 says how such a session counts `[Q3]`.
 
 **Effect on completeness.** A session left unpriced here counts like any other unpriced session. One of them, unrecovered, makes the evaluation `incomplete` (VAL §8.5).
 
-**Not covered here.** Two Strategy B inputs are built from several earlier sessions: the 14-session window of §4.5, and the daily-volatility window of `B2` (F-B5). Neither rule yet distinguishes a session that lacks a value because of a data gap from one that lacks it because of a market fact such as an early close. The principle above would apply to them. That is item 16 of §6. It is not written in this pass.
+**Windows built from earlier sessions `[Q1]` `[Q2]`.** Two Strategy B inputs are built from several earlier sessions: the 14-session window, now §4.5, and the daily-volatility window of `B2`, now §4.9. Both apply the principle above. A verified market fact in a window is handled by rule. A data gap in a window leaves the session unpriced, with the one exception of §4.9: a `B2` session in which no position is opened. Revision 5 left this open as item 16 of §6.
 
 ---
 
@@ -480,7 +482,7 @@ Provisional planning assumption, not an approval: executable results are shown u
 
 ## 4. Strategy B — specifications
 
-**Source.** SPY paper, version dated 22 September 2025, 43 PDF pages. Sample May 2007 to April 2024, IQFeed data (p.6). Formulas on pp.6, 7, 10, 13, 15 (rendered pages viewed, DIRECT). Public code: Python notebook (read cell by cell), MATLAB (page text), a third Python version (page text).
+**Source.** SPY paper, version dated 22 September 2025, 43 PDF pages. Sample May 2007 to April 2024, IQFeed data (p.6). Formulas on pp.6, 7, 10, 13, 15 (rendered pages viewed, DIRECT). Public code: Python notebook (read cell by cell), MATLAB (page text), a third Python version (page text). The Python and MATLAB listings printed on the authors' pages were read again on 27 December 2026 for §4.9 and §4.10 (AGENT) `[Q3]`.
 
 ### 4.1 Shared definitions
 
@@ -497,6 +499,7 @@ Final exit      C of the last regular bar
 ```
 
 - `PC[t]` is the previous session's last regular one-minute close. Paper: raw. Code: less the cash dividend on the ex-dividend date. Which bar that is, and what happens when it is missing or invalid, is in §4.8 `[P1]`.
+- Which 14 sessions enter `σ[t, m]`, and what happens when one of them lacks a value, is in §4.5 `[Q1]`.
 - VWAP uses regular-hours bars only (p.13 footnote 2); the typical-price form is from the code (FILL-IN F-B8 for paper files).
 - Comparisons are strict: a close exactly on a band or on VWAP gives no signal (FILL-IN F-B3; the code uses strict comparisons).
 - Twelve decisions a day. The paper says trading happens at HH:00 and HH:30 and that the first position is at 10:00 (pp.9, 21).
@@ -535,17 +538,17 @@ The order of steps and the no-same-decision re-entry are FILL-IN F-B4. The paper
 | `B2-code-matlab` | `round(…)`, 15 returns ending at `t−1`, divisor 14 | MATLAB |
 | `B2-code-py` | `round(…)`, 14 returns ending at `t−2`, divisor 13 | Python cell 7 L48–49 |
 
-Daily return is last regular close over the previous last regular close, unadjusted.
+Daily return, paper and `-exec` files: the daily close over the previous daily close, unadjusted. Code files: the close of the last bar present that day over the same on the previous day present in the file. Each window, the closes it needs and what happens when one is missing are in §4.9 and §4.10 `[Q2]` `[Q3]`.
 
 ### 4.4 Paper against code, point by point
 
 | Point | Paper files | Code files |
 |---|---|---|
 | Window length | Strict 14 | 14, but 13 on the first tradable day (Python cell 7 L59–60) |
-| Missing minute in the window | FILL-IN, §4.5 | An older session is used with no record (same lines) |
-| Undefined daily volatility | No trade (FILL-IN F-B5) | 4× (Python cell 9 L64–65) |
+| Missing minute in the window | By cause, §4.5 (FILL-IN F-B2) `[Q1]` | The next older row for that minute is used, whatever the cause, with no record (same lines; MATLAB the same). The session's inputs are audited under §4.10 `[Q3]` |
+| Undefined daily volatility | Undefined by rule: no trade (FILL-IN F-B5). Unknown because of a data gap: no recorded return if a position would be opened, §4.9 `[Q2]` | 4× (Python cell 9 L64–65; MATLAB through `min`). With finite prices in every kept row, this branch is reached only on the 15th and 16th days of a file. An absent bar or day never triggers it; a value that is not finite in a kept row can (§4.10) `[Q3]` |
 | Missing 09:30 bar | No trading that session (FILL-IN F-B1). Recorded by cause, §2.7 `[P2]` | First available bar's open is used (cell 7 L41) |
-| Previous close missing or invalid | §4.8 (FILL-IN F-B9) `[P1]` | The bar stamped 15:59 is used. Behaviour when it is absent was not established (NOT VERIFIED); §4.8 applies as a fill-in |
+| Previous close missing or invalid | §4.8 (FILL-IN F-B9) `[P1]` | The close of the last bar present on the previous day present in the file. There is no calendar and no test for 15:59, so an earlier bar or an earlier day is used with no record. Kept as coded; the session's inputs are audited under §4.10 `[Q3]` |
 | Commission | $0.0035 a share, per order (p.10) | Same, with a $0.35 minimum per order |
 | Slippage | $0.001 a share, per order (p.10) | None |
 | A reversal | Two orders (FILL-IN F-B6) | Two |
@@ -557,33 +560,73 @@ Fill-ins used by the Strategy B paper and executable files, in one place:
 | # | Point | Rule used |
 |---|---|---|
 | F-B1 | 09:30 bar missing | No trading that session. Recorded by cause, §2.7 `[P2]` |
-| F-B2 | Minute missing from the 14-session window | Declared parameter, §4.5 |
+| F-B2 | Value missing from the 14-session window | By cause; declared parameter `window_rule`, §4.5 `[Q1]` |
 | F-B3 | Price exactly on a band or on VWAP | No signal |
 | F-B4 | Order of operations in `B1-paper` | Exit check first; no same-direction re-entry at that decision |
-| F-B5 | Daily volatility undefined | No trade |
+| F-B5 | Daily volatility undefined by rule | No trade. Volatility that is unknown because of a data gap is a different case, §4.9 `[Q2]` |
 | F-B6 | Reversal | Two orders, two commissions |
 | F-B7 | Early close | Calendar close; last decision at least one bar before it |
 | F-B8 | VWAP price | Typical price (high + low + close) ÷ 3, as in the code |
 | F-B9 | Previous-session close missing, invalid, or after an early close | §4.8 `[P1]` |
+| F-B10 | A close missing from the daily-volatility window of `B2` | By cause; the same `window_rule`, §4.9 `[Q2]` |
+| F-BX3 | A code file's literal result when one of its inputs is unknown | Kept as coded; the session counts as unpriced, §4.10 `[Q3]` |
 
-### 4.5 Missing-minute rule — a declared parameter
+### 4.5 The 14-session window when a value is missing `[Q1]`
 
-The paper says "previous 14 days" and nothing more. After a half-day, afternoon minutes are missing from the window for the next 14 sessions.
+Pending your decision H-07. Not approved. FILL-IN F-B2. With §4.9 and §4.10 it closes item 16 of §6. It applies to every paper and `-exec` B file. Code files follow §4.10.
 
-| Value | Rule | Where used |
+The paper says "previous 14 days" and nothing more (p.6). Revision 5 defined `W-substitute` as the 14 most recent sessions that contain the minute. A session with a data gap at that minute does not contain it either, so that wording passed over the gap and took an older session with no record. This section replaces it.
+
+**What the window reads.** `σ[t, m]` averages 14 observations `move[s, m] = | C[s, m] / Oday[s] − 1 |` (§4.1). Each needs two bars of session `s`: bar 09:30, which gives `Oday[s]`, and bar `m`. Paper and `-exec` files read `σ` only at the twelve decision bars, 09:59 to 15:29. Only those bars and bar 09:30 matter here.
+
+**Status of one observation.** Each pair `(s, m)` gets one status. It comes from the exchange calendar, the bars held after recovery, and the gap classes of §2.5. The rows are tested in this order and the first that applies decides.
+
+| # | Test | Status | Kind |
+|---|---|---|---|
+| 1 | Minute `m` is at or after `T_close` of session `s` | `absent_calendar` | Market fact |
+| 2 | Bar 09:30 of `s` is missing with class `G-halt` or `G-notrade` | `absent_halt` or `absent_notrade` | Market fact |
+| 3 | Bar `m` of `s` is missing with class `G-halt` or `G-notrade` | `absent_halt` or `absent_notrade` | Market fact |
+| 4 | Bar 09:30 of `s` is missing with class `G-data` or no class, or its open is invalid | `unknown` | Unknown |
+| 5 | Bar `m` of `s` is missing with class `G-data` or no class, or its close is invalid | `unknown` | Unknown |
+| 6 | Both bars exist with valid prices | `valid`, or `recovered` if either bar came from the second source | Value |
+
+- A verified absence in either bar is tested first. No system could then form the observation, whatever the other bar holds.
+- *Invalid* has the meaning of §4.8. No outlier test is applied.
+- A day that the exchange calendar does not list as a session takes no slot and has no status. That covers weekends, holidays and any closure the exchange announced, scheduled or not.
+- A missing minute is never given a carried price in the window. §2.6 and §4.8 carry the last traded price inside one session, where a decision or a close has to be formed. Here the public code, given complete data, has no row for a missing minute `m` and takes an older session (§4.10). For bar `m` the default follows the code. For bar 09:30 it does not: the code takes the first bar that exists as the day's open and keeps the session (§4.4). A carried-price window is not registered.
+
+**The start of the history.** Every run declares `history_start`, the first calendar session of the data it is given. It is written in the run manifest before the R2 audit and is not moved afterwards.
+- Sessions before `history_start` are outside the history. They have no status and are not `unknown`.
+- From `history_start` on, every calendar session is in the history and the table above applies to it. A session missing from the data on or after `history_start` is a gap like any other.
+- A window that cannot be filled from the history, even if every gap in it were recovered, has status `insufficient_history`. The tables below say exactly when.
+
+**The two settings.** Parameter `window_rule`. The default is `W-substitute`. `W-strict` is the pre-declared `sensitivity` for every paper and `-exec` B file, as before.
+
+| Setting | Rule | Window status |
 |---|---|---|
-| `W-substitute` | The 14 most recent sessions that contain the minute | **Public-code behaviour.** Used in the code files because that is what the code does. In paper and executable files it is an implementation assumption (FILL-IN F-B2), not a published rule |
-| `W-strict` | The 14 immediately preceding sessions; if any lacks the minute the band is undefined and no position is held at that decision | Pre-declared `sensitivity` for every paper and executable B file |
+| `W-substitute` | Scan the calendar sessions backward from `t − 1`. A value takes the next slot. A market-fact absence is passed over and recorded. An `unknown` observation stops the scan. The scan ends when 14 slots are filled | Tested in this order. `insufficient_history` if fewer than 14 observations between `history_start` and `t − 1` are values or `unknown`. `unresolved` if the scan stopped at an `unknown` observation. `substituted` if a session was passed over. `complete` otherwise |
+| `W-strict` | The 14 calendar sessions immediately before `t`, and no others. The band is defined only if all 14 are values | Tested in this order. `insufficient_history` if fewer than 14 calendar sessions lie between `history_start` and `t − 1`. `undefined_market_fact` if any of the 14 is a market-fact absence. `unresolved` if any is `unknown`. `complete` otherwise |
 | `W-partial` | Average what exists, minimum 13 | Not used; listed so it cannot appear later unregistered |
 
-In every case the 14 source dates used at each decision are recorded, and any substitution is flagged. The canonical data layer stores bars as delivered plus a table of missing bars; nothing is forward-filled there.
+- Under `W-substitute` an `unknown` observation is never passed over, and no older session is taken in its place. One that is older than the fourteenth slot is never reached and has no effect.
+- Under `W-strict` a verified market-fact absence decides the outcome even when another of the 14 is `unknown`. The band would be undefined with complete data too.
+- `undefined_market_fact` is a known outcome. At that decision the file is flat: an open position is closed by the ordinary closing order and no position is opened. Flag `band_undefined_market_fact`. The session is priced.
+- `insufficient_history` marks warm-up. A session in which any decision has that status is a warm-up session of that file. The file sends no order in it. The session is outside the file's evaluated sample: it enters no metric and is counted neither as priced nor as unpriced. A longer history would have formed the band, so a zero there would not be a fact about the market. The count that defines the status never falls as `t` advances, so a file that has left warm-up does not return to it. §4.9 gives the history each file needs.
+
+**An unresolved window.** `σ[t, m]` is unknown. A system holding the missing bar would have formed the band and may have traded on it. The decision that reads `σ[t, m]` cannot be evaluated, so the position's state from that decision is unknown, as in the `G-data` column of §2.6. Session `t` has no recorded return: `data_quality_unresolved`, `gap_context = band_window`. This holds whichever decision is affected, the last one included. It applies only where a decision of session `t` reads `σ[t, m]`. A session with no trading by a verified rule (§2.7, §4.8 case 5, F-B5 in §4.9), a warm-up session, and a decision bar at or after the session's own early close read no band and are not affected.
+
+**Recovery comes first.** Recovery from the second licensed source is done at R2 for every `G-data` gap in a regular session, before any strategy run and never by reference to a result (VAL §8.5). It covers the warm-up sessions before the sample as well as the sample. The window is formed on the table as it stands after recovery. A recovered bar is used only from an unadjusted series with its own bar-convention proof. A gap that cannot be recovered leaves the observation `unknown`.
+
+**How far one gap reaches.** One unrecovered `unknown` observation at decision bar `m` of session `s` leaves `σ[·, m]` unresolved for the 14 sessions after `s` under `W-substitute`, and for more than 14 if a market-fact absence falls among them. Under `W-strict` it is at most 14: a verified absence in the same window decides first. A data gap in bar 09:30 of `s` does this for all twelve decision bars. Each of those sessions that takes the decision is unpriced, and one of them makes the evaluation `incomplete` (VAL §8.5).
+
+**What is recorded.** At every decision: `window_rule`, `band_window_status`, the 14 source dates with the status and source of each, and every session passed over with its status (ARCH §6). The canonical data layer stores bars as delivered plus a table of missing bars; nothing is forward-filled there.
 
 ### 4.6 Executable B specifications
 
 Signal reading:
 - `.text` takes the `B1-paper` position rule and raw previous close.
 - `.code` takes the `B1-code` position rule and the dividend-adjusted previous close.
-- Everything else is common to both: strict 14-session window, the missing-minute parameter, `floor`, the paper's daily-volatility window for B2, no trade when volatility is undefined, calendar session bounds.
+- Everything else is common to both: strict 14-session window, the missing-minute parameter, `floor`, the paper's daily-volatility window for B2, no trade when volatility is undefined by rule (§4.9) `[Q2]`, calendar session bounds.
 
 Timing has the same problem as Strategy A. The decision uses the close of the bar ending at `τ`; the open of bar `τ` can print before an order exists.
 
@@ -636,9 +679,9 @@ Pending your decision H-16. Not approved. FILL-IN F-B9. It closes item 14 of §6
 - The last regular bar starts at `T_close − 1 min` of that session (§0): bar 15:59 on a full day, bar 12:59 when the calendar close is 13:00.
 - The price is as traded, from the unadjusted series.
 - Paper files and `.text`: `PC = PC_raw`. Code files and `.code`: `PC = PC_raw` less the cash dividend whose ex-dividend date is `t`.
-- Evidence: the paper's formula writes the close at 16:00 (p.7). The public code takes the close of the bar stamped 15:59 and subtracts the dividend (the Medium source reconciliation, in its row on the prior close). The official closing-auction price is a third value and is not used.
+- Evidence: the paper's formula writes the close at 16:00 (p.7). The public code takes the close of the last bar kept on the previous day present in the file, which is the bar stamped 15:59 on a complete full day, and subtracts the dividend (§4.10) `[Q3]`. The official closing-auction price is a third value and is not used.
 
-**Cases.** Parameter `pc_rule`, default `carry_verified`. The cases are tested in this order.
+**Cases.** Parameter `pc_rule`, default `carry_verified`. The cases are tested in the order stated under the table `[Q5]`.
 
 | # | Case | Rule | Recorded as |
 |---|---|---|---|
@@ -646,11 +689,14 @@ Pending your decision H-16. Not approved. FILL-IN F-B9. It closes item 14 of §6
 | 2 | That bar is missing. Every minute from the latest existing regular bar of `t − 1` to `T_close` has class `G-halt` or `G-notrade` | No trade printed after that bar, so its close is the last regular traded price of `t − 1`. `PC_raw` is that close | `pc_status = carried`, with the bar's time; flag `pc_carried` |
 | 3 | That bar is missing, and any of those minutes has class `G-data` or no class | `PC_raw` is unknown. Nothing is put in its place. The bands of session `t` cannot be formed, and a system with the missing bar would have formed them. Session `t` has no recorded return | `pc_status = undefined`; `data_quality_unresolved`; `gap_context = previous_close` |
 | 4 | The bar exists and its close is invalid | As case 3. The value is not repaired and not replaced by the bar's open, high or low | As case 3 |
-| 5 | Session `t − 1` has no regular bar at all | Verified halt for the whole session: `PC_raw` is undefined for any system, so there is no trading in session `t`; zero return. Otherwise as case 3 | `pc_status = undefined`; `no_trade_pc_undefined`, or as case 3 |
+| 5 | Session `t − 1` has no regular bar at all | Every regular minute of the session, from 09:30 to `T_close`, has class `G-halt` or `G-notrade`, in any mixture: no trade printed in the session, so `PC_raw` is undefined for any system. There is no trading in session `t`; zero return. Any minute with class `G-data` or no class: as case 3 `[Q5]` | `pc_status = undefined`; `no_trade_pc_undefined`, or as case 3 |
 | 6 | Session `t − 1` closed early | The calendar close decides which bar is the last regular bar. A bar stamped at or after `T_close` is not a regular bar and is never used, whatever the vendor supplies. Cases 1 to 5 then apply | As the case that applies |
 | 7 | A recovered bar is available from the second source (see below) | Tested before cases 3 and 4. `PC_raw` is the recovered close | `pc_status = recovered`; `recovered_second_source` |
 
 - *Invalid* means: not a finite number greater than zero; or outside the bar's own low-to-high range; or marked invalid by the vendor's own flag. A close is not rejected for being far from its neighbours. No outlier test and no threshold is set.
+- Case 5 does not ask which of the two verified classes applies. A full session of `G-halt`, a full session of `G-notrade` and any mixture of the two have the same outcome, because in each no trade printed. The evidence has to cover every regular minute: a halt record for the minutes it spans and, for every other minute, the vendor's written convention and proof that the feed was delivering (§2.5). One minute without it makes the session a data gap, and case 3 applies. The close of session `t − 2` is used in none of these cases `[Q5]`.
+- Order of testing `[Q5]`. Case 6 comes first: the calendar fixes `T_close`. Recovery (case 7) is applied next, to a last bar that is missing with class `G-data` or no class, or whose close is invalid; an invalid bar counts as missing for this purpose. Then case 1. Then case 5, if the session has no regular bar. Then cases 2, 3 and 4, which need at least one regular bar.
+- Evidence from the second source can contradict a class `[Q5]`. A bar in the second source for a minute that the primary source classes `G-notrade` contradicts that class: the minute is then `G-data`, and recovery applies. A second-source bar inside a minute covered by a halt record does not change the class; the halt record governs and the difference is logged at R2.
 - Under the alternative setting `strict`, case 2 is not used. A missing last bar with verified evidence gives `PC_raw` undefined, no trading in session `t` and a zero return, flagged `no_trade_pc_undefined`.
 - The setting is written in the specification file, so the spec hash in the trial ledger covers it.
 
@@ -670,9 +716,9 @@ Pending your decision H-16. Not approved. FILL-IN F-B9. It closes item 14 of §6
 | Both have the bar and the values differ | The primary value is used. The difference goes in the reconciliation report (R3). Values are not averaged and not chosen by result. No tolerance is set here |
 | The second source supplies only an adjusted series | Not used |
 
-**Paper, code and executable files use the same missing-data rule.**
+**Paper and executable files use the same missing-data rule. Code files stay literal `[Q3]`.**
 - Paper files, `.text` and `.code` use cases 1 to 7 as written. `.text` and `.code` take the same `PC_raw` and differ only in the dividend step.
-- Code files keep the notebook's choice of bar, the one stamped 15:59 with no calendar (§4.4), because they exist to reproduce the code. When that bar is missing or invalid they apply cases 2 to 5 and 7 as a fill-in, flagged. What the public code itself does when the 15:59 bar is absent was not established in the code review (NOT VERIFIED), so no code behaviour is claimed for that case.
+- Code files reproduce the code: the close of the last bar kept on the previous day present in the file, with no calendar (§4.4, §4.10). Revision 5 marked the code's behaviour for an absent 15:59 bar as not verified. It is now read from the code: an earlier bar of that day is used, and if the whole day is absent the day before it is used. That is the substitution cases 3 to 5 forbid. A code file keeps it, because it exists to reproduce the code, and §4.10 decides how the session counts: when the close the code used stands in for an unknown one, the session is unpriced for every purpose except the comparison with the code's own output.
 
 **What this means for data.**
 - The exchange calendar, with early closes, decides which bar is the previous close.
@@ -681,6 +727,110 @@ Pending your decision H-16. Not approved. FILL-IN F-B9. It closes item 14 of §6
 - The dividend record is needed for code files and `.code`.
 
 **Effect on completeness.** One data gap in the last regular minute of a session leaves the next session unpriced. Unrecovered, it makes the evaluation `incomplete` (VAL §8.5).
+
+### 4.9 The daily-volatility window of `B2` `[Q2]`
+
+Pending your decision H-07. Not approved. FILL-IN F-B10. F-B5 is kept for volatility that is undefined by rule. It applies to `B2-paper` and both `B2-exec` files. Code files follow §4.10.
+
+**Three calculations, kept apart.**
+
+| File | Daily returns used for session `t` | Closes needed | Divisor | Evidence |
+|---|---|---|---|---|
+| `B2-paper`, `B2-exec.text`, `B2-exec.code` | 14: `ret[t−1]` to `ret[t−14]` | 15: sessions `t−1` to `t−15` | 13 | p.15, DIRECT |
+| `B2-code-matlab` | 15: the 15 days before `t` in the file | 16: the 16 days before `t` in the file | 14 | `std(spy_return(d-15:d-1))` under `d > 15`, 1-based, both ends included. AGENT, read again 27 December 2026 |
+| `B2-code-py` | 14: days 2 to 15 before `t` in the file. The day before `t` is left out | 15: days 2 to 16 before `t` in the file | 13 | `spy_ret.iloc[d - 15:d - 1].std(skipna=False)` under `d > 14`, 0-based, end excluded. AGENT, read again 27 December 2026; DIRECT in the High pass |
+
+The two code rows count days present in the data file, not calendar sessions (§4.10).
+
+**The daily close, paper and `-exec` files.**
+- `DC[s]`, the daily close of session `s`, is `PC_raw[s + 1]` of §4.8: the same bar, the same seven cases, the same `pc_status`. One definition of a session's close serves the bands and the volatility.
+- `ret[s] = DC[s] / DC[s′] − 1`, where `s′` is the session before `s` in the window. The paper writes `ret` and does not define it (p.15), so close over previous close is part of the fill-in.
+- An early close is not a missing value. The session has a last regular bar, one minute before its calendar close, and that bar gives `DC`.
+- A day that is not a session on the exchange calendar is not in the window.
+
+**Status of one close.**
+
+| `pc_status` of the close (§4.8) | Status here | Kind |
+|---|---|---|
+| `last_bar`, `carried` or `recovered` | `valid` or `recovered` | Value |
+| `undefined` on verified evidence: no trade printed in the session (§4.8 case 5), or the last bar is missing with a verified cause under `pc_rule = strict` | `absent_verified` | Market fact |
+| `undefined` by §4.8 case 3 or case 4: a data gap, an unclassified gap or an invalid close | `unknown` | Unknown |
+
+- The status is that of the raw close. The dividend step of §4.8 is not part of `DC`, so a missing dividend amount does not make a close `unknown` here.
+- The two kinds of `undefined` are told apart by the flag recorded with them: `no_trade_pc_undefined` for the verified kind, `data_quality_unresolved` for the unknown kind.
+
+**The two settings.** The parameter is `window_rule` of §4.5. One setting governs both windows.
+
+| Setting | Rule | Window status |
+|---|---|---|
+| `W-substitute` | Scan the calendar sessions backward from `t − 1`. A value takes the next slot. A market-fact absence is passed over and recorded. An `unknown` close stops the scan. The scan ends when 15 closes are held. The 14 returns are taken between neighbouring closes in that list, so a return can span a session that has no close | Tested in this order, as in §4.5. `insufficient_history` if fewer than 15 closes between `history_start` and `t − 1` are values or `unknown`. `unresolved` if the scan stopped at an `unknown` close. `substituted` if a session was passed over. `complete` otherwise |
+| `W-strict` | The 15 calendar sessions immediately before `t`, and no others. `σd` is defined only if all 15 closes are values | Tested in this order. `insufficient_history` if fewer than 15 calendar sessions lie between `history_start` and `t − 1`. `undefined_market_fact` if any of the 15 is a market-fact absence. `unresolved` if any is `unknown`. `complete` otherwise |
+
+- `undefined_market_fact`: `σd` is undefined by rule. F-B5 applies: no trade in session `t`, zero return, flag `no_trade_vol_undefined`. No system could have computed the figure from those 15 sessions.
+- `insufficient_history`: session `t` is a warm-up session of the `B2` file, as in §4.5. The file sends no order, and the session is outside its evaluated sample. A longer history would have given a figure, so no zero is recorded as a result.
+- Passing over a session gives the window a return between two older closes. It does not give session `t` a previous close: `PC` is governed by §4.8, which never uses the close of `t − 2`.
+- If the 14 returns are all equal, `σd` is zero and the leverage term takes its cap. This is stated so that the case has one outcome.
+
+**An unresolved volatility window.** `σd` is unknown, so the share count is unknown.
+- F-B5 is not applied. It is for volatility that no system could compute. Here a system holding the missing close would have computed it and may have traded.
+- The 4× branch of the public code is not applied. It belongs to the code files and, there, to the first days of a data file (§4.10).
+- If no position is opened in session `t`, the return is zero whatever the share count. That is the case when no signal fires, or when every opening order ends without a fill by a known result of §2.5. The session is priced, and `vol_window_status = unresolved` stays on its row.
+- Otherwise session `t` has no recorded return: `data_quality_unresolved`, `gap_context = vol_window`.
+- Recovery comes first, as in §4.5, under the two-source table of §4.8.
+
+**How far one gap reaches.** One unrecovered `unknown` close at session `s` makes `ret[s]` and the return after it unknown. At least one of them sits in the paper window of each of the 15 sessions after `s`. Session `s + 1` is already unpriced for every B file by §4.8.
+
+**History needed before the first session `[Q4]`.** `t0` is the first session to be evaluated with every input formed. Sessions are counted on the exchange calendar.
+
+| Input | Returns | What must be held | Earliest session |
+|---|---|---|---|
+| Band window, paper and `-exec` files | — | Bars 09:30 and the decision bars of 14 sessions | `t0 − 14` |
+| Band window, code files, 14 observations | — | 15 earlier days in the file. The code never computes the move of a file's first day (§4.10) | `t0 − 15` |
+| Previous close | — | The last regular bar of one session | `t0 − 1` |
+| `σd`, `B2-paper` and `B2-exec` | 14 | 15 closes | `t0 − 15` |
+| `σd`, `B2-code-matlab` | 15 | 16 closes | `t0 − 16` |
+| `σd`, `B2-code-py` | 14, ending at `t0 − 2` | 15 closes, `t0 − 2` to `t0 − 16` | `t0 − 16` |
+
+- Every registered B file is fully formed at `t0` only if the history starts at `t0 − 16`. Fourteen sessions form the band of the paper and `-exec` files, which is all that `B0` and `B1` need. They form no `B2` volatility.
+- With less history the files do not fail. A paper or `-exec` file is in warm-up until its windows can be formed, and those sessions are outside its evaluated sample. The code files trade from the 15th day of the file: they size at 4× on the 15th and 16th days and form the band from 13 observations on the 15th.
+- A market-fact absence inside the warm-up moves the `W-substitute` scan one session further back for each one. An unrecovered data gap inside the warm-up leaves the sessions whose windows reach it unpriced (§4.5).
+- The dates for the published sample are worked out in DATA §2.
+
+### 4.10 Code files: the literal result and the status of its inputs `[Q3]`
+
+Pending your decision H-07. Not approved. FILL-IN F-BX3. It applies to `B1-code`, `B2-code-py` and `B2-code-matlab`.
+
+**What the public code does.** Both listings were read again on 27 December 2026, as printed on the authors' pages (AGENT; static reading, nothing was run). The Python points agree with the notebook read in the High pass. The two were not compared line by line in this pass.
+
+| Point | Python | MATLAB |
+|---|---|---|
+| Which days exist | `all_days = df['day'].unique()`: the dates with at least one kept bar. No calendar | `all_days = unique(spy_intra_data.day);` The same |
+| A day's close, and the previous close | The close of the last bar kept that day (`['close'].iloc[-1]`). The previous day is the previous entry in that list | The same (`ohlc(idx(end), 4)` and `ohlc(idx_y(end), 4)`) |
+| Band window | Rows grouped by minute of day, over rows that exist: `rolling(window=14, min_periods=13).mean()`, then a lag of one row | Rows found by minute of day: `movmean` over 14 rows with `'omitnan'`, the first 13 results blanked, then a lag of one row |
+| Volatility window | §4.9 | §4.9 |
+| Undefined volatility | `if math.isnan(spx_vol):` sizes at the leverage cap, 4× | `min(target_vol/spx_vol, max_leverage)`. MATLAB's `min` ignores a missing value, so 4× |
+| A day is skipped | Only if every `sigma_open` of the day is missing | If `sigma_open` of the day's first bar is missing |
+
+What follows from those lines (INFERENCE; nothing was run):
+- The code holds no information about why a bar or a day is absent. It does not distinguish `G-halt`, `G-notrade` and `G-data`, and this register does not claim that it does.
+- An absent row for a minute is replaced by the next older row for that minute. An absent last bar is replaced by the last bar that exists that day. An absent day is replaced by the day before it: the daily return then spans two sessions, and both windows reach one day further back. The code records none of this.
+- The first return of a file is never set, and the move of a file's first day is never computed. Volatility is therefore undefined on the first 16 days of a file. The Python column starts as missing (`df['spy_dvol'] = np.nan`); in MATLAB `min` returns the cap whether the array starts as missing or as zero. The High pass recorded the same two days from the notebook (its code table, rows 7 and 15, counting days from zero). The code does not trade on the first 14, so with finite prices in every kept row the 4× branch is reached on the 15th and 16th days and nowhere else. An absent bar or day never leads to it. It produces a different number.
+- A value that is not a finite number, in a row the code keeps, is a different case. A missing close in a day's last bar gives a missing daily return. The standard deviation over a window that holds it is then missing in both languages, and the 4× branch is taken on every day whose window holds it. In the band, the average is formed from the 13 values that remain. Whether either loader drops such a row first is NOT VERIFIED.
+- In the Python code, a day on which `sigma_open` is missing at some decision rows only is not skipped. The signal is zero at those rows and the position is flat until the next signal.
+
+**Rule.**
+1. A code file computes what the code computes, quirks included. Its class stays `source_reconciliation` (§0.1).
+2. Beside each session's literal result the engine records `literal_input_status`. It applies the statuses of §4.5, §4.8 and §4.9 to every observation the literal calculation used or passed over in that session: the band window, the day open, the previous close, the volatility window, and every bar of session `t` itself that the calculation read or passed over. Days before the first day of the file are outside the history, as in §4.5: reaching the start of the file does not make a session `unresolved`.
+
+| `literal_input_status` | When |
+|---|---|
+| `resolved` | Every such observation is a value or a verified market-fact absence |
+| `unresolved` | At least one is `unknown`: a bar missing with class `G-data` or no class, an invalid price, or a calendar session that is absent from the file with no verified cause |
+
+3. A session with `unresolved` keeps its literal figure in the source-reconciliation table, labelled "literal, inputs unresolved". That table compares the engine with the code's own output and needs every figure the code would print.
+4. For every other purpose that session is unpriced: flag `literal_input_unresolved`. After a recovery attempt it makes the cell `incomplete`, with no headline metric and no headline conclusion (VAL §8.5). A number produced by passing over a gap does not make an evaluation complete.
+5. The 4× branch stays in the code files, on the days where the code applies it. No paper or `-exec` file applies it. Where a code file reaches it because of an invalid value in a kept row, the literal figure is kept and the session is `unresolved` under rule 4.
+6. `resolved` does not mean that the code and the calendar rule agree. After an early close the code may keep bars that the calendar excludes (§4.4). Those differences are code behaviour and are reported in the reconciliation, as before.
 
 ---
 
@@ -763,13 +913,13 @@ Every result table shows Gross, Paper cost, `S1` and `S2` side by side, plus the
 
 ## 6. Unresolved before any spec can be frozen
 
-Which gate each item blocks `[C4]`: items 2 and 3 block the spec drafts and fixtures (gate S0). Item 10 is closed. Items 9 and 11 are needed at gate R2 and do not block Phase S, because fixtures supply their own gap classes and halt records. Item 12 is needed before R4 and does not block Phase S, because each of its three choices is a declared parameter `[J4]`. Item 13 likewise `[K3]`. Items 14 and 15 are needed before R3 and do not block Phase S, for the same reason `[P1]` `[P2]`. Item 16 goes with item 3. The rest block a Phase R gate or the freeze, not Phase S `[D3]`.
+Which gate each item blocks `[C4]`: items 2 and 3 block the spec drafts and fixtures (gate S0). Item 10 is closed. Items 9 and 11 are needed at gate R2 and do not block Phase S, because fixtures supply their own gap classes and halt records. Item 12 is needed before R4 and does not block Phase S, because each of its three choices is a declared parameter `[J4]`. Item 13 likewise `[K3]`. Items 14 and 15 are needed before R3 and do not block Phase S, for the same reason `[P1]` `[P2]`. Item 16 is written in §4.5, §4.9 and §4.10 and waits on item 3 `[Q1]`. Item 17 is needed at gate R2 and does not block Phase S `[Q4]`. Item 18 does not block S0; it must be settled before any fixture is written in which a priced session follows an unpriced one (gate S2) `[Q1]`. The rest block a Phase R gate or the freeze, not Phase S `[D3]`.
 
 | # | Item | Needs |
 |---|---|---|
 | 1 | Margin scenario for the executable files | Your decision H-05; a broker's written schedule for anything called feasible. Not needed in Phase S: `cap_d` is a parameter and the two reference scenarios run in parallel |
 | 2 | Whether both B signal readings are evaluated | Your decision H-06 |
-| 3 | Missing-minute default | Your decision H-07 |
+| 3 | The window rule for Strategy B: the default setting, and what a data gap in either window does (§4.5, §4.9, §4.10) `[Q1]` | Your decision H-07. Not approved |
 | 4 | Cost scenario range and the economic hurdle | Your decision H-08, after the cost feasibility review |
 | 5 | Short-sale restriction rule and locate assumption | Rule text confirmation; broker |
 | 6 | TQQQ split dates | ProShares page, read directly |
@@ -782,7 +932,9 @@ Which gate each item blocks `[C4]`: items 2 and 3 block the spec drafts and fixt
 | 13 | A missing bar while a position is open, at a decision or at the scheduled exit (F-AX4, F-BX1) `[K3]` | Your decision H-14. Not approved |
 | 14 | The previous-session close `PC` in Strategy B. Rule written in §4.8 (F-B9) `[P1]` | Your decision H-16. Not approved |
 | 15 | How a session with a missing opening bar is recorded (F-AX5, F-BX2), §2.7 `[P2]` | Your decision H-15. Not approved |
-| 16 | The 14-session window (§4.5) and the daily-volatility window (F-B5) when a session in the window lacks a value because of a data gap. Neither rule distinguishes that from a market fact `[P2]` | A rule drafted with your decision H-07, before gate S0 closes. Noted in §2.7; not written in this pass |
+| 16 | The 14-session window and the daily-volatility window when a value is missing. Rule written in §4.5 (F-B2), §4.9 (F-B10) and §4.10 (F-BX3) `[Q1]` `[Q2]` `[Q3]` | Your decision H-07. Not approved. It blocks gate S0 together with item 3 |
+| 17 | The first session the SPY paper trades, and the exchange's own record of early closes for each year of the sample `[Q4]` | Not established from the paper; no calendar source has been read. The warm-up dates in DATA §2 take the stricter reading |
+| 18 | Account equity `A` on the session after an unpriced session, in A and B. Share counts are computed from `A` (§0). No rule says what `A` is when the previous session has no recorded return. Found in revision 6 while writing the window fixtures; not written in this pass `[Q1]` | A rule, to be drafted with your decision H-13. Until then the expected share counts of a priced session that follows an unpriced one cannot be written |
 
 ---
 
@@ -802,7 +954,9 @@ Evidence labels: **DIRECT** (I read the passage), **AGENT** (a research helper r
 
 **Revision 4, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R4.md`; tags `[K1]` to `[K4]`. Revision 3 is kept in `revision_3_2026-12-27/`. Three rows in §2 reworded. No finding about any vendor changed.
 
-**Revision 5, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R5.md`; tags `[P1]` and `[P2]`. Revision 4 is kept in `revision_4_2026-12-27/`. One row added to §2 and two reworded. No finding about any vendor changed.
+**Revision 5, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R5.md`; tags `[P1]` and `[P2]`. Revision 4 is kept in `revision_4_2026-12-27/`.
+
+**Revision 6, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R6.md`; tags `[Q1]` to `[Q5]`. Revision 5 is kept in `revision_5_2026-12-27/`. One row added to §2 and two reworded. No finding about any vendor changed.
 
 ---
 
@@ -822,14 +976,32 @@ All of the above are recommendations pending your decisions H-01 to H-04 and H-1
 
 | Need | For | Minimum |
 |---|---|---|
-| One-minute bars, regular session, unadjusted, consolidated across exchanges | A and B | QQQ and TQQQ from 1 Jan 2016; SPY from mid-April 2007 for the full B sample (14 sessions before May 2007), or from 2016 for the partial one |
+| One-minute bars, regular session, unadjusted, consolidated across exchanges | A and B | QQQ and TQQQ from 1 Jan 2016. SPY for the full B sample: from Monday 9 April 2007, which is 16 sessions before 1 May 2007. SPY for the partial sample: 16 sessions before its first evaluated session. The calculation is below the table `[Q4]` |
 | A documented bar convention | Causality | Stamp at bar start or end; which trades form the open, high, low and close; what happens in a minute with no trade |
 | Corporate actions | TQQQ splits; SPY dividends for the code specs | Dates and ratios from the fund sponsor or a documented table |
-| Exchange calendar with early closes | Session bounds, and which bar is the last regular bar of a session. That bar gives Strategy B's previous close (SPEC §4.8) `[P1]` | An official exchange source for every year of the sample. Not yet identified or read |
-| Trading-halt records | Classing a missing bar at a fill reference, while a position is open, among the opening bars, or at the previous close (SPEC §2.5, SPEC §2.6, SPEC §2.7, SPEC §4.8) `[K3]` `[P1]` `[P2]` | An official source giving start and resumption times. Not yet identified or read `[D3]` |
-| A second, independently sourced vendor on an overlap | Reconciliation; and the only way to price a `G-data` gap, at a fill reference, while a position is open, among the opening bars, or at the previous close (VAL §8.5) `[J3]` `[K3]` `[P2]`. It must be unadjusted to recover a previous close (SPEC §4.8) `[P1]` | At least the most recent two years. A gap on a date outside the overlap cannot be recovered |
+| Exchange calendar with early closes | Session bounds, and which bar is the last regular bar of a session. That bar gives Strategy B's previous close (SPEC §4.8) `[P1]`. The calendar also decides which days take a slot in Strategy B's two windows (SPEC §4.5, SPEC §4.9) `[Q1]` | An official exchange source for every year of the sample. Not yet identified or read |
+| Trading-halt records | Classing a missing bar at a fill reference, while a position is open, among the opening bars, at the previous close, or in a Strategy B window (SPEC §2.5, SPEC §2.6, SPEC §2.7, SPEC §4.5, SPEC §4.8, SPEC §4.9) `[K3]` `[P1]` `[P2]` `[Q1]` | An official source giving start and resumption times. Not yet identified or read `[D3]` |
+| A second, independently sourced vendor on an overlap | Reconciliation; and the only way to price a `G-data` gap, at a fill reference, while a position is open, among the opening bars, or at the previous close (VAL §8.5) `[J3]` `[K3]` `[P2]`. It must be unadjusted to recover a previous close (SPEC §4.8) `[P1]` | At least the most recent two years. A gap on a date outside the overlap cannot be recovered. That includes a gap in a Strategy B window, which then leaves 14 or 15 sessions unpriced (SPEC §4.5, SPEC §4.9) `[Q1]` |
 | Quotes or trades around decision times | The quote-based fill model (`EQ`, `CM-quote`): a simulated execution estimate, better than a bar proxy and not an observed fill (SPEC §5.3). Every bar-based entry price is a proxy (SPEC §2.1) `[J1]` `[K2]` | Optional (H-04) |
 | Rights, in writing | Everything | Storage, a second account or machine, AI-assisted processing of each output tier, retention after cancellation |
+
+**Strategy B warm-up `[Q4]`.** Revision 5 gave this need as 14 sessions. That covers the band window of the paper files and nothing else. The full requirement is 16 sessions, counted below (SPEC §4.9).
+
+| Input | Returns | Closes or sessions | Earliest session for `t0` = Tuesday 1 May 2007 | Beyond the band window |
+|---|---|---|---|---|
+| Band window, paper and `-exec` files | — | 14 sessions | Wednesday 11 April 2007 | — |
+| `σd`, `B2-paper` and `B2-exec`: 14 returns ending at `t0 − 1` | 14 | 15 closes | Tuesday 10 April 2007 | 1 session |
+| `σd`, `B2-code-matlab`: 15 returns ending at `t0 − 1` | 15 | 16 closes | Monday 9 April 2007 | 2 sessions |
+| `σd`, `B2-code-py`: 14 returns ending at `t0 − 2` | 14 | 15 closes, the earliest at `t0 − 16` | Monday 9 April 2007 | 2 sessions |
+| Band window, code files with 14 observations | — | 15 earlier days in the file | Tuesday 10 April 2007 | 1 session |
+
+- The count. The 14 sessions before 1 May 2007 are 30, 27, 26, 25, 24, 23, 20, 19, 18, 17, 16, 13, 12 and 11 April. The 15th is 10 April and the 16th is 9 April. Friday 6 April 2007 was Good Friday and the exchanges were closed, so the 17th is Thursday 5 April.
+- Source for the closures: NASD Notice to Members 06-73, "2007 Trade Date — Settlement Date Schedule", published 29 December 2006, <https://www.finra.org/rules-guidance/notices/06-73>. Regulator notice; AGENT, read 27 December 2026. It lists Good Friday, 6 April 2007, and no other closure before Memorial Day, 28 May 2007. The weekdays were counted by me.
+- NOT VERIFIED: early closes. The notice does not cover them. None is expected in April 2007. The exchange's own calendar has not been read.
+- NOT VERIFIED: the first session the paper trades. It gives the data period as May 2007 to April 2024 (p.6) and a return for May 2007 (p.31). It does not say whether 1 May is the first session traded or the first session of data. The dates above take the stricter reading, in which every file is fully formed on 1 May.
+- The minimum for a full-sample replication is therefore SPY from Monday 9 April 2007. That holds if none of those 16 sessions has a verified absence or an unrecovered gap at a bar the windows read. Each verified absence moves the start one session earlier under `W-substitute` (SPEC §4.9). Beyond that, an earlier start is margin, not a requirement.
+- The partial sample needs the same 16 sessions before its first evaluated session. If bars are held from the first session of 2016 only, the first session on which every file is fully formed is the 17th session held.
+- The warm-up sessions are in scope for the gap classes and for recovery (VAL §8.5).
 
 A single-exchange feed is not adequate: Alpaca's documentation describes its IEX feed as about 2.5% of market volume (Docs, DIRECT). Opening-range highs, lows and direction built from it would not be the strategy the papers describe.
 
@@ -1028,7 +1200,9 @@ This file supersedes `ARCHITECTURE_PROPOSAL.md` (Medium) and Part 1 of `HIGH_ARC
 
 **Revision 4, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R4.md`; tags `[K1]` to `[K4]`. Revision 3 is kept in `revision_3_2026-12-27/`. Only §6 changed.
 
-**Revision 5, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R5.md`; tags `[P1]` and `[P2]`. Revision 4 is kept in `revision_4_2026-12-27/`. Only §6 changed.
+**Revision 5, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R5.md`; tags `[P1]` and `[P2]`. Revision 4 is kept in `revision_4_2026-12-27/`.
+
+**Revision 6, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R6.md`; tags `[Q1]` to `[Q5]`. Revision 5 is kept in `revision_5_2026-12-27/`. Only §6 changed.
 
 Evidence labels: **DIRECT** (I read the saved documentation page), **AGENT** (a research helper read it earlier), **INFERENCE** (my reasoning from how the operating system works; not tested on your machine).
 
@@ -1152,7 +1326,7 @@ Notes:
 
 ### 5.2 How a manifest enters
 
-A manifest is a small declarative file: candidate (spec ID and hash), run class, window label, date range, data snapshot hash, cost model and scenario, entry level, margin scenario, output tier. It contains no code.
+A manifest is a small declarative file: candidate (spec ID and hash), run class, window label, date range, data snapshot hash, for Strategy B the start of the history (`history_start`, SPEC §4.5) `[Q1]`, cost model and scenario, entry level, margin scenario, output tier. It contains no code.
 
 1. The assistant may draft it in `manifests/proposed/`.
 2. You read it and copy it to the run-zone inbox yourself.
@@ -1203,7 +1377,7 @@ One row per signal input and per order, written by the engine inside the run zon
 | `entry_expiry_ts` | Opening orders only. Under `F-AX3`: `fill_ref_bar_start_ts` plus 60 s. Under an `SG` rule: the extended time SPEC §2.5 gives `[D3]` `[J2]` |
 | `exit_live_ts`, `stop_exit_delay` | Closing order after a fill at or beyond the stop: when it is live, and `λ_stop = exit_live_ts − fill_ts` `[D2]` |
 | `gap_class` | For a missing bar that a rule depends on: `G-halt`, `G-notrade` or `G-data`, with a reference to the evidence `[D3]` `[K3]` |
-| `gap_context` | Where the missing bar fell: `fill_reference`, `open_position`, `decision_bar`, `vwap_input`, `scheduled_exit`, `opening_input` or `previous_close` (SPEC §2.5, SPEC §2.6, SPEC §2.7, SPEC §4.8) `[K3]` `[P1]` `[P2]` |
+| `gap_context` | Where the missing bar fell: `fill_reference`, `open_position`, `decision_bar`, `vwap_input`, `scheduled_exit`, `opening_input`, `previous_close`, `band_window` or `vol_window` (SPEC §2.5, SPEC §2.6, SPEC §2.7, SPEC §4.5, SPEC §4.8, SPEC §4.9) `[K3]` `[P1]` `[P2]` `[Q1]` `[Q2]` |
 | `pc_status` | Strategy B, once per session: `last_bar`, `carried`, `recovered` or `undefined`, with the date, time and source of the bar used and, for code files and `.code`, the dividend subtracted (SPEC §4.8) `[P1]` |
 | `fill_ts` | When the modelled fill occurs. For a `next_bar_open_proxy` row it is the time of the proxy price, not of an execution `[J1]` |
 | `fill_price_source` | `bar_open`, `bar_close`, `stop_level`, `limit_level`, `quote_bid`, `quote_ask` |
@@ -1211,8 +1385,12 @@ One row per signal input and per order, written by the engine inside the run zon
 | `entry_level` | `E0`, `E1`, `E2`, `EQ` `[C1]` |
 | `fill_class` | `idealised` (with sub-label); `next_bar_open_proxy` for the bar levels `E1` and `E2`, a reference price that is never reported as a fill (replaces `causal_bar_approx`) `[J1]`; `quote_based`, a quote-based simulated execution estimate (SPEC §5.3), not an observed fill `[K2]`; or `conditional_bar_scenario` for an exit priced by `SX-next` or `SX-adv`, or by a priced closing-order row of SPEC §2.5 `[D2]` `[D3]` |
 | `event_seq` | Strict order for events sharing a timestamp |
-| `window_source_dates` | Strategy B: the 14 session dates used for the band at this decision, and a substitution flag |
-| `flags` | `ambiguous_bar`, `filled_through_stop`, `skipped_through_stop`, `no_order_zero_risk`, `no_order_halt`, `execution_unobservable`, `entry_expired_no_print`, `data_quality_unresolved`, `exit_after_halt`, `exit_ref_delayed`, `carried_through_halt`, `carried_through_notrade`, `decision_price_carried`, `scheduled_exit_carried`, `no_trade_opening_verified`, `pc_carried`, `no_trade_pc_undefined`, `recovered_second_source`, `scheduled_exit_approx`, `short_restriction`, `cap_bound` `[C1]` `[C2]` `[C3]` `[D3]` `[J3]` `[K3]` `[P1]` `[P2]` |
+| `window_source_dates` | Strategy B, at each decision: `window_rule`; the 14 session dates used for the band, each with its observation status and source; and every session passed over, with its status (SPEC §4.5) `[Q1]` |
+| `band_window_status` | Strategy B, at each decision: `complete`, `substituted`, `undefined_market_fact`, `insufficient_history` or `unresolved` (SPEC §4.5) `[Q1]` |
+| `vol_window_source_dates` | `B2`, once per session: the closes used, each with its date, `pc_status` and source; every session passed over, with its status; the number of returns and the divisor (SPEC §4.9) `[Q2]` |
+| `vol_window_status` | `B2`, once per session: `complete`, `substituted`, `undefined_market_fact`, `insufficient_history` or `unresolved` (SPEC §4.9) `[Q2]` |
+| `literal_input_status` | Strategy B code files, once per session: `resolved` or `unresolved`, with the observation that decided it (SPEC §4.10) `[Q3]` |
+| `flags` | `ambiguous_bar`, `filled_through_stop`, `skipped_through_stop`, `no_order_zero_risk`, `no_order_halt`, `execution_unobservable`, `entry_expired_no_print`, `data_quality_unresolved`, `exit_after_halt`, `exit_ref_delayed`, `carried_through_halt`, `carried_through_notrade`, `decision_price_carried`, `scheduled_exit_carried`, `no_trade_opening_verified`, `pc_carried`, `no_trade_pc_undefined`, `band_undefined_market_fact`, `no_trade_vol_undefined`, `literal_input_unresolved`, `recovered_second_source`, `scheduled_exit_approx`, `short_restriction`, `cap_bound` `[C1]` `[C2]` `[C3]` `[D3]` `[J3]` `[K3]` `[P1]` `[P2]` `[Q1]` `[Q2]` `[Q3]` |
 
 The assertions on these fields are in VAL §3. The trial ledger (VAL §8.4) repeats `lifetime_rule` for each run and adds two cell-level fields: the count of unpriced sessions and the completeness class of VAL §8.5 `[J2]` `[J3]`.
 
@@ -1294,6 +1472,8 @@ This file supersedes `VALIDATION_PROTOCOL.md` (Medium) and Part 2 of `HIGH_ARCHI
 
 **Revision 5, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R5.md`; tags `[P1]` and `[P2]`. Revision 4 is kept in `revision_4_2026-12-27/`.
 
+**Revision 6, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R6.md`; tags `[Q1]` to `[Q5]`. Revision 5 is kept in `revision_5_2026-12-27/`.
+
 ---
 
 ## 1. Gates
@@ -1319,6 +1499,7 @@ Which decisions each gate needs `[C4]`:
 - H-01 to H-04 and H-10 belong to Phase R.
 - **H-11, H-12, H-13 and H-14 are not needed for any Phase S gate** `[J4]` `[K3]`. Each is a declared parameter, and the fixtures state the expected output under each setting. They are needed before R4, the first `-exec` run on real data. None is approved.
 - **H-15 and H-16 are not needed for any Phase S gate** `[P1]` `[P2]`. Each is a declared parameter with a default, and the fixtures state the expected output under each setting. They are needed before R3, the first run of any file on real data, because paper files use both rules. Neither is approved.
+- **H-07 now covers both Strategy B windows and what a data gap in either does** `[Q1]`. It is needed for S0, as before. S0 is not passed: H-06, H-07 and the H-08 structure are unanswered.
 
 **Phase R — real data. Blocked until the rights gate and the run zone exist.**
 
@@ -1406,9 +1587,9 @@ Hand-built one-minute series with known answers. Each fixture stores one expecte
 | B-6 | Above the upper band at 11:00, below the lower at 11:30 | `B0`: one-step reversal. `B1`: close then open; two orders |
 | B-7 | Close exactly on the band; exactly on VWAP | No signal |
 | B-8 | Fewer than 14 prior sessions | Paper and `-exec`: no trading. Code files: trading starts with 13 |
-| B-9 | Half-day inside the window | Three expected outputs, one per missing-minute rule; substitution flag and the 14 source dates checked |
+| B-9 | Half-day inside the window | Two expected outputs, one per setting of `window_rule`; `W-partial` is not registered and has none; `band_window_status` and the 14 source dates checked. By cause: B-32 to B-37 `[Q1]` |
 | B-10 | Known daily returns | Three share counts: paper (14 to `t−1`, floor), MATLAB (15, round), Python (14 to `t−2`, round) |
-| B-11 | Daily volatility undefined | Paper and `-exec`: no trade. Code files: 4× |
+| B-11 | Daily volatility undefined by rule: too little history | Paper and `-exec`: a warm-up session; no order; `vol_window_status = insufficient_history`; outside the evaluated sample. Code files: 4× on the 15th and 16th days of the file. Volatility undefined by a verified absence under `W-strict`: B-38. Volatility that is unknown because of a data gap: B-39 `[Q2]` |
 | B-12 | Ex-dividend day | Band anchor differs between paper and code readings |
 | B-13 | 09:30 bar missing | Paper and `-exec`: no trading that session. Code files: first available bar. How the session is recorded depends on the gap class: B-25 `[P2]` |
 | B-14 | Early-close session with later vendor bars | Calendar bounds in paper and `-exec` |
@@ -1423,12 +1604,26 @@ Hand-built one-minute series with known answers. Each fixture stores one expecte
 | B-23 | A bar that is not a decision bar is missing before the last decision, by class | `G-halt` or `G-notrade`: VWAP computed without it; no other effect. `G-data`: no return recorded for the session `[K3]` |
 | B-24 | The last regular bar is missing; and a `G-data` gap after the last decision's fill that is not the last regular bar | First: as A-40. Second: no effect on the result; logged `[K3]` |
 | B-25 | The 09:30 bar is missing, by class. Paper and `-exec` | As A-41, with one bar. A cell containing the `G-data` case: `incomplete`, as A-43 `[P2]` |
-| B-26 | The last regular bar of session `t − 1` is missing; the latest existing regular bar is 15:52; by class | `G-halt` or `G-notrade` for every minute 15:53–15:59: `PC_raw` is the 15:52 close, `pc_status = carried`, `pc_carried`. Any of those minutes `G-data` or unclassed: session `t` has no recorded return, `data_quality_unresolved`, `gap_context = previous_close`. Changing any bar of session `t − 2` changes nothing. Setting `strict`, verified case: no trading in `t`, zero, `no_trade_pc_undefined` `[P1]` |
+| B-26 | The last regular bar of session `t − 1` is missing; the latest existing regular bar is 15:52; by class | `G-halt` or `G-notrade` for every minute 15:53–15:59: `PC_raw` is the 15:52 close, `pc_status = carried`, `pc_carried`. Any of those minutes `G-data` or unclassed: session `t` has no recorded return, `data_quality_unresolved`, `gap_context = previous_close`. Changing any bar of session `t − 2` does not change `PC_raw` `[Q5]`. Setting `strict`, verified case: no trading in `t`, zero, `no_trade_pc_undefined` `[P1]` |
 | B-27 | The last regular bar of `t − 1` exists and its close is zero, negative, not a number, or outside the bar's low-to-high range; and a valid close far from the previous bar's | Invalid: session `t` has no recorded return; the value is not replaced by the bar's open, high or low. Far but valid: used as it is `[P1]` |
 | B-28 | Session `t − 1` closed at 13:00. The file also holds vendor bars from 13:00 to 15:59 | `PC_raw` is the close of bar 12:59, `pc_status = last_bar`. No later bar is used. With bar 12:59 missing: B-26 applies, counted to 13:00. Code file: the bar stamped 15:59 is used, as the notebook does `[P1]` |
 | B-29 | The last regular bar of `t − 1`, in two sources | Primary has it, second lacks it: primary used; logged. Primary lacks it, second (unadjusted, with convention proof) has it: `pc_status = recovered`, `recovered_second_source`, session `t` priced. Primary lacks it, second holds only an adjusted series: not used; no recorded return. Both have it and differ: primary used; difference reported; result unchanged `[P1]` |
 | B-30 | Session `t` is an ex-dividend date; `PC_raw` comes from B-26 (carried) and from B-29 (recovered) | `.text` and paper files use `PC_raw`. `.code` and code files use `PC_raw` less the dividend, subtracted once. No dividend amount in the record for that date: `.code` and code files have no recorded return for `t`; `.text` is unaffected `[P1]` |
 | B-31 | Session `t − 1` has no regular bar at all, by cause | Verified halt for the whole session: `pc_status = undefined`, no trading in `t`, zero return, `no_trade_pc_undefined`. Data gap or no class: no recorded return for `t`. The close of `t − 2` is not used in either case `[P1]` |
+| B-32 | `W-substitute`. For the 14:30 decision of session `t`, window session `t − 3` has no value at bar 14:29 because of a market fact: (a) it closed at 13:00; (b) the bar is missing with `G-halt`; (c) the bar is missing with `G-notrade` | The observation is passed over and recorded with its status. The 14 slots are `t − 1`, `t − 2` and `t − 4` to `t − 15`. `band_window_status = substituted`. The session is priced by the ordinary rules. Changing bar 14:29 of `t − 15` changes `σ`; changing it in `t − 16` does not change that `σ` `[Q1]` |
+| B-33 | `W-substitute`. As B-32, but the bar is missing with `G-data`, or with no class, or its close is invalid; and, separately, bar 09:30 of `t − 3` is missing with `G-data` | `band_window_status = unresolved` at the 14:30 decision. No older session is used. Session `t` has no recorded return: `data_quality_unresolved`, `gap_context = band_window`. The same holds for each of the 14 sessions after `t − 3`; the 15th is priced. A cell containing one of them is `incomplete`. With bar 09:30 missing, all twelve decisions are unresolved `[Q1]` |
+| B-34 | `W-substitute`. As B-33, and the missing bar is present in the second source | Unadjusted, with a convention proof: the observation is `recovered` and takes its slot; `recovered_second_source`; the session is priced; the cell is `complete_recovered`. Adjusted series only: not used; as B-33 `[Q1]` |
+| B-35 | `W-strict`. The three market-fact cases of B-32 | `band_window_status = undefined_market_fact` at the 14:30 decision. An open position is closed by the ordinary closing order and none is opened; `band_undefined_market_fact`. The session is priced. The same for each of the 14 sessions after `t − 3`. The cell is `complete` `[Q1]` |
+| B-36 | `W-strict`. (a) The `G-data` case of B-33, every other window observation valid. (b) The same, and window session `t − 5` closed at 13:00 | (a) `unresolved`; no recorded return, as B-33. (b) `undefined_market_fact`: the verified absence decides, whatever the missing bar holds. The file is flat at that decision and the session is priced `[Q1]` |
+| B-37 | Status of one observation. (a) Bar 09:30 of a window session is missing with `G-notrade` and bar `m` with `G-data`. (b) Bar 09:30 is missing with `G-data` and bar `m` with `G-halt`. (c) Minute `m` is after that session's early close and the file holds no class for it. (d) A holiday lies between two window sessions | (a) `absent_notrade`. (b) `absent_halt`. (c) `absent_calendar`. In each, `W-substitute` passes the session over and the window is `substituted`. (d) The holiday takes no slot and has no status `[Q1]` |
+| B-38 | `B2-paper` and `B2-exec`. Session `t − 4` has no close on verified evidence: no trade printed in it. Separately, session `t − 4` closed at 13:00 | `W-substitute`: the 15 closes are `t − 1` to `t − 3` and `t − 5` to `t − 16`; the return of `t − 3` is taken from the close of `t − 5`; `vol_window_status = substituted`; shares are computed. `W-strict`: `σd` is undefined by rule; no trade, zero, `no_trade_vol_undefined`. `W-strict` with that absence and, in the same 15 sessions, a close missing with `G-data`: still undefined by rule; the verified absence decides. Early close: not a missing value; the 12:59 close is used and the status is `complete` `[Q2]` |
+| B-39 | `B2-paper` and `B2-exec`. The last regular bar of session `t − 4` is missing with `G-data`, or its close is invalid. Run once on a session `t` whose decisions open a position, and once on one whose decisions open none | `vol_window_status = unresolved` under either setting. First run: no recorded return; `data_quality_unresolved`, `gap_context = vol_window`. Second run: zero by rule, priced, status kept on the row. Neither F-B5 nor 4× is applied. The window is unresolved for the 15 sessions after `t − 4`. The same bar present in an unadjusted second source: `recovered`; priced `[Q2]` |
+| B-40 | The last regular bar of session `s` is absent with `G-data`, in each of the three calculations. Separately, that bar is present and its close is not a finite number | Paper window: unresolved for sessions `s + 1` to `s + 15`. `B2-code-matlab`: the literal figure uses the last bar present on day `s`; `literal_input_status = unresolved` for `s + 1` to `s + 16`. `B2-code-py`: the same for `s + 2` to `s + 16`, and for `s + 1` through the previous close. No file sizes at 4× because of the absent bar. Close not finite: the paper window is unresolved over the same sessions; both code files carry `literal_input_status = unresolved` over theirs. By inference the literal sizing is 4× while the window holds that return; this is confirmed against the code before the fixture is written, because whether the loaders drop such a row is NOT VERIFIED `[Q2]` `[Q3]` |
+| B-41 | Code files. Bar 14:29 of day `t − 3` is absent from the file: (a) by a verified market fact; (b) by `G-data` or with no class. (c) A whole calendar session `s` is absent from the file with no verified cause | The literal figure is the same in (a) and (b): the code takes the next older row. (a) `literal_input_status = resolved`. (b) `unresolved`; `literal_input_unresolved`; the session counts as unpriced and the cell is `incomplete`; the literal figure appears in the reconciliation table only, labelled. (c) Both windows reach one day further back and one daily return spans two sessions; `unresolved` for every session whose literal calculation used or passed over that day: `s + 1` to `s + 14` through the band in every code file, and to `s + 16` through the volatility in both `B2` code files `[Q3]` |
+| B-42 | Session `t − 1` has no regular bar. Every regular minute is `G-notrade`, with feed coverage shown for each. The same file with every minute `G-halt` | Both: `pc_status = undefined`; no trading in `t`; zero return; `no_trade_pc_undefined`. The outputs are identical. The close of `t − 2` is not used `[Q5]` |
+| B-43 | Session `t − 1` has no regular bar. A halt record covers 09:30 to 11:00; every later minute is `G-notrade` | As B-42 `[Q5]` |
+| B-44 | As B-43, but one minute has class `G-data` or no class. Separately, that minute is the last regular minute and its bar is present in an unadjusted second source. Separately again, the second source holds a bar for a minute the primary classes `G-notrade` | First: session `t` has no recorded return; `data_quality_unresolved`, `gap_context = previous_close`; the cell is `incomplete`. Second: `pc_status = recovered`; session `t` is priced. Third: the class is contradicted; the minute is `G-data` and recovery applies `[Q5]` |
+| B-45 | The data file starts 14, 15 and 16 sessions before `t0`, with no gap | 14: the paper band is defined at `t0`; `B2-paper` has `insufficient_history`, sends no order, and `t0` is a warm-up session outside its evaluated sample; the code band uses 13 observations; both code files size at 4×. 15: `B2-paper` is defined; the code band uses 14 observations; both code files still size at 4×. 16: every file is fully formed `[Q4]` |
 
 Fixtures that involve a missing bar carry their own gap-class table and halt records. The engine is given the class; it never infers one from the gap `[D3]`.
 
@@ -1453,7 +1648,10 @@ Assertions:
 12. Every evaluation cell carries its count of unpriced sessions and a completeness class (§8.5). No unpriced session has a return of zero, and no headline metric is produced for a cell classed `incomplete` `[J3]`. A cell with any unpriced session is `incomplete`, and no metric of such a cell is labelled unaffected `[K1]`.
 13. No stop, target or decision is evaluated across a `G-data` gap. A session with such a gap while a position is open (A), or at or before a decision that reads the affected input (B), has no recorded return unless the bar was recovered. Every affected row carries `gap_class` and `gap_context` `[K3]`.
 14. A zero-return no-trade day is recorded only for a rule outcome or a verified market fact. No session is a zero-return no-trade day because an opening input or the previous close was missing by `G-data`: such a session has no recorded return unless the bar was recovered (SPEC §2.7, SPEC §4.8) `[P2]`.
-15. Every Strategy B session carries `pc_status`. `PC_raw` is taken only from the last regular bar of the previous calendar session, from the latest existing regular bar of that session under verified evidence, or from a recovered bar. It is never taken from an earlier session, from a bar at or after the calendar close, or from an adjusted series `[P1]`.
+15. Every Strategy B session carries `pc_status`. `PC_raw` is taken only from the last regular bar of the previous calendar session, from the latest existing regular bar of that session under verified evidence, or from a recovered bar. It is never taken from an earlier session, from a bar at or after the calendar close, or from an adjusted series `[P1]`. These limits bind paper and `-exec` files. A code file takes what the code takes, and SPEC §4.10 decides how the session counts `[Q3]`.
+16. Every Strategy B decision in a paper or `-exec` file carries `band_window_status` and its source dates. No observation with status `unknown` is passed over or replaced by an older session: an `unresolved` band window at a decision that is taken gives no recorded return. A market-fact absence is passed over only under `W-substitute`, and is recorded `[Q1]`.
+17. Every `B2` session in a paper or `-exec` file carries `vol_window_status`. Unknown volatility is never treated as volatility undefined by rule: neither F-B5 nor the 4× branch is applied to it. The 4× branch appears only in code files, on days where the code itself has no volatility figure `[Q2]`.
+18. Every code-file session of Strategy B carries `literal_input_status`. A session with `unresolved` counts as unpriced in §8.5, whatever figure the code path produced `[Q3]`.
 
 Tests:
 - **Future perturbation.** Randomise every price and volume after a time `T`; everything stamped at or before `T` must be identical. At least 200 values of `T`, including mid-session.
@@ -1464,6 +1662,7 @@ Tests:
 - **Lifetime rule `[J2]`.** Run one missing-bar fixture under `F-AX3`, `SG-reopen` and `SG-nextbar`. Only a row whose `lifetime_rule` is an `SG` rule may have a fill at or after the F-AX3 expiry.
 - **Gap in an open position `[K3]`.** Remove a bar while a position is open and supply each gap class in turn, then none. With `G-data` or no class, the session has no recorded return whatever the neighbouring bars show.
 - **Opening input and previous close `[P1]` `[P2]`.** Remove each opening input bar, then the last regular bar of the previous session, and supply each gap class in turn, then none. With `G-data` or no class, the session has no recorded return.
+- **Historical windows `[Q1]` `[Q2]`.** Remove a decision bar, the 09:30 bar and the last regular bar from one window session. Supply each gap class in turn, then none. With a verified class the result follows the window rule. With `G-data` or no class, every session whose window reaches the gap has no recorded return, except a `B2` session whose volatility alone is unresolved and in which no position is opened (SPEC §4.9). Changing any bar older than a window's last slot does not change that window's value.
 - **Intervening-bar perturbation `[C1]`.** Change every field of the bar between the decision bar and the fill-reference bar: bar 09:35 for A at `E1`, bar `τ` for B at `E1`. The order, its size, its fill and the trade's result must be identical.
 - **Bar-stamp convention.** Per vendor, a test proving whether a bar stamped 09:30 covers 09:30:00–09:30:59.
 - **Adjusted-data leak.** Sizing and cents-based costs use as-traded prices; adjusted series are derived views.
@@ -1500,6 +1699,7 @@ Formulas are in SPEC §5. The grid is fixed before the run and every cell is rep
 | Missing fill reference | Classes and results of record as SPEC §2.5; sensitivities `SG-reopen` and `SG-nextbar` reported beside them, each under its own extended order lifetime `[D3]` `[J2]` |
 | Missing bar in an open position, at a decision or at the scheduled exit | Classes and treatment as SPEC §2.6 `[K3]` |
 | Missing opening input or previous close | Classes and treatment as SPEC §2.7 and SPEC §4.8 `[P1]` `[P2]` |
+| Missing value in a Strategy B window | `W-substitute` and `W-strict`; statuses and treatment as SPEC §4.5 and SPEC §4.9 `[Q1]` `[Q2]` |
 | Cost model | `CM-bar`; `CM-quote` only with quote data. Never both in one run |
 | `s_in = s_out` | 0, 0.25, 0.5, 1, 1.5, 2, 3¢ |
 | `s_stop` | Same levels, varied separately |
@@ -1557,7 +1757,7 @@ For every `execution_evaluation` result, at each reported cost scenario:
 
 | Item | Use | Limit |
 |---|---|---|
-| Unit of observation | Daily net portfolio return, zero on no-trade days. A session with no recorded return is not a no-trade day and is never entered as zero (§8.5) `[J3]`. A day on which no order was modelled because an input was missing by data gap is such a session, not a no-trade day (SPEC §2.7, SPEC §4.8) `[P2]` | Trade-level statistics overstate evidence in B, where trades within a day are dependent |
+| Unit of observation | Daily net portfolio return, zero on no-trade days. A session with no recorded return is not a no-trade day and is never entered as zero (§8.5) `[J3]`. A day on which no order was modelled because an input was missing by data gap is such a session, not a no-trade day (SPEC §2.7, SPEC §4.8) `[P2]`. So is a Strategy B day that SPEC §4.5 or SPEC §4.9 leaves without a recorded return because a window is unresolved `[Q1]` | Trade-level statistics overstate evidence in B, where trades within a day are dependent |
 | Stationary block bootstrap | Intervals for mean daily return, Sharpe, drawdown; power simulation | Needs a block-length choice; report several |
 | HAC (Newey–West) errors | Alpha and beta regressions; mean return under serial correlation | Asymptotic; weak with heavy tails |
 | Sharpe standard error with skew, kurtosis and autocorrelation terms | Reporting | Approximation |
@@ -1602,7 +1802,7 @@ Verdicts are supported, inconclusive or contradicted. Inconclusive is acceptable
 
 Pending your decision H-13. Until you decide, this is the default the documents are drafted on. It is not approved.
 
-A session has no recorded return when its outcome exists in the market but cannot be priced from the data held: flags `execution_unobservable` and `data_quality_unresolved` (SPEC §2.5, SPEC §2.6, SPEC §2.7, SPEC §4.8). These are called *unpriced sessions* here.
+A session has no recorded return when its outcome exists in the market but cannot be priced from the data held: flags `execution_unobservable` and `data_quality_unresolved` (SPEC §2.5, SPEC §2.6, SPEC §2.7, SPEC §4.5, SPEC §4.8, SPEC §4.9) and, for a code file, `literal_input_unresolved` (SPEC §4.10) `[Q3]`. These are called *unpriced sessions* here.
 
 **Why leaving them out is not neutral.**
 - A session is unpriced because of what happened in it: a halt, or a feed that failed. Both can be more common on disorderly days. The missing outcomes are therefore not a random sample of all outcomes (INFERENCE).
@@ -1635,6 +1835,15 @@ A session has no recorded return when its outcome exists in the market but canno
 - A no-trade day caused by a verified halt or a verified no-trade minute stays a zero. It is flagged, listed, and does not affect completeness.
 - Completeness therefore depends on more than the minutes in which a position was open. It also depends on the opening bars of every session: five or six for Strategy A, one for Strategy B, and for Strategy B the last regular bar of the session before.
 - The earlier zero hid these sessions among true no-trade days. The count of incomplete evaluations may rise. That reflects the data, not a change to either strategy.
+
+**A missing value in a historical window `[Q1]` `[Q2]` `[Q3]`.** Strategy B reads two windows built from earlier sessions: the 14-session band window and, for `B2`, the daily-volatility window (SPEC §4.5, SPEC §4.9). A session is also unpriced when a window it reads is unresolved. There is one exception: a `B2` session whose volatility alone is unresolved, and in which no position is opened, has a return of zero whatever the share count (SPEC §4.9). A window is unresolved when an unrecovered data gap, an unclassified gap or an invalid price sits where an observation should be.
+- These sessions count like any other unpriced session, after recovery under step 1. Recovery covers the warm-up sessions before the sample as well as the sample.
+- One gap reaches many sessions. An unrecovered gap at a decision bar leaves that minute's band unresolved for the next 14 sessions. An unrecovered gap in a session's last regular bar leaves the `B2` volatility unresolved for the next 15, and the next session unpriced for every B file (SPEC §4.8).
+- A verified market fact in a window is handled by rule and does not affect completeness. Under `W-substitute` it is passed over. Under `W-strict` it gives a flat decision or a no-trade day.
+- A number is not completeness. A code file passes over a gap without knowing its cause and still produces a return (SPEC §4.10). That session is unpriced here, flagged `literal_input_unresolved`. Its literal figure appears only in the source-reconciliation table, labelled.
+- A warm-up session, whose window would need data from before the declared start of the history, is outside the evaluated sample. It is neither priced nor unpriced (SPEC §4.5).
+- For these windows, completeness therefore depends on bar 09:30, the twelve decision bars and the last regular bar of every session in the sample and of the 14 to 16 sessions before it.
+- A history held from one vendor, with no second source on the same dates, cannot recover a gap. Any such gap that reaches a session leaves the cell `incomplete`.
 
 **No bound is proposed `[K1]`.** A defensible bound on a missing session's return would need independent evidence: for example a named broker's written margin and liquidation terms (H-05) and the exchange price-limit rules, read from the source. Neither is held. None is invented here. If a bound is ever proposed, it is registered as a change to this section before any run that uses it, and approved by you.
 
@@ -1713,7 +1922,7 @@ Carried from the Medium protocol; not re-read in this pass.
 
 # FINAL_USER_DECISIONS.md
 
-**Final reconciliation — the sixteen decisions that are yours.** Prepared 26 December 2026. Ten were issued then; H-11 to H-13 were added in revision 3 `[J4]`, H-14 in revision 4 `[K3]`, and H-15 and H-16 in revision 5 `[P1]` `[P2]`.
+**Final reconciliation — the sixteen decisions that are yours.** Prepared 26 December 2026. Ten were issued then; H-11 to H-13 were added in revision 3 `[J4]`, H-14 in revision 4 `[K3]`, and H-15 and H-16 in revision 5 `[P1]` `[P2]`. Revision 6 rewrote H-07 and added one row each to H-03 and H-16 `[Q1]` `[Q4]` `[Q5]`.
 
 Nothing in this file is approved. Each decision has a recommended default and a **provisional planning assumption** (PA) used only so the architecture and specifications can be drafted. A PA is not your approval and is replaced by your answer.
 
@@ -1731,6 +1940,8 @@ Names used here (`E0`, `E1`, `S1`, `S2`, `M-1x`, `M-maint-ref`, `M-broker-writte
 
 **Revision 5, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R5.md`; tags `[P1]` and `[P2]`. Revision 4 is kept in `revision_4_2026-12-27/`.
 
+**Revision 6, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R6.md`; tags `[Q1]` to `[Q5]`. Revision 5 is kept in `revision_5_2026-12-27/`.
+
 ---
 
 ## Order of consequence
@@ -1746,7 +1957,7 @@ Names used here (`E0`, `E1`, `S1`, `S2`, `M-1x`, `M-maint-ref`, `M-broker-writte
 | 7 | H-02 Strategy A source | Follows from H-01 |
 | 8 | H-04 Quote data | Decides whether any result can rest on a quote-based execution estimate instead of a bar proxy `[K2]` |
 | 9 | H-06 Strategy B signal | One extra trial against an unforced choice |
-| 10 | H-07 Missing-minute rule | Small effect; must be fixed before the first B run |
+| 10 | H-07 Window rule for Strategy B | With H-13 to H-16 it decides how often a Strategy B evaluation is incomplete. It must be fixed before the first B fixture is written `[Q1]` |
 | 11 | H-13 Sessions with no recorded return | Decides when a result may be shown as a headline at all `[J4]` |
 | 12 | H-11 Order lifetime | Changes results only on sessions with a missing fill-reference bar `[J4]` |
 | 13 | H-12 No-trade minute | Expected to affect very few sessions, possibly none `[J4]` |
@@ -1802,6 +2013,7 @@ When each decision is needed `[C4]`:
 | Alternatives | Buy an archive now: gives the full sample, resting on one vendor of undocumented provenance. Institutional access, if you have it: best provenance, governed by the institution's terms |
 | Consequences of the default | About half of the paper's sample, including 2008, is untested. Table 3 cannot be reconciled; only the 2016–2024 portion can be compared |
 | Depends on / blocks | H-01. Blocks the full-sample B replication only |
+| Added in revision 6 | A full-sample run needs SPY bars from Monday 9 April 2007, which is 16 sessions before 1 May 2007, not 14. The calculation is in `FINAL_DATA_AND_LICENCE_DECISION.md` §2 `[Q4]` |
 | PA-3 | B is planned as 2016 onward, partial |
 | **Question** | **Is a 2016-onward partial replication of Strategy B acceptable as the starting point, with the 2007–2015 history deferred?** |
 
@@ -1840,17 +2052,17 @@ When each decision is needed `[C4]`:
 | PA-6 | Both |
 | **Question** | **Evaluate both readings of the Strategy B signal as two registered candidates?** |
 
-## H-07 — Missing-minute rule for the Strategy B bands
+## H-07 — The window rule for Strategy B when a value is missing · NOT APPROVED
 
 | | |
 |---|---|
-| Research resolves | The paper does not state a rule. The public code substitutes an older session without recording it |
-| Needs you | Which rule is the default in the paper and executable files |
-| Recommended default | `W-substitute`, flagged on every affected decision with the 14 source dates recorded, and `W-strict` as a pre-declared sensitivity. Both reported |
-| Alternatives | `W-strict` as default: closer to a literal reading of "previous 14 days"; moves the trade list away from what the authors ran |
-| Added in revision 5 | Neither setting yet says what happens when a window session lacks the minute because of a data gap, not an early close. The same holds for the daily-volatility window. Listed as item 16 of `FINAL_STRATEGY_SPEC_REGISTER.md` §6, to be drafted with this decision `[P2]` |
-| PA-7 | `W-substitute` flagged; `W-strict` sensitivity |
-| **Question** | **Accept flagged substitution as the default with the strict rule reported beside it?** |
+| Research resolves | The paper says "previous 14 days" and gives no rule for a missing value (p.6). The public code keeps no calendar: it takes the next older row whatever the reason a bar is absent, and records nothing (read again 27 December 2026). `FINAL_STRATEGY_SPEC_REGISTER.md` §4.5, §4.9 and §4.10 now give a rule for the band window, for the `B2` daily-volatility window and for the code files `[Q1]` `[Q2]` `[Q3]` |
+| Needs you | Three things. Which setting is the default in the paper and executable files. Whether an unrecovered data gap in either window leaves the session with no recorded return. Whether a code file's literal result may count toward a complete evaluation when it passed over such a gap |
+| Recommended default | (a) `W-substitute`, limited to verified market facts: an early close, a verified halt, a verified no-trade minute. Each is passed over, flagged, with the source dates recorded. `W-strict` is reported beside it as the pre-declared sensitivity. (b) The same setting governs the daily-volatility window. (c) A data gap, an unclassified gap or an invalid price in either window is never passed over. After a recovery attempt the session has no recorded return, except a `B2` session whose volatility alone is unresolved and in which no position is opened. (d) Code files keep the code's literal behaviour; a session whose literal inputs include such a gap counts as unpriced. (e) A session whose window would need data from before the declared start of the history is a warm-up session, outside the evaluated sample |
+| Alternatives | (1) `W-strict` as the default: closer to a literal reading of "previous 14 days". After every early close it then removes the five decisions from 13:30 on, for 14 sessions, instead of drawing on an older session, and the trade list moves away from what the authors' code does. (2) Pass over data gaps in every file, as the code does: gives a figure for every session, hides the gap, and contradicts the defaults of H-13 and H-15. Not recommended. (3) Give a verified halt or no-trade minute in the window a carried price: consistent with §2.6, but it matches neither the code nor a literal reading. Not registered |
+| Consequence of the default | One unrecovered gap at a decision bar leaves 14 sessions unpriced. One in a session's last regular bar leaves up to 15 `B2` sessions unpriced: those in which a position is opened. With H-13, any of these makes the evaluation incomplete. On a history held from one vendor only, such as 2007 to 2015 under H-03, no gap can be recovered |
+| PA-7 | `W-substitute` for verified market facts, flagged; `W-strict` as sensitivity; no recorded return for a data gap in either window; code files literal with an input status. Not approved |
+| **Question** | **Do you accept `W-substitute` limited to verified market facts as the default for both windows, with `W-strict` reported beside it; no recorded return when an unrecovered data gap sits in a window that a decision depends on; and a code file's literal figure not counting toward a complete evaluation in that case?** |
 
 ## H-08 — Economic hurdle, cost range and horizon · USER DECISION
 
@@ -1959,6 +2171,7 @@ When each decision is needed `[C4]`:
 | Alternatives | (a) `strict`: never carry. A missing last bar with verified evidence means no trading the next session, at zero. (b) The official daily close as the definition. It is a different number from the last one-minute close, needs a licensed daily source, and would be a separate registered reading, not a fallback. Not recommended as a substitute |
 | Source implications | The exchange calendar with early closes decides which bar is the close. Halt records decide whether carrying is allowed. Only an unadjusted second source can recover a close, and only on dates it covers. The dividend record is needed for the code reading. None of these sources has been licensed or read |
 | Consequence of the default | One data gap in the last regular minute of a session leaves the next session unpriced and, with H-13, the evaluation incomplete |
+| Added in revision 6 | Case 5 now covers a previous session in which no trade printed for any verified reason: a halt for the whole session, a whole session of verified no-trade minutes, or a mixture. Revision 5 named the halt only and sent the others to the data-gap case. One data-gap or unclassified minute still gives no recorded return. The register also now states what the public code does when the last bar or the whole day is absent, which revision 5 marked as not verified `[Q3]` `[Q5]` |
 | PA-16 | `carry_verified`, §4.8 as written. Not approved |
 | **Question** | **Do you accept the §4.8 rule for a missing or invalid previous-session close, including carrying the close from the same session under verified evidence?** |
 
@@ -1970,7 +2183,7 @@ When each decision is needed `[C4]`:
 - `E1` reads nothing from bar 09:35 (A) or from the bar that starts at the decision time (B). It is causally admissible for a total delay under 60 seconds, counted from the end of the decision bar to the order being live `[C1]` `[D1]`. It is a next-bar-open proxy: a market order live in the intervening minute would execute earlier, at a price bars do not show `[J1]`.
 - `E2` (Strategy A only: check on the 09:35 close, fill at the 09:37 open) is a sensitivity, accepted in review on 27 December. It is reported apart from the `E1` headline and counted in the trial ledger `[C1]` `[D1]`.
 - A fill at or beyond the stop stands and is not rejected after the fact. It is closed at a later price, never at the entry print. With bars the exit is priced by two conditional scenarios, the next bar's open (the result of record) and an adverse one; neither is called a fill or a bound `[C2]` `[D2]`.
-- A missing bar at a fill reference is classed as a verified halt, a verified no-trade minute, or a data gap. A data gap is never priced at the next observed bar `[D3]`. Three choices inside that rule are **not** settled and are not on this list: they are H-11, H-12 and H-13 `[J4]`. The handling of a missing bar while a position is open is H-14, also not settled `[K3]`. Nor are the record for a day with a missing opening bar (H-15) or the previous-close rule (H-16) `[P1]` `[P2]`.
+- A missing bar at a fill reference is classed as a verified halt, a verified no-trade minute, or a data gap. A data gap is never priced at the next observed bar `[D3]`. Three choices inside that rule are **not** settled and are not on this list: they are H-11, H-12 and H-13 `[J4]`. The handling of a missing bar while a position is open is H-14, also not settled `[K3]`. Nor are the record for a day with a missing opening bar (H-15) or the previous-close rule (H-16) `[P1]` `[P2]`. Nor is the window rule for Strategy B (H-07) `[Q1]`.
 - To be proposed for prospective tracking a candidate must meet your H-08 minimum effect on the published sample. A merely positive result is not enough `[D4]`.
 - Planned risk of zero or less sends no order, logged `[C3]`.
 - No minimum number of days, sessions or trades is a promotion condition `[C5]`.
@@ -2005,6 +2218,8 @@ Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 
 **Revision 5, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R5.md`; tags `[P1]` and `[P2]`. Revision 4 is kept in `revision_4_2026-12-27/`.
 
+**Revision 6, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R6.md`; tags `[Q1]` to `[Q5]`. Revision 5 is kept in `revision_5_2026-12-27/`.
+
 ---
 
 ## Stage 0 — Review of this package
@@ -2021,7 +2236,7 @@ Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 | # | Item | Who | Blocked by |
 |---|---|---|---|
 | 1.1 | Answer H-06 (both B signals?) | You | — |
-| 1.2 | Answer H-07 (missing-minute default) | You | — |
+| 1.2 | Answer H-07 (the window rule for Strategy B, and what a data gap in either window does) `[Q1]` | You | — |
 | 1.3 | Agree the structure of H-08 (numbers come later) | You | — |
 | 1.5 | Record the answers to 1.1–1.3 in a dated decisions file (gate S0) | Assistant | 1.1–1.3 |
 
@@ -2087,7 +2302,7 @@ Stage 3 writes code. This document does not authorise it.
 | # | Item | Gate | Blocked by |
 |---|---|---|---|
 | 5.1 | Finish and re-verify the run zone with the data vendor's network route as the only outbound path | R1 | 3.7, 4.5 |
-| 5.2 | Ingest; data contract; bar-convention proof; halt records and gap classes (SPEC §2.5); quality audit; a recovery attempt from the second source for every `G-data` gap in a regular session `[D3]` `[J3]` `[K3]` | R2 | 5.1, 2.8 |
+| 5.2 | Ingest; data contract; bar-convention proof; halt records and gap classes (SPEC §2.5); quality audit; a recovery attempt from the second source for every `G-data` gap in a regular session, the 16 warm-up sessions of Strategy B included `[D3]` `[J3]` `[K3]` `[Q4]` | R2 | 5.1, 2.8 |
 | 5.3 | Source reconciliation and baseline replication on W1 | R3 | 5.2, 4.10 `[P1]` `[P2]` |
 | 5.4 | Cost and execution stress on W1. Bar-level entry prices are proxies, not fills `[J1]` | R4 | 5.3, 4.9 |
 | 5.5 | **Set the H-08 numbers** (hurdle, cost range, horizon). The hurdle is also the promotion bar in VAL §10 `[D4]` | — | 5.4, You |
@@ -2120,6 +2335,7 @@ Broker connection, order code of any kind (paper or live), position sizing for r
 - **Revision 3, 27 December 2026.** Section N lists four final corrections after a fourth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R3.md`. Rows L1, M1 and M3 are qualified by N1 to N4.
 - **Revision 4, 27 December 2026.** Section O lists four narrow corrections after a fifth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R4.md`. Rows N1 and N3 are qualified by O1, O2 and O4; row M3 by O3.
 - **Revision 5, 27 December 2026.** Section P closes two specification gaps after a sixth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R5.md`. Row O3 is qualified by P1 and P2.
+- **Revision 6, 27 December 2026.** Section Q gives the rule for Strategy B's two historical windows, the warm-up dates and one correction after a seventh review; the full text is in `FINAL_CORRECTION_ADDENDUM_R6.md`. Rows P1 and P2 are qualified by Q3 and Q5; the open point they left (SPEC §6 item 16) is closed by Q1 and Q2.
 
 ---
 
@@ -2327,3 +2543,21 @@ The sixth review accepted K1 to K4 in principle. It asked for two gaps to be clo
 | P2 `[P2]` | F-A1 and F-B1 recorded a zero-return no-trade day when an opening bar was missing, whatever the cause. Noted as a weakness in SPEC §2.6 and raised inside H-14 | New SPEC §2.7 (F-AX5, F-BX2): the trading rule is unchanged; the record depends on the cause. Verified halt or verified no-trade minute: zero, flagged. Data gap: no return recorded after a recovery attempt, which makes the evaluation incomplete under VAL §8.5. New pending decision H-15; the question is moved out of H-14 | Error · Review | SPEC §1.1, §2.5, §2.6, §2.7, §4.4, §6; VAL §1, §2, §3, §5, §8.1, §8.5; ARCH §6; DATA §2; DEC H-14, H-15; CHECK 4.10, 5.3 |
 
 Unchanged by revision 5: the trading rules F-A1 and F-B1 themselves, every other paper and notebook rule, direction, stop, target and sizing, the band formulas, every fill reference and timestamp condition (D1), the stop-exit scenarios (D2), the gap classes and every result of record in SPEC §2.5 (D3), the promotion bar (D4), the proxy definition of the bar levels (J1), the sensitivity order lifetimes (J2), decisions H-01 to H-13 (H-07 gained one note), the three classes and the incompleteness rule of VAL §8.5 (K1), the quote-based wording (K2), the treatment of a missing bar while a position is open (K3), the general disclaimer (K4), the cost model, the margin scenarios, every vendor and licence finding, the windows, the gate order and the Phase S prerequisites.
+
+---
+
+## Q. Revision 6 — the Strategy B window rules, the warm-up and one correction, after the seventh review
+
+The seventh review accepted the direction of P1 and P2 provisionally. It asked for item 16 of SPEC §6 to be resolved, for each `B2` volatility calculation to be examined separately, for the minimum history to be calculated, and for case 5 of SPEC §4.8 to be reviewed. The paper pages and both public code listings were read again for this pass. Each tag matches `FINAL_CORRECTION_ADDENDUM_R6.md`. The tags are unrelated to fixture `A-Q1`.
+
+| # | Revision 5 | Revision 6 | Type · Origin | Where |
+|---|---|---|---|---|
+| Q1 `[Q1]` | `W-substitute` was "the 14 most recent sessions that contain the minute". A session with a data gap at that minute does not contain it, so the gap was passed over and an older session used with no record. `W-strict` did not separate a market fact from a data gap either | SPEC §4.5 rewritten (FILL-IN F-B2). Each observation has one status from the calendar, the bars and the gap classes. `W-substitute` passes over verified market facts only. An unknown observation stops the scan; the window is unresolved and the session has no recorded return. `W-strict`: a verified absence gives a flat decision, a data gap an unresolved window. Recovery first. New ledger field `band_window_status` | Error · Review | SPEC §2.7, §4.1, §4.4, §4.5, §6; VAL §1, §2, §3, §5, §8.1, §8.5; ARCH §5.2, §6; DEC H-07; CHECK 1.2 |
+| Q2 `[Q2]` | One line said the daily return was last regular close over previous last regular close. F-B5 gave "no trade" for any undefined volatility. The three `B2` calculations had no missing-data rule | New SPEC §4.9 (F-B10). Three calculations kept apart, with the returns and closes each needs. The daily close is the §4.8 close. The same `window_rule` governs it. Undefined by rule: F-B5, no trade. Unknown because of a data gap: no recorded return if a position would be opened; neither F-B5 nor the 4× branch is applied. New fields `vol_window_status`, `vol_window_source_dates` | Gap · Review | SPEC §4.3, §4.4, §4.6, §4.9; VAL §2, §3, §5, §8.5; ARCH §6; DEC H-07 |
+| Q3 `[Q3]` | SPEC §4.4 and §4.8 said the code uses the bar stamped 15:59 and marked its behaviour when that bar is absent as NOT VERIFIED. Code files were to apply the §4.8 cases as a fill-in | Read from the code (AGENT, 27 December 2026): the last bar kept on the previous day present in the file, with no calendar; an older row for a missing minute; 4× only on the 15th and 16th days of a file. New SPEC §4.10 (F-BX3): code files stay literal; each session carries `literal_input_status`; a literal figure that passed over an unknown observation is kept for the reconciliation table only and the session counts as unpriced | Error · Own | SPEC §2.7, §4, §4.4, §4.8, §4.10; VAL §3, §8.5; ARCH §6; DEC H-07, H-16 |
+| Q4 `[Q4]` | DATA §2 gave the full-sample need as "mid-April 2007 … (14 sessions before May 2007)" | 16 sessions: Monday 9 April 2007 for a first evaluated session of 1 May 2007. 14 sessions serve the paper band only; `B2-paper` needs 15 closes; both code calculations reach `t0 − 16`. Calculation and its two unverified assumptions in DATA §2 | Error · Review | DATA §2; SPEC §4.9, §6 item 17; VAL §2; DEC H-03; CHECK 5.2 |
+| Q5 `[Q5]` | SPEC §4.8 case 5 named a verified halt for the whole session and sent every other empty session to the data-gap case, including a whole session of verified no-trade minutes | Case 5 covers any verified mixture of `G-halt` and `G-notrade` over every regular minute: no trading next session, zero. One `G-data` or unclassified minute: no recorded return. The close of `t − 2` is used in neither | Error · Review | SPEC §4.8; VAL §2, §3; DEC H-16 |
+
+**Tightened before issue.** The new sections were read cold by an independent reviewer before this revision was issued. Its findings were checked against the text and these were corrected under the same tags: a declared start of the history (`history_start`) and warm-up sessions outside the evaluated sample; a fixed test order for the window statuses; the one exception for a `B2` session in which no position is opened, stated wherever the rule is stated; the claim about the code's 4× branch limited to absent bars and days; the order of testing in SPEC §4.8 and recovery of an invalid bar; the scope of assertions 15 and 17; three fixture statements that said a change "changes nothing"; B-9 and B-11. The list is in `FINAL_CORRECTION_ADDENDUM_R6.md` §11.
+
+Unchanged by revision 6: every Strategy A rule, the band formulas and position rules of SPEC §4.2, the sizing table of §4.3, the timing and fill rules of §4.6, the gap classes and results of record of §2.5 (D3), §2.6 (K3), the record for a missing opening bar in §2.7 (P2), cases 1 to 4, 6 and 7 of §4.8 and its two-source table (P1), the three classes and the incompleteness rule of VAL §8.5 (K1), the promotion bar (D4), the cost model, the margin scenarios, every vendor and licence finding, and decisions H-01, H-02, H-04 to H-06 and H-08 to H-15. Nothing is approved.
