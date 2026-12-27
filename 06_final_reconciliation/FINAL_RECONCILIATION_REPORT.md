@@ -18,6 +18,8 @@ Research and design only. In this pass no project code was written, no backtest 
 
 **Revision 7, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R7.md`; tags `[U1]` to `[U4]`. Revision 6 is kept in `revision_6_2026-12-27/`.
 
+**Revision 8, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R8.md`; tags `[Y1]` and `[Y2]`. Revision 7 is kept in `revision_7_2026-12-27/`.
+
 ---
 
 ## 1. Verdict
@@ -49,6 +51,7 @@ The companion files:
 | `FINAL_CORRECTION_ADDENDUM_R5.md` | Revision 5, 27 December 2026: the previous-session close rule and the record for a missing opening bar, with fixtures, a consistency check, and the remaining decisions |
 | `FINAL_CORRECTION_ADDENDUM_R6.md` | Revision 6, 27 December 2026: the rule for Strategy B's two historical windows when a value is missing, the code files' literal results, the warm-up dates, and one correction to the previous-close rule, with fixtures, a consistency check, and the remaining decisions |
 | `FINAL_CORRECTION_ADDENDUM_R7.md` | Revision 7, 27 December 2026: the `B2` volatility window on consecutive sessions, an open position under `W-strict`, account equity after an unpriced session, and the verified index table for the code's first days, with fixtures, a consistency check, and the remaining decisions |
+| `FINAL_CORRECTION_ADDENDUM_R8.md` | Revision 8, 27 December 2026: equity in the code files for processed, skipped and absent sessions, with the Python and MATLAB skip tests set apart; and the variance statement for simple returns, with fixtures, a consistency check, and the remaining decisions |
 | `FINAL_CHANGELOG.md` | Every substantive change from the High package |
 
 ---

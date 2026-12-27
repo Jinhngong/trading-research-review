@@ -15,6 +15,7 @@
 - **Revision 5, 27 December 2026.** Section P closes two specification gaps after a sixth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R5.md`. Row O3 is qualified by P1 and P2.
 - **Revision 6, 27 December 2026.** Section Q gives the rule for Strategy B's two historical windows, the warm-up dates and one correction after a seventh review; the full text is in `FINAL_CORRECTION_ADDENDUM_R6.md`. Rows P1 and P2 are qualified by Q3 and Q5; the open point they left (SPEC §6 item 16) is closed by Q1 and Q2.
 - **Revision 7, 27 December 2026.** Section U gives the corrections after an eighth review of three points in revision 6; the full text is in `FINAL_CORRECTION_ADDENDUM_R7.md`. Row Q2 is qualified by U1, row Q1 by U2, and the open point of revision 6 (SPEC §6 item 18) is closed by U3. The letters R, S and T are not used as tags: R and S already name the gates.
+- **Revision 8, 27 December 2026.** Section Y gives two corrections after a ninth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R8.md`. Row U3 is qualified by Y1 and row U1 by Y2. The letters V, W and X are not used as tags: they already name settings and a fill-in.
 
 ---
 
@@ -257,3 +258,18 @@ The eighth review accepted the main result of revision 6 and challenged three po
 Unchanged by revision 7: every Strategy A trading rule, the band formulas and position rules of SPEC §4.2, the sizing formulas of §4.3, the timing and fill rules of §4.6, the gap classes of §2.5, §2.6 and §2.7, every case of §4.8, the band-window statuses and the two settings of `window_rule` in §4.5, the three volatility calculations and their counts in §4.9, the code-file rule of §4.10, the classes of VAL §8.5, the cost model, the margin scenarios, every vendor and licence finding, the warm-up dates, and decisions H-01 to H-06, H-08 to H-12, H-14 and H-15. Nothing is approved.
 
 An independent read of the revised text, made before issue, found further points. Those that held are corrected in the same files under the same tags; `FINAL_CORRECTION_ADDENDUM_R7.md` §10 lists them.
+
+---
+
+## Y. Revision 8 — code-file equity and one statistical statement, after the ninth review
+
+The ninth review accepted the direction of revision 7 and raised two points. Both listings were read again, directly, for the equity arithmetic and the skip tests. The variance statement of U1 was derived again for simple returns. Each tag matches `FINAL_CORRECTION_ADDENDUM_R8.md`.
+
+| # | Revision 7 | Revision 8 | Type · Origin | Where |
+|---|---|---|---|---|
+| Y1 `[Y1]` | The code-file part of SPEC §0.3 and rule 7 of §4.10 treated one case: a session after one with unresolved inputs. They said a skipped day "is never written" without saying what the next day then reads in the middle of a file, and said that with finite prices only the days before the first trade are skipped. The two skip tests were named in one table row and not set against each other | Three cases are kept apart: a processed day (row written, the next day reads it), a skipped day (row keeps the starting capital and a missing return, the next day is sized from the starting capital), and a session absent from the file (no row; the next day reads the previous present row and its return and windows pass over the absence). The Python and MATLAB skip tests are stated as different, with the cases in which they disagree. Literal figures are unchanged in every case; outside the reconciliation table each case has a stated treatment (F-B12), which needs its own confirmation under H-17. The claim about finite prices is corrected, and a complete file is defined | Error · Review | SPEC §0.3, §4.4, §4.10, §6 item 18; VAL §2, §3, §8.5; ARCH §6; DEC H-17 |
+| Y2 `[Y2]` | SPEC §4.9 said a two-session return has twice the variance, that the expected sample variance is 15/14 of the one-session variance, and that `σd` is about 3.5% too high on average and leverage about 3.4% too low | For simple returns the variance is `2v(1 + m)² + v²` under independence and equal first two moments; twice is its first-order value. The expected sample variance is given exactly, with 15/14 as its first-order ratio. The statements about the expected `σd` and the expected leverage are withdrawn: they were the square root of a ratio of expected variances and its reciprocal, not expected changes | Error · Review | SPEC §4.9 |
+
+Unchanged by revision 8: the recommendation `V-consecutive`, every rule for paper and `-exec` files, the rule of SPEC §0.3 itself, the index table and language table of §4.10, rules 1 to 6 of §4.10, every fixture before B-58 except one clause of B-55, every decision's status, and the gates. Nothing is approved.
+
+An independent read of the revised text, made before issue, found further points. Those that held are corrected in the same files under the same tags; `FINAL_CORRECTION_ADDENDUM_R8.md` §8.1 lists them.

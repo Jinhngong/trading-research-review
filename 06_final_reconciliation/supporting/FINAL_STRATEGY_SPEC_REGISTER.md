@@ -19,6 +19,8 @@ This file supersedes `STRATEGY_SPEC_AUDIT.md` (Medium) and `HIGH_STRATEGY_SPEC_C
 
 **Revision 7, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R7.md`; tags `[U1]` to `[U4]`. Revision 6 is kept in `revision_6_2026-12-27/`.
 
+**Revision 8, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R8.md`; tags `[Y1]` and `[Y2]`. Revision 7 is kept in `revision_7_2026-12-27/`.
+
 Evidence labels: **DIRECT** (I read the page, code or rule myself), **AGENT** (a research helper read it and returned pinpoints), **AUTHOR** (authors' claim), **INFERENCE** (my reasoning), **FILL-IN** (a rule the source does not state, which the spec must state anyway).
 
 ---
@@ -117,10 +119,12 @@ What is and is not known in such a session (INFERENCE from the sizing formulas; 
 
 **Recovery.** Recovery from the second licensed source is done at R2, before any strategy run (VAL §8.5). A recovered session is priced and never changes the status. A return recovered later, from a source licensed later, is not patched into a run that exists: the data snapshot hash changes, and a new run is registered (VAL §8.4).
 
-**Code files.**
-- The Strategy B code files reproduce the listings. Both set the equity column to the starting capital on every row and size each day from the previous row (Python `strat['AUM'] = AUM_0` and `strat.loc[prev_day, 'AUM']`; MATLAB `strat.AUM = AUM_0*ones(length(all_days),1)` and `strat.AUM(d-1)`). A day the listing's own test skips is never written, so the day after it is sized from the starting capital. AGENT, read 27 December 2026; nothing was run.
-- With finite prices in every kept row the listing skips only the days before its first trade, where the starting capital is the right figure (INFERENCE). A code file keeps this arithmetic as it is.
-- Under §4.10 a session with `literal_input_status = unresolved` counts as unpriced for every purpose except the reconciliation table. The sessions after it are sized from an equity that includes that figure. They keep their literal figures in the reconciliation table, labelled "literal, equity from an unresolved session". For every other purpose rules 3 and 4 apply to them.
+**Code files `[Y1]`.** The rule above is not applied to a code file's own arithmetic. It decides only how a code file's sessions count outside the reconciliation table. The Strategy B code files reproduce the listings' equity arithmetic for that table. Both listings were read again for revision 8; the lines are in §4.10.
+- Before the loop both listings give every row a missing return and the starting capital. A processed day is sized from the equity in the previous row and writes its own row after its result.
+- Three situations are kept apart. A processed day writes its row, whatever the status of its inputs, and the next day reads it. A day the listing skips keeps the starting capital in its row, so the day after it is sized from the starting capital, even when the last processed day had reached a different equity. A calendar session absent from the file has no row, and the day after it reads the row of the previous day present.
+- The two listings skip on different tests: Python when every `sigma_open` of the day is missing, MATLAB when the first one is.
+- In a complete file (§4.10) the skipped rows are days 2 to 14, before the first processed day, where the starting capital is the right figure. Revision 7 said that with finite prices no other day is skipped. That was too strong (§4.10).
+- Outside the reconciliation table the cases are handled by rule 7 of §4.10. A session with `literal_input_status = unresolved`, a day skipped after the first processed day, and a session absent other than by a verified market fact are unpriced. Rules 3 and 4 above then decide how the later sessions of the run count. No literal figure is changed, and none is replaced by the rule of this section.
 - The Strategy A notebook files reproduce the notebooks, equity arithmetic included. They have no unpriced sessions of their own (§2.7), so this section changes nothing in them. How each notebook carries equity from day to day was not read again in this pass.
 
 **Companion analysis: fixed reference equity.** Listed here so that it cannot appear later unregistered. It is not registered unless your answer to H-17 registers it.
@@ -614,6 +618,7 @@ Fill-ins used by the Strategy B paper and executable files, in one place:
 | F-B9 | Previous-session close missing, invalid, or after an early close | §4.8 `[P1]` |
 | F-B10 | A close missing from the daily-volatility window of `B2` | By cause; its own parameter `vol_window_rule`, with one registered setting, `V-consecutive`: 14 returns, each between two consecutive calendar sessions, §4.9 `[Q2]` `[U1]` |
 | F-B11 | An open position at a decision whose band is undefined by a market fact. `W-strict` only | Parameter `strict_undefined_action`; stated treatment `exit`, §4.5 `[U2]` |
+| F-B12 | Code files only. How a session counts outside the reconciliation table: a processed day with unresolved inputs, a day the listing skips, a session absent from the file | Literal figures unchanged. A day skipped after the first processed day has no recorded return; rules 3 and 4 of §0.3 decide the later sessions, §4.10 rule 7 `[Y1]` |
 | F-BX3 | A code file's literal result when one of its inputs is unknown | Kept as coded; the session counts as unpriced, §4.10 `[Q3]` |
 
 ### 4.5 The 14-session window when a value is missing `[Q1]`
@@ -839,9 +844,13 @@ Revision 6 let `window_rule` govern this window as well. Under `W-substitute` it
 
 Why `V-consecutive`:
 - The paper indexes the returns by day, `ret[t − i]` for `i` from 1 to 14, and calls the result the daily volatility of SPY (p.15). Fourteen one-session returns is the only reading in which every term is what the formula names. The paper gives no rule for a session without a close.
-- A return over `k` sessions is not a draw from the same distribution as a one-session return. If one-session returns are independent with equal variance, its variance is `k` times as large. A sample standard deviation over a mixture of the two estimates neither horizon. With one two-session return among the 14, the expected sample variance is 15/14 of the one-session variance, so `σd` is about 3.5% too high on average and the leverage about 3.4% too low where the cap does not bind (INFERENCE; arithmetic under that assumption). In any one window the error can be far larger and of either sign, because one observation carries two sessions' movement.
+- A return over `k` sessions is not a draw from the same distribution as a one-session return. The returns here are simple returns, so a two-session return is `(1 + r1)(1 + r2) − 1`. That is `r1 + r2 + r1·r2`, and not the sum `[Y2]`.
+- Assume, as revision 7 did, that `r1` and `r2` are independent with the same variance `v`, and give them the same mean `m`. That is an assumption about a session in which nothing printed, and nothing here supports it. Revision 7 did not say that it also treated the two-session return as a sum and the mean as zero. Under the assumption the two-session return has mean `2m + m²` and variance exactly `2v(1 + m)² + v²`. For `k` sessions the variance is `((1 + m)² + v)^k − (1 + m)^(2k)`. Independence and equal first two moments are enough. Uncorrelated returns are not: the variance needs the expectation of `(1 + r1)²(1 + r2)²` to factor. No particular distribution is needed, and no zero mean. The variance equals `2v`, or `k·v`, only to first order: at zero mean and with every term in `v²` and above dropped `[Y2]`.
+- A sample standard deviation over a mixture of the two horizons estimates neither. Take one such two-session return among the 14, the other 13 being one-session returns, all independent. The expected sample variance, with divisor 13, is exactly `[13v + 2v(1 + m)² + v² + (m + m²)²] / 14`. At zero mean that is `v(15 + v) / 14`. Its ratio to `v` is 15/14 to first order. The terms left out, each over 14, are `4m + 2m²`, `v`, and `(m + m²)² / v`. They are small when the daily mean and variance are small beside 1 and the mean is small beside the standard deviation. This register puts no figure on them: that would take data `[Y2]`.
+- That is a statement about the expected sample variance. It is not the expected `σd`. The expected value of a square root lies below the square root of the expected value, and by how much depends on the shape of the return distribution, which this register does not assume. The expected leverage `0.02 / σd` is a different quantity again, and the cap makes it depend on the level of volatility. Revision 7 said `σd` would be "about 3.5% too high on average" and the leverage "about 3.4% too low". Those figures were `√(15/14)` and its reciprocal. They indicate the scale of the effect. They are not expected changes, and they are withdrawn as stated `[Y2]`.
+- In any one window the error can be far larger and of either sign, because one observation carries two sessions' movement. No data was used for any of this (INFERENCE; algebra under the stated assumptions).
 - The public code does form such a return when a whole day is absent from its file. A day's return is its last close over the last close of the previous day present, and the window counts rows (§4.10; INFERENCE from the lines, nothing was run). It does so because it keeps no calendar. The authors state no treatment. Code files keep that behaviour literally, with `literal_input_status`. It is not carried into a paper or `-exec` file.
-- `V-scaled` would need the assumption that variance grows in proportion to the number of sessions, across a session in which nothing printed. The paper does not make it. The figure would also no longer be the paper's: the mean `μ` in the formula grows with `k` and not with its square root. It would be a `new_hypothesis` (§0.1).
+- `V-scaled` would need the assumption that variance grows in proportion to the number of sessions, across a session in which nothing printed. The paper does not make it. For simple returns it holds only to first order, even when returns are independent `[Y2]`. The figure would also no longer be the paper's: the mean `μ` in the formula grows with `k` and not with its square root. It would be a `new_hypothesis` (§0.1).
 - The band window is a different object. Each of its 14 observations is a move inside one session, from that session's open to minute `m`. Taking an older session in place of one that has no value at `m` changes which sessions are averaged. It leaves every observation the same kind of quantity. That is why `W-substitute` stays the default there and is not used here.
 
 What follows from the rule:
@@ -891,8 +900,8 @@ Pending your decision H-07, part (a). Not approved. FILL-IN F-BX3. It applies to
 | Band window | Rows grouped by minute of day, over rows that exist: `rolling(window=14, min_periods=13).mean()`, then a lag of one row | Rows found by minute of day: `movmean` over 14 rows with `'omitnan'`, the first 13 results blanked, then a lag of one row |
 | Volatility window | §4.9 | §4.9 |
 | Undefined volatility | `if math.isnan(spx_vol):` sizes at the leverage cap, 4× | `min(target_vol/spx_vol, max_leverage)`. MATLAB's `min` ignores a missing value, so 4× |
-| A day is skipped | Only if every `sigma_open` of the day is missing | If `sigma_open` of the day's first bar is missing |
-| Equity `[U3]` | `strat['AUM'] = AUM_0` on every row. A day is sized from `strat.loc[prev_day, 'AUM']`. A skipped day is never written | `strat.AUM = AUM_0*ones(length(all_days),1)`. A day is sized from `strat.AUM(d-1)`. The same |
+| A day is skipped `[Y1]` | Only if every row of the day has a missing `sigma_open`. The `continue` comes before the sizing, the result and the equity update | If the first row of the day has a missing `sigma_open`, whatever the other rows hold. The `continue` likewise comes before the sizing, the result and the equity update. The two tests are different |
+| Equity `[U3]` `[Y1]` | Every row is given `AUM_0` and a missing return before the loop. A processed day is sized from the previous row and writes its own row at the end. A skipped day writes nothing, so its row keeps `AUM_0` | The same, with `strat.AUM(d-1)`. The lines are in the table of processed, skipped and absent sessions below |
 
 What follows from those lines (INFERENCE; nothing was run):
 - The code holds no information about why a bar or a day is absent. It does not distinguish `G-halt`, `G-notrade` and `G-data`, and this register does not claim that it does.
@@ -901,7 +910,7 @@ What follows from those lines (INFERENCE; nothing was run):
 - A value that is not a finite number, in a row the code keeps, is a different case. A missing close in a day's last bar gives a missing daily return. The standard deviation over a window that holds it is then missing in both languages, and the 4× branch is taken on every day whose window holds it. In the band, the average is formed from the 13 values that remain. Whether either loader drops such a row first is NOT VERIFIED.
 - In the Python code, a day on which `sigma_open` is missing at some decision rows only is not skipped. The signal is zero at those rows and the position is flat until the next signal.
 
-**The first 17 days of a complete file `[U4]`.** Day `k` is the `k`-th day present in the file, with finite prices in every kept row. For the last two columns `history_start` is day 1. Python counts `d` from 0 and its slices leave out the end; MATLAB counts `d` from 1 and its ranges include both ends.
+**The first 17 days of a complete file `[U4]`.** Day `k` is the `k`-th day present in the file. A complete file, here and in §0.3, has a bar at every regular minute of every day present and finite prices in every kept row `[Y1]`. For the last two columns `history_start` is day 1. Python counts `d` from 0 and its slices leave out the end; MATLAB counts `d` from 1 and its ranges include both ends.
 
 | Day `k` | Python `d` | MATLAB `d` | Return of day `k` | Code `sigma_open` | Code trades | Python `spy_dvol` | MATLAB `spy_dvol` | Code size | Paper band, 14 sessions | `B2-paper` `σd` |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -925,6 +934,43 @@ The lines the table rests on (AGENT, read 27 December 2026 from the authors' pag
 - For any day `k` from 17 on: Python uses the returns of days `k − 15` to `k − 2`, MATLAB those of days `k − 15` to `k − 1`, and the paper those of days `k − 14` to `k − 1`.
 - The code's band on day 15 has 13 observations because the move of day 1 is never computed. The paper band on day 15 has 14, because a paper file does compute it.
 - The two listings are not made to agree. The Python window leaves out the day before `t`; the MATLAB window has 15 returns. Each code file keeps its own.
+
+**Processed, skipped and absent sessions `[Y1]`.** Both pages were read again on 27 December 2026 for revision 8, for these lines only (AGENT; static reading, nothing was run). Whitespace inside a quoted line is normalised. What follows from the lines is INFERENCE.
+
+Each page prints its code twice: once whole, and once in fragments inside the explanation. The two printings differ in places. The MATLAB fragment of the loop has no skip line, and the Python fragment of the annualised return drops missing values where the whole listing does not. The lines here are from the whole listing, which is the printing this register reads as the code.
+
+| Step | Python | MATLAB |
+|---|---|---|
+| Rows of the strategy table | `strat = pd.DataFrame(index=all_days)`: one row for each day present in the file | `strat.caldt = all_days;` The same |
+| Before the loop | `strat['ret'] = np.nan` and `strat['AUM'] = AUM_0` | `strat.ret = NaN(length(all_days),1);` and `strat.AUM = AUM_0*ones(length(all_days),1);` |
+| Skip test | `if 'sigma_open' in current_day_data.columns and current_day_data['sigma_open'].isna().all():` then `continue` | `if isnan(spy_intra_data.sigma_open(idx(1))); continue; end;` |
+| Equity read | `previous_aum = strat.loc[prev_day, 'AUM']`, where `prev_day = all_days[d-1]` | `strat.AUM(d-1)` |
+| Row written, after the day's result | `strat.loc[current_day, 'AUM'] = previous_aum + net_pnl` and `strat.loc[current_day, 'ret'] = net_pnl / previous_aum` | `strat.ret(d) = net_pnl/strat.AUM(d-1);` and `strat.AUM(d) = strat.AUM(d-1)+net_pnl;` |
+
+- The two skip tests are different. Python skips a day only when every row of it has a missing `sigma_open`. MATLAB skips a day when its first row has a missing `sigma_open`, whatever its other rows hold. The MATLAB line carries the authors' own comment that it is there for the first 14 days.
+- The first half of the Python test is true in the listing as printed: the day groups are formed again after the column is added (`daily_groups = df.groupby('day')` at the head of the backtest block). The loop body also sits inside `if prev_day in daily_groups.groups and current_day in daily_groups.groups:`, which holds for every day taken from the same table.
+- The two `sigma_open` columns are also formed differently (the band-average lines above). In Python a row has a value when at least 13 of the up to 14 earlier rows at the same minute of day hold a move. In MATLAB a row has a value when at least 14 earlier rows exist at that minute and at least one of the last 14 holds a move.
+- A day can therefore be skipped by one listing and processed by the other:
+
+| `sigma_open` on the day, as that listing formed it | Python | MATLAB |
+|---|---|---|
+| Missing on every row | Skipped | Skipped |
+| Missing on the first row, present on some later row | Processed. The signal is zero at the rows where it is missing | Skipped |
+| Present on the first row, missing on some later rows | Processed, the same way | Processed. The signal is zero at the rows where it is missing |
+
+- With finite prices the difference runs one way. Whenever Python skips a day, MATLAB skips it too: a Python row is then missing only where fewer than 14 earlier rows exist at its minute, and the MATLAB row is missing there as well. The reverse does not hold. Example: bar 09:30 is absent on one of the first 14 days. On day 15 the first row is then the 14th row at its minute. MATLAB has no value there and skips day 15. Python has values at the other minutes and processes it.
+- A day that Python skips and MATLAB processes needs moves that are not finite numbers: two of the last 14 at every minute of the day. That case is in the last bullet of this block.
+
+The three cases:
+1. *Processed.* The row is written after the day's result, whatever the status of the day's inputs: equity as the previous row's equity plus the day's net result, return as that result over the previous row's equity. The next day present reads it.
+2. *Skipped.* The `continue` comes before the sizing, the result and both assignments. The row keeps what it was given before the loop: a missing return and the starting capital. The next day present reads that row, so it is sized from the starting capital, whatever equity the last processed day had reached. From there the column compounds again.
+3. *Absent.* A calendar session with no row in the data has no entry in `all_days` and no row in the strategy table. For the next day present, the previous day is the previous entry of the list. Its previous close is that day's last close. Its daily return runs from that close and covers the absent session as well. Both windows count rows and reach one day further back. Its size is read from that day's row as it stands. The absence writes nothing and restarts nothing.
+
+- A complete file has a bar at every regular minute of every day present and finite prices in every kept row. In a complete file the skipped rows are days 2 to 14, and day 15 reads the starting capital from row 14, which is the right figure. Day 1 is not in the loop at all; its row also keeps the starting capital.
+- A skip after the first processed day needs a missing `sigma_open` in the form the listing tests. With finite prices it happens where a minute of day has fewer than 14 earlier rows: MATLAB skips a day whose first bar is at such a minute, and both listings skip a day that has bars only at such minutes (fixtures B-58 and B-59). Revision 7 said that with finite prices the listing skips only the days before its first trade. Finite prices alone do not ensure that.
+- A skipped row is left out of the listings' return statistics wherever those drop missing values (`dropna()`; `'omitmissing'`), and is not counted as a zero there. The annualised return of both whole listings is different: its exponent counts every row (`252 / len(strat['ret'])`; `252/length(all_days)`), so a skipped row, and day 1, count as days in it. The equity column, which both listings plot and take the maximum drawdown from, holds the starting capital in a skipped row.
+- After a skip in the middle of a file the listing's own two measures stop agreeing. The product of the recorded returns goes on compounding across the skipped row. The equity column starts again from the starting capital. The reporting lines were read for these points only.
+- NOT VERIFIED, and outside the three cases. First, a value that is not a finite number in a row the loop reads: in MATLAB a missing first open would give a missing share count, and so a missing result and a missing equity that every later row inherits; in Python the rounding step may fail instead. Second, a minute of day with fewer than 13 rows in the whole file: MATLAB's blanking line `y(1:window-1) = NaN;` would lengthen the result, and the assignment after it may stop with an error. No fixture is specified for either, and the fixtures of VAL §2 avoid both.
 
 **The language behaviour this relies on `[U4]`.** Read from the vendors' documentation on 27 December 2026 (AGENT). The statements are paraphrased.
 
@@ -952,7 +998,19 @@ The lines the table rests on (AGENT, read 27 December 2026 from the authors' pag
 4. For every other purpose that session is unpriced: flag `literal_input_unresolved`. After a recovery attempt it makes the cell `incomplete`, with no headline metric and no headline conclusion (VAL §8.5). A number produced by passing over a gap does not make an evaluation complete.
 5. The 4× branch stays in the code files, on the days where the code applies it. No paper or `-exec` file applies it. Where a code file reaches it because of an invalid value in a kept row, the literal figure is kept and the session is `unresolved` under rule 4.
 6. `resolved` does not mean that the code and the calendar rule agree. After an early close the code may keep bars that the calendar excludes (§4.4). Those differences are code behaviour and are reported in the reconciliation, as before.
-7. Equity `[U3]`. A code file keeps the listing's equity arithmetic (§0.3). A session that follows one with `unresolved` keeps its literal figure in the reconciliation table, labelled "literal, equity from an unresolved session". For every other purpose rules 3 and 4 of §0.3 apply to it.
+7. Equity `[U3]` `[Y1]`. FILL-IN F-B12 for everything outside the reconciliation table. Pending your decision H-17. Not approved. A code file keeps the listing's equity arithmetic as it is, in all three cases above, and the rule of §0.3 is never put in its place. For each calendar session the engine records `literal_row`: `processed`, `skipped`, `absent`, or `not_in_loop` for the first day of the file, which neither loop visits. For a processed day it records `literal_aum_source`: `written` when the row its size was read from had been written by a processed day, `unwritten` when that row still held the starting capital.
+
+| Case | In the reconciliation table: the literal output, unchanged | For every other purpose |
+|---|---|---|
+| A. Processed, with `literal_input_status = unresolved` | The literal result and the equity it wrote, labelled "literal, inputs unresolved" (rule 3). Later days are sized from that equity, directly or through the rows written after it. They keep their literal figures, labelled "literal, equity from an unresolved session" | The session is unpriced (rule 4). Rules 3 and 4 of §0.3 apply to every later session of the run |
+| B. Skipped | The row with a missing return and the starting capital. The next day present is sized from the starting capital. When a processed day lies before the skipped one, that next day and the days after it are labelled "literal, equity restarted after a skipped row" | Before the first processed day: a warm-up day, outside the sample; nothing follows from it. After the first processed day: the listing gives the session no return and records no zero, so the register records none either. Flag `literal_skipped_row`; the session is unpriced, whether its inputs are `resolved` or `unresolved`, and with `unresolved` it carries `literal_input_unresolved` as well. Rules 3 and 4 of §0.3 apply to every later session of the run, because after the restart the listing holds no compounded equity |
+| C. Absent from the file | No row. The days after it keep their literal figures, which pass over it as described above | Absent other than by a verified market fact: the absent session has `literal_input_status = unresolved`. After the first processed day it is unpriced, `literal_input_unresolved`; before it, it is a warm-up day. Either way every processed session whose literal calculation used or passed over it is `unresolved` and unpriced (rule 2), and rules 3 and 4 of §0.3 apply to the rest of the run. Absent because no trade printed in the whole session, with the evidence §4.8 case 5 asks for: `resolved`, and a zero by a verified fact (§2.7). The sessions that pass over it are `resolved`, and their literal figures stand as code behaviour (rule 6) |
+
+- The right-hand column never changes a literal figure and never supplies one. It decides only whether a session counts as priced.
+- No figure from the reconciliation table is used as a share count, a result or a return in any other output for a session that the right-hand column leaves unpriced.
+- Rules 3 and 4 of §0.3 reach a later session only if its own `literal_input_status` is `resolved`. With `unresolved` it is unpriced under rule 4 of this section, whatever else applies.
+- "No verified cause" in rule 2 means no verified market fact. An absence whose cause is known but is not a market fact, such as a confirmed vendor outage, is class `G-data` (§2.5) and stays `unresolved`.
+- The labels follow the literal equity. A restart ends the label "equity from an unresolved session", because the equity read after it no longer contains that result. The right-hand column does not follow it: under §0.3 the status stays `unknown` to the end of the run.
 
 ---
 
@@ -1056,7 +1114,7 @@ Which gate each item blocks `[C4]`: items 2 and 3, and the structure of item 4, 
 | 15 | How a session with a missing opening bar is recorded (F-AX5, F-BX2), §2.7 `[P2]` | Your decision H-15. Not approved |
 | 16 | The 14-session window and the daily-volatility window when a value is missing. Rule written in §4.5 (F-B2), §4.9 (F-B10) and §4.10 (F-BX3) `[Q1]` `[Q2]` `[Q3]` | Your decision H-07. Not approved. It blocks gate S0 together with item 3 |
 | 17 | The first session the SPY paper trades, and the exchange's own record of early closes for each year of the sample `[Q4]` | Not established from the paper; no calendar source has been read. The warm-up dates in DATA §2 take the stricter reading |
-| 18 | Account equity `A` after a session with no recorded return, in A and B. Found in revision 6; the rule is now written in §0.3 (F-X1) `[U3]` | Your decision H-17. Not approved. It blocks gate S0: `A` is part of every spec file, and no engine is complete without the rule |
+| 18 | Account equity `A` after a session with no recorded return, in A and B. Found in revision 6; the rule is now written in §0.3 (F-X1) `[U3]`. For code files, how skipped and absent sessions count outside the reconciliation table is F-B12, §4.10 rule 7 `[Y1]` | Your decision H-17. Not approved. It blocks gate S0: `A` is part of every spec file, and no engine is complete without the rule |
 | 19 | The rule for the daily-volatility window of `B2`: `V-consecutive`, §4.9 `[U1]` | Your decision H-07, part (b). Not approved |
 | 20 | What a `W-strict` file does with an open position at a decision with no band (F-B11), §4.5 `[U2]` | Your decision H-07, part (c). Not approved |
 | 21 | The software releases the public listings were run on `[U4]` | Not stated on either page. The missing-value behaviour in §4.10 was read on MATLAB R2023a pages, the release the paper names for its own tests, and on current pandas pages. Confirmed against the code when the code files are first reconciled (R3) |

@@ -2,6 +2,8 @@
 
 **Revision 7 of the final reconciliation package.** Prepared 27 December 2026.
 
+**Later revision.** `FINAL_CORRECTION_ADDENDUM_R8.md` (revision 8, the same day) corrects two things in this file. The statement in §1 and §5.1 that a code file skips only the days before its first trade was too strong, and the code-file equity rule now separates processed, skipped and absent sessions. The figures in §2.2, §3.1, §3.2 and §10 for the expected change in `σd` and in leverage (3.5% and 3.4%) are withdrawn; the variance statement is first-order for simple returns. Where the two files differ, revision 8 governs.
+
 This pass is a technical challenge to revision 6. It examined three rules that revision 6 wrote or left open: the `B2` volatility window under `W-substitute`, an open position under `W-strict`, and account equity after an unpriced session. It also verified again, from loop bounds and array indices, the counts and first days that revision 6 stated in words. It was a documentation and specification audit only: no engine code, no fixture files, no fixture runs, no tests, no backtests, no market data, no vendor contact, no purchase. Nothing in the package claims that a fixture, a test or an engine exists or has been run.
 
 How to read this file:
