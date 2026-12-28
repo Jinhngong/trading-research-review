@@ -1,0 +1,1545 @@
+{
+ "fixture": "S-11",
+ "title": "equity_status on the order row",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "A: known, then unknown",
+   "note": "Session 1: long, filled at 98.90 beyond the stop 99.00, closed at the next open. Session 2: bar 09:36 is missing, G-data, after a long was decided. Session 3: short, filled at 101.15 beyond the stop 101.00, closed at the next open.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:37",
+        "09:37",
+        "99.25",
+        1000
+       ],
+       [
+        "09:38",
+        "15:59",
+        "100.90",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ],
+       "09:36": [
+        "98.90",
+        "99.30",
+        "98.60",
+        "99.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "100.60",
+        1000
+       ],
+       [
+        "09:37",
+        "15:58",
+        "100.70",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ]
+      },
+      "omit": [
+       "09:36"
+      ]
+     },
+     "2099-01-07": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "99.50",
+        1000
+       ],
+       [
+        "09:37",
+        "09:37",
+        "100.80",
+        1000
+       ],
+       [
+        "09:38",
+        "15:59",
+        "99.10",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.20",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "101.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.00",
+        "99.75",
+        "99.75",
+        1000
+       ],
+       "09:36": [
+        "101.15",
+        "101.50",
+        "100.60",
+        "100.70",
+        1000
+       ]
+      }
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-06",
+      "09:36",
+      "G-data"
+     ]
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-05",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 64.6,
+        "ret": 0.002584,
+        "flags": [
+         "filled_through_stop"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       },
+       "2099-01-06": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 25064.6,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "fill_reference"
+        ],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       },
+       "2099-01-07": {
+        "status": "unpriced",
+        "equity_status": "unknown",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "equity_unknown",
+         "filled_through_stop"
+        ],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.75,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-05",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 98.9,
+        "entry_price": 98.91,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": null,
+        "exit_bar": "09:37",
+        "exit_ref": 99.25,
+        "exit_price": 99.24,
+        "exit_class": "conditional_bar_scenario",
+        "exit_type": "through_stop",
+        "stop_exit_ref": "next_bar_open_scenario",
+        "result_per_share": 0.323,
+        "net": 64.6,
+        "R_real": -0.1,
+        "R_budget": 0.2584,
+        "R_stop": null,
+        "adv_exit_ref": 98.6,
+        "adv_exit_price": 98.59,
+        "adv_net": -65.4,
+        "flags": [
+         "filled_through_stop"
+        ]
+       },
+       {
+        "date": "2099-01-07",
+        "side": -1,
+        "shares": null,
+        "entry_bar": "09:36",
+        "entry_ref": 101.15,
+        "entry_price": 101.14,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 101,
+        "target": null,
+        "exit_bar": "09:37",
+        "exit_ref": 100.8,
+        "exit_price": 100.81,
+        "exit_class": "conditional_bar_scenario",
+        "exit_type": "through_stop",
+        "stop_exit_ref": "next_bar_open_scenario",
+        "result_per_share": 0.323,
+        "net": null,
+        "R_real": -0.15,
+        "R_budget": null,
+        "R_stop": null,
+        "adv_exit_ref": 101.5,
+        "adv_exit_price": 101.51,
+        "adv_net": null,
+        "flags": [
+         "filled_through_stop"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-05",
+        "kind": "open",
+        "side": 1,
+        "shares": 200,
+        "equity_status": "known",
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:37:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:36:00",
+        "ref_price": 98.9,
+        "fill_class": "next_bar_open_proxy"
+       },
+       {
+        "date": "2099-01-05",
+        "kind": "close",
+        "side": 1,
+        "shares": 200,
+        "equity_status": "known",
+        "decision_bar_end_ts": null,
+        "data_available_ts": null,
+        "decision_ts": null,
+        "order_submit_ts": null,
+        "order_live_ts": "09:36:02",
+        "fill_ref_bar_start_ts": "09:37:00",
+        "lifetime_rule": null,
+        "entry_expiry_ts": null,
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:37:00",
+        "ref_price": 99.25,
+        "fill_class": "conditional_bar_scenario"
+       },
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": 1,
+        "shares": 200,
+        "equity_status": "known",
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:37:00",
+        "outcome": "data_quality_unresolved",
+        "gap_class": "G-data",
+        "fill_ts": null,
+        "ref_price": null,
+        "fill_class": null
+       },
+       {
+        "date": "2099-01-07",
+        "kind": "open",
+        "side": -1,
+        "shares": null,
+        "equity_status": "unknown",
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:37:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:36:00",
+        "ref_price": 101.15,
+        "fill_class": "next_bar_open_proxy"
+       },
+       {
+        "date": "2099-01-07",
+        "kind": "close",
+        "side": -1,
+        "shares": null,
+        "equity_status": "unknown",
+        "decision_bar_end_ts": null,
+        "data_available_ts": null,
+        "decision_ts": null,
+        "order_submit_ts": null,
+        "order_live_ts": "09:36:02",
+        "fill_ref_bar_start_ts": "09:37:00",
+        "lifetime_rule": null,
+        "entry_expiry_ts": null,
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:37:00",
+        "ref_price": 100.8,
+        "fill_class": "conditional_bar_scenario"
+       }
+      ],
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-06"
+       ],
+       "unpriced_equity_only": [
+        "2099-01-07"
+       ],
+       "equity_unknown_from": "2099-01-07"
+      }
+     },
+     "why": "Sessions 1 and 2 are read with known equity: 25,000, then 25,064.60 (200 = floor(250.646/1.25)). Session 2 has no recorded return, so session 3 is read with unknown equity: both its orders say so and have no share count, the closing order after the fill beyond the stop included. long: in 98.91, out 99.24, 0.323 a share, x 200 = 64.6 (SX-adv 98.59, net -65.4); short: in 101.14, out 100.81, 0.323 a share (SX-adv 101.51)."
+    }
+   ]
+  },
+  {
+   "case": "B: known, then unknown",
+   "note": "Sessions 17 and 19 are the same day: long at 10:30, reversed at 11:30, held to the close. In session 18 a long is decided at 10:30 and bar 10:31 is missing, G-data.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ],
+     [
+      "2099-01-28",
+      "16:00"
+     ],
+     [
+      "2099-01-29",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "10:28",
+        "132.00",
+        1000
+       ],
+       [
+        "10:29",
+        "10:29",
+        "135.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "135.10",
+        1
+       ],
+       [
+        "10:31",
+        "11:28",
+        "135.20",
+        1
+       ],
+       [
+        "11:29",
+        "11:29",
+        "129.00",
+        1
+       ],
+       [
+        "11:30",
+        "11:30",
+        "128.90",
+        1
+       ],
+       [
+        "11:31",
+        "15:58",
+        "128.80",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "128.00",
+        1
+       ]
+      ]
+     },
+     "2099-01-29": {
+      "segments": [
+       [
+        "09:30",
+        "10:28",
+        "132.00",
+        1000
+       ],
+       [
+        "10:29",
+        "10:29",
+        "135.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "135.10",
+        1
+       ],
+       [
+        "10:31",
+        "11:28",
+        "135.20",
+        1
+       ],
+       [
+        "11:29",
+        "11:29",
+        "129.00",
+        1
+       ],
+       [
+        "11:30",
+        "11:30",
+        "128.90",
+        1
+       ],
+       [
+        "11:31",
+        "15:58",
+        "128.80",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "128.00",
+        1
+       ]
+      ]
+     },
+     "2099-01-28": {
+      "segments": [
+       [
+        "09:30",
+        "10:28",
+        "128.00",
+        1000
+       ],
+       [
+        "10:29",
+        "10:29",
+        "131.50",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "131.60",
+        1
+       ],
+       [
+        "10:32",
+        "15:58",
+        "131.70",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "132.00",
+        1
+       ]
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-28",
+      "10:31",
+      "G-data"
+     ]
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -4280.078,
+        "ret": -0.04280078,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       },
+       "2099-01-28": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 95719.922,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "fill_reference"
+        ]
+       },
+       "2099-01-29": {
+        "status": "unpriced",
+        "equity_status": "unknown",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "equity_unknown",
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "11:31",
+        "exit_ref": 128.8,
+        "exit_price": 128.79,
+        "exit_class": "next_bar_open_proxy",
+        "exit_type": "signal",
+        "result_per_share": -6.427,
+        "net": -4865.239,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "11:31",
+        "entry_ref": 128.8,
+        "entry_price": 128.79,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       },
+       {
+        "date": "2099-01-29",
+        "side": 1,
+        "shares": null,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "11:31",
+        "exit_ref": 128.8,
+        "exit_price": 128.79,
+        "exit_class": "next_bar_open_proxy",
+        "exit_type": "signal",
+        "result_per_share": -6.427,
+        "net": null,
+        "flags": []
+       },
+       {
+        "date": "2099-01-29",
+        "side": -1,
+        "shares": null,
+        "entry_bar": "11:31",
+        "entry_ref": 128.8,
+        "entry_price": 128.79,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": null,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        },
+        "11:30": {
+         "position_before": 1,
+         "action": "reverse_to_short"
+        }
+       },
+       "2099-01-28": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-29": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        },
+        "11:30": {
+         "position_before": 1,
+         "action": "reverse_to_short"
+        }
+       }
+      },
+      "orders": [
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": 1,
+        "shares": 757,
+        "equity_status": "known",
+        "decision_bar_end_ts": "10:30:00",
+        "data_available_ts": "10:30:01",
+        "decision_ts": "10:30:01",
+        "order_submit_ts": "10:30:02",
+        "order_live_ts": "10:30:03",
+        "fill_ref_bar_start_ts": "10:31:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "10:32:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "10:31:00",
+        "ref_price": 135.2,
+        "fill_class": "next_bar_open_proxy"
+       },
+       {
+        "date": "2099-01-27",
+        "kind": "close",
+        "side": 1,
+        "shares": 757,
+        "equity_status": "known",
+        "decision_bar_end_ts": "11:30:00",
+        "data_available_ts": "11:30:01",
+        "decision_ts": "11:30:01",
+        "order_submit_ts": "11:30:02",
+        "order_live_ts": "11:30:03",
+        "fill_ref_bar_start_ts": "11:31:00",
+        "lifetime_rule": null,
+        "entry_expiry_ts": null,
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:31:00",
+        "ref_price": 128.8,
+        "fill_class": "next_bar_open_proxy"
+       },
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": -1,
+        "shares": 757,
+        "equity_status": "known",
+        "decision_bar_end_ts": "11:30:00",
+        "data_available_ts": "11:30:01",
+        "decision_ts": "11:30:01",
+        "order_submit_ts": "11:30:02",
+        "order_live_ts": "11:30:03",
+        "fill_ref_bar_start_ts": "11:31:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "11:32:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:31:00",
+        "ref_price": 128.8,
+        "fill_class": "next_bar_open_proxy"
+       },
+       {
+        "date": "2099-01-28",
+        "kind": "open",
+        "side": 1,
+        "shares": 747,
+        "equity_status": "known",
+        "decision_bar_end_ts": "10:30:00",
+        "data_available_ts": "10:30:01",
+        "decision_ts": "10:30:01",
+        "order_submit_ts": "10:30:02",
+        "order_live_ts": "10:30:03",
+        "fill_ref_bar_start_ts": "10:31:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "10:32:00",
+        "outcome": "data_quality_unresolved",
+        "gap_class": "G-data",
+        "fill_ts": null,
+        "ref_price": null,
+        "fill_class": null
+       },
+       {
+        "date": "2099-01-29",
+        "kind": "open",
+        "side": 1,
+        "shares": null,
+        "equity_status": "unknown",
+        "decision_bar_end_ts": "10:30:00",
+        "data_available_ts": "10:30:01",
+        "decision_ts": "10:30:01",
+        "order_submit_ts": "10:30:02",
+        "order_live_ts": "10:30:03",
+        "fill_ref_bar_start_ts": "10:31:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "10:32:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "10:31:00",
+        "ref_price": 135.2,
+        "fill_class": "next_bar_open_proxy"
+       },
+       {
+        "date": "2099-01-29",
+        "kind": "close",
+        "side": 1,
+        "shares": null,
+        "equity_status": "unknown",
+        "decision_bar_end_ts": "11:30:00",
+        "data_available_ts": "11:30:01",
+        "decision_ts": "11:30:01",
+        "order_submit_ts": "11:30:02",
+        "order_live_ts": "11:30:03",
+        "fill_ref_bar_start_ts": "11:31:00",
+        "lifetime_rule": null,
+        "entry_expiry_ts": null,
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:31:00",
+        "ref_price": 128.8,
+        "fill_class": "next_bar_open_proxy"
+       },
+       {
+        "date": "2099-01-29",
+        "kind": "open",
+        "side": -1,
+        "shares": null,
+        "equity_status": "unknown",
+        "decision_bar_end_ts": "11:30:00",
+        "data_available_ts": "11:30:01",
+        "decision_ts": "11:30:01",
+        "order_submit_ts": "11:30:02",
+        "order_live_ts": "11:30:03",
+        "fill_ref_bar_start_ts": "11:31:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "11:32:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:31:00",
+        "ref_price": 128.8,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ],
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-28"
+       ],
+       "unpriced_equity_only": [
+        "2099-01-29"
+       ],
+       "equity_unknown_from": "2099-01-29"
+      }
+     },
+     "why": "Session 18 is read with 95,719.922 and orders 747 = floor(95719.922/128); its order finds a data gap, so it has no recorded return. The three orders of session 19 carry unknown and no share count. The prices of session 19 are those of session 17. long: in 135.21, out 128.79, -6.427 a share, x 757 = -4865.239; short: in 128.79, out 128.01, 0.773 a share, x 757 = 585.161; long: in 135.21, out 128.79, -6.427 a share; short: in 128.79, out 128.01, 0.773 a share."
+    }
+   ]
+  }
+ ],
+ "not_applicable": [
+  {
+   "specs": [
+    "A1-paper.touch",
+    "A1-paper.through",
+    "A2-paper.touch",
+    "A2-paper.through",
+    "A-nb2025",
+    "A-nb2026",
+    "B0-paper",
+    "B1-paper",
+    "B2-paper",
+    "B1-code-py",
+    "B1-code-matlab",
+    "B2-code-py",
+    "B2-code-matlab"
+   ],
+   "reason": "The file has no order rows (INTERFACE 3.4)."
+  }
+ ],
+ "withheld": [],
+ "spec_questions": []
+}

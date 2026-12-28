@@ -1,0 +1,5959 @@
+{
+ "fixture": "B-26",
+ "title": "The last regular bar of session t - 1 is missing; the latest is 15:52",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "G-halt for every minute from 15:53",
+   "note": "Session 16 has no bar from 15:53 on, every minute G-halt. Bar 15:52 closes at 133.50 (open 132.90, bar before it 128.00). The code files also run on days 15 and 16 of the file. Their bands there are wider than any history bar moves, so they open nothing before day 17.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:52": [
+        "132.90",
+        "133.60",
+        "132.80",
+        "133.50",
+        1000
+       ]
+      },
+      "omit": [
+       "15:53-15:59"
+      ]
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "09:58",
+        "132.00",
+        1000
+       ],
+       [
+        "09:59",
+        "09:59",
+        "135.00",
+        1
+       ],
+       [
+        "10:00",
+        "10:00",
+        "135.10",
+        1
+       ],
+       [
+        "10:01",
+        "10:28",
+        "135.20",
+        1
+       ],
+       [
+        "10:29",
+        "10:29",
+        "136.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "136.10",
+        1
+       ],
+       [
+        "10:31",
+        "15:58",
+        "136.20",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "137.00",
+        1
+       ]
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-26",
+      "15:53-15:59",
+      "G-halt"
+     ]
+    ],
+    "halts": [
+     {
+      "date": "2099-01-26",
+      "start": "15:53:00",
+      "end": null
+     }
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [
+         "pc_carried"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 136,
+        "entry_price": 136.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "No trade printed after bar 15:52, so its close is the previous close. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. 757 = floor(100000/132.00 = 757.58). long: in 136.001, out 136.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [
+         "pc_carried"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 136,
+        "entry_price": 136.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "No trade printed after bar 15:52, so its close is the previous close. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. 757 = floor(100000/132.00 = 757.58). long: in 136.001, out 136.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1287.309,
+        "ret": 0.01287309,
+        "flags": [
+         "pc_carried"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5,
+        "vol_window_status": "complete",
+        "sigma_d": 0.01166305882942063
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1299,
+        "entry_bar": "10:29",
+        "entry_ref": 136,
+        "entry_price": 136.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 1287.309,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "No trade printed after bar 15:52, so its close is the previous close. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. sd of 14 returns = 0.01166306, 0.02/sd = 1.71482, 1299 = floor(100000 x 1.71482 / 132.00). long: in 136.001, out 136.999, 0.991 a share, x 1299 = 1287.309."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 585.161,
+        "ret": 0.00585161,
+        "flags": [
+         "pc_carried",
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 136.2,
+        "entry_price": 136.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "No trade printed after bar 15:52, so its close is the previous close. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. E1, S1. 757 = floor(100000/132.00 = 757.58). long: in 136.21, out 136.99, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 585.161,
+        "ret": 0.00585161,
+        "flags": [
+         "pc_carried",
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5,
+        "vol_window_status": "complete",
+        "sigma_d": 0.01166305882942063
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 136.2,
+        "entry_price": 136.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "No trade printed after bar 15:52, so its close is the previous close. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. E1, S1, M-1x. sd = 0.01166306, min(1, 0.02/sd = 1.71482), 757 = floor of the quotient. long: in 136.21, out 136.99, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [],
+        "flags": []
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 2,
+        "gross": 758.0,
+        "commission": 5.306,
+        "net": 752.694,
+        "ret": 0.007526939999999999,
+        "aum": 100752.694,
+        "prev_close_adjusted": 133.5,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 758,
+        "entry_bar": "10:29",
+        "entry_ref": 136.0,
+        "entry_price": 136.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 752.694,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "The listing takes the last bar present that day, 15:52: the same figure. Every absence is a verified market fact: resolved. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. 758 = round(100000/132.00 = 757.58). long: in 136.00, out 137.00, x 758, less 2 x 2.6530 = 752.694000."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [],
+        "flags": []
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 2,
+        "gross": 1292.0,
+        "commission": 9.044,
+        "net": 1282.956,
+        "ret": 0.012829559999999999,
+        "aum": 101282.956,
+        "prev_close_adjusted": 133.5,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1292,
+        "entry_bar": "10:29",
+        "entry_ref": 136.0,
+        "entry_price": 136.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1282.956,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "The listing takes the last bar present that day, 15:52: the same figure. Every absence is a verified market fact: resolved. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. sd of 14 returns ending at t-2 = 0.01172739, 1292 = round(100000 x 1.70541 / 132.00). long: in 136.00, out 137.00, x 1292, less 2 x 4.5220 = 1282.956000."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [],
+        "flags": []
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1203,
+        "orders": 2,
+        "gross": 1203.0,
+        "commission": 8.421,
+        "net": 1194.579,
+        "ret": 0.01194579,
+        "aum": 101194.579,
+        "prev_close_adjusted": 133.5,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.012595472833698895
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1203,
+        "entry_bar": "10:29",
+        "entry_ref": 136.0,
+        "entry_price": 136.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1194.579,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "The listing takes the last bar present that day, 15:52: the same figure. Every absence is a verified market fact: resolved. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. sd of 15 returns ending at t-1 = 0.01259547, 1203 = round(100000 x 1.58787 / 132.00). long: in 136.00, out 137.00, x 1203, less 2 x 4.2105 = 1194.579000."
+    },
+    {
+     "specs": [
+      "B0-paper",
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "pc_rule": "strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_trade_pc_undefined"
+        ],
+        "unpriced_context": [],
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null
+       }
+      },
+      "trades": []
+     },
+     "why": "pc_rule = strict: case 2 is not used, PC is undefined on verified evidence, no trading in t, zero return."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "pc_rule": "strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_trade_pc_undefined"
+        ],
+        "unpriced_context": [],
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null
+       }
+      },
+      "trades": [],
+      "orders": []
+     },
+     "why": "pc_rule = strict: case 2 is not used, PC is undefined on verified evidence, no trading in t, zero return."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "pc_rule": "strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_trade_pc_undefined",
+         "no_trade_vol_undefined"
+        ],
+        "unpriced_context": [],
+        "vol_window_status": "undefined_market_fact",
+        "sigma_d": null,
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null
+       }
+      },
+      "trades": []
+     },
+     "why": "pc_rule = strict: case 2 is not used, PC is undefined on verified evidence, no trading in t, zero return. The same close is absent_verified in the volatility window (SPEC 4.9), so both facts hold and both are flagged (IC-14)."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "pc_rule": "strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_trade_pc_undefined",
+         "no_trade_vol_undefined"
+        ],
+        "unpriced_context": [],
+        "vol_window_status": "undefined_market_fact",
+        "sigma_d": null,
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null
+       }
+      },
+      "trades": [],
+      "orders": []
+     },
+     "why": "pc_rule = strict: case 2 is not used, PC is undefined on verified evidence, no trading in t, zero return. The same close is absent_verified in the volatility window (SPEC 4.9), so both facts hold and both are flagged (IC-14)."
+    }
+   ]
+  },
+  {
+   "case": "G-notrade for every minute from 15:53",
+   "note": "Session 16 has no bar from 15:53 on, every minute G-notrade. Bar 15:52 closes at 133.50 (open 132.90, bar before it 128.00). The code files also run on days 15 and 16 of the file. Their bands there are wider than any history bar moves, so they open nothing before day 17.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:52": [
+        "132.90",
+        "133.60",
+        "132.80",
+        "133.50",
+        1000
+       ]
+      },
+      "omit": [
+       "15:53-15:59"
+      ]
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "09:58",
+        "132.00",
+        1000
+       ],
+       [
+        "09:59",
+        "09:59",
+        "135.00",
+        1
+       ],
+       [
+        "10:00",
+        "10:00",
+        "135.10",
+        1
+       ],
+       [
+        "10:01",
+        "10:28",
+        "135.20",
+        1
+       ],
+       [
+        "10:29",
+        "10:29",
+        "136.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "136.10",
+        1
+       ],
+       [
+        "10:31",
+        "15:58",
+        "136.20",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "137.00",
+        1
+       ]
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-26",
+      "15:53-15:59",
+      "G-notrade"
+     ]
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [
+         "pc_carried"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 136,
+        "entry_price": 136.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "No trade printed after bar 15:52, so its close is the previous close. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. 757 = floor(100000/132.00 = 757.58). long: in 136.001, out 136.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [
+         "pc_carried"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 136,
+        "entry_price": 136.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "No trade printed after bar 15:52, so its close is the previous close. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. 757 = floor(100000/132.00 = 757.58). long: in 136.001, out 136.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1287.309,
+        "ret": 0.01287309,
+        "flags": [
+         "pc_carried"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5,
+        "vol_window_status": "complete",
+        "sigma_d": 0.01166305882942063
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1299,
+        "entry_bar": "10:29",
+        "entry_ref": 136,
+        "entry_price": 136.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 1287.309,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "No trade printed after bar 15:52, so its close is the previous close. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. sd of 14 returns = 0.01166306, 0.02/sd = 1.71482, 1299 = floor(100000 x 1.71482 / 132.00). long: in 136.001, out 136.999, 0.991 a share, x 1299 = 1287.309."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 585.161,
+        "ret": 0.00585161,
+        "flags": [
+         "pc_carried",
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 136.2,
+        "entry_price": 136.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "No trade printed after bar 15:52, so its close is the previous close. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. E1, S1. 757 = floor(100000/132.00 = 757.58). long: in 136.21, out 136.99, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 585.161,
+        "ret": 0.00585161,
+        "flags": [
+         "pc_carried",
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5,
+        "vol_window_status": "complete",
+        "sigma_d": 0.01166305882942063
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 136.2,
+        "entry_price": 136.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "No trade printed after bar 15:52, so its close is the previous close. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. E1, S1, M-1x. sd = 0.01166306, min(1, 0.02/sd = 1.71482), 757 = floor of the quotient. long: in 136.21, out 136.99, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [],
+        "flags": []
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 2,
+        "gross": 758.0,
+        "commission": 5.306,
+        "net": 752.694,
+        "ret": 0.007526939999999999,
+        "aum": 100752.694,
+        "prev_close_adjusted": 133.5,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 758,
+        "entry_bar": "10:29",
+        "entry_ref": 136.0,
+        "entry_price": 136.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 752.694,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "The listing takes the last bar present that day, 15:52: the same figure. Every absence is a verified market fact: resolved. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. 758 = round(100000/132.00 = 757.58). long: in 136.00, out 137.00, x 758, less 2 x 2.6530 = 752.694000."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [],
+        "flags": []
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 2,
+        "gross": 1292.0,
+        "commission": 9.044,
+        "net": 1282.956,
+        "ret": 0.012829559999999999,
+        "aum": 101282.956,
+        "prev_close_adjusted": 133.5,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1292,
+        "entry_bar": "10:29",
+        "entry_ref": 136.0,
+        "entry_price": 136.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1282.956,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "The listing takes the last bar present that day, 15:52: the same figure. Every absence is a verified market fact: resolved. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. sd of 14 returns ending at t-2 = 0.01172739, 1292 = round(100000 x 1.70541 / 132.00). long: in 136.00, out 137.00, x 1292, less 2 x 4.5220 = 1282.956000."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [],
+        "flags": []
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1203,
+        "orders": 2,
+        "gross": 1203.0,
+        "commission": 8.421,
+        "net": 1194.579,
+        "ret": 0.01194579,
+        "aum": 101194.579,
+        "prev_close_adjusted": 133.5,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.012595472833698895
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1203,
+        "entry_bar": "10:29",
+        "entry_ref": 136.0,
+        "entry_price": 136.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1194.579,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "The listing takes the last bar present that day, 15:52: the same figure. Every absence is a verified market fact: resolved. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. sd of 15 returns ending at t-1 = 0.01259547, 1203 = round(100000 x 1.58787 / 132.00). long: in 136.00, out 137.00, x 1203, less 2 x 4.2105 = 1194.579000."
+    },
+    {
+     "specs": [
+      "B0-paper",
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "pc_rule": "strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_trade_pc_undefined"
+        ],
+        "unpriced_context": [],
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null
+       }
+      },
+      "trades": []
+     },
+     "why": "pc_rule = strict: case 2 is not used, PC is undefined on verified evidence, no trading in t, zero return."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "pc_rule": "strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_trade_pc_undefined"
+        ],
+        "unpriced_context": [],
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null
+       }
+      },
+      "trades": [],
+      "orders": []
+     },
+     "why": "pc_rule = strict: case 2 is not used, PC is undefined on verified evidence, no trading in t, zero return."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "pc_rule": "strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_trade_pc_undefined",
+         "no_trade_vol_undefined"
+        ],
+        "unpriced_context": [],
+        "vol_window_status": "undefined_market_fact",
+        "sigma_d": null,
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null
+       }
+      },
+      "trades": []
+     },
+     "why": "pc_rule = strict: case 2 is not used, PC is undefined on verified evidence, no trading in t, zero return. The same close is absent_verified in the volatility window (SPEC 4.9), so both facts hold and both are flagged (IC-14)."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "pc_rule": "strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_trade_pc_undefined",
+         "no_trade_vol_undefined"
+        ],
+        "unpriced_context": [],
+        "vol_window_status": "undefined_market_fact",
+        "sigma_d": null,
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null
+       }
+      },
+      "trades": [],
+      "orders": []
+     },
+     "why": "pc_rule = strict: case 2 is not used, PC is undefined on verified evidence, no trading in t, zero return. The same close is absent_verified in the volatility window (SPEC 4.9), so both facts hold and both are flagged (IC-14)."
+    }
+   ]
+  },
+  {
+   "case": "one minute is a data gap",
+   "note": "The same bars. Minute 15:56 is G-data, the other six G-notrade.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:52": [
+        "132.90",
+        "133.60",
+        "132.80",
+        "133.50",
+        1000
+       ]
+      },
+      "omit": [
+       "15:53-15:59"
+      ]
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "09:58",
+        "132.00",
+        1000
+       ],
+       [
+        "09:59",
+        "09:59",
+        "135.00",
+        1
+       ],
+       [
+        "10:00",
+        "10:00",
+        "135.10",
+        1
+       ],
+       [
+        "10:01",
+        "10:28",
+        "135.20",
+        1
+       ],
+       [
+        "10:29",
+        "10:29",
+        "136.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "136.10",
+        1
+       ],
+       [
+        "10:31",
+        "15:58",
+        "136.20",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "137.00",
+        1
+       ]
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-26",
+      "15:53-15:55",
+      "G-notrade"
+     ],
+     [
+      "2099-01-26",
+      "15:56",
+      "G-data"
+     ],
+     [
+      "2099-01-26",
+      "15:57-15:59",
+      "G-notrade"
+     ]
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper",
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "previous_close"
+        ],
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null
+       }
+      },
+      "trades": [],
+      "cell": {
+       "class": "incomplete"
+      }
+     },
+     "why": "One minute without evidence is enough: PC is unknown, nothing is put in its place, and the session has no recorded return."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "previous_close"
+        ],
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null,
+        "vol_window_status": "unresolved",
+        "sigma_d": null
+       }
+      },
+      "trades": [],
+      "cell": {
+       "class": "incomplete"
+      }
+     },
+     "why": "One minute without evidence is enough: PC is unknown, nothing is put in its place, and the session has no recorded return."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "previous_close"
+        ],
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null
+       }
+      },
+      "trades": [],
+      "orders": [],
+      "cell": {
+       "class": "incomplete"
+      }
+     },
+     "why": "One minute without evidence is enough: PC is unknown, nothing is put in its place, and the session has no recorded return."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "previous_close"
+        ],
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null,
+        "vol_window_status": "unresolved",
+        "sigma_d": null
+       }
+      },
+      "trades": [],
+      "orders": [],
+      "cell": {
+       "class": "incomplete"
+      }
+     },
+     "why": "One minute without evidence is enough: PC is unknown, nothing is put in its place, and the session has no recorded return."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ]
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 2,
+        "gross": 758.0,
+        "commission": 5.306,
+        "net": 752.694,
+        "ret": 0.007526939999999999,
+        "aum": 100752.694,
+        "prev_close_adjusted": 133.5,
+        "Oday": 132.0,
+        "labels": [
+         "literal, equity from an unresolved session",
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ]
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 758,
+        "entry_bar": "10:29",
+        "entry_ref": 136.0,
+        "entry_price": 136.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 752.694,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "The literal figure is unchanged: the listing uses the 15:52 close. The input is a data gap, so days 16 and 17 are unresolved, and day 17 also reads the equity that day 16 wrote. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. 758 = round(100000/132.00 = 757.58). long: in 136.00, out 137.00, x 758, less 2 x 2.6530 = 752.694000."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ]
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 2,
+        "gross": 1292.0,
+        "commission": 9.044,
+        "net": 1282.956,
+        "ret": 0.012829559999999999,
+        "aum": 101282.956,
+        "prev_close_adjusted": 133.5,
+        "Oday": 132.0,
+        "labels": [
+         "literal, equity from an unresolved session",
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1292,
+        "entry_bar": "10:29",
+        "entry_ref": 136.0,
+        "entry_price": 136.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1282.956,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "The literal figure is unchanged: the listing uses the 15:52 close. The input is a data gap, so days 16 and 17 are unresolved, and day 17 also reads the equity that day 16 wrote. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. sd of 14 returns ending at t-2 = 0.01172739, 1292 = round(100000 x 1.70541 / 132.00). long: in 136.00, out 137.00, x 1292, less 2 x 4.5220 = 1282.956000."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ]
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1203,
+        "orders": 2,
+        "gross": 1203.0,
+        "commission": 8.421,
+        "net": 1194.579,
+        "ret": 0.01194579,
+        "aum": 101194.579,
+        "prev_close_adjusted": 133.5,
+        "Oday": 132.0,
+        "labels": [
+         "literal, equity from an unresolved session",
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ],
+        "spy_dvol": 0.012595472833698895
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1203,
+        "entry_bar": "10:29",
+        "entry_ref": 136.0,
+        "entry_price": 136.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1194.579,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "The literal figure is unchanged: the listing uses the 15:52 close. The input is a data gap, so days 16 and 17 are unresolved, and day 17 also reads the equity that day 16 wrote. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. sd of 15 returns ending at t-1 = 0.01259547, 1203 = round(100000 x 1.58787 / 132.00). long: in 136.00, out 137.00, x 1203, less 2 x 4.2105 = 1194.579000."
+    }
+   ]
+  },
+  {
+   "case": "the last minute has no class",
+   "note": "The same bars. Minute 15:59 is not in the gap table; 15:53 to 15:58 are G-notrade.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:52": [
+        "132.90",
+        "133.60",
+        "132.80",
+        "133.50",
+        1000
+       ]
+      },
+      "omit": [
+       "15:53-15:59"
+      ]
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "09:58",
+        "132.00",
+        1000
+       ],
+       [
+        "09:59",
+        "09:59",
+        "135.00",
+        1
+       ],
+       [
+        "10:00",
+        "10:00",
+        "135.10",
+        1
+       ],
+       [
+        "10:01",
+        "10:28",
+        "135.20",
+        1
+       ],
+       [
+        "10:29",
+        "10:29",
+        "136.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "136.10",
+        1
+       ],
+       [
+        "10:31",
+        "15:58",
+        "136.20",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "137.00",
+        1
+       ]
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-26",
+      "15:53-15:58",
+      "G-notrade"
+     ]
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper",
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "previous_close"
+        ],
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null
+       }
+      },
+      "trades": [],
+      "cell": {
+       "class": "incomplete"
+      }
+     },
+     "why": "One minute without evidence is enough: PC is unknown, nothing is put in its place, and the session has no recorded return."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "previous_close"
+        ],
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null,
+        "vol_window_status": "unresolved",
+        "sigma_d": null
+       }
+      },
+      "trades": [],
+      "cell": {
+       "class": "incomplete"
+      }
+     },
+     "why": "One minute without evidence is enough: PC is unknown, nothing is put in its place, and the session has no recorded return."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "previous_close"
+        ],
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null
+       }
+      },
+      "trades": [],
+      "orders": [],
+      "cell": {
+       "class": "incomplete"
+      }
+     },
+     "why": "One minute without evidence is enough: PC is unknown, nothing is put in its place, and the session has no recorded return."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "previous_close"
+        ],
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null,
+        "vol_window_status": "unresolved",
+        "sigma_d": null
+       }
+      },
+      "trades": [],
+      "orders": [],
+      "cell": {
+       "class": "incomplete"
+      }
+     },
+     "why": "One minute without evidence is enough: PC is unknown, nothing is put in its place, and the session has no recorded return."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ]
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 2,
+        "gross": 758.0,
+        "commission": 5.306,
+        "net": 752.694,
+        "ret": 0.007526939999999999,
+        "aum": 100752.694,
+        "prev_close_adjusted": 133.5,
+        "Oday": 132.0,
+        "labels": [
+         "literal, equity from an unresolved session",
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ]
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 758,
+        "entry_bar": "10:29",
+        "entry_ref": 136.0,
+        "entry_price": 136.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 752.694,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "The literal figure is unchanged: the listing uses the 15:52 close. The input is a data gap, so days 16 and 17 are unresolved, and day 17 also reads the equity that day 16 wrote. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. 758 = round(100000/132.00 = 757.58). long: in 136.00, out 137.00, x 758, less 2 x 2.6530 = 752.694000."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ]
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 2,
+        "gross": 1292.0,
+        "commission": 9.044,
+        "net": 1282.956,
+        "ret": 0.012829559999999999,
+        "aum": 101282.956,
+        "prev_close_adjusted": 133.5,
+        "Oday": 132.0,
+        "labels": [
+         "literal, equity from an unresolved session",
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1292,
+        "entry_bar": "10:29",
+        "entry_ref": 136.0,
+        "entry_price": 136.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1282.956,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "The literal figure is unchanged: the listing uses the 15:52 close. The input is a data gap, so days 16 and 17 are unresolved, and day 17 also reads the equity that day 16 wrote. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. sd of 14 returns ending at t-2 = 0.01172739, 1292 = round(100000 x 1.70541 / 132.00). long: in 136.00, out 137.00, x 1292, less 2 x 4.5220 = 1282.956000."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ]
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1203,
+        "orders": 2,
+        "gross": 1203.0,
+        "commission": 8.421,
+        "net": 1194.579,
+        "ret": 0.01194579,
+        "aum": 101194.579,
+        "prev_close_adjusted": 133.5,
+        "Oday": 132.0,
+        "labels": [
+         "literal, equity from an unresolved session",
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ],
+        "spy_dvol": 0.012595472833698895
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1203,
+        "entry_bar": "10:29",
+        "entry_ref": 136.0,
+        "entry_price": 136.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1194.579,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "The literal figure is unchanged: the listing uses the 15:52 close. The input is a data gap, so days 16 and 17 are unresolved, and day 17 also reads the equity that day 16 wrote. PC = 133.50, UB = 133.5 x 65/64 = 135.5859. 135.00 at 10:00 is inside (it would be above 134.0625, the band without PC); 136.00 at 10:30 is above: long, held to the close. sd of 15 returns ending at t-1 = 0.01259547, 1203 = round(100000 x 1.58787 / 132.00). long: in 136.00, out 137.00, x 1203, less 2 x 4.2105 = 1194.579000."
+    }
+   ]
+  },
+  {
+   "case": "bars of session t - 2 changed",
+   "note": "As the G-notrade case, with bars 15:30 to 15:59 of session 15 at 140.00.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "segments": [
+       [
+        "15:30",
+        "15:59",
+        "140.00",
+        1000
+       ]
+      ]
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:52": [
+        "132.90",
+        "133.60",
+        "132.80",
+        "133.50",
+        1000
+       ]
+      },
+      "omit": [
+       "15:53-15:59"
+      ]
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "09:58",
+        "132.00",
+        1000
+       ],
+       [
+        "09:59",
+        "09:59",
+        "135.00",
+        1
+       ],
+       [
+        "10:00",
+        "10:00",
+        "135.10",
+        1
+       ],
+       [
+        "10:01",
+        "10:28",
+        "135.20",
+        1
+       ],
+       [
+        "10:29",
+        "10:29",
+        "136.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "136.10",
+        1
+       ],
+       [
+        "10:31",
+        "15:58",
+        "136.20",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "137.00",
+        1
+       ]
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-26",
+      "15:53-15:59",
+      "G-notrade"
+     ]
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [
+         "pc_carried"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 136,
+        "entry_price": 136.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "PC_raw does not depend on session t - 2: still the 15:52 close of t - 1, 133.50.  757 = floor(100000/132.00 = 757.58). long: in 136.001, out 136.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [
+         "pc_carried"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 136,
+        "entry_price": 136.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "PC_raw does not depend on session t - 2: still the 15:52 close of t - 1, 133.50.  757 = floor(100000/132.00 = 757.58). long: in 136.001, out 136.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 585.161,
+        "ret": 0.00585161,
+        "flags": [
+         "pc_carried",
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 136.2,
+        "entry_price": 136.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.0001034447088,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 135.5859375,
+         "LB": 129.9375,
+         "vwap": 132.00343425992904,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "PC_raw does not depend on session t - 2: still the 15:52 close of t - 1, 133.50.  E1, S1. 757 = floor(100000/132.00 = 757.58). long: in 136.21, out 136.99, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5,
+        "vol_window_status": "complete"
+       }
+      }
+     },
+     "why": "PC_raw does not depend on session t - 2: still the 15:52 close of t - 1, 133.50. The close of t - 2 does enter this file's volatility, so its size is not stated here."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "pc_status": "carried",
+        "PC_raw": 133.5,
+        "PC": 133.5,
+        "vol_window_status": "complete"
+       }
+      }
+     },
+     "why": "PC_raw does not depend on session t - 2: still the 15:52 close of t - 1, 133.50. The close of t - 2 does enter this file's volatility, so its size is not stated here."
+    }
+   ]
+  }
+ ],
+ "not_applicable": [
+  {
+   "specs": [
+    "A1-paper.touch",
+    "A1-paper.through",
+    "A2-paper.touch",
+    "A2-paper.through",
+    "A-nb2025",
+    "A-nb2026",
+    "A1-exec",
+    "A2-exec"
+   ],
+   "reason": "Strategy A file; the row is about Strategy B."
+  }
+ ],
+ "withheld": [
+  "Code files: how a session with unresolved inputs changes the count of the sessions after it, outside the reconciliation table (SPEC 4.10 rule 7, case A; F-B12)."
+ ],
+ "spec_questions": []
+}

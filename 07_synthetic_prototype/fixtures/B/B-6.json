@@ -1,0 +1,2852 @@
+{
+ "fixture": "B-6",
+ "title": "Above the upper band at 11:00, below the lower at 11:30",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "long to short",
+   "note": "One decision price above the upper band, the next below the lower. The code files also run on days 15 and 16 of the file. Their bands there are wider than any history bar moves, so they open nothing before day 17.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "10:58",
+        "132.00",
+        1000
+       ],
+       [
+        "10:59",
+        "10:59",
+        "135.00",
+        1
+       ],
+       [
+        "11:00",
+        "11:00",
+        "135.10",
+        1
+       ],
+       [
+        "11:01",
+        "11:28",
+        "135.20",
+        1
+       ],
+       [
+        "11:29",
+        "11:29",
+        "129.00",
+        1
+       ],
+       [
+        "11:30",
+        "11:30",
+        "128.90",
+        1
+       ],
+       [
+        "11:31",
+        "15:58",
+        "128.80",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "128.00",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -3798.626,
+        "ret": -0.03798626,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:59",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "11:29",
+        "exit_ref": 129,
+        "exit_price": 128.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "signal",
+        "result_per_share": -6.009,
+        "net": -4548.813,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "11:29",
+        "entry_ref": 129,
+        "entry_price": 128.999,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.001,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        },
+        "11:30": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 1,
+         "action": "reverse_to_short",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "UB = 134.0625, LB = 129.9375. Long at 11:00. At 11:30 the price is below LB and VWAP: the long is closed and a short opened at the same decision, two orders with a commission each (F-B6). In B1-paper the stop closes the long first, and an entry in the other direction is allowed. 757 = floor(100000/132.00 = 757.58). long: in 135.001, out 128.999, -6.009 a share, x 757 = -4548.813; short: in 128.999, out 128.001, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -3798.626,
+        "ret": -0.03798626,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:59",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "11:29",
+        "exit_ref": 129,
+        "exit_price": 128.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "signal",
+        "result_per_share": -6.009,
+        "net": -4548.813,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "11:29",
+        "entry_ref": 129,
+        "entry_price": 128.999,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.001,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00003370748644,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        },
+        "11:30": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00104121036492,
+         "band_window_status": "complete",
+         "position_before": 1,
+         "action": "reverse_to_short",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "UB = 134.0625, LB = 129.9375. Long at 11:00. At 11:30 the price is below LB and VWAP: the long is closed and a short opened at the same decision, two orders with a commission each (F-B6). In B1-paper the stop closes the long first, and an entry in the other direction is allowed. 757 = floor(100000/132.00 = 757.58). long: in 135.001, out 128.999, -6.009 a share, x 757 = -4548.813; short: in 128.999, out 128.001, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -7336.316,
+        "ret": -0.07336316,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132,
+        "vol_window_status": "complete",
+        "sigma_d": 0.010359198177731534
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1462,
+        "entry_bar": "10:59",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "11:29",
+        "exit_ref": 129,
+        "exit_price": 128.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "signal",
+        "result_per_share": -6.009,
+        "net": -8785.158,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 1462,
+        "entry_bar": "11:29",
+        "entry_ref": 129,
+        "entry_price": 128.999,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.001,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 1448.842,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00003370748644,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        },
+        "11:30": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00104121036492,
+         "band_window_status": "complete",
+         "position_before": 1,
+         "action": "reverse_to_short",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "UB = 134.0625, LB = 129.9375. Long at 11:00. At 11:30 the price is below LB and VWAP: the long is closed and a short opened at the same decision, two orders with a commission each (F-B6). In B1-paper the stop closes the long first, and an entry in the other direction is allowed. sd of 14 returns = 0.01035920, 0.02/sd = 1.93065, 1462 = floor(100000 x 1.93065 / 132.00). long: in 135.001, out 128.999, -6.009 a share, x 1462 = -8785.158; short: in 128.999, out 128.001, 0.991 a share, x 1462 = 1448.842."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -4280.078,
+        "ret": -0.04280078,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "11:01",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "11:31",
+        "exit_ref": 128.8,
+        "exit_price": 128.79,
+        "exit_class": "next_bar_open_proxy",
+        "exit_type": "signal",
+        "result_per_share": -6.427,
+        "net": -4865.239,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "11:31",
+        "entry_ref": 128.8,
+        "entry_price": 128.79,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00003370748644,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        },
+        "11:30": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00104121036492,
+         "band_window_status": "complete",
+         "position_before": 1,
+         "action": "reverse_to_short",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "UB = 134.0625, LB = 129.9375. Long at 11:00. At 11:30 the price is below LB and VWAP: the long is closed and a short opened at the same decision, two orders with a commission each (F-B6). In B1-paper the stop closes the long first, and an entry in the other direction is allowed. E1, S1. 757 = floor(100000/132.00 = 757.58). long: in 135.21, out 128.79, -6.427 a share, x 757 = -4865.239; short: in 128.79, out 128.01, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -4280.078,
+        "ret": -0.04280078,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132,
+        "vol_window_status": "complete",
+        "sigma_d": 0.010359198177731534
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "11:01",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "11:31",
+        "exit_ref": 128.8,
+        "exit_price": 128.79,
+        "exit_class": "next_bar_open_proxy",
+        "exit_type": "signal",
+        "result_per_share": -6.427,
+        "net": -4865.239,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "11:31",
+        "entry_ref": 128.8,
+        "entry_price": 128.79,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00003370748644,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        },
+        "11:30": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00104121036492,
+         "band_window_status": "complete",
+         "position_before": 1,
+         "action": "reverse_to_short",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "UB = 134.0625, LB = 129.9375. Long at 11:00. At 11:30 the price is below LB and VWAP: the long is closed and a short opened at the same decision, two orders with a commission each (F-B6). In B1-paper the stop closes the long first, and an entry in the other direction is allowed. E1, S1, M-1x. sd = 0.01035920, min(1, 0.02/sd = 1.93065), 757 = floor of the quotient. long: in 135.21, out 128.79, -6.427 a share, x 757 = -4865.239; short: in 128.79, out 128.01, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 4,
+        "gross": -3790.0,
+        "commission": 10.612,
+        "net": -3800.612,
+        "ret": -0.03800612,
+        "aum": 96199.388,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 758,
+        "entry_bar": "10:59",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "11:29",
+        "exit_ref": 129.0,
+        "exit_price": 129.0,
+        "exit_type": "signal",
+        "result_per_share": -6.0,
+        "net": -4553.306,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 758,
+        "entry_bar": "11:29",
+        "entry_ref": 129.0,
+        "entry_price": 129.0,
+        "exit_bar": "15:59",
+        "exit_ref": 128.0,
+        "exit_price": 128.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 752.694,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00003370748644,
+         "signal": 1
+        },
+        "11:30": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00104121036492,
+         "signal": -1
+        }
+       }
+      }
+     },
+     "why": "UB = 134.0625, LB = 129.9375. Long at 11:00. At 11:30 the price is below LB and VWAP: the long is closed and a short opened at the same decision, two orders with a commission each (F-B6). In B1-paper the stop closes the long first, and an entry in the other direction is allowed. Doubles, fills at the decision row's close. 758 = round(100000/132.00 = 757.58). long: in 135.00, out 129.00, x 758, less 2 x 2.6530 = -4553.306000; short: in 129.00, out 128.00, x 758, less 2 x 2.6530 = 752.694000."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 4,
+        "gross": -6460.0,
+        "commission": 18.088,
+        "net": -6478.088,
+        "ret": -0.06478088,
+        "aum": 93521.912,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1292,
+        "entry_bar": "10:59",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "11:29",
+        "exit_ref": 129.0,
+        "exit_price": 129.0,
+        "exit_type": "signal",
+        "result_per_share": -6.0,
+        "net": -7761.044,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 1292,
+        "entry_bar": "11:29",
+        "entry_ref": 129.0,
+        "entry_price": 129.0,
+        "exit_bar": "15:59",
+        "exit_ref": 128.0,
+        "exit_price": 128.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1282.956,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00003370748644,
+         "signal": 1
+        },
+        "11:30": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00104121036492,
+         "signal": -1
+        }
+       }
+      }
+     },
+     "why": "UB = 134.0625, LB = 129.9375. Long at 11:00. At 11:30 the price is below LB and VWAP: the long is closed and a short opened at the same decision, two orders with a commission each (F-B6). In B1-paper the stop closes the long first, and an entry in the other direction is allowed. Doubles, fills at the decision row's close. sd of 14 returns ending at t-2 = 0.01172739, 1292 = round(100000 x 1.70541 / 132.00). long: in 135.00, out 129.00, x 1292, less 2 x 4.5220 = -7761.044000; short: in 129.00, out 128.00, x 1292, less 2 x 4.5220 = 1282.956000."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1307,
+        "orders": 4,
+        "gross": -6535.0,
+        "commission": 18.298000000000002,
+        "net": -6553.298,
+        "ret": -0.06553298,
+        "aum": 93446.702,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011594774356647545
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1307,
+        "entry_bar": "10:59",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "11:29",
+        "exit_ref": 129.0,
+        "exit_price": 129.0,
+        "exit_type": "signal",
+        "result_per_share": -6.0,
+        "net": -7851.149,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 1307,
+        "entry_bar": "11:29",
+        "entry_ref": 129.0,
+        "entry_price": 129.0,
+        "exit_bar": "15:59",
+        "exit_ref": 128.0,
+        "exit_price": 128.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1297.851,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00003370748644,
+         "signal": 1
+        },
+        "11:30": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00104121036492,
+         "signal": -1
+        }
+       }
+      }
+     },
+     "why": "UB = 134.0625, LB = 129.9375. Long at 11:00. At 11:30 the price is below LB and VWAP: the long is closed and a short opened at the same decision, two orders with a commission each (F-B6). In B1-paper the stop closes the long first, and an entry in the other direction is allowed. Doubles, fills at the decision row's close. sd of 15 returns ending at t-1 = 0.01159477, 1307 = round(100000 x 1.72491 / 132.00). long: in 135.00, out 129.00, x 1307, less 2 x 4.5745 = -7851.149000; short: in 129.00, out 128.00, x 1307, less 2 x 4.5745 = 1297.851000."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -4280.078,
+        "ret": -0.04280078,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "11:01",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "11:31",
+        "exit_ref": 128.8,
+        "exit_price": 128.79,
+        "exit_class": "next_bar_open_proxy",
+        "exit_type": "signal",
+        "result_per_share": -6.427,
+        "net": -4865.239,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "11:31",
+        "entry_ref": 128.8,
+        "entry_price": 128.79,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": 1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:00:00",
+        "data_available_ts": "11:00:01",
+        "decision_ts": "11:00:01",
+        "order_submit_ts": "11:00:02",
+        "order_live_ts": "11:00:03",
+        "fill_ref_bar_start_ts": "11:01:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "11:02:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:01:00",
+        "ref_price": 135.2,
+        "fill_class": "next_bar_open_proxy"
+       },
+       {
+        "date": "2099-01-27",
+        "kind": "close",
+        "side": 1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:30:00",
+        "data_available_ts": "11:30:01",
+        "decision_ts": "11:30:01",
+        "order_submit_ts": "11:30:02",
+        "order_live_ts": "11:30:03",
+        "fill_ref_bar_start_ts": "11:31:00",
+        "lifetime_rule": null,
+        "entry_expiry_ts": null,
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:31:00",
+        "ref_price": 128.8,
+        "fill_class": "next_bar_open_proxy"
+       },
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": -1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:30:00",
+        "data_available_ts": "11:30:01",
+        "decision_ts": "11:30:01",
+        "order_submit_ts": "11:30:02",
+        "order_live_ts": "11:30:03",
+        "fill_ref_bar_start_ts": "11:31:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "11:32:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:31:00",
+        "ref_price": 128.8,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "The three orders of the same runs: open long, then at 11:30 the closing order first and the opening order second, both at the open of bar 11:31. long: in 135.21, out 128.79, -6.427 a share, x 757 = -4865.239; short: in 128.79, out 128.01, 0.773 a share, x 757 = 585.161."
+    }
+   ]
+  },
+  {
+   "case": "short to long",
+   "note": "Mirrored.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "10:58",
+        "132.00",
+        1000
+       ],
+       [
+        "10:59",
+        "10:59",
+        "129.00",
+        1
+       ],
+       [
+        "11:00",
+        "11:00",
+        "128.90",
+        1
+       ],
+       [
+        "11:01",
+        "11:28",
+        "128.80",
+        1
+       ],
+       [
+        "11:29",
+        "11:29",
+        "135.00",
+        1
+       ],
+       [
+        "11:30",
+        "11:30",
+        "135.10",
+        1
+       ],
+       [
+        "11:31",
+        "15:58",
+        "135.20",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "136.00",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -3798.626,
+        "ret": -0.03798626,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "10:59",
+        "entry_ref": 129,
+        "entry_price": 128.999,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "11:29",
+        "exit_ref": 135,
+        "exit_price": 135.001,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "signal",
+        "result_per_share": -6.009,
+        "net": -4548.813,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "11:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_short",
+         "flags": []
+        },
+        "11:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": -1,
+         "action": "reverse_to_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "Short at 11:00 below LB, long at 11:30 above UB, as two orders. 757 = floor(100000/132.00 = 757.58). short: in 128.999, out 135.001, -6.009 a share, x 757 = -4548.813; long: in 135.001, out 135.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -3798.626,
+        "ret": -0.03798626,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "10:59",
+        "entry_ref": 129,
+        "entry_price": 128.999,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "11:29",
+        "exit_ref": 135,
+        "exit_price": 135.001,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "signal",
+        "result_per_share": -6.009,
+        "net": -4548.813,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "11:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.99996629251356,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_short",
+         "flags": []
+        },
+        "11:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.99895878963508,
+         "band_window_status": "complete",
+         "position_before": -1,
+         "action": "reverse_to_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "Short at 11:00 below LB, long at 11:30 above UB, as two orders. 757 = floor(100000/132.00 = 757.58). short: in 128.999, out 135.001, -6.009 a share, x 757 = -4548.813; long: in 135.001, out 135.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -7336.316,
+        "ret": -0.07336316,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132,
+        "vol_window_status": "complete",
+        "sigma_d": 0.010359198177731534
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 1462,
+        "entry_bar": "10:59",
+        "entry_ref": 129,
+        "entry_price": 128.999,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "11:29",
+        "exit_ref": 135,
+        "exit_price": 135.001,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "signal",
+        "result_per_share": -6.009,
+        "net": -8785.158,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1462,
+        "entry_bar": "11:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 1448.842,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.99996629251356,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_short",
+         "flags": []
+        },
+        "11:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.99895878963508,
+         "band_window_status": "complete",
+         "position_before": -1,
+         "action": "reverse_to_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "Short at 11:00 below LB, long at 11:30 above UB, as two orders. sd of 14 returns = 0.01035920, 0.02/sd = 1.93065, 1462 = floor(100000 x 1.93065 / 132.00). short: in 128.999, out 135.001, -6.009 a share, x 1462 = -8785.158; long: in 135.001, out 135.999, 0.991 a share, x 1462 = 1448.842."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -4280.078,
+        "ret": -0.04280078,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "11:01",
+        "entry_ref": 128.8,
+        "entry_price": 128.79,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "11:31",
+        "exit_ref": 135.2,
+        "exit_price": 135.21,
+        "exit_class": "next_bar_open_proxy",
+        "exit_type": "signal",
+        "result_per_share": -6.427,
+        "net": -4865.239,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "11:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.99996629251356,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_short",
+         "flags": []
+        },
+        "11:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.99895878963508,
+         "band_window_status": "complete",
+         "position_before": -1,
+         "action": "reverse_to_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "Short at 11:00 below LB, long at 11:30 above UB, as two orders. E1, S1. 757 = floor(100000/132.00 = 757.58). short: in 128.79, out 135.21, -6.427 a share, x 757 = -4865.239; long: in 135.21, out 135.99, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -4280.078,
+        "ret": -0.04280078,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132,
+        "vol_window_status": "complete",
+        "sigma_d": 0.010359198177731534
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "11:01",
+        "entry_ref": 128.8,
+        "entry_price": 128.79,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "11:31",
+        "exit_ref": 135.2,
+        "exit_price": 135.21,
+        "exit_class": "next_bar_open_proxy",
+        "exit_type": "signal",
+        "result_per_share": -6.427,
+        "net": -4865.239,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "11:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.99996629251356,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_short",
+         "flags": []
+        },
+        "11:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.99895878963508,
+         "band_window_status": "complete",
+         "position_before": -1,
+         "action": "reverse_to_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "Short at 11:00 below LB, long at 11:30 above UB, as two orders. E1, S1, M-1x. sd = 0.01035920, min(1, 0.02/sd = 1.93065), 757 = floor of the quotient. short: in 128.79, out 135.21, -6.427 a share, x 757 = -4865.239; long: in 135.21, out 135.99, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 4,
+        "gross": -3790.0,
+        "commission": 10.612,
+        "net": -3800.612,
+        "ret": -0.03800612,
+        "aum": 96199.388,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 758,
+        "entry_bar": "10:59",
+        "entry_ref": 129.0,
+        "entry_price": 129.0,
+        "exit_bar": "11:29",
+        "exit_ref": 135.0,
+        "exit_price": 135.0,
+        "exit_type": "signal",
+        "result_per_share": -6.0,
+        "net": -4553.306,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 758,
+        "entry_bar": "11:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 752.694,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.99996629251356,
+         "signal": -1
+        },
+        "11:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.99895878963508,
+         "signal": 1
+        }
+       }
+      }
+     },
+     "why": "Short at 11:00 below LB, long at 11:30 above UB, as two orders. Doubles, fills at the decision row's close. 758 = round(100000/132.00 = 757.58). short: in 129.00, out 135.00, x 758, less 2 x 2.6530 = -4553.306000; long: in 135.00, out 136.00, x 758, less 2 x 2.6530 = 752.694000."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 4,
+        "gross": -6460.0,
+        "commission": 18.088,
+        "net": -6478.088,
+        "ret": -0.06478088,
+        "aum": 93521.912,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 1292,
+        "entry_bar": "10:59",
+        "entry_ref": 129.0,
+        "entry_price": 129.0,
+        "exit_bar": "11:29",
+        "exit_ref": 135.0,
+        "exit_price": 135.0,
+        "exit_type": "signal",
+        "result_per_share": -6.0,
+        "net": -7761.044,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1292,
+        "entry_bar": "11:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1282.956,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.99996629251356,
+         "signal": -1
+        },
+        "11:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.99895878963508,
+         "signal": 1
+        }
+       }
+      }
+     },
+     "why": "Short at 11:00 below LB, long at 11:30 above UB, as two orders. Doubles, fills at the decision row's close. sd of 14 returns ending at t-2 = 0.01172739, 1292 = round(100000 x 1.70541 / 132.00). short: in 129.00, out 135.00, x 1292, less 2 x 4.5220 = -7761.044000; long: in 135.00, out 136.00, x 1292, less 2 x 4.5220 = 1282.956000."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1307,
+        "orders": 4,
+        "gross": -6535.0,
+        "commission": 18.298000000000002,
+        "net": -6553.298,
+        "ret": -0.06553298,
+        "aum": 93446.702,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011594774356647545
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 1307,
+        "entry_bar": "10:59",
+        "entry_ref": 129.0,
+        "entry_price": 129.0,
+        "exit_bar": "11:29",
+        "exit_ref": 135.0,
+        "exit_price": 135.0,
+        "exit_type": "signal",
+        "result_per_share": -6.0,
+        "net": -7851.149,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1307,
+        "entry_bar": "11:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1297.851,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.99996629251356,
+         "signal": -1
+        },
+        "11:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.99895878963508,
+         "signal": 1
+        }
+       }
+      }
+     },
+     "why": "Short at 11:00 below LB, long at 11:30 above UB, as two orders. Doubles, fills at the decision row's close. sd of 15 returns ending at t-1 = 0.01159477, 1307 = round(100000 x 1.72491 / 132.00). short: in 129.00, out 135.00, x 1307, less 2 x 4.5745 = -7851.149000; long: in 135.00, out 136.00, x 1307, less 2 x 4.5745 = 1297.851000."
+    }
+   ]
+  }
+ ],
+ "not_applicable": [
+  {
+   "specs": [
+    "A1-paper.touch",
+    "A1-paper.through",
+    "A2-paper.touch",
+    "A2-paper.through",
+    "A-nb2025",
+    "A-nb2026",
+    "A1-exec",
+    "A2-exec"
+   ],
+   "reason": "Strategy A file; the row is about Strategy B."
+  }
+ ],
+ "withheld": [],
+ "spec_questions": []
+}

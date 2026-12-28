@@ -1,0 +1,483 @@
+{
+ "fixture": "B-48",
+ "title": "The missing close of B-39 is present in the second source",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "a",
+   "note": "t is day 19, a long day. The last regular bar of t-4 (day 15) is missing with G-data and present in an unadjusted second source with a convention proof.",
+   "input": {
+    "calendar": [
+     ["2099-01-05", "16:00"],
+     ["2099-01-06", "16:00"],
+     ["2099-01-07", "16:00"],
+     ["2099-01-08", "16:00"],
+     ["2099-01-09", "16:00"],
+     ["2099-01-12", "16:00"],
+     ["2099-01-13", "16:00"],
+     ["2099-01-14", "16:00"],
+     ["2099-01-15", "16:00"],
+     ["2099-01-16", "16:00"],
+     ["2099-01-19", "16:00"],
+     ["2099-01-20", "16:00"],
+     ["2099-01-21", "16:00"],
+     ["2099-01-22", "16:00"],
+     ["2099-01-23", "16:00"],
+     ["2099-01-26", "16:00"],
+     ["2099-01-27", "16:00"],
+     ["2099-01-28", "16:00"],
+     ["2099-01-29", "16:00"]
+    ],
+    "templates": {
+     "L": {
+      "segments": [["09:30", "09:58", "100.00", 1000], ["09:59", "15:59", "103.00", 1000]],
+      "bars": {
+       "10:01": ["103.10", "103.10", "102.90", "103.00", 1000],
+       "11:31": ["102.90", "103.10", "102.90", "103.00", 1000],
+       "12:01": ["103.20", "103.20", "102.80", "103.00", 1000],
+       "13:31": ["102.80", "103.20", "102.80", "103.00", 1000],
+       "15:59": ["103.00", "104.00", "103.00", "104.00", 1000]
+      }
+     },
+     "h": {
+      "segments": [["09:30", "15:59", "100.00", 1000]],
+      "bars": {
+       "09:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "10:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "10:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "11:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "11:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "12:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "12:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "13:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "13:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "14:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "14:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "15:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "15:59": ["100.00", "100.50", "100.00", "100.50", 1]
+      }
+     },
+     "h105": {
+      "segments": [["09:30", "15:59", "100.00", 1000]],
+      "bars": {
+       "09:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "10:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "10:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "11:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "11:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "12:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "12:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "13:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "13:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "14:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "14:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "15:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "15:59": ["100.00", "105.00", "100.00", "105.00", 1]
+      }
+     }
+    },
+    "days": {
+     "*": {"use": "h"},
+     "2099-01-08": {"use": "h105"},
+     "2099-01-20": {"use": "h105"},
+     "2099-01-23": {"use": "h", "omit": ["15:59"]},
+     "2099-01-29": {"use": "L"}
+    },
+    "gaps": [["2099-01-23", "15:59", "G-data"]],
+    "second": {"adjusted": false, "convention_proof": true, "days": {"2099-01-23": {"bars": {"15:59": ["100.00", "104.00", "100.00", "104.00", 1]}}}}
+   },
+   "runs": [
+    {
+     "specs": ["B2-paper"],
+     "run": {"first": "2099-01-29", "last": "2099-01-29"},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-29": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 802.71,
+        "ret": 0.0080271,
+        "flags": ["recovered_second_source"],
+        "unpriced_context": [],
+        "Oday": 100,
+        "pc_status": "last_bar",
+        "PC_raw": 100.5,
+        "PC": 100.5,
+        "vol_window_status": "complete",
+        "sigma_d": 0.024668322252162072,
+        "vol_dates": [
+         "2099-01-28", "2099-01-27", "2099-01-26", "2099-01-23", "2099-01-22", "2099-01-21", "2099-01-20", "2099-01-19", "2099-01-16", "2099-01-15",
+         "2099-01-14", "2099-01-13", "2099-01-12", "2099-01-09", "2099-01-08"
+        ]
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-29",
+        "side": 1,
+        "shares": 810,
+        "entry_bar": "09:59",
+        "entry_ref": 103,
+        "entry_price": 103.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 104,
+        "exit_price": 103.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 802.71,
+        "flags": []
+       }
+      ],
+      "cell": {
+       "class": "complete_recovered",
+       "n_sessions": 1,
+       "n_priced": 1,
+       "n_unpriced": 0,
+       "n_warmup": 0,
+       "unpriced_own": [],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "recovered": ["2099-01-29"]
+      }
+     },
+     "why": "The close of day 15 is recovered at 104.00. The 15 closes are all values and the 14 returns each cover one session. Closes, day 4 to day 18: 105, 7 x 100.50, 105, 2 x 100.50, 104, 3 x 100.50. sd 0.024668322, lever 0.02/sd = 0.810756 (below every cap): floor(100000 x lever / 100) = 810. long: in 103.001, out 103.999, less 0.007 = 0.991 a share; x 810 = 802.71."
+    },
+    {
+     "specs": ["B2-exec.text", "B2-exec.code"],
+     "run": {
+      "first": "2099-01-29",
+      "last": "2099-01-29",
+      "entry_level": "E1",
+      "delays": {"feed": "1", "wait": "0", "proc": "1", "tx": "1"},
+      "lambda_stop": null,
+      "cost": {"scenario": "S1"},
+      "margin": {"scenario": "M-1x"}
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-29": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 707.13,
+        "ret": 0.0070713,
+        "flags": ["recovered_second_source", "scheduled_exit_approx"],
+        "unpriced_context": [],
+        "Oday": 100,
+        "pc_status": "last_bar",
+        "PC_raw": 100.5,
+        "PC": 100.5,
+        "vol_window_status": "complete",
+        "sigma_d": 0.024668322252162072,
+        "vol_dates": [
+         "2099-01-28", "2099-01-27", "2099-01-26", "2099-01-23", "2099-01-22", "2099-01-21", "2099-01-20", "2099-01-19", "2099-01-16", "2099-01-15",
+         "2099-01-14", "2099-01-13", "2099-01-12", "2099-01-09", "2099-01-08"
+        ]
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-29",
+        "side": 1,
+        "shares": 810,
+        "entry_bar": "10:01",
+        "entry_ref": 103.1,
+        "entry_price": 103.11,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 104,
+        "exit_price": 103.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.873,
+        "net": 707.13,
+        "flags": ["scheduled_exit_approx"]
+       }
+      ],
+      "cell": {
+       "class": "complete_recovered",
+       "n_sessions": 1,
+       "n_priced": 1,
+       "n_unpriced": 0,
+       "n_warmup": 0,
+       "unpriced_own": [],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "recovered": ["2099-01-29"]
+      }
+     },
+     "why": "The close of day 15 is recovered at 104.00. The 15 closes are all values and the 14 returns each cover one session. Closes, day 4 to day 18: 105, 7 x 100.50, 105, 2 x 100.50, 104, 3 x 100.50. sd 0.024668322, lever 0.02/sd = 0.810756 (below every cap): floor(100000 x lever / 100) = 810. long: in 103.11, out 103.99, less 0.007 = 0.873 a share; x 810 = 707.13."
+    }
+   ]
+  },
+  {
+   "case": "b",
+   "note": "As (a), but the second source holds the bar as an adjusted series only.",
+   "input": {
+    "calendar": [
+     ["2099-01-05", "16:00"],
+     ["2099-01-06", "16:00"],
+     ["2099-01-07", "16:00"],
+     ["2099-01-08", "16:00"],
+     ["2099-01-09", "16:00"],
+     ["2099-01-12", "16:00"],
+     ["2099-01-13", "16:00"],
+     ["2099-01-14", "16:00"],
+     ["2099-01-15", "16:00"],
+     ["2099-01-16", "16:00"],
+     ["2099-01-19", "16:00"],
+     ["2099-01-20", "16:00"],
+     ["2099-01-21", "16:00"],
+     ["2099-01-22", "16:00"],
+     ["2099-01-23", "16:00"],
+     ["2099-01-26", "16:00"],
+     ["2099-01-27", "16:00"],
+     ["2099-01-28", "16:00"],
+     ["2099-01-29", "16:00"]
+    ],
+    "templates": {
+     "L": {
+      "segments": [["09:30", "09:58", "100.00", 1000], ["09:59", "15:59", "103.00", 1000]],
+      "bars": {
+       "10:01": ["103.10", "103.10", "102.90", "103.00", 1000],
+       "11:31": ["102.90", "103.10", "102.90", "103.00", 1000],
+       "12:01": ["103.20", "103.20", "102.80", "103.00", 1000],
+       "13:31": ["102.80", "103.20", "102.80", "103.00", 1000],
+       "15:59": ["103.00", "104.00", "103.00", "104.00", 1000]
+      }
+     },
+     "h": {
+      "segments": [["09:30", "15:59", "100.00", 1000]],
+      "bars": {
+       "09:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "10:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "10:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "11:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "11:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "12:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "12:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "13:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "13:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "14:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "14:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "15:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "15:59": ["100.00", "100.50", "100.00", "100.50", 1]
+      }
+     },
+     "h105": {
+      "segments": [["09:30", "15:59", "100.00", 1000]],
+      "bars": {
+       "09:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "10:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "10:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "11:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "11:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "12:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "12:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "13:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "13:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "14:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "14:59": ["100.00", "101.00", "100.00", "101.00", 1],
+       "15:29": ["100.00", "101.00", "100.00", "101.00", 1],
+       "15:59": ["100.00", "105.00", "100.00", "105.00", 1]
+      }
+     }
+    },
+    "days": {
+     "*": {"use": "h"},
+     "2099-01-08": {"use": "h105"},
+     "2099-01-20": {"use": "h105"},
+     "2099-01-23": {"use": "h", "omit": ["15:59"]},
+     "2099-01-29": {"use": "L"}
+    },
+    "gaps": [["2099-01-23", "15:59", "G-data"]],
+    "second": {"adjusted": true, "convention_proof": true, "days": {"2099-01-23": {"bars": {"15:59": ["100.00", "104.00", "100.00", "104.00", 1]}}}}
+   },
+   "runs": [
+    {
+     "specs": ["B2-paper"],
+     "run": {"first": "2099-01-29", "last": "2099-01-29"},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-29": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": ["data_quality_unresolved"],
+        "unpriced_context": ["vol_window"],
+        "Oday": 100,
+        "pc_status": "last_bar",
+        "PC_raw": 100.5,
+        "PC": 100.5,
+        "vol_window_status": "unresolved",
+        "sigma_d": null,
+        "vol_dates": null
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-29",
+        "side": 1,
+        "shares": null,
+        "entry_bar": "09:59",
+        "entry_ref": 103,
+        "entry_price": 103.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 104,
+        "exit_price": 103.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": null,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-29": {
+        "10:00": {
+         "p": 103,
+         "sigma": 0.01,
+         "UB": 101.505,
+         "LB": 99,
+         "vwap": 100.1,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-28", "2099-01-27", "2099-01-26", "2099-01-23", "2099-01-22", "2099-01-21", "2099-01-20", "2099-01-19", "2099-01-16", "2099-01-15",
+          "2099-01-14", "2099-01-13", "2099-01-12", "2099-01-09"
+         ],
+         "passed_over": [],
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      },
+      "cell": {
+       "class": "incomplete",
+       "n_sessions": 1,
+       "n_priced": 0,
+       "n_unpriced": 1,
+       "n_warmup": 0,
+       "unpriced_own": ["2099-01-29"],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "recovered": [],
+       "headline": null
+      }
+     },
+     "why": "An adjusted series is not used: the close of t-4 stays unknown and the output is that of the first run of B-39. long: in 103.001, out 103.999, less 0.007 = 0.991 a share; no share count."
+    },
+    {
+     "specs": ["B2-exec.text", "B2-exec.code"],
+     "run": {
+      "first": "2099-01-29",
+      "last": "2099-01-29",
+      "entry_level": "E1",
+      "delays": {"feed": "1", "wait": "0", "proc": "1", "tx": "1"},
+      "lambda_stop": null,
+      "cost": {"scenario": "S1"},
+      "margin": {"scenario": "M-1x"}
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-29": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": ["data_quality_unresolved", "scheduled_exit_approx"],
+        "unpriced_context": ["vol_window"],
+        "Oday": 100,
+        "pc_status": "last_bar",
+        "PC_raw": 100.5,
+        "PC": 100.5,
+        "vol_window_status": "unresolved",
+        "sigma_d": null,
+        "vol_dates": null
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-29",
+        "side": 1,
+        "shares": null,
+        "entry_bar": "10:01",
+        "entry_ref": 103.1,
+        "entry_price": 103.11,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 104,
+        "exit_price": 103.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.873,
+        "net": null,
+        "flags": ["scheduled_exit_approx"]
+       }
+      ],
+      "decisions": {
+       "2099-01-29": {
+        "10:00": {
+         "p": 103,
+         "sigma": 0.01,
+         "UB": 101.505,
+         "LB": 99,
+         "vwap": 100.1,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-28", "2099-01-27", "2099-01-26", "2099-01-23", "2099-01-22", "2099-01-21", "2099-01-20", "2099-01-19", "2099-01-16", "2099-01-15",
+          "2099-01-14", "2099-01-13", "2099-01-12", "2099-01-09"
+         ],
+         "passed_over": [],
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      },
+      "cell": {
+       "class": "incomplete",
+       "n_sessions": 1,
+       "n_priced": 0,
+       "n_unpriced": 1,
+       "n_warmup": 0,
+       "unpriced_own": ["2099-01-29"],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "recovered": [],
+       "headline": null
+      }
+     },
+     "why": "An adjusted series is not used: the close of t-4 stays unknown and the output is that of the first run of B-39. long: in 103.11, out 103.99, less 0.007 = 0.873 a share; no share count."
+    }
+   ]
+  }
+ ],
+ "not_applicable": [
+  {
+   "specs": ["A1-paper.touch", "A1-paper.through", "A2-paper.touch", "A2-paper.through", "A-nb2025", "A-nb2026", "A1-exec", "A2-exec"],
+   "reason": "Strategy A file: it reads none of the inputs of this row."
+  },
+  {
+   "specs": ["B0-paper", "B1-paper", "B1-exec.text", "B1-exec.code"],
+   "reason": "The file reads no daily volatility and the bar in question enters no other input of session t. B-39 states its output."
+  },
+  {
+   "specs": ["B1-code-py", "B1-code-matlab", "B2-code-py", "B2-code-matlab"],
+   "reason": "The row names the B2-paper and B2-exec files. A code file has no vol_window_rule."
+  }
+ ],
+ "withheld": [],
+ "spec_questions": []
+}

@@ -1,0 +1,1609 @@
+{
+ "fixture": "A-51",
+ "title": "A-38 and A-40 on the paper files",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "G-halt",
+   "note": "Halt 11:00:00 to 11:05:00; bars 11:00-11:04 missing. Bar 11:05 opens at 98.50, beyond the stop. Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long",
+      "bars": {
+       "11:05": [
+        "98.50",
+        "98.80",
+        "98.30",
+        "98.60",
+        1000
+       ]
+      },
+      "omit": [
+       "11:00-11:04"
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-06",
+      "11:00-11:04",
+      "G-halt"
+     ]
+    ],
+    "halts": [
+     {
+      "date": "2099-01-06",
+      "start": "11:00:00",
+      "end": "11:05:00"
+     }
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -327.756,
+        "ret": -0.01311024,
+        "flags": [
+         "carried_through_halt"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.6,
+        "R_plan": 1.6,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "11:05",
+        "exit_ref": 98.5,
+        "exit_price": 98.5,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "gap_open",
+        "result_per_share": -2.101,
+        "net": -327.756,
+        "R_real": 1.6,
+        "R_budget": -1.311024,
+        "R_stop": -1.313125,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "carried_through_halt"
+        ]
+       }
+      ]
+     },
+     "why": "Carried through the halt; bar 11:05 is tested by the ordinary rules and opens beyond the stop: exit at its open. | 2099-01-06: N: risk term 0.01*25000/1.6 = 156.25, cap term 4*25000/100.6 = 994.04; N = 156 (risk); result per share = +1*(98.5 - 100.6) - 2*0.0005 = -2.101; net = 156*-2.101 = -327.756"
+    }
+   ]
+  },
+  {
+   "case": "G-notrade",
+   "note": "Bar 11:00 missing. Both neighbouring bars lie inside the stop and the target.  Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long",
+      "omit": [
+       "11:00"
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-06",
+      "11:00",
+      "G-notrade"
+     ]
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 218.244,
+        "ret": 0.00872976,
+        "flags": [
+         "carried_through_notrade"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.6,
+        "R_plan": 1.6,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "15:59",
+        "exit_ref": 102,
+        "exit_price": 102,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 1.399,
+        "net": 218.244,
+        "R_real": 1.6,
+        "R_budget": 0.872976,
+        "R_stop": 0.874375,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "carried_through_notrade"
+        ]
+       }
+      ]
+     },
+     "why": "Carried; the day ends in the ordinary way. | 2099-01-06: N: risk term 0.01*25000/1.6 = 156.25, cap term 4*25000/100.6 = 994.04; N = 156 (risk); result per share = +1*(102 - 100.6) - 2*0.0005 = 1.399; net = 156*1.399 = 218.244"
+    }
+   ]
+  },
+  {
+   "case": "G-data",
+   "note": "Bar 11:00 missing. Both neighbouring bars lie inside the stop and the target.  Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long",
+      "omit": [
+       "11:00"
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-06",
+      "11:00",
+      "G-data"
+     ]
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "open_position"
+        ],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.6,
+        "R_plan": 1.6,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": null,
+        "exit_ref": null,
+        "exit_price": null,
+        "exit_class": null,
+        "exit_type": null,
+        "stop_exit_ref": null,
+        "result_per_share": null,
+        "net": null,
+        "R_real": 1.6,
+        "R_budget": null,
+        "R_stop": null,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "No return is recorded, although the bars on both sides are inside. | 2099-01-06: the position's state is unknown from the missing minute; later bars are not used"
+    }
+   ]
+  },
+  {
+   "case": "no class",
+   "note": "Bar 11:00 missing and not classed. Both neighbouring bars lie inside the stop and the target.  Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long",
+      "omit": [
+       "11:00"
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "open_position"
+        ],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.6,
+        "R_plan": 1.6,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": null,
+        "exit_ref": null,
+        "exit_price": null,
+        "exit_class": null,
+        "exit_type": null,
+        "stop_exit_ref": null,
+        "result_per_share": null,
+        "net": null,
+        "R_real": 1.6,
+        "R_budget": null,
+        "R_stop": null,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Every gap starts as G-data. | 2099-01-06: the position's state is unknown from the missing minute; later bars are not used"
+    }
+   ]
+  },
+  {
+   "case": "G-halt not covered by the record",
+   "note": "Bars 11:00-11:04 are classed G-halt; the halt record runs from 11:00:20 to 11:05:00 and so does not cover minute 11:00. Both neighbouring bars lie inside the stop and the target.  Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long",
+      "omit": [
+       "11:00-11:04"
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-06",
+      "11:00-11:04",
+      "G-halt"
+     ]
+    ],
+    "halts": [
+     {
+      "date": "2099-01-06",
+      "start": "11:00:20",
+      "end": "11:05:00"
+     }
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "open_position"
+        ],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.6,
+        "R_plan": 1.6,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": null,
+        "exit_ref": null,
+        "exit_price": null,
+        "exit_class": null,
+        "exit_type": null,
+        "stop_exit_ref": null,
+        "result_per_share": null,
+        "net": null,
+        "R_real": 1.6,
+        "R_budget": null,
+        "R_stop": null,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "IC-19: the uncovered minute 11:00 is G-data, so the state is unknown. | 2099-01-06: the position's state is unknown from the missing minute; later bars are not used"
+    }
+   ]
+  },
+  {
+   "case": "last bar, G-halt",
+   "note": "Halt from 15:59:00 with no resumption; bar 15:59 missing. C[15:58] = 101.30. Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long",
+      "bars": {
+       "15:58": [
+        "101.00",
+        "101.40",
+        "101.00",
+        "101.30",
+        1000
+       ]
+      },
+      "omit": [
+       "15:59"
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-06",
+      "15:59",
+      "G-halt"
+     ]
+    ],
+    "halts": [
+     {
+      "date": "2099-01-06",
+      "start": "15:59:00",
+      "end": null
+     }
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "execution_unobservable"
+        ],
+        "unpriced_context": [
+         "scheduled_exit"
+        ],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.6,
+        "R_plan": 1.6,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": null,
+        "exit_ref": null,
+        "exit_price": null,
+        "exit_class": null,
+        "exit_type": null,
+        "stop_exit_ref": null,
+        "result_per_share": null,
+        "net": null,
+        "R_real": 1.6,
+        "R_budget": null,
+        "R_stop": null,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "SPEC 2.6, scheduled exit. | 2099-01-06: the halt is in force at the close: the position cannot be closed in the session"
+    }
+   ]
+  },
+  {
+   "case": "last bar, G-notrade",
+   "note": "Bar 15:59 missing. C[15:58] = 101.30. Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long",
+      "bars": {
+       "15:58": [
+        "101.00",
+        "101.40",
+        "101.00",
+        "101.30",
+        1000
+       ]
+      },
+      "omit": [
+       "15:59"
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-06",
+      "15:59",
+      "G-notrade"
+     ]
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 109.044,
+        "ret": 0.00436176,
+        "flags": [
+         "scheduled_exit_carried"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.6,
+        "R_plan": 1.6,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "15:58",
+        "exit_ref": 101.3,
+        "exit_price": 101.3,
+        "exit_class": "conditional_bar_scenario",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.699,
+        "net": 109.044,
+        "R_real": 1.6,
+        "R_budget": 0.436176,
+        "R_stop": 0.436875,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "scheduled_exit_carried"
+        ]
+       }
+      ]
+     },
+     "why": "The close of the latest existing bar, 15:58, stands in. | 2099-01-06: N: risk term 0.01*25000/1.6 = 156.25, cap term 4*25000/100.6 = 994.04; N = 156 (risk); result per share = +1*(101.3 - 100.6) - 2*0.0005 = 0.699; net = 156*0.699 = 109.044"
+    }
+   ]
+  },
+  {
+   "case": "last bar, G-data",
+   "note": "Bar 15:59 missing. C[15:58] = 101.30. Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long",
+      "bars": {
+       "15:58": [
+        "101.00",
+        "101.40",
+        "101.00",
+        "101.30",
+        1000
+       ]
+      },
+      "omit": [
+       "15:59"
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-06",
+      "15:59",
+      "G-data"
+     ]
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "scheduled_exit"
+        ],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.6,
+        "R_plan": 1.6,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": null,
+        "exit_ref": null,
+        "exit_price": null,
+        "exit_class": null,
+        "exit_type": null,
+        "stop_exit_ref": null,
+        "result_per_share": null,
+        "net": null,
+        "R_real": 1.6,
+        "R_budget": null,
+        "R_stop": null,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "SPEC 2.6, scheduled exit. | 2099-01-06: no exit price is assumed"
+    }
+   ]
+  },
+  {
+   "case": "last bar, no class",
+   "note": "Bar 15:59 missing and not classed. C[15:58] = 101.30. Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long",
+      "bars": {
+       "15:58": [
+        "101.00",
+        "101.40",
+        "101.00",
+        "101.30",
+        1000
+       ]
+      },
+      "omit": [
+       "15:59"
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "scheduled_exit"
+        ],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.6,
+        "R_plan": 1.6,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": null,
+        "exit_ref": null,
+        "exit_price": null,
+        "exit_class": null,
+        "exit_type": null,
+        "stop_exit_ref": null,
+        "result_per_share": null,
+        "net": null,
+        "R_real": 1.6,
+        "R_budget": null,
+        "R_stop": null,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "SPEC 2.6, scheduled exit. | 2099-01-06: no exit price is assumed"
+    }
+   ]
+  }
+ ],
+ "not_applicable": [
+  {
+   "specs": [
+    "B0-paper",
+    "B1-paper",
+    "B2-paper",
+    "B1-code-py",
+    "B1-code-matlab",
+    "B2-code-py",
+    "B2-code-matlab",
+    "B1-exec.text",
+    "B1-exec.code",
+    "B2-exec.text",
+    "B2-exec.code"
+   ],
+   "reason": "Strategy A fixture. The Strategy B files have their own fixtures."
+  },
+  {
+   "specs": [
+    "A1-exec",
+    "A2-exec",
+    "A-nb2025",
+    "A-nb2026"
+   ],
+   "reason": "The outputs of these files for the same inputs are in A-38 and A-40."
+  }
+ ],
+ "withheld": [],
+ "spec_questions": []
+}

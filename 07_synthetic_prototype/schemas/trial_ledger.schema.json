@@ -1,0 +1,198 @@
+{
+ "$comment": "prototype, provisional configuration. One row of the trial ledger: ARCH §7 and VAL §8.4. The ledger is EMPTY in Phase S. A synthetic run is not a trial and has no row. Kept outside the run zone it is not tamper-proof, and no hash chain makes it so.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "trial_id",
+  "run_class",
+  "non_selective",
+  "spec_id",
+  "spec_hash",
+  "engine_commit",
+  "data_snapshot_hash",
+  "window",
+  "manifest_hash",
+  "cost_model",
+  "cost_scenario",
+  "entry_level",
+  "margin_scenario",
+  "lifetime_rule",
+  "equity_rule",
+  "approved_by",
+  "launched_by",
+  "started",
+  "ended",
+  "outcome",
+  "output_tier",
+  "left_run_zone",
+  "results_viewed",
+  "author_model",
+  "author_session",
+  "n_unpriced",
+  "completeness_class"
+ ],
+ "properties": {
+  "trial_id": {
+   "type": "string"
+  },
+  "run_class": {
+   "enum": [
+    "source_reconciliation",
+    "baseline_replication",
+    "execution_evaluation",
+    "sensitivity",
+    "new_hypothesis"
+   ]
+  },
+  "non_selective": {
+   "type": "boolean"
+  },
+  "spec_id": {
+   "enum": [
+    "A1-paper.touch",
+    "A1-paper.through",
+    "A2-paper.touch",
+    "A2-paper.through",
+    "A-nb2025",
+    "A-nb2026",
+    "A1-exec",
+    "A2-exec",
+    "B0-paper",
+    "B1-paper",
+    "B2-paper",
+    "B1-code-py",
+    "B1-code-matlab",
+    "B2-code-py",
+    "B2-code-matlab",
+    "B1-exec.text",
+    "B1-exec.code",
+    "B2-exec.text",
+    "B2-exec.code"
+   ]
+  },
+  "spec_hash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "engine_commit": {
+   "type": "string"
+  },
+  "data_snapshot_hash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "window": {
+   "type": "string"
+  },
+  "manifest_hash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "cost_model": {
+   "enum": [
+    "CM-bar",
+    "CM-quote",
+    null
+   ]
+  },
+  "cost_scenario": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "entry_level": {
+   "enum": [
+    "E0",
+    "E1",
+    "E2",
+    "EQ",
+    null
+   ]
+  },
+  "margin_scenario": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "lifetime_rule": {
+   "enum": [
+    "F-AX3",
+    "SG-reopen",
+    "SG-nextbar",
+    null
+   ]
+  },
+  "equity_rule": {
+   "enum": [
+    "compound",
+    "fre",
+    "as coded (notebook and code files)"
+   ]
+  },
+  "approved_by": {
+   "type": "string"
+  },
+  "launched_by": {
+   "type": "string"
+  },
+  "started": {
+   "type": "string"
+  },
+  "ended": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "outcome": {
+   "enum": [
+    "completed",
+    "refused",
+    "failed",
+    "abandoned"
+   ]
+  },
+  "output_tier": {
+   "enum": [
+    "O1",
+    "O2",
+    "O3"
+   ]
+  },
+  "left_run_zone": {
+   "type": "boolean"
+  },
+  "results_viewed": {
+   "type": "boolean"
+  },
+  "author_model": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "author_session": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "n_unpriced": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "minimum": 0
+  },
+  "completeness_class": {
+   "enum": [
+    "complete",
+    "complete_recovered",
+    "incomplete",
+    null
+   ]
+  }
+ }
+}

@@ -1,0 +1,8062 @@
+{
+ "fixture": "S-4",
+ "title": "A second-source bar for a minute inside a halt record",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "A: bar 10:00, G-halt",
+   "note": "Long. Bar 10:00 is missing in the primary source and a halt record covers it, 10:00:00 to 10:01:00. The gap table gives it as G-halt. The second source, unadjusted and with a convention proof, holds the bar, with a low of 98.00 below the stop 99.00.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "100.60",
+        1000
+       ],
+       [
+        "09:37",
+        "15:58",
+        "100.70",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ]
+      },
+      "omit": [
+       "10:00"
+      ]
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-06",
+      "10:00",
+      "G-halt"
+     ]
+    ],
+    "halts": [
+     {
+      "date": "2099-01-06",
+      "start": "10:00:00",
+      "end": "10:01:00"
+     }
+    ],
+    "second": {
+     "adjusted": false,
+     "convention_proof": true,
+     "days": {
+      "2099-01-06": {
+       "bars": {
+        "10:00": [
+         "100.70",
+         "100.70",
+         "98.00",
+         "98.50",
+         1000
+        ]
+       }
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 82.834,
+        "ret": 0.00331336,
+        "flags": [
+         "carried_through_halt"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "15:59",
+        "exit_ref": 101,
+        "exit_price": 101,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.499,
+        "net": 82.834,
+        "R_real": 1.5,
+        "R_budget": 0.331336,
+        "R_stop": 0.33266666666666667,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "carried_through_halt"
+        ]
+       }
+      ],
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64): its low is not read and the stop is not hit. The class stays G-halt, so the position is carried to the close. long: in 100.50, out 101.00, 0.499 a share, x 166 = 82.834."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 74.6,
+        "ret": 0.002984,
+        "flags": [
+         "carried_through_halt",
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "15:59",
+        "exit_ref": 101,
+        "exit_price": 100.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.373,
+        "net": 74.6,
+        "R_real": 1.6,
+        "R_budget": 0.2984,
+        "R_stop": 0.233125,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "carried_through_halt",
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64): its low is not read and the stop is not hit. The class stays G-halt, so the position is carried to the close. long: in 100.61, out 100.99, 0.373 a share, x 200 = 74.6."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 82.834,
+        "ret": 0.00331336,
+        "aum": 25082.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "15:59",
+        "exit_ref": 101.0,
+        "exit_price": 101.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.499,
+        "net": 82.834,
+        "flags": []
+       }
+      ]
+     },
+     "why": "The notebook reads the table after recovery (IC-09). Nothing is recovered, so the day has no row for 10:00 and the stop is not hit. long: in 100.50, out 101.0, x 166 less commission = 82.834."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 82.834,
+        "ret": 0.00331336,
+        "aum": 25082.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 115.50000000000004,
+        "exit_bar": "15:59",
+        "exit_ref": 101.0,
+        "exit_price": 101.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.499,
+        "net": 82.834,
+        "flags": []
+       }
+      ]
+     },
+     "why": "The notebook reads the table after recovery (IC-09). Nothing is recovered, so the day has no row for 10:00 and the stop is not hit. long: in 100.50, out 101.0, x 166 less commission = 82.834."
+    }
+   ]
+  },
+  {
+   "case": "A: bar 10:00, G-notrade",
+   "note": "Long. Bar 10:00 is missing in the primary source and a halt record covers it, 10:00:00 to 10:01:00. The gap table gives it as G-notrade. The second source, unadjusted and with a convention proof, holds the bar, with a low of 98.00 below the stop 99.00.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "100.60",
+        1000
+       ],
+       [
+        "09:37",
+        "15:58",
+        "100.70",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ]
+      },
+      "omit": [
+       "10:00"
+      ]
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-06",
+      "10:00",
+      "G-notrade"
+     ]
+    ],
+    "halts": [
+     {
+      "date": "2099-01-06",
+      "start": "10:00:00",
+      "end": "10:01:00"
+     }
+    ],
+    "second": {
+     "adjusted": false,
+     "convention_proof": true,
+     "days": {
+      "2099-01-06": {
+       "bars": {
+        "10:00": [
+         "100.70",
+         "100.70",
+         "98.00",
+         "98.50",
+         1000
+        ]
+       }
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 82.834,
+        "ret": 0.00331336,
+        "flags": [
+         "carried_through_notrade"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "15:59",
+        "exit_ref": 101,
+        "exit_price": 101,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.499,
+        "net": 82.834,
+        "R_real": 1.5,
+        "R_budget": 0.331336,
+        "R_stop": 0.33266666666666667,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "carried_through_notrade"
+        ]
+       }
+      ],
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64): its low is not read and the stop is not hit. The class stays G-notrade, so the position is carried to the close. long: in 100.50, out 101.00, 0.499 a share, x 166 = 82.834."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 74.6,
+        "ret": 0.002984,
+        "flags": [
+         "carried_through_notrade",
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "15:59",
+        "exit_ref": 101,
+        "exit_price": 100.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.373,
+        "net": 74.6,
+        "R_real": 1.6,
+        "R_budget": 0.2984,
+        "R_stop": 0.233125,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "carried_through_notrade",
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64): its low is not read and the stop is not hit. The class stays G-notrade, so the position is carried to the close. long: in 100.61, out 100.99, 0.373 a share, x 200 = 74.6."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 82.834,
+        "ret": 0.00331336,
+        "aum": 25082.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "15:59",
+        "exit_ref": 101.0,
+        "exit_price": 101.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.499,
+        "net": 82.834,
+        "flags": []
+       }
+      ]
+     },
+     "why": "The notebook reads the table after recovery (IC-09). Nothing is recovered, so the day has no row for 10:00 and the stop is not hit. long: in 100.50, out 101.0, x 166 less commission = 82.834."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 82.834,
+        "ret": 0.00331336,
+        "aum": 25082.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 115.50000000000004,
+        "exit_bar": "15:59",
+        "exit_ref": 101.0,
+        "exit_price": 101.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.499,
+        "net": 82.834,
+        "flags": []
+       }
+      ]
+     },
+     "why": "The notebook reads the table after recovery (IC-09). Nothing is recovered, so the day has no row for 10:00 and the stop is not hit. long: in 100.50, out 101.0, x 166 less commission = 82.834."
+    }
+   ]
+  },
+  {
+   "case": "A: bar 10:00, G-data",
+   "note": "Long. Bar 10:00 is missing in the primary source and a halt record covers it, 10:00:00 to 10:01:00. The gap table gives it as G-data. The second source, unadjusted and with a convention proof, holds the bar, with a low of 98.00 below the stop 99.00.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "100.60",
+        1000
+       ],
+       [
+        "09:37",
+        "15:58",
+        "100.70",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ]
+      },
+      "omit": [
+       "10:00"
+      ]
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-06",
+      "10:00",
+      "G-data"
+     ]
+    ],
+    "halts": [
+     {
+      "date": "2099-01-06",
+      "start": "10:00:00",
+      "end": "10:01:00"
+     }
+    ],
+    "second": {
+     "adjusted": false,
+     "convention_proof": true,
+     "days": {
+      "2099-01-06": {
+       "bars": {
+        "10:00": [
+         "100.70",
+         "100.70",
+         "98.00",
+         "98.50",
+         1000
+        ]
+       }
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "open_position"
+        ],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": null,
+        "exit_ref": null,
+        "exit_price": null,
+        "exit_class": null,
+        "exit_type": null,
+        "stop_exit_ref": null,
+        "result_per_share": null,
+        "net": null,
+        "R_real": 1.5,
+        "R_budget": null,
+        "R_stop": null,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ],
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-06"
+       ],
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64) and the class stays as listed: G-data. The halt record does not turn it into a verified gap. The position's state is unknown from 10:00, no return is recorded and the second source's low is not read. in 100.5, no exit is modelled."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "open_position"
+        ],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": null,
+        "exit_ref": null,
+        "exit_price": null,
+        "exit_class": null,
+        "exit_type": null,
+        "stop_exit_ref": null,
+        "result_per_share": null,
+        "net": null,
+        "R_real": 1.6,
+        "R_budget": null,
+        "R_stop": null,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ],
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-06"
+       ],
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64) and the class stays as listed: G-data. The halt record does not turn it into a verified gap. The position's state is unknown from 10:00, no return is recorded and the second source's low is not read. in 100.61, no exit is modelled."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 82.834,
+        "ret": 0.00331336,
+        "aum": 25082.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "15:59",
+        "exit_ref": 101.0,
+        "exit_price": 101.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.499,
+        "net": 82.834,
+        "flags": []
+       }
+      ]
+     },
+     "why": "The notebook reads the table after recovery (IC-09). Nothing is recovered, so the day has no row for 10:00 and the stop is not hit. long: in 100.50, out 101.0, x 166 less commission = 82.834."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 82.834,
+        "ret": 0.00331336,
+        "aum": 25082.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 115.50000000000004,
+        "exit_bar": "15:59",
+        "exit_ref": 101.0,
+        "exit_price": 101.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.499,
+        "net": 82.834,
+        "flags": []
+       }
+      ]
+     },
+     "why": "The notebook reads the table after recovery (IC-09). Nothing is recovered, so the day has no row for 10:00 and the stop is not hit. long: in 100.50, out 101.0, x 166 less commission = 82.834."
+    }
+   ]
+  },
+  {
+   "case": "A: bar 10:00, not in the table",
+   "note": "Long. Bar 10:00 is missing in the primary source and a halt record covers it, 10:00:00 to 10:01:00. The gap table gives it no entry. The second source, unadjusted and with a convention proof, holds the bar, with a low of 98.00 below the stop 99.00.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "100.60",
+        1000
+       ],
+       [
+        "09:37",
+        "15:58",
+        "100.70",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ]
+      },
+      "omit": [
+       "10:00"
+      ]
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    },
+    "halts": [
+     {
+      "date": "2099-01-06",
+      "start": "10:00:00",
+      "end": "10:01:00"
+     }
+    ],
+    "second": {
+     "adjusted": false,
+     "convention_proof": true,
+     "days": {
+      "2099-01-06": {
+       "bars": {
+        "10:00": [
+         "100.70",
+         "100.70",
+         "98.00",
+         "98.50",
+         1000
+        ]
+       }
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "open_position"
+        ],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": null,
+        "exit_ref": null,
+        "exit_price": null,
+        "exit_class": null,
+        "exit_type": null,
+        "stop_exit_ref": null,
+        "result_per_share": null,
+        "net": null,
+        "R_real": 1.5,
+        "R_budget": null,
+        "R_stop": null,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ],
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-06"
+       ],
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64) and the class stays as listed: none, which counts as a data gap (SPEC 2.5, 2.7). The halt record does not turn it into a verified gap. The position's state is unknown from 10:00, no return is recorded and the second source's low is not read. in 100.5, no exit is modelled."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "open_position"
+        ],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": null,
+        "exit_ref": null,
+        "exit_price": null,
+        "exit_class": null,
+        "exit_type": null,
+        "stop_exit_ref": null,
+        "result_per_share": null,
+        "net": null,
+        "R_real": 1.6,
+        "R_budget": null,
+        "R_stop": null,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ],
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-06"
+       ],
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64) and the class stays as listed: none, which counts as a data gap (SPEC 2.5, 2.7). The halt record does not turn it into a verified gap. The position's state is unknown from 10:00, no return is recorded and the second source's low is not read. in 100.61, no exit is modelled."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 82.834,
+        "ret": 0.00331336,
+        "aum": 25082.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "15:59",
+        "exit_ref": 101.0,
+        "exit_price": 101.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.499,
+        "net": 82.834,
+        "flags": []
+       }
+      ]
+     },
+     "why": "The notebook reads the table after recovery (IC-09). Nothing is recovered, so the day has no row for 10:00 and the stop is not hit. long: in 100.50, out 101.0, x 166 less commission = 82.834."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 82.834,
+        "ret": 0.00331336,
+        "aum": 25082.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 115.50000000000004,
+        "exit_bar": "15:59",
+        "exit_ref": 101.0,
+        "exit_price": 101.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.499,
+        "net": 82.834,
+        "flags": []
+       }
+      ]
+     },
+     "why": "The notebook reads the table after recovery (IC-09). Nothing is recovered, so the day has no row for 10:00 and the stop is not hit. long: in 100.50, out 101.0, x 166 less commission = 82.834."
+    }
+   ]
+  },
+  {
+   "case": "B: decision bar 10:29, G-halt",
+   "note": "Every primary bar of the day is at 132.00. Bar 10:29 is missing and a halt record covers it, 10:29:00 to 10:30:00. The gap table gives it as G-halt. The second source, unadjusted and with a convention proof, has 135.00 for it, above the band.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "132.00",
+        1000
+       ]
+      ],
+      "omit": [
+       "10:29"
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-27",
+      "10:29",
+      "G-halt"
+     ]
+    ],
+    "halts": [
+     {
+      "date": "2099-01-27",
+      "start": "10:29:00",
+      "end": "10:30:00"
+     }
+    ],
+    "second": {
+     "adjusted": false,
+     "convention_proof": true,
+     "days": {
+      "2099-01-27": {
+       "bars": {
+        "10:29": [
+         "135.00",
+         "135.00",
+         "135.00",
+         "135.00",
+         1000
+        ]
+       }
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "decision_price_carried"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "decision_price_carried"
+         ]
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64). The class stays G-halt, so the price at 10:30 is the close of bar 10:28, 132.00: no entry. With 135.00 the file would have opened a long."
+    },
+    {
+     "specs": [
+      "B1-paper",
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "decision_price_carried"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "decision_price_carried"
+         ]
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64). The class stays G-halt, so the price at 10:30 is the close of bar 10:28, 132.00: no entry. With 135.00 the file would have opened a long."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "decision_price_carried"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "decision_price_carried"
+         ]
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        }
+       }
+      },
+      "orders": [],
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64). The class stays G-halt, so the price at 10:30 is the close of bar 10:28, 132.00: no entry. With 135.00 the file would have opened a long."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 0,
+        "gross": 0,
+        "commission": 0.0,
+        "net": 0.0,
+        "ret": 0.0,
+        "aum": 100000.0,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": []
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "No row 10:29, so no decision is taken there and none of the others acts. The missing minute is a verified fact: resolved. 758 = round(100000/132.00 = 757.58)."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 0,
+        "gross": 0,
+        "commission": 0.0,
+        "net": 0.0,
+        "ret": 0.0,
+        "aum": 100000.0,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "No row 10:29, so no decision is taken there and none of the others acts. The missing minute is a verified fact: resolved. sd of 14 returns ending at t-2 = 0.01172739, 1292 = round(100000 x 1.70541 / 132.00)."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1307,
+        "orders": 0,
+        "gross": 0,
+        "commission": 0.0,
+        "net": 0.0,
+        "ret": 0.0,
+        "aum": 100000.0,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011594774356647545
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "No row 10:29, so no decision is taken there and none of the others acts. The missing minute is a verified fact: resolved. sd of 15 returns ending at t-1 = 0.01159477, 1307 = round(100000 x 1.72491 / 132.00)."
+    }
+   ]
+  },
+  {
+   "case": "B: decision bar 10:29, G-notrade",
+   "note": "Every primary bar of the day is at 132.00. Bar 10:29 is missing and a halt record covers it, 10:29:00 to 10:30:00. The gap table gives it as G-notrade. The second source, unadjusted and with a convention proof, has 135.00 for it, above the band.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "132.00",
+        1000
+       ]
+      ],
+      "omit": [
+       "10:29"
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-27",
+      "10:29",
+      "G-notrade"
+     ]
+    ],
+    "halts": [
+     {
+      "date": "2099-01-27",
+      "start": "10:29:00",
+      "end": "10:30:00"
+     }
+    ],
+    "second": {
+     "adjusted": false,
+     "convention_proof": true,
+     "days": {
+      "2099-01-27": {
+       "bars": {
+        "10:29": [
+         "135.00",
+         "135.00",
+         "135.00",
+         "135.00",
+         1000
+        ]
+       }
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "decision_price_carried"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "decision_price_carried"
+         ]
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64). The class stays G-notrade, so the price at 10:30 is the close of bar 10:28, 132.00: no entry. With 135.00 the file would have opened a long."
+    },
+    {
+     "specs": [
+      "B1-paper",
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "decision_price_carried"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "decision_price_carried"
+         ]
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64). The class stays G-notrade, so the price at 10:30 is the close of bar 10:28, 132.00: no entry. With 135.00 the file would have opened a long."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "decision_price_carried"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "decision_price_carried"
+         ]
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        }
+       }
+      },
+      "orders": [],
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64). The class stays G-notrade, so the price at 10:30 is the close of bar 10:28, 132.00: no entry. With 135.00 the file would have opened a long."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 0,
+        "gross": 0,
+        "commission": 0.0,
+        "net": 0.0,
+        "ret": 0.0,
+        "aum": 100000.0,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": []
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "No row 10:29, so no decision is taken there and none of the others acts. The missing minute is a verified fact: resolved. 758 = round(100000/132.00 = 757.58)."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 0,
+        "gross": 0,
+        "commission": 0.0,
+        "net": 0.0,
+        "ret": 0.0,
+        "aum": 100000.0,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "No row 10:29, so no decision is taken there and none of the others acts. The missing minute is a verified fact: resolved. sd of 14 returns ending at t-2 = 0.01172739, 1292 = round(100000 x 1.70541 / 132.00)."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1307,
+        "orders": 0,
+        "gross": 0,
+        "commission": 0.0,
+        "net": 0.0,
+        "ret": 0.0,
+        "aum": 100000.0,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011594774356647545
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "No row 10:29, so no decision is taken there and none of the others acts. The missing minute is a verified fact: resolved. sd of 15 returns ending at t-1 = 0.01159477, 1307 = round(100000 x 1.72491 / 132.00)."
+    }
+   ]
+  },
+  {
+   "case": "B: decision bar 10:29, G-data",
+   "note": "Every primary bar of the day is at 132.00. Bar 10:29 is missing and a halt record covers it, 10:29:00 to 10:30:00. The gap table gives it as G-data. The second source, unadjusted and with a convention proof, has 135.00 for it, above the band.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "132.00",
+        1000
+       ]
+      ],
+      "omit": [
+       "10:29"
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-27",
+      "10:29",
+      "G-data"
+     ]
+    ],
+    "halts": [
+     {
+      "date": "2099-01-27",
+      "start": "10:29:00",
+      "end": "10:30:00"
+     }
+    ],
+    "second": {
+     "adjusted": false,
+     "convention_proof": true,
+     "days": {
+      "2099-01-27": {
+       "bars": {
+        "10:29": [
+         "135.00",
+         "135.00",
+         "135.00",
+         "135.00",
+         1000
+        ]
+       }
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "decision_bar"
+        ]
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": null,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": null,
+         "action": "unresolved",
+         "position_before": 0,
+         "flags": [],
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": []
+        }
+       }
+      },
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-27"
+       ],
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64) and stays a data gap: the 10:30 decision cannot be evaluated and the session has no recorded return."
+    },
+    {
+     "specs": [
+      "B1-paper",
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "decision_bar"
+        ]
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": null,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": null,
+         "action": "unresolved",
+         "position_before": 0,
+         "flags": [],
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": []
+        }
+       }
+      },
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-27"
+       ],
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64) and stays a data gap: the 10:30 decision cannot be evaluated and the session has no recorded return."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "decision_bar"
+        ]
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": null,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": null,
+         "action": "unresolved",
+         "position_before": 0,
+         "flags": [],
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": []
+        }
+       }
+      },
+      "orders": [],
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-27"
+       ],
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64) and stays a data gap: the 10:30 decision cannot be evaluated and the session has no recorded return."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 0,
+        "gross": 0,
+        "commission": 0.0,
+        "net": 0.0,
+        "ret": 0.0,
+        "aum": 100000.0,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ]
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "No row 10:29, so no decision is taken there and none of the others acts. The missing minute is a data gap: unresolved. 758 = round(100000/132.00 = 757.58)."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 0,
+        "gross": 0,
+        "commission": 0.0,
+        "net": 0.0,
+        "ret": 0.0,
+        "aum": 100000.0,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "No row 10:29, so no decision is taken there and none of the others acts. The missing minute is a data gap: unresolved. sd of 14 returns ending at t-2 = 0.01172739, 1292 = round(100000 x 1.70541 / 132.00)."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1307,
+        "orders": 0,
+        "gross": 0,
+        "commission": 0.0,
+        "net": 0.0,
+        "ret": 0.0,
+        "aum": 100000.0,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ],
+        "spy_dvol": 0.011594774356647545
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "No row 10:29, so no decision is taken there and none of the others acts. The missing minute is a data gap: unresolved. sd of 15 returns ending at t-1 = 0.01159477, 1307 = round(100000 x 1.72491 / 132.00)."
+    }
+   ]
+  },
+  {
+   "case": "B: decision bar 10:29, not in the table",
+   "note": "Every primary bar of the day is at 132.00. Bar 10:29 is missing and a halt record covers it, 10:29:00 to 10:30:00. The gap table gives it no entry. The second source, unadjusted and with a convention proof, has 135.00 for it, above the band.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "132.00",
+        1000
+       ]
+      ],
+      "omit": [
+       "10:29"
+      ]
+     }
+    },
+    "halts": [
+     {
+      "date": "2099-01-27",
+      "start": "10:29:00",
+      "end": "10:30:00"
+     }
+    ],
+    "second": {
+     "adjusted": false,
+     "convention_proof": true,
+     "days": {
+      "2099-01-27": {
+       "bars": {
+        "10:29": [
+         "135.00",
+         "135.00",
+         "135.00",
+         "135.00",
+         1000
+        ]
+       }
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "decision_bar"
+        ]
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": null,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": null,
+         "action": "unresolved",
+         "position_before": 0,
+         "flags": [],
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": []
+        }
+       }
+      },
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-27"
+       ],
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64) and stays a data gap: the 10:30 decision cannot be evaluated and the session has no recorded return."
+    },
+    {
+     "specs": [
+      "B1-paper",
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "decision_bar"
+        ]
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": null,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": null,
+         "action": "unresolved",
+         "position_before": 0,
+         "flags": [],
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": []
+        }
+       }
+      },
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-27"
+       ],
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64) and stays a data gap: the 10:30 decision cannot be evaluated and the session has no recorded return."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "decision_bar"
+        ]
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": null,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": null,
+         "action": "unresolved",
+         "position_before": 0,
+         "flags": [],
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": []
+        }
+       }
+      },
+      "orders": [],
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-27"
+       ],
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64) and stays a data gap: the 10:30 decision cannot be evaluated and the session has no recorded return."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 0,
+        "gross": 0,
+        "commission": 0.0,
+        "net": 0.0,
+        "ret": 0.0,
+        "aum": 100000.0,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ]
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "No row 10:29, so no decision is taken there and none of the others acts. The missing minute is a data gap: unresolved. 758 = round(100000/132.00 = 757.58)."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 0,
+        "gross": 0,
+        "commission": 0.0,
+        "net": 0.0,
+        "ret": 0.0,
+        "aum": 100000.0,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "No row 10:29, so no decision is taken there and none of the others acts. The missing minute is a data gap: unresolved. sd of 14 returns ending at t-2 = 0.01172739, 1292 = round(100000 x 1.70541 / 132.00)."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1307,
+        "orders": 0,
+        "gross": 0,
+        "commission": 0.0,
+        "net": 0.0,
+        "ret": 0.0,
+        "aum": 100000.0,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ],
+        "spy_dvol": 0.011594774356647545
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "11:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "No row 10:29, so no decision is taken there and none of the others acts. The missing minute is a data gap: unresolved. sd of 15 returns ending at t-1 = 0.01159477, 1307 = round(100000 x 1.72491 / 132.00)."
+    }
+   ]
+  },
+  {
+   "case": "B: previous close, G-notrade",
+   "note": "Bar 15:59 of session 16 is missing and a halt record covers it, 15:59:00 to the close. The gap table gives it as G-notrade. Bar 15:58 closes at 131.00. The second source, unadjusted and with a convention proof, has 133.50.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:58": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      },
+      "omit": [
+       "15:59"
+      ]
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "09:58",
+        "132.00",
+        1000
+       ],
+       [
+        "09:59",
+        "09:59",
+        "135.00",
+        1
+       ],
+       [
+        "10:00",
+        "10:00",
+        "135.10",
+        1
+       ],
+       [
+        "10:01",
+        "10:28",
+        "135.20",
+        1
+       ],
+       [
+        "10:29",
+        "10:29",
+        "136.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "136.10",
+        1
+       ],
+       [
+        "10:31",
+        "15:58",
+        "136.20",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "137.00",
+        1
+       ]
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-26",
+      "15:59",
+      "G-notrade"
+     ]
+    ],
+    "halts": [
+     {
+      "date": "2099-01-26",
+      "start": "15:59:00",
+      "end": null
+     }
+    ],
+    "second": {
+     "adjusted": false,
+     "convention_proof": true,
+     "days": {
+      "2099-01-26": {
+       "bars": {
+        "15:59": [
+         "133.50",
+         "133.50",
+         "133.50",
+         "133.50",
+         1000
+        ]
+       }
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1507.187,
+        "ret": 0.01507187,
+        "flags": [
+         "pc_carried"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 131,
+        "PC": 131
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "09:59",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 1.991,
+        "net": 1507.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar does not contradict the class, because the halt record governs (SPEC 4.8, IC-64): PC = 131.00, carried, and no session is recovered. UB = 132 x 65/64 = 134.0625, so 135.00 at 10:00 is above: long. With 133.50 the band would be 135.5859 and the entry 10:30. long: in 135.001, out 136.999, 1.991 a share, x 757 = 1507.187."
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1507.187,
+        "ret": 0.01507187,
+        "flags": [
+         "pc_carried"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 131,
+        "PC": 131
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "09:59",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 1.991,
+        "net": 1507.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.0001034447088,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.00343425992904,
+         "band_window_status": "complete",
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar does not contradict the class, because the halt record governs (SPEC 4.8, IC-64): PC = 131.00, carried, and no session is recovered. UB = 132 x 65/64 = 134.0625, so 135.00 at 10:00 is above: long. With 133.50 the band would be 135.5859 and the entry 10:30. long: in 135.001, out 136.999, 1.991 a share, x 757 = 1507.187."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 3036.275,
+        "ret": 0.03036275,
+        "flags": [
+         "pc_carried"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 131,
+        "PC": 131,
+        "vol_window_status": "complete",
+        "sigma_d": 0.009932567352799963
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1525,
+        "entry_bar": "09:59",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 1.991,
+        "net": 3036.275,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.0001034447088,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.00343425992904,
+         "band_window_status": "complete",
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar does not contradict the class, because the halt record governs (SPEC 4.8, IC-64): PC = 131.00, carried, and no session is recovered. UB = 132 x 65/64 = 134.0625, so 135.00 at 10:00 is above: long. With 133.50 the band would be 135.5859 and the entry 10:30. sd of 14 returns = 0.00993257, 0.02/sd = 2.01358, 1525 = floor(100000 x 2.01358 / 132.00). long: in 135.001, out 136.999, 1.991 a share, x 1525 = 3036.275."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1342.161,
+        "ret": 0.01342161,
+        "flags": [
+         "pc_carried",
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 131,
+        "PC": 131
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:01",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 1.773,
+        "net": 1342.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.0001034447088,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.00343425992904,
+         "band_window_status": "complete",
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar does not contradict the class, because the halt record governs (SPEC 4.8, IC-64): PC = 131.00, carried, and no session is recovered. UB = 132 x 65/64 = 134.0625, so 135.00 at 10:00 is above: long. With 133.50 the band would be 135.5859 and the entry 10:30. long: in 135.21, out 136.99, 1.773 a share, x 757 = 1342.161."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1342.161,
+        "ret": 0.01342161,
+        "flags": [
+         "pc_carried",
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "carried",
+        "PC_raw": 131,
+        "PC": 131,
+        "vol_window_status": "complete",
+        "sigma_d": 0.009932567352799963
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:01",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 137,
+        "exit_price": 136.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 1.773,
+        "net": 1342.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.0001034447088,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.00343425992904,
+         "band_window_status": "complete",
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "recovered": []
+      }
+     },
+     "why": "The bar does not contradict the class, because the halt record governs (SPEC 4.8, IC-64): PC = 131.00, carried, and no session is recovered. UB = 132 x 65/64 = 134.0625, so 135.00 at 10:00 is above: long. With 133.50 the band would be 135.5859 and the entry 10:30. long: in 135.21, out 136.99, 1.773 a share, x 757 = 1342.161."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [],
+        "flags": []
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 2,
+        "gross": 1516.0,
+        "commission": 5.306,
+        "net": 1510.694,
+        "ret": 0.01510694,
+        "aum": 101510.694,
+        "prev_close_adjusted": 131.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 758,
+        "entry_bar": "09:59",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 2.0,
+        "net": 1510.694,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.0001034447088,
+         "signal": 1
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "The listing takes the last bar present, 15:58: 131.00. The absence is a verified fact: resolved. 758 = round(100000/132.00 = 757.58). long: in 135.00, out 137.00, 2.0 a share, x 758 = 1510.694."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [],
+        "flags": []
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 2,
+        "gross": 2584.0,
+        "commission": 9.044,
+        "net": 2574.956,
+        "ret": 0.02574956,
+        "aum": 102574.956,
+        "prev_close_adjusted": 131.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1292,
+        "entry_bar": "09:59",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 2.0,
+        "net": 2574.956,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.0001034447088,
+         "signal": 1
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "The listing takes the last bar present, 15:58: 131.00. The absence is a verified fact: resolved. sd of 14 returns ending at t-2 = 0.01172739, 1292 = round(100000 x 1.70541 / 132.00). long: in 135.00, out 137.00, 2.0 a share, x 1292 = 2574.956."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [],
+        "flags": []
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1339,
+        "orders": 2,
+        "gross": 2678.0,
+        "commission": 9.373,
+        "net": 2668.627,
+        "ret": 0.026686269999999998,
+        "aum": 102668.627,
+        "prev_close_adjusted": 131.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.0113175617533982
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1339,
+        "entry_bar": "09:59",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 2.0,
+        "net": 2668.627,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.0001034447088,
+         "signal": 1
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "The listing takes the last bar present, 15:58: 131.00. The absence is a verified fact: resolved. sd of 15 returns ending at t-1 = 0.01131756, 1339 = round(100000 x 1.76717 / 132.00). long: in 135.00, out 137.00, 2.0 a share, x 1339 = 2668.627."
+    }
+   ]
+  },
+  {
+   "case": "B: previous close, G-data",
+   "note": "Bar 15:59 of session 16 is missing and a halt record covers it, 15:59:00 to the close. The gap table gives it as G-data. Bar 15:58 closes at 131.00. The second source, unadjusted and with a convention proof, has 133.50.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:58": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      },
+      "omit": [
+       "15:59"
+      ]
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "09:58",
+        "132.00",
+        1000
+       ],
+       [
+        "09:59",
+        "09:59",
+        "135.00",
+        1
+       ],
+       [
+        "10:00",
+        "10:00",
+        "135.10",
+        1
+       ],
+       [
+        "10:01",
+        "10:28",
+        "135.20",
+        1
+       ],
+       [
+        "10:29",
+        "10:29",
+        "136.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "136.10",
+        1
+       ],
+       [
+        "10:31",
+        "15:58",
+        "136.20",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "137.00",
+        1
+       ]
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-26",
+      "15:59",
+      "G-data"
+     ]
+    ],
+    "halts": [
+     {
+      "date": "2099-01-26",
+      "start": "15:59:00",
+      "end": null
+     }
+    ],
+    "second": {
+     "adjusted": false,
+     "convention_proof": true,
+     "days": {
+      "2099-01-26": {
+       "bars": {
+        "15:59": [
+         "133.50",
+         "133.50",
+         "133.50",
+         "133.50",
+         1000
+        ]
+       }
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper",
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "previous_close"
+        ],
+        "Oday": 132,
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null
+       }
+      },
+      "trades": [],
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-27"
+       ],
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64) and the class stays G-data: PC is unknown and the session has no recorded return. 133.50 is not used, and 131.00 is not put in its place."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "previous_close"
+        ],
+        "Oday": 132,
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null,
+        "vol_window_status": "unresolved",
+        "sigma_d": null
+       }
+      },
+      "trades": [],
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-27"
+       ],
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64) and the class stays G-data: PC is unknown and the session has no recorded return. 133.50 is not used, and 131.00 is not put in its place."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "previous_close"
+        ],
+        "Oday": 132,
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null
+       }
+      },
+      "trades": [],
+      "orders": [],
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-27"
+       ],
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64) and the class stays G-data: PC is unknown and the session has no recorded return. 133.50 is not used, and 131.00 is not put in its place."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "data_quality_unresolved"
+        ],
+        "unpriced_context": [
+         "previous_close"
+        ],
+        "Oday": 132,
+        "pc_status": "undefined",
+        "PC_raw": null,
+        "PC": null,
+        "vol_window_status": "unresolved",
+        "sigma_d": null
+       }
+      },
+      "trades": [],
+      "orders": [],
+      "cell": {
+       "class": "incomplete",
+       "unpriced_own": [
+        "2099-01-27"
+       ],
+       "recovered": []
+      }
+     },
+     "why": "The bar is not recovered (IC-64) and the class stays G-data: PC is unknown and the session has no recorded return. 133.50 is not used, and 131.00 is not put in its place."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ]
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 2,
+        "gross": 1516.0,
+        "commission": 5.306,
+        "net": 1510.694,
+        "ret": 0.01510694,
+        "aum": 101510.694,
+        "prev_close_adjusted": 131.0,
+        "Oday": 132.0,
+        "labels": [
+         "literal, equity from an unresolved session",
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ]
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 758,
+        "entry_bar": "09:59",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 2.0,
+        "net": 1510.694,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.0001034447088,
+         "signal": 1
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "The listing takes the last bar present, 15:58: 131.00. The minute is a data gap: unresolved on both days. 758 = round(100000/132.00 = 757.58). long: in 135.00, out 137.00, 2.0 a share, x 758 = 1510.694."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ]
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 2,
+        "gross": 2584.0,
+        "commission": 9.044,
+        "net": 2574.956,
+        "ret": 0.02574956,
+        "aum": 102574.956,
+        "prev_close_adjusted": 131.0,
+        "Oday": 132.0,
+        "labels": [
+         "literal, equity from an unresolved session",
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1292,
+        "entry_bar": "09:59",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 2.0,
+        "net": 2574.956,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.0001034447088,
+         "signal": 1
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "The listing takes the last bar present, 15:58: 131.00. The minute is a data gap: unresolved on both days. sd of 14 returns ending at t-2 = 0.01172739, 1292 = round(100000 x 1.70541 / 132.00). long: in 135.00, out 137.00, 2.0 a share, x 1292 = 2574.956."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-26": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "orders": 0,
+        "net": 0,
+        "aum": 100000,
+        "labels": [
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ]
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "unresolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1339,
+        "orders": 2,
+        "gross": 2678.0,
+        "commission": 9.373,
+        "net": 2668.627,
+        "ret": 0.026686269999999998,
+        "aum": 102668.627,
+        "prev_close_adjusted": 131.0,
+        "Oday": 132.0,
+        "labels": [
+         "literal, equity from an unresolved session",
+         "literal, inputs unresolved"
+        ],
+        "flags": [
+         "literal_input_unresolved"
+        ],
+        "spy_dvol": 0.0113175617533982
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1339,
+        "entry_bar": "09:59",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 137.0,
+        "exit_price": 137.0,
+        "exit_type": "scheduled",
+        "result_per_share": 2.0,
+        "net": 2668.627,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.0001034447088,
+         "signal": 1
+        },
+        "10:30": {
+         "p": 136,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 128.953125,
+         "vwap": 132.00343425992904,
+         "signal": 1
+        }
+       }
+      },
+      "cell": {
+       "withheld": "F-B12",
+       "class": "incomplete"
+      }
+     },
+     "why": "The listing takes the last bar present, 15:58: 131.00. The minute is a data gap: unresolved on both days. sd of 15 returns ending at t-1 = 0.01131756, 1339 = round(100000 x 1.76717 / 132.00). long: in 135.00, out 137.00, 2.0 a share, x 1339 = 2668.627."
+    }
+   ]
+  }
+ ],
+ "not_applicable": [],
+ "withheld": [
+  "Code files: how a session with unresolved inputs changes the count of the sessions after it, outside the reconciliation table (SPEC 4.10 rule 7, case A; F-B12)."
+ ],
+ "spec_questions": []
+}

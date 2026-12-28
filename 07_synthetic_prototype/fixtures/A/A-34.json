@@ -1,0 +1,839 @@
+{
+ "fixture": "A-34",
+ "title": "A sensitivity that finds no later bar",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "no resumption",
+   "note": "Halt from 09:35:40, no resumption that day; bars 09:36-15:59 missing, class G-halt. Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long",
+      "omit": [
+       "09:36-15:59"
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-06",
+      "09:36-15:59",
+      "G-halt"
+     ]
+    ],
+    "halts": [
+     {
+      "date": "2099-01-06",
+      "start": "09:35:40",
+      "end": null
+     }
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "execution_unobservable"
+        ],
+        "unpriced_context": [
+         "fill_reference"
+        ],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [],
+      "orders": [
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": 1,
+        "shares": 166,
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:37:00",
+        "outcome": "unobservable",
+        "gap_class": "G-halt",
+        "fill_ts": null,
+        "ref_price": null,
+        "fill_class": null
+       }
+      ]
+     },
+     "why": "Result of record, with lifetime_rule = F-AX3. | 2099-01-06: the order was sent and no eligible print exists in its lifetime"
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      },
+      "overrides": {
+       "lifetime_rule": "SG-reopen"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "execution_unobservable"
+        ],
+        "unpriced_context": [
+         "fill_reference"
+        ],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [],
+      "orders": [
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": 1,
+        "shares": 166,
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "SG-reopen",
+        "entry_expiry_ts": "16:00:00",
+        "outcome": "unobservable",
+        "gap_class": "G-halt",
+        "fill_ts": null,
+        "ref_price": null,
+        "fill_class": null
+       }
+      ]
+     },
+     "why": "IC-23: the outcome of record for the class; the extended expiry is the close. | 2099-01-06: trading does not resume: no fill under SG-reopen either"
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "unpriced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": null,
+        "ret": null,
+        "flags": [
+         "carried_through_halt",
+         "execution_unobservable"
+        ],
+        "unpriced_context": [
+         "scheduled_exit"
+        ],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.6,
+        "R_plan": 1.6,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": null,
+        "exit_ref": null,
+        "exit_price": null,
+        "exit_class": null,
+        "exit_type": null,
+        "stop_exit_ref": null,
+        "result_per_share": null,
+        "net": null,
+        "R_real": 1.6,
+        "R_budget": null,
+        "R_stop": null,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "carried_through_halt"
+        ]
+       }
+      ]
+     },
+     "why": "Ordinary output of a paper file: SPEC 2.6, scheduled-exit table, G-halt. | 2099-01-06: carried through the halt; the halt is in force at the close, so the position cannot be closed"
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 15.44400000000133,
+        "ret": 0.0006177600000000532,
+        "aum": 25015.444000000003,
+        "flags": [],
+        "direction": 1,
+        "stop_ratio": 0.015904572564612307
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "09:35",
+        "exit_ref": 100.7,
+        "exit_price": 100.7,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.09900000000000853,
+        "net": 15.44400000000133,
+        "R_real": null,
+        "R_budget": null,
+        "R_stop": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Six rows: entry at row 6, bar 09:35, and exit at that row's close, the last one. No target is set in the 2025 file. | 2099-01-06: ratio = abs(99.0/100.6 - 1) = 0.015904572564612307; stop level 99.0; shares = floor(min(25000.0*0.01/(100.6*ratio) = 156.2500, 4*25000.0/100.6 = 994.0358)) = 156; net = 156*(0.10000000000000853) - 156*0.0005*2 = 15.444000"
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 15.44400000000133,
+        "ret": 0.0006177600000000532,
+        "aum": 25015.444000000003,
+        "flags": [],
+        "direction": 1,
+        "stop_ratio": 0.015904572564612307
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 116.59999999999998,
+        "exit_bar": "09:35",
+        "exit_ref": 100.7,
+        "exit_price": 100.7,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.09900000000000853,
+        "net": 15.44400000000133,
+        "R_real": null,
+        "R_budget": null,
+        "R_stop": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Six rows: entry at row 6, bar 09:35, and exit at that row's close, the last one. | 2099-01-06: ratio = abs(99.0/100.6 - 1) = 0.015904572564612307; stop level 99.0, target 116.59999999999998; shares = floor(min(25000.0*0.01/(100.6*ratio) = 156.2500, 4*25000.0/100.6 = 994.0358)) = 156; net = 156*(0.10000000000000853) - 156*0.0005*2 = 15.444000"
+    }
+   ]
+  },
+  {
+   "case": "no later bar",
+   "note": "Bars 09:36-15:59 missing, class G-notrade. Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long",
+      "omit": [
+       "09:36-15:59"
+      ]
+     }
+    },
+    "gaps": [
+     [
+      "2099-01-06",
+      "09:36-15:59",
+      "G-notrade"
+     ]
+    ]
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "entry_expired_no_print"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [],
+      "orders": [
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": 1,
+        "shares": 166,
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:37:00",
+        "outcome": "expired",
+        "gap_class": "G-notrade",
+        "fill_ts": null,
+        "ref_price": null,
+        "fill_class": null
+       }
+      ]
+     },
+     "why": "Result of record, with lifetime_rule = F-AX3. | 2099-01-06: the order expires at the end of the fill-reference minute; no modelled fill, a zero by convention (H-12)"
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      },
+      "overrides": {
+       "lifetime_rule": "SG-nextbar"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "entry_expired_no_print"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [],
+      "orders": [
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": 1,
+        "shares": 166,
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "SG-nextbar",
+        "entry_expiry_ts": "16:00:00",
+        "outcome": "expired",
+        "gap_class": "G-notrade",
+        "fill_ts": null,
+        "ref_price": null,
+        "fill_class": null
+       }
+      ]
+     },
+     "why": "IC-23: a zero with entry_expired_no_print; the extended expiry is the close. | 2099-01-06: no later bar exists: no fill under SG-nextbar either"
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 15.444,
+        "ret": 0.00061776,
+        "flags": [
+         "carried_through_notrade",
+         "scheduled_exit_carried"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.6,
+        "R_plan": 1.6,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "09:35",
+        "exit_ref": 100.7,
+        "exit_price": 100.7,
+        "exit_class": "conditional_bar_scenario",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.099,
+        "net": 15.444,
+        "R_real": 1.6,
+        "R_budget": 0.061776,
+        "R_stop": 0.061875,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "carried_through_notrade",
+         "scheduled_exit_carried"
+        ]
+       }
+      ]
+     },
+     "why": "Ordinary output of a paper file: carried, then closed at the close of the latest existing bar, 09:35 (SPEC 2.6). | 2099-01-06: N: risk term 0.01*25000/1.6 = 156.25, cap term 4*25000/100.6 = 994.04; N = 156 (risk); result per share = +1*(100.7 - 100.6) - 2*0.0005 = 0.099; net = 156*0.099 = 15.444"
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 15.44400000000133,
+        "ret": 0.0006177600000000532,
+        "aum": 25015.444000000003,
+        "flags": [],
+        "direction": 1,
+        "stop_ratio": 0.015904572564612307
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "09:35",
+        "exit_ref": 100.7,
+        "exit_price": 100.7,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.09900000000000853,
+        "net": 15.44400000000133,
+        "R_real": null,
+        "R_budget": null,
+        "R_stop": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Six rows: exit at the close of row 6, bar 09:35. No target is set in the 2025 file. | 2099-01-06: ratio = abs(99.0/100.6 - 1) = 0.015904572564612307; stop level 99.0; shares = floor(min(25000.0*0.01/(100.6*ratio) = 156.2500, 4*25000.0/100.6 = 994.0358)) = 156; net = 156*(0.10000000000000853) - 156*0.0005*2 = 15.444000"
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 15.44400000000133,
+        "ret": 0.0006177600000000532,
+        "aum": 25015.444000000003,
+        "flags": [],
+        "direction": 1,
+        "stop_ratio": 0.015904572564612307
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 156,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 116.59999999999998,
+        "exit_bar": "09:35",
+        "exit_ref": 100.7,
+        "exit_price": 100.7,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.09900000000000853,
+        "net": 15.44400000000133,
+        "R_real": null,
+        "R_budget": null,
+        "R_stop": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Six rows: exit at the close of row 6, bar 09:35. | 2099-01-06: ratio = abs(99.0/100.6 - 1) = 0.015904572564612307; stop level 99.0, target 116.59999999999998; shares = floor(min(25000.0*0.01/(100.6*ratio) = 156.2500, 4*25000.0/100.6 = 994.0358)) = 156; net = 156*(0.10000000000000853) - 156*0.0005*2 = 15.444000"
+    }
+   ]
+  }
+ ],
+ "not_applicable": [
+  {
+   "specs": [
+    "B0-paper",
+    "B1-paper",
+    "B2-paper",
+    "B1-code-py",
+    "B1-code-matlab",
+    "B2-code-py",
+    "B2-code-matlab",
+    "B1-exec.text",
+    "B1-exec.code",
+    "B2-exec.text",
+    "B2-exec.code"
+   ],
+   "reason": "Strategy A fixture. The Strategy B files have their own fixtures."
+  }
+ ],
+ "withheld": [],
+ "spec_questions": []
+}

@@ -1,0 +1,1227 @@
+{
+ "fixture": "B-3",
+ "title": "Band crossed at 10:17 and held",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "crossed at 10:17",
+   "note": "The price leaves the band at bar 10:17 and stays outside. Each bar around the decision has its own price. The code files also run on days 15 and 16 of the file. Their bands there are wider than any history bar moves, so they open nothing before day 17.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "10:16",
+        "132.00",
+        1000
+       ],
+       [
+        "10:17",
+        "10:28",
+        "134.50",
+        1
+       ],
+       [
+        "10:29",
+        "10:29",
+        "135.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "135.10",
+        1
+       ],
+       [
+        "10:31",
+        "15:58",
+        "135.20",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "136.00",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "UB = 132 x 65/64 = 134.0625. The first decision after 10:17 is 10:30, so the entry is there and at its price (135.00, or the open of bar 10:31 at E1), not at 134.50. Every later decision price stays above the band and VWAP. 757 = floor(100000/132.00 = 757.58). long: in 135.001, out 135.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00070193350774,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "UB = 132 x 65/64 = 134.0625. The first decision after 10:17 is 10:30, so the entry is there and at its price (135.00, or the open of bar 10:31 at E1), not at 134.50. Every later decision price stays above the band and VWAP. 757 = floor(100000/132.00 = 757.58). long: in 135.001, out 135.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1448.842,
+        "ret": 0.01448842,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132,
+        "vol_window_status": "complete",
+        "sigma_d": 0.010359198177731534
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1462,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 1448.842,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00070193350774,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "UB = 132 x 65/64 = 134.0625. The first decision after 10:17 is 10:30, so the entry is there and at its price (135.00, or the open of bar 10:31 at E1), not at 134.50. Every later decision price stays above the band and VWAP. sd of 14 returns = 0.01035920, 0.02/sd = 1.93065, 1462 = floor(100000 x 1.93065 / 132.00). long: in 135.001, out 135.999, 0.991 a share, x 1462 = 1448.842."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 585.161,
+        "ret": 0.00585161,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00070193350774,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "UB = 132 x 65/64 = 134.0625. The first decision after 10:17 is 10:30, so the entry is there and at its price (135.00, or the open of bar 10:31 at E1), not at 134.50. Every later decision price stays above the band and VWAP. E1, S1. 757 = floor(100000/132.00 = 757.58). long: in 135.21, out 135.99, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 585.161,
+        "ret": 0.00585161,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132,
+        "vol_window_status": "complete",
+        "sigma_d": 0.010359198177731534
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "10:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00070193350774,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "UB = 132 x 65/64 = 134.0625. The first decision after 10:17 is 10:30, so the entry is there and at its price (135.00, or the open of bar 10:31 at E1), not at 134.50. Every later decision price stays above the band and VWAP. E1, S1, M-1x. sd = 0.01035920, min(1, 0.02/sd = 1.93065), 757 = floor of the quotient. long: in 135.21, out 135.99, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 2,
+        "gross": 758.0,
+        "commission": 5.306,
+        "net": 752.694,
+        "ret": 0.007526939999999999,
+        "aum": 100752.694,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 758,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 752.694,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00070193350774,
+         "signal": 1
+        }
+       }
+      }
+     },
+     "why": "UB = 132 x 65/64 = 134.0625. The first decision after 10:17 is 10:30, so the entry is there and at its price (135.00, or the open of bar 10:31 at E1), not at 134.50. Every later decision price stays above the band and VWAP. Doubles, fills at the decision row's close. 758 = round(100000/132.00 = 757.58). long: in 135.00, out 136.00, x 758, less 2 x 2.6530 = 752.694000."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 2,
+        "gross": 1292.0,
+        "commission": 9.044,
+        "net": 1282.956,
+        "ret": 0.012829559999999999,
+        "aum": 101282.956,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1292,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1282.956,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00070193350774,
+         "signal": 1
+        }
+       }
+      }
+     },
+     "why": "UB = 132 x 65/64 = 134.0625. The first decision after 10:17 is 10:30, so the entry is there and at its price (135.00, or the open of bar 10:31 at E1), not at 134.50. Every later decision price stays above the band and VWAP. Doubles, fills at the decision row's close. sd of 14 returns ending at t-2 = 0.01172739, 1292 = round(100000 x 1.70541 / 132.00). long: in 135.00, out 136.00, x 1292, less 2 x 4.5220 = 1282.956000."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1307,
+        "orders": 2,
+        "gross": 1307.0,
+        "commission": 9.149000000000001,
+        "net": 1297.851,
+        "ret": 0.01297851,
+        "aum": 101297.851,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011594774356647545
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1307,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1297.851,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "10:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00070193350774,
+         "signal": 1
+        }
+       }
+      }
+     },
+     "why": "UB = 132 x 65/64 = 134.0625. The first decision after 10:17 is 10:30, so the entry is there and at its price (135.00, or the open of bar 10:31 at E1), not at 134.50. Every later decision price stays above the band and VWAP. Doubles, fills at the decision row's close. sd of 15 returns ending at t-1 = 0.01159477, 1307 = round(100000 x 1.72491 / 132.00). long: in 135.00, out 136.00, x 1307, less 2 x 4.5745 = 1297.851000."
+    }
+   ]
+  }
+ ],
+ "not_applicable": [
+  {
+   "specs": [
+    "A1-paper.touch",
+    "A1-paper.through",
+    "A2-paper.touch",
+    "A2-paper.through",
+    "A-nb2025",
+    "A-nb2026",
+    "A1-exec",
+    "A2-exec"
+   ],
+   "reason": "Strategy A file; the row is about Strategy B."
+  }
+ ],
+ "withheld": [],
+ "spec_questions": []
+}

@@ -1,0 +1,583 @@
+{
+ "fixture": "A-33",
+ "title": "Declared delays",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "four declarations",
+   "note": "Standard long day. Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long"
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E1",
+      "delays": {
+       "feed": "20",
+       "wait": "10",
+       "proc": "15",
+       "tx": "15"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      }
+     },
+     "why": "20 + 10 + 15 + 15 = 60 s: the order is not live strictly before the fill bar.",
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E1",
+      "delays": {
+       "feed": "0",
+       "wait": "0",
+       "proc": "0",
+       "tx": "0"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      }
+     },
+     "why": "The total is zero; the condition is 0 < delay < 60 s.",
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "61",
+       "proc": "1",
+       "tx": "1"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      }
+     },
+     "why": "The wait alone, 61 s, takes the total past 60 s.",
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E2",
+      "delays": {
+       "feed": "20",
+       "wait": "10",
+       "proc": "15",
+       "tx": "15"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      }
+     },
+     "why": "20 + 10 + 15 + 15 = 60 s: the order is not live strictly before the fill bar.",
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E2",
+      "delays": {
+       "feed": "0",
+       "wait": "0",
+       "proc": "0",
+       "tx": "0"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      }
+     },
+     "why": "The total is zero; the condition is 0 < delay < 60 s.",
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E2",
+      "delays": {
+       "feed": "1",
+       "wait": "61",
+       "proc": "1",
+       "tx": "1"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      }
+     },
+     "why": "The wait alone, 61 s, takes the total past 60 s.",
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "20.5",
+       "proc": "1",
+       "tx": "1"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 211.318,
+        "ret": 0.00845272,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:36",
+        "entry_ref": 100.7,
+        "entry_price": 100.71,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 117.7,
+        "exit_bar": "15:59",
+        "exit_ref": 102,
+        "exit_price": 101.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 1.273,
+        "net": 211.318,
+        "R_real": 1.7,
+        "R_budget": 0.845272,
+        "R_stop": 0.7488235294117647,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": 1,
+        "shares": 166,
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:21.5",
+        "order_submit_ts": "09:35:22.5",
+        "order_live_ts": "09:35:23.5",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:37:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:36:00",
+        "ref_price": 100.7,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "1 + 20.5 + 1 + 1 = 23.5 s: live at 09:35:23.5, strictly before 09:36:00. The proxy price is that of any other valid declaration. | 2099-01-06, E1: N: risk term 0.01*25000/1.5 = 166.67, cap term 4.00/1.33*25000/100.5 = 995.02/330.85; N = 166 (risk); result per share = +1*(101.99 - 100.71) - 2*0.0035 = 1.273; net = 166*1.273 = 211.318"
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E2",
+      "delays": {
+       "feed": "1",
+       "wait": "20.5",
+       "proc": "1",
+       "tx": "1"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 194.718,
+        "ret": 0.00778872,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:37",
+        "entry_ref": 100.8,
+        "entry_price": 100.81,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 118.8,
+        "exit_bar": "15:59",
+        "exit_ref": 102,
+        "exit_price": 101.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 1.173,
+        "net": 194.718,
+        "R_real": 1.8,
+        "R_budget": 0.778872,
+        "R_stop": 0.6516666666666666,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": 1,
+        "shares": 166,
+        "decision_bar_end_ts": "09:36:00",
+        "data_available_ts": "09:36:01",
+        "decision_ts": "09:36:21.5",
+        "order_submit_ts": "09:36:22.5",
+        "order_live_ts": "09:36:23.5",
+        "fill_ref_bar_start_ts": "09:37:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:38:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:37:00",
+        "ref_price": 100.8,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "Counted from 09:36:00: live at 09:36:23.5, strictly before 09:37:00. | 2099-01-06, E2: N: risk term 0.01*25000/1.5 = 166.67, cap term 4.00/1.33*25000/100.5 = 995.02/330.85; N = 166 (risk); result per share = +1*(101.99 - 100.81) - 2*0.0035 = 1.173; net = 166*1.173 = 194.718"
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E0",
+      "delays": {
+       "feed": "20",
+       "wait": "10",
+       "proc": "15",
+       "tx": "15"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 227.918,
+        "ret": 0.00911672,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "15:59",
+        "exit_ref": 102,
+        "exit_price": 101.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 1.373,
+        "net": 227.918,
+        "R_real": 1.6,
+        "R_budget": 0.911672,
+        "R_stop": 0.858125,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": 1,
+        "shares": 166,
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:00",
+        "decision_ts": "09:35:00",
+        "order_submit_ts": "09:35:00",
+        "order_live_ts": "09:35:00",
+        "fill_ref_bar_start_ts": "09:35:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:36:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:35:00",
+        "ref_price": 100.6,
+        "fill_class": "idealised:zero_latency_next_print"
+       }
+      ]
+     },
+     "why": "E0 is exempt: all four delays count as zero, whatever is declared. | 2099-01-06, E0: N: risk term 0.01*25000/1.5 = 166.67, cap term 4.00/1.33*25000/100.5 = 995.02/330.85; N = 166 (risk); result per share = +1*(101.99 - 100.61) - 2*0.0035 = 1.373; net = 166*1.373 = 227.918"
+    }
+   ]
+  }
+ ],
+ "not_applicable": [
+  {
+   "specs": [
+    "B0-paper",
+    "B1-paper",
+    "B2-paper",
+    "B1-code-py",
+    "B1-code-matlab",
+    "B2-code-py",
+    "B2-code-matlab",
+    "B1-exec.text",
+    "B1-exec.code",
+    "B2-exec.text",
+    "B2-exec.code"
+   ],
+   "reason": "Strategy A fixture. The Strategy B files have their own fixtures."
+  },
+  {
+   "specs": [
+    "A1-paper.touch",
+    "A1-paper.through",
+    "A2-paper.touch",
+    "A2-paper.through",
+    "A-nb2025",
+    "A-nb2026"
+   ],
+   "reason": "Delays are declared for -exec files only; `delays` is null in a paper or notebook run."
+  }
+ ],
+ "withheld": [],
+ "spec_questions": []
+}

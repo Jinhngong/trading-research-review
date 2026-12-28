@@ -1,0 +1,1256 @@
+{
+ "fixture": "A-52",
+ "title": "Share count of zero or less, equity known",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "(a) both terms below one share",
+   "note": "Standard long day with a starting capital of 20. Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long"
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "overrides": {
+       "A_0": "20"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 20,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.6,
+        "R_plan": 1.6,
+        "size_rule": "risk"
+       }
+      },
+      "trades": []
+     },
+     "why": "No order; a zero, recorded; the equity stays known. | 2099-01-06: risk term 0.2/1.60 = 0.125, cap term 80/100.60 = 0.795: N = 0"
+    },
+    {
+     "specs": [
+      "A-nb2025",
+      "A-nb2026"
+     ],
+     "run": {
+      "overrides": {
+       "A_0": "20"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "row": "processed",
+        "A": 20.0,
+        "net": 0.0,
+        "ret": 0.0,
+        "aum": 20.0,
+        "flags": [],
+        "direction": 1,
+        "stop_ratio": 0.015904572564612307
+       }
+      },
+      "trades": []
+     },
+     "why": "SPEC 1.3 and 0.3: a zero count is a flat day. | 2099-01-06: floor(min(0.125, 0.795)) = 0 shares: the day is flat"
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      },
+      "overrides": {
+       "A_0": "20"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 20,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [],
+      "orders": []
+     },
+     "why": "No order; a zero, recorded. | 2099-01-06: risk term 0.2/1.50 = 0.133, cap term 80/100.50 = 0.796 (26.6/100.50 = 0.265 for TQQQ): N = 0"
+    }
+   ]
+  },
+  {
+   "case": "(a) risk term alone below one share",
+   "note": "The day of A-49 (d) with A = 25000 known. Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long",
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "1000.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "1010.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "1000.00",
+        "1010.00",
+        "700.00",
+        "1000.00",
+        1000
+       ],
+       "09:34": [
+        "1000.00",
+        "1010.00",
+        "1000.00",
+        "1005.00",
+        1000
+       ],
+       "09:35": [
+        "1005.00",
+        "1007.00",
+        "1004.00",
+        "1006.00",
+        1000
+       ],
+       "09:36": [
+        "1006.00",
+        "1008.00",
+        "1005.00",
+        "1007.00",
+        1000
+       ],
+       "09:37": [
+        "1007.00",
+        "1010.00",
+        "1006.00",
+        "1010.00",
+        1000
+       ],
+       "15:59": [
+        "1010.00",
+        "1020.00",
+        "1010.00",
+        "1020.00",
+        1000
+       ]
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 700,
+        "P_ref": 1005,
+        "R_plan": 305,
+        "size_rule": "risk"
+       }
+      },
+      "trades": []
+     },
+     "why": "Contrast A-49 (d), where the equity is unknown. | 2099-01-06: 250/305 = 0.82; the cap term is 99.5: N = 0"
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 700,
+        "P_ref": 1005,
+        "R_plan": 305,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [],
+      "orders": []
+     },
+     "why": "Contrast A-49 (d), where the equity is unknown. | 2099-01-06: 250/305 = 0.82; the cap term is 99.5 (33.1 for TQQQ): N = 0"
+    },
+    {
+     "specs": [
+      "A-nb2025",
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 0.0,
+        "ret": 0.0,
+        "aum": 25000.0,
+        "flags": [],
+        "direction": 1,
+        "stop_ratio": 0.30348258706467657
+       }
+      },
+      "trades": []
+     },
+     "why": "As coded. | 2099-01-06: floor(0.82) = 0 shares"
+    }
+   ]
+  },
+  {
+   "case": "(b) equity of zero",
+   "note": "Standard long day with a starting capital of 0. Session 1 is a flat day without a trade, so that the notebook files have a first row to skip.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     },
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "use": "long"
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "overrides": {
+       "A_0": "0"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 0,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.6,
+        "R_plan": 1.6
+       }
+      },
+      "trades": []
+     },
+     "why": "No order; a zero, recorded; `known`. | 2099-01-06: both terms are 0: N = 0"
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      },
+      "overrides": {
+       "A_0": "0"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 0,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5
+       }
+      },
+      "trades": [],
+      "orders": []
+     },
+     "why": "No order; a zero, recorded; `known`. | 2099-01-06: both terms are 0: N = 0"
+    }
+   ]
+  },
+  {
+   "case": "(b) negative equity",
+   "note": "Session 1: a short with a one-cent planned risk, so the cap sets the size; bar 09:50 opens at 200.00 and the loss exceeds the equity. Sessions 2 and 3: a long and a short signal.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "long": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.20",
+        "99.00",
+        "99.90",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.60",
+        "100.00",
+        "100.50",
+        1000
+       ],
+       "09:35": [
+        "100.60",
+        "100.70",
+        "100.50",
+        "100.70",
+        1000
+       ],
+       "09:36": [
+        "100.70",
+        "100.80",
+        "100.70",
+        "100.80",
+        1000
+       ],
+       "09:37": [
+        "100.80",
+        "101.00",
+        "100.80",
+        "101.00",
+        1000
+       ],
+       "15:59": [
+        "101.00",
+        "102.00",
+        "101.00",
+        "102.00",
+        1000
+       ]
+      }
+     },
+     "short": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "100.00",
+        1000
+       ],
+       [
+        "09:35",
+        "15:59",
+        "99.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "101.00",
+        "99.80",
+        "100.10",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.00",
+        "99.40",
+        "99.50",
+        1000
+       ],
+       "09:35": [
+        "99.40",
+        "99.50",
+        "99.30",
+        "99.30",
+        1000
+       ],
+       "09:36": [
+        "99.30",
+        "99.30",
+        "99.20",
+        "99.20",
+        1000
+       ],
+       "09:37": [
+        "99.20",
+        "99.20",
+        "99.00",
+        "99.00",
+        1000
+       ],
+       "15:59": [
+        "99.00",
+        "99.00",
+        "98.00",
+        "98.00",
+        1000
+       ]
+      }
+     },
+     "tight_short": {
+      "segments": [
+       [
+        "09:30",
+        "09:34",
+        "99.89",
+        1000
+       ],
+       [
+        "09:35",
+        "09:59",
+        "99.85",
+        1000
+       ],
+       [
+        "10:00",
+        "15:59",
+        "99.60",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "99.91",
+        "99.91",
+        "99.88",
+        "99.89",
+        1000
+       ],
+       "09:34": [
+        "99.89",
+        "99.90",
+        "99.89",
+        "99.90",
+        1000
+       ],
+       "09:35": [
+        "99.90",
+        "99.90",
+        "99.85",
+        "99.88",
+        1000
+       ],
+       "09:36": [
+        "99.89",
+        "99.89",
+        "99.85",
+        "99.86",
+        1000
+       ],
+       "09:37": [
+        "99.88",
+        "99.88",
+        "99.85",
+        "99.85",
+        1000
+       ],
+       "10:00": [
+        "99.85",
+        "99.85",
+        "99.50",
+        "99.60",
+        1000
+       ],
+       "15:59": [
+        "99.60",
+        "99.60",
+        "99.55",
+        "99.55",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "tight_short",
+      "bars": {
+       "09:50": [
+        "200.00",
+        "200.00",
+        "199.00",
+        "199.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "long"
+     },
+     "2099-01-07": {
+      "use": "short"
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -100201.101,
+        "ret": -4.00804404,
+        "flags": [
+         "cap_bound"
+        ],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 99.91,
+        "P_ref": 99.9,
+        "R_plan": 0.01,
+        "size_rule": "cap"
+       },
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": -75201.101,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.6,
+        "R_plan": 1.6
+       },
+       "2099-01-07": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": -75201.101,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.4,
+        "R_plan": 1.6
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-05",
+        "side": -1,
+        "shares": 1001,
+        "entry_bar": "09:35",
+        "entry_ref": 99.9,
+        "entry_price": 99.9,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.91,
+        "target": 99.8,
+        "exit_bar": "09:50",
+        "exit_ref": 200,
+        "exit_price": 200,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "gap_open",
+        "result_per_share": -100.101,
+        "net": -100201.101,
+        "R_real": 0.01,
+        "R_budget": -400.804404,
+        "R_stop": -10010.1,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "cap_bound"
+        ]
+       }
+      ]
+     },
+     "why": "A after session 1 = 25000 - 100201.101 = -75201.101. No margin call is modelled; the status stays `known` and A does not change. | 2099-01-05: N: risk term 0.01*25000/0.01 = 25000, cap term 4*25000/99.9 = 1001; N = 1001 (cap); result per share = -1*(200 - 99.9) - 2*0.0005 = -100.101; net = 1001*-100.101 = -100201.101 | 2099-01-06: both terms are negative, so N is below zero: no order | 2099-01-07: both terms are negative, so N is below zero: no order"
+    },
+    {
+     "specs": [
+      "A1-exec"
+     ],
+     "run": {
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -83414.121,
+        "ret": -3.33656484,
+        "flags": [
+         "cap_bound"
+        ],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 99.91,
+        "P_ref": 99.9,
+        "R_plan": 0.01,
+        "size_rule": "cap"
+       },
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": -58414.121,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5
+       },
+       "2099-01-07": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": -58414.121,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.5,
+        "R_plan": 1.5
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-05",
+        "side": -1,
+        "shares": 833,
+        "entry_bar": "09:36",
+        "entry_ref": 99.89,
+        "entry_price": 99.88,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99.91,
+        "target": 99.69,
+        "exit_bar": "09:50",
+        "exit_ref": 200,
+        "exit_price": 200.01,
+        "exit_class": "resting_order_level",
+        "exit_type": "stop",
+        "stop_exit_ref": "gap_open",
+        "result_per_share": -100.137,
+        "net": -83414.121,
+        "R_real": 0.02,
+        "R_budget": -333.656484,
+        "R_stop": -5006.85,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "cap_bound"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-05",
+        "kind": "open",
+        "side": -1,
+        "shares": 833,
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:37:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:36:00",
+        "ref_price": 99.89,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "A after session 1 = -58414.121. | 2099-01-05, E1: N: risk term 0.01*25000/0.01 = 25000, cap term 3.33*25000/99.9 = 833.33; N = 833 (cap); result per share = -1*(200.01 - 99.88) - 2*0.0035 = -100.137; net = 833*-100.137 = -83414.121 | 2099-01-06: both terms are negative, so N is below zero: no order | 2099-01-07: both terms are negative, so N is below zero: no order"
+    },
+    {
+     "specs": [
+      "A2-exec"
+     ],
+     "run": {
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "lambda_stop": "1",
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-maint-ref"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -27737.949,
+        "ret": -1.10951796,
+        "flags": [
+         "cap_bound"
+        ],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 99.91,
+        "P_ref": 99.9,
+        "R_plan": 0.01,
+        "size_rule": "cap"
+       },
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": -2737.949,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5
+       },
+       "2099-01-07": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": -2737.949,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.5,
+        "R_plan": 1.5
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-05",
+        "side": -1,
+        "shares": 277,
+        "entry_bar": "09:36",
+        "entry_ref": 99.89,
+        "entry_price": 99.88,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99.91,
+        "target": 99.69,
+        "exit_bar": "09:50",
+        "exit_ref": 200,
+        "exit_price": 200.01,
+        "exit_class": "resting_order_level",
+        "exit_type": "stop",
+        "stop_exit_ref": "gap_open",
+        "result_per_share": -100.137,
+        "net": -27737.949,
+        "R_real": 0.02,
+        "R_budget": -110.951796,
+        "R_stop": -5006.85,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "cap_bound"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-05",
+        "kind": "open",
+        "side": -1,
+        "shares": 277,
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:37:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:36:00",
+        "ref_price": 99.89,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "A after session 1 = -2737.949. | 2099-01-05, E1: N: risk term 0.01*25000/0.01 = 25000, cap term 1.11*25000/99.9 = 277.78; N = 277 (cap); result per share = -1*(200.01 - 99.88) - 2*0.0035 = -100.137; net = 277*-100.137 = -27737.949 | 2099-01-06: both terms are negative, so N is below zero: no order | 2099-01-07: both terms are negative, so N is below zero: no order"
+    }
+   ]
+  }
+ ],
+ "not_applicable": [
+  {
+   "specs": [
+    "B0-paper",
+    "B1-paper",
+    "B2-paper",
+    "B1-code-py",
+    "B1-code-matlab",
+    "B2-code-py",
+    "B2-code-matlab",
+    "B1-exec.text",
+    "B1-exec.code",
+    "B2-exec.text",
+    "B2-exec.code"
+   ],
+   "reason": "Strategy A fixture. The Strategy B files have their own fixtures."
+  }
+ ],
+ "withheld": [],
+ "spec_questions": [
+  "`size_rule` when A is zero or negative. INTERFACE asks for the term that sets the size once test 7 of IC-12 is reached. With A = 0 the two terms are equal, and with A < 0 the smaller one is the other term than at a positive equity, against the statement of SPEC 0.3 that the smaller term 'is the same at any equity'. The field is left out in case (b).",
+  "Notebook files at a zero or negative equity. IC-04 gives floor(min(...)), which is then zero or negative; no passage says what the notebooks do with a negative count. No output is given for them in case (b)."
+ ]
+}

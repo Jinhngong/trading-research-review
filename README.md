@@ -1,6 +1,6 @@
 # Trading Research — folder index
 
-Research and design review only. This folder contains no code, no market data and no results of any backtest.
+Research and design review. On 28 December 2026 a synthetic-only prototype folder was opened (`07_synthetic_prototype/`); it holds synthetic-only project code and hand-built fixtures. This folder contains no market data and no results of any backtest.
 
 **Published copy.** This repository mirrors a local working folder so the documents can be sent for independent review. Two things differ from the local folder: the two SSRN PDFs and the two video transcripts in `01_source_material/` are not included (see the note in that folder for links), and one personal detail was removed from one input file. Everything else is word for word. Nothing here is investment advice.
 
@@ -32,7 +32,7 @@ Trading Research/
 ├── 05_final_reconciliation_inputs/    what the final reconciliation was asked to resolve
 │   ├── CLAUDE_FINAL_RECONCILIATION_PROMPT.md
 │   └── high_results_reconciliation_review.md
-└── 06_final_reconciliation/           final reconciliation before implementation (revision 9)
+├── 06_final_reconciliation/           final reconciliation before implementation (revision 10)
     ├── FINAL_RECONCILIATION_REPORT.md       main report and issue register
     ├── FINAL_CORRECTION_ADDENDUM.md         27 Dec, revision 1: five corrections, with every revised passage
     ├── FINAL_CORRECTION_ADDENDUM_R2.md      27 Dec, revision 2: four further corrections and a consistency check
@@ -43,6 +43,7 @@ Trading Research/
     ├── FINAL_CORRECTION_ADDENDUM_R7.md      27 Dec, revision 7: B2 volatility window, open position under W-strict, equity after an unpriced session, index table
     ├── FINAL_CORRECTION_ADDENDUM_R8.md      27 Dec, revision 8: code-file equity for processed, skipped and absent sessions; the variance statement
     ├── FINAL_CORRECTION_ADDENDUM_R9.md      28 Dec, revision 9: audit of the whole package, corrections, one decision sheet, gate proposal, readiness recommendation
+    ├── FINAL_CORRECTION_ADDENDUM_R10.md     28 Dec, revision 10: approvals G-1 and G-2 recorded; the gate structure they put into force
     ├── FINAL_SUPPORTING_FILES_COMBINED.md   the seven supporting files in one document
     ├── supporting/                          the same seven files individually
     ├── as_issued_2026-12-26/                the package exactly as issued, before revision 1
@@ -53,7 +54,20 @@ Trading Research/
     ├── revision_5_2026-12-27/               the package as it stood at revision 5
     ├── revision_6_2026-12-27/               the package as it stood at revision 6
     ├── revision_7_2026-12-27/               the package as it stood at revision 7
-    └── revision_8_2026-12-27/               the package as it stood at revision 8
+    ├── revision_8_2026-12-27/               the package as it stood at revision 8
+    └── revision_9_2026-12-28/               the package as it stood at revision 9
+└── 07_synthetic_prototype/            synthetic-only prototype; provisional configuration; see its GATE_STATUS.md
+    ├── README.md                            rules of the folder, its contents and how to run it
+    ├── GATE_STATUS.md                       the status of every gate; S1 waits for review
+    ├── S0_RECORD_2026-12-28.md              approvals G-1 and G-2, word for word
+    ├── CONFIGURATION_REGISTER.md            the fifteen open settings and the value the prototype uses for each
+    ├── specs/                               nineteen hashed specification files and their rule modules
+    ├── schemas/                             the interface, JSON schemas and the evidence register
+    ├── fixtures/                            118 listed fixtures and twelve supplementary ones
+    ├── engine/                              the primary engine
+    ├── independent/                         the second implementation, written from the specification only
+    ├── tools/  tests/                       builders, comparison tools, causality tests, planted faults
+    └── reports/                             test reports, triage log, audit memo and what was done about it
 ```
 
 ## What to send for review
@@ -62,13 +76,16 @@ Trading Research/
 |---|---|
 | Medium (first pass) | `02_medium_review/DECISION_REVIEW_REPORT.md` and `02_medium_review/SUPPORTING_FILES_COMBINED.md` |
 | High (second pass) | `04_high_second_pass/HIGH_SECOND_PASS_AUDIT.md` and `04_high_second_pass/HIGH_SUPPORTING_FILES_COMBINED.md` |
-| Final reconciliation, revision 9 | `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R9.md`, `06_final_reconciliation/FINAL_RECONCILIATION_REPORT.md` and `06_final_reconciliation/FINAL_SUPPORTING_FILES_COMBINED.md`. Add the earlier addenda if the reviewer has not seen them |
+| Final reconciliation, revision 10 | `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R10.md`, `06_final_reconciliation/FINAL_RECONCILIATION_REPORT.md` and `06_final_reconciliation/FINAL_SUPPORTING_FILES_COMBINED.md`. Add the earlier addenda if the reviewer has not seen them |
+| Synthetic prototype, for gate S1 | `07_synthetic_prototype/README.md`, `GATE_STATUS.md`, `CONFIGURATION_REGISTER.md`, `specs/rules/IC_IMPLEMENTATION_CONVENTIONS.md`, the nineteen files in `specs/`, `schemas/INTERFACE.md`, and in `reports/` the triage log, the audit memo and its disposition |
 
 Each combined file is a word-for-word copy of the files in the neighbouring `supporting/` folder, so only one of the two forms needs sending.
 
 ## Where to start reading
 
 1. `06_final_reconciliation/FINAL_RECONCILIATION_REPORT.md` — current verdict and the issue register.
+   `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R10.md` — revision 10: your approvals G-1 and G-2, the gate structure they put into force, and where the gates stood that day.
+   `07_synthetic_prototype/CONFIGURATION_REGISTER.md` — the open settings of the synthetic prototype. Reviewed 28 December 2026. `07_synthetic_prototype/GATE_STATUS.md` keeps the status of every gate.
    `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R9.md` — revision 9: the audit of the whole package, every correction with before and after, the one decision sheet, the proposed division of gate S0, and the recommendation on starting a synthetic prototype.
    `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R8.md` — what revision 8 changed: the code-file equity rule for processed, skipped and absent sessions, the Python and MATLAB skip tests, the variance statement for simple returns, the new fixtures, the consistency check, and the remaining decisions.
    `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R7.md` — what revision 7 changed: three technical corrections to revision 6, the verified index table, the new fixtures, the consistency check, and the remaining decisions.

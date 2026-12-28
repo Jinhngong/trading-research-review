@@ -1,0 +1,2273 @@
+{
+ "fixture": "S-1",
+ "title": "Strategy A: a bar exactly at the stop, and one cent short of it",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "long, low at the stop",
+   "note": "Long, stop 99.00. The low of bar 11:00 is 99.00; it opens at 100.70 and the price recovers. Day 1 is flat: the notebooks skip it.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "100.60",
+        1000
+       ],
+       [
+        "09:37",
+        "10:59",
+        "100.70",
+        1000
+       ],
+       [
+        "11:01",
+        "15:58",
+        "100.90",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ],
+       "11:00": [
+        "100.70",
+        "100.70",
+        "99.00",
+        "99.40",
+        1000
+       ]
+      }
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -249.166,
+        "ret": -0.00996664,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "11:00",
+        "exit_ref": 99,
+        "exit_price": 99,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.501,
+        "net": -249.166,
+        "R_real": 1.5,
+        "R_budget": -0.996664,
+        "R_stop": -1.0006666666666666,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Paper: R = 100.50 - 99.00 = 1.50, 166 = floor(250/1.50). The low equals the stop: touched, and filled at the stop. long: in 100.50, out 99.00, -1.501 a share, x 166 = -249.166."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": -249.166,
+        "ret": -0.00996664,
+        "aum": 24750.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "11:00",
+        "exit_ref": 99.0,
+        "exit_price": 99.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.501,
+        "net": -249.166,
+        "flags": []
+       }
+      ]
+     },
+     "why": "99/100.5 in doubles rebuilds the stop as 99.0; 166 = floor(166.67). 99.0 <= 99.0: the stop test is a touch. long: in 100.50, out 99.0, x 166 less commission = -249.166."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": -249.166,
+        "ret": -0.00996664,
+        "aum": 24750.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 115.50000000000004,
+        "exit_bar": "11:00",
+        "exit_ref": 99.0,
+        "exit_price": 99.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.501,
+        "net": -249.166,
+        "flags": []
+       }
+      ]
+     },
+     "why": "99/100.5 in doubles rebuilds the stop as 99.0; 166 = floor(166.67). 99.0 <= 99.0: the stop test is a touch. long: in 100.50, out 99.0, x 166 less commission = -249.166."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -325.4,
+        "ret": -0.013016,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "11:00",
+        "exit_ref": 99,
+        "exit_price": 98.99,
+        "exit_class": "resting_order_level",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.627,
+        "net": -325.4,
+        "R_real": 1.6,
+        "R_budget": -1.3016,
+        "R_stop": -1.016875,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": 1,
+        "shares": 200,
+        "equity_status": "known",
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:37:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:36:00",
+        "ref_price": 100.6,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "E1, S1: R_plan = 100.25 - 99.00 = 1.25, 200 = 250/1.25 (the cap term is 249.4). The low equals the stop: triggered (L <= S). long: in 100.61, out 98.99, -1.627 a share, x 200 = -325.4."
+    }
+   ]
+  },
+  {
+   "case": "long, one cent short",
+   "note": "The same day. The low of bar 11:00 is 99.01. Day 1 is flat: the notebooks skip it.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "100.60",
+        1000
+       ],
+       [
+        "09:37",
+        "10:59",
+        "100.70",
+        1000
+       ],
+       [
+        "11:01",
+        "15:58",
+        "100.90",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ],
+       "11:00": [
+        "100.70",
+        "100.70",
+        "99.01",
+        "99.40",
+        1000
+       ]
+      }
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 82.834,
+        "ret": 0.00331336,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "15:59",
+        "exit_ref": 101,
+        "exit_price": 101,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.499,
+        "net": 82.834,
+        "R_real": 1.5,
+        "R_budget": 0.331336,
+        "R_stop": 0.33266666666666667,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Paper: R = 100.50 - 99.00 = 1.50, 166 = floor(250/1.50). 99.01 does not reach 99.00: held to the last close. long: in 100.50, out 101.00, 0.499 a share, x 166 = 82.834."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 82.834,
+        "ret": 0.00331336,
+        "aum": 25082.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "15:59",
+        "exit_ref": 101.0,
+        "exit_price": 101.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.499,
+        "net": 82.834,
+        "flags": []
+       }
+      ]
+     },
+     "why": "99/100.5 in doubles rebuilds the stop as 99.0; 166 = floor(166.67). 99.01 is above it: held. long: in 100.50, out 101.0, x 166 less commission = 82.834."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 82.834,
+        "ret": 0.00331336,
+        "aum": 25082.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 115.50000000000004,
+        "exit_bar": "15:59",
+        "exit_ref": 101.0,
+        "exit_price": 101.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.499,
+        "net": 82.834,
+        "flags": []
+       }
+      ]
+     },
+     "why": "99/100.5 in doubles rebuilds the stop as 99.0; 166 = floor(166.67). 99.01 is above it: held. long: in 100.50, out 101.0, x 166 less commission = 82.834."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 74.6,
+        "ret": 0.002984,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "15:59",
+        "exit_ref": 101,
+        "exit_price": 100.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.373,
+        "net": 74.6,
+        "R_real": 1.6,
+        "R_budget": 0.2984,
+        "R_stop": 0.233125,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": 1,
+        "shares": 200,
+        "equity_status": "known",
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:37:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:36:00",
+        "ref_price": 100.6,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "E1, S1: R_plan = 100.25 - 99.00 = 1.25, 200 = 250/1.25 (the cap term is 249.4). 99.01 does not reach 99.00: held to the close. long: in 100.61, out 100.99, 0.373 a share, x 200 = 74.6."
+    }
+   ]
+  },
+  {
+   "case": "short, high at the stop",
+   "note": "Short, stop 101.00. The high of bar 11:00 is 101.00; it opens at 99.30 and the price falls back. Day 1 is flat: the notebooks skip it.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "99.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "99.40",
+        1000
+       ],
+       [
+        "09:37",
+        "10:59",
+        "99.30",
+        1000
+       ],
+       [
+        "11:01",
+        "15:58",
+        "99.10",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "98.80",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.20",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "101.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.00",
+        "99.75",
+        "99.75",
+        1000
+       ],
+       "11:00": [
+        "99.30",
+        "101.00",
+        "99.30",
+        "100.60",
+        1000
+       ]
+      }
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -249.166,
+        "ret": -0.00996664,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": -1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 99.5,
+        "entry_price": 99.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 101,
+        "target": 84.5,
+        "exit_bar": "11:00",
+        "exit_ref": 101,
+        "exit_price": 101,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.501,
+        "net": -249.166,
+        "R_real": 1.5,
+        "R_budget": -0.996664,
+        "R_stop": -1.0006666666666666,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Paper: R = 101.00 - 99.50 = 1.50, 166 = floor(250/1.50). The high equals the stop: touched, and filled at the stop. short: in 99.50, out 101.00, -1.501 a share, x 166 = -249.166."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": -249.166,
+        "ret": -0.00996664,
+        "aum": 24750.834,
+        "direction": -1,
+        "flags": [],
+        "stop_ratio": 0.015075376884422065
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": -1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 99.5,
+        "entry_price": 99.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 101.0,
+        "target": null,
+        "exit_bar": "11:00",
+        "exit_ref": 101.0,
+        "exit_price": 101.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.501,
+        "net": -249.166,
+        "flags": []
+       }
+      ]
+     },
+     "why": "101/99.5 in doubles rebuilds the stop as 101.0; 166 = floor(166.67). 101.0 >= 101.0: the stop test is a touch. short: in 99.50, out 101.0, x 166 less commission = -249.166."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": -249.166,
+        "ret": -0.00996664,
+        "aum": 24750.834,
+        "direction": -1,
+        "flags": [],
+        "stop_ratio": 0.015075376884422065
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": -1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 99.5,
+        "entry_price": 99.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 101.0,
+        "target": 84.50000000000004,
+        "exit_bar": "11:00",
+        "exit_ref": 101.0,
+        "exit_price": 101.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.501,
+        "net": -249.166,
+        "flags": []
+       }
+      ]
+     },
+     "why": "101/99.5 in doubles rebuilds the stop as 101.0; 166 = floor(166.67). 101.0 >= 101.0: the stop test is a touch. short: in 99.50, out 101.0, x 166 less commission = -249.166."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -325.4,
+        "ret": -0.013016,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.75,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": -1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 99.4,
+        "entry_price": 99.39,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 101,
+        "target": 83.4,
+        "exit_bar": "11:00",
+        "exit_ref": 101,
+        "exit_price": 101.01,
+        "exit_class": "resting_order_level",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.627,
+        "net": -325.4,
+        "R_real": 1.6,
+        "R_budget": -1.3016,
+        "R_stop": -1.016875,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": -1,
+        "shares": 200,
+        "equity_status": "known",
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:37:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:36:00",
+        "ref_price": 99.4,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "E1, S1: R_plan = 101.00 - 99.75 = 1.25, 200 = 250/1.25 (the cap term is 250.6). The high equals the stop: triggered (H >= S). short: in 99.39, out 101.01, -1.627 a share, x 200 = -325.4."
+    }
+   ]
+  },
+  {
+   "case": "short, one cent short",
+   "note": "The same day. The high of bar 11:00 is 100.99. Day 1 is flat: the notebooks skip it.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "99.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "99.40",
+        1000
+       ],
+       [
+        "09:37",
+        "10:59",
+        "99.30",
+        1000
+       ],
+       [
+        "11:01",
+        "15:58",
+        "99.10",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "98.80",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.20",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "101.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.00",
+        "99.75",
+        "99.75",
+        1000
+       ],
+       "11:00": [
+        "99.30",
+        "100.99",
+        "99.30",
+        "100.60",
+        1000
+       ]
+      }
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 116.034,
+        "ret": 0.00464136,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": -1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 99.5,
+        "entry_price": 99.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 101,
+        "target": 84.5,
+        "exit_bar": "15:59",
+        "exit_ref": 98.8,
+        "exit_price": 98.8,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.699,
+        "net": 116.034,
+        "R_real": 1.5,
+        "R_budget": 0.464136,
+        "R_stop": 0.466,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Paper: R = 101.00 - 99.50 = 1.50, 166 = floor(250/1.50). 100.99 does not reach 101.00: held to the last close. short: in 99.50, out 98.80, 0.699 a share, x 166 = 116.034."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 116.03400000000047,
+        "ret": 0.004641360000000019,
+        "aum": 25116.034,
+        "direction": -1,
+        "flags": [],
+        "stop_ratio": 0.015075376884422065
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": -1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 99.5,
+        "entry_price": 99.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 101.0,
+        "target": null,
+        "exit_bar": "15:59",
+        "exit_ref": 98.8,
+        "exit_price": 98.8,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.6990000000000028,
+        "net": 116.03400000000047,
+        "flags": []
+       }
+      ]
+     },
+     "why": "101/99.5 in doubles rebuilds the stop as 101.0; 166 = floor(166.67). 100.99 is below it: held. short: in 99.50, out 98.8, x 166 less commission = 116.034."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 116.03400000000047,
+        "ret": 0.004641360000000019,
+        "aum": 25116.034,
+        "direction": -1,
+        "flags": [],
+        "stop_ratio": 0.015075376884422065
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": -1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 99.5,
+        "entry_price": 99.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 101.0,
+        "target": 84.50000000000004,
+        "exit_bar": "15:59",
+        "exit_ref": 98.8,
+        "exit_price": 98.8,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.6990000000000028,
+        "net": 116.03400000000047,
+        "flags": []
+       }
+      ]
+     },
+     "why": "101/99.5 in doubles rebuilds the stop as 101.0; 166 = floor(166.67). 100.99 is below it: held. short: in 99.50, out 98.8, x 166 less commission = 116.034."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 114.6,
+        "ret": 0.004584,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.75,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": -1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 99.4,
+        "entry_price": 99.39,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 101,
+        "target": 83.4,
+        "exit_bar": "15:59",
+        "exit_ref": 98.8,
+        "exit_price": 98.81,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.573,
+        "net": 114.6,
+        "R_real": 1.6,
+        "R_budget": 0.4584,
+        "R_stop": 0.358125,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": -1,
+        "shares": 200,
+        "equity_status": "known",
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:37:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:36:00",
+        "ref_price": 99.4,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "E1, S1: R_plan = 101.00 - 99.75 = 1.25, 200 = 250/1.25 (the cap term is 250.6). 100.99 does not reach 101.00: held to the close. short: in 99.39, out 98.81, 0.573 a share, x 200 = 114.6."
+    }
+   ]
+  },
+  {
+   "case": "long, the rebuilt stop lies below the decimal",
+   "note": "Long, stop 120.40, notebook and paper entry 131.40. The low of bar 11:00 is 120.40, the low of the opening range to the cent. Day 1 is flat: the notebooks skip it.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "131.40",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "131.50",
+        1000
+       ],
+       [
+        "09:37",
+        "10:59",
+        "131.60",
+        1000
+       ],
+       [
+        "11:01",
+        "15:58",
+        "131.80",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "132.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "130.00",
+        "130.00",
+        "130.00",
+        "130.00",
+        1000
+       ],
+       "09:31": [
+        "130.00",
+        "130.00",
+        "120.40",
+        "130.00",
+        1000
+       ],
+       "09:32": [
+        "130.00",
+        "131.20",
+        "130.00",
+        "130.00",
+        1000
+       ],
+       "09:33": [
+        "130.00",
+        "130.00",
+        "130.00",
+        "130.00",
+        1000
+       ],
+       "09:34": [
+        "130.00",
+        "131.00",
+        "130.00",
+        "131.00",
+        1000
+       ],
+       "11:00": [
+        "131.60",
+        "131.60",
+        "120.40",
+        "125.00",
+        1000
+       ]
+      }
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -242.022,
+        "ret": -0.00968088,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 120.4,
+        "P_ref": 131.4,
+        "R_plan": 11,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 22,
+        "entry_bar": "09:35",
+        "entry_ref": 131.4,
+        "entry_price": 131.4,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 120.4,
+        "target": 241.4,
+        "exit_bar": "11:00",
+        "exit_ref": 120.4,
+        "exit_price": 120.4,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -11.001,
+        "net": -242.022,
+        "R_real": 11,
+        "R_budget": -0.968088,
+        "R_stop": -1.0000909090909091,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Paper: R = 131.40 - 120.40 = 11.00, 22 = floor(250/11.00 = 22.73). Exact decimals: 120.40 touches 120.40. long: in 131.40, out 120.40, -11.001 a share, x 22 = -242.022."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 13.177999999999875,
+        "ret": 0.000527119999999995,
+        "aum": 25013.178,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.08371385083713856
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 22,
+        "entry_bar": "09:35",
+        "entry_ref": 131.4,
+        "entry_price": 131.4,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 120.39999999999999,
+        "target": null,
+        "exit_bar": "15:59",
+        "exit_ref": 132.0,
+        "exit_price": 132.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.5989999999999943,
+        "net": 13.177999999999875,
+        "flags": []
+       }
+      ]
+     },
+     "why": "131.4 x (1 - |120.4/131.4 - 1|) is 120.39999999999999 in doubles. The low 120.4 is above it, so the coded test low <= stop_price is false: held to the last close. long: in 131.40, out 132.0, x 22 less commission = 13.178."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 13.177999999999875,
+        "ret": 0.000527119999999995,
+        "aum": 25013.178,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.08371385083713856
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 22,
+        "entry_bar": "09:35",
+        "entry_ref": 131.4,
+        "entry_price": 131.4,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 120.39999999999999,
+        "target": 241.4000000000001,
+        "exit_bar": "15:59",
+        "exit_ref": 132.0,
+        "exit_price": 132.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.5989999999999943,
+        "net": 13.177999999999875,
+        "flags": []
+       }
+      ]
+     },
+     "why": "131.4 x (1 - |120.4/131.4 - 1|) is 120.39999999999999 in doubles. The low 120.4 is above it, so the coded test low <= stop_price is false: held to the last close. long: in 131.40, out 132.0, x 22 less commission = 13.178."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -255.921,
+        "ret": -0.01023684,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 120.4,
+        "P_ref": 131,
+        "R_plan": 10.6,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 23,
+        "entry_bar": "09:36",
+        "entry_ref": 131.5,
+        "entry_price": 131.51,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 120.4,
+        "target": 242.5,
+        "exit_bar": "11:00",
+        "exit_ref": 120.4,
+        "exit_price": 120.39,
+        "exit_class": "resting_order_level",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -11.127,
+        "net": -255.921,
+        "R_real": 11.1,
+        "R_budget": -1.023684,
+        "R_stop": -1.0024324324324325,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": 1,
+        "shares": 23,
+        "equity_status": "known",
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:37:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:36:00",
+        "ref_price": 131.5,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "E1, S1: R_plan = 131.00 - 120.40 = 10.60, 23 = floor(250/10.60 = 23.58). Exact decimals: triggered. long: in 131.51, out 120.39, -11.127 a share, x 23 = -255.921."
+    }
+   ]
+  },
+  {
+   "case": "short, the rebuilt stop lies above the decimal",
+   "note": "Short, stop 101.00, notebook and paper entry 99.25. The high of bar 11:00 is 101.00, the high of the opening range to the cent. Day 1 is flat: the notebooks skip it.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "99.25",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "99.40",
+        1000
+       ],
+       [
+        "09:37",
+        "10:59",
+        "99.30",
+        1000
+       ],
+       [
+        "11:01",
+        "15:58",
+        "99.10",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "98.80",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.20",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "101.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.00",
+        "99.75",
+        "99.75",
+        1000
+       ],
+       "11:00": [
+        "99.30",
+        "101.00",
+        "99.30",
+        "100.60",
+        1000
+       ]
+      }
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -248.642,
+        "ret": -0.00994568,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.25,
+        "R_plan": 1.75,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": -1,
+        "shares": 142,
+        "entry_bar": "09:35",
+        "entry_ref": 99.25,
+        "entry_price": 99.25,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 101,
+        "target": 81.75,
+        "exit_bar": "11:00",
+        "exit_ref": 101,
+        "exit_price": 101,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.751,
+        "net": -248.642,
+        "R_real": 1.75,
+        "R_budget": -0.994568,
+        "R_stop": -1.0005714285714287,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Paper: R = 101.00 - 99.25 = 1.75, 142 = floor(250/1.75 = 142.86). Exact decimals: 101.00 touches 101.00. short: in 99.25, out 101.00, -1.751 a share, x 142 = -248.642."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 63.7580000000004,
+        "ret": 0.002550320000000016,
+        "aum": 25063.758,
+        "direction": -1,
+        "flags": [],
+        "stop_ratio": 0.017632241813602123
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": -1,
+        "shares": 142,
+        "entry_bar": "09:35",
+        "entry_ref": 99.25,
+        "entry_price": 99.25,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 101.00000000000001,
+        "target": null,
+        "exit_bar": "15:59",
+        "exit_ref": 98.8,
+        "exit_price": 98.8,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.44900000000000284,
+        "net": 63.7580000000004,
+        "flags": []
+       }
+      ]
+     },
+     "why": "99.25 x (1 + |101/99.25 - 1|) is 101.00000000000001 in doubles. The high 101.0 is below it, so the coded test high >= stop_price is false: held to the last close. short: in 99.25, out 98.8, x 142 less commission = 63.758."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 63.7580000000004,
+        "ret": 0.002550320000000016,
+        "aum": 25063.758,
+        "direction": -1,
+        "flags": [],
+        "stop_ratio": 0.017632241813602123
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": -1,
+        "shares": 142,
+        "entry_bar": "09:35",
+        "entry_ref": 99.25,
+        "entry_price": 99.25,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 101.00000000000001,
+        "target": 81.74999999999989,
+        "exit_bar": "15:59",
+        "exit_ref": 98.8,
+        "exit_price": 98.8,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.44900000000000284,
+        "net": 63.7580000000004,
+        "flags": []
+       }
+      ]
+     },
+     "why": "99.25 x (1 + |101/99.25 - 1|) is 101.00000000000001 in doubles. The high 101.0 is below it, so the coded test high >= stop_price is false: held to the last close. short: in 99.25, out 98.8, x 142 less commission = 63.758."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -325.4,
+        "ret": -0.013016,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.75,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": -1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 99.4,
+        "entry_price": 99.39,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 101,
+        "target": 83.4,
+        "exit_bar": "11:00",
+        "exit_ref": 101,
+        "exit_price": 101.01,
+        "exit_class": "resting_order_level",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.627,
+        "net": -325.4,
+        "R_real": 1.6,
+        "R_budget": -1.3016,
+        "R_stop": -1.016875,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": -1,
+        "shares": 200,
+        "equity_status": "known",
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:01",
+        "decision_ts": "09:35:01",
+        "order_submit_ts": "09:35:02",
+        "order_live_ts": "09:35:03",
+        "fill_ref_bar_start_ts": "09:36:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:37:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:36:00",
+        "ref_price": 99.4,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "E1, S1: R_plan = 101.00 - 99.75 = 1.25, 200 = 250/1.25 (the cap term is 250.6). Exact decimals: triggered. short: in 99.39, out 101.01, -1.627 a share, x 200 = -325.4."
+    }
+   ]
+  }
+ ],
+ "not_applicable": [
+  {
+   "specs": [
+    "B0-paper",
+    "B1-paper",
+    "B2-paper",
+    "B1-exec.text",
+    "B1-exec.code",
+    "B2-exec.text",
+    "B2-exec.code",
+    "B1-code-py",
+    "B1-code-matlab",
+    "B2-code-py",
+    "B2-code-matlab"
+   ],
+   "reason": "Strategy B has no resting stop; its stops are read at decisions (SPEC 4.1, 4.2)."
+  }
+ ],
+ "withheld": [],
+ "spec_questions": []
+}

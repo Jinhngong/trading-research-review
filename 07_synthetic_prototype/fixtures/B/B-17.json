@@ -1,0 +1,1928 @@
+{
+ "fixture": "B-17",
+ "title": "Change every field of bar tau",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "base",
+   "note": "Long at 11:00, reversed at 11:30. The two cases differ only in bars 11:00 and 11:30, the bars that start at a decision time, in all five fields.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "10:58",
+        "132.00",
+        1000
+       ],
+       [
+        "10:59",
+        "10:59",
+        "135.00",
+        1
+       ],
+       [
+        "11:01",
+        "11:28",
+        "135.20",
+        1
+       ],
+       [
+        "11:29",
+        "11:29",
+        "129.00",
+        1
+       ],
+       [
+        "11:31",
+        "15:58",
+        "128.80",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "128.00",
+        1
+       ]
+      ],
+      "bars": {
+       "11:00": [
+        "135.10",
+        "135.30",
+        "134.90",
+        "135.15",
+        5
+       ],
+       "11:30": [
+        "128.90",
+        "129.10",
+        "128.70",
+        "128.85",
+        5
+       ]
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -4280.078,
+        "ret": -0.04280078,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "11:01",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "11:31",
+        "exit_ref": 128.8,
+        "exit_price": 128.79,
+        "exit_class": "next_bar_open_proxy",
+        "exit_type": "signal",
+        "result_per_share": -6.427,
+        "net": -4865.239,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "11:31",
+        "entry_ref": 128.8,
+        "entry_price": 128.79,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00003370748644,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        },
+        "11:30": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00118137062205,
+         "band_window_status": "complete",
+         "position_before": 1,
+         "action": "reverse_to_short",
+         "flags": []
+        }
+       }
+      },
+      "orders": [
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": 1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:00:00",
+        "data_available_ts": "11:00:01",
+        "decision_ts": "11:00:01",
+        "order_submit_ts": "11:00:02",
+        "order_live_ts": "11:00:03",
+        "fill_ref_bar_start_ts": "11:01:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "11:02:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:01:00",
+        "ref_price": 135.2,
+        "fill_class": "next_bar_open_proxy"
+       },
+       {
+        "date": "2099-01-27",
+        "kind": "close",
+        "side": 1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:30:00",
+        "data_available_ts": "11:30:01",
+        "decision_ts": "11:30:01",
+        "order_submit_ts": "11:30:02",
+        "order_live_ts": "11:30:03",
+        "fill_ref_bar_start_ts": "11:31:00",
+        "lifetime_rule": null,
+        "entry_expiry_ts": null,
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:31:00",
+        "ref_price": 128.8,
+        "fill_class": "next_bar_open_proxy"
+       },
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": -1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:30:00",
+        "data_available_ts": "11:30:01",
+        "decision_ts": "11:30:01",
+        "order_submit_ts": "11:30:02",
+        "order_live_ts": "11:30:03",
+        "fill_ref_bar_start_ts": "11:31:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "11:32:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:31:00",
+        "ref_price": 128.8,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "E1: decision, size, orders and fills are the same in both cases (135.20 and 128.80, the opens of bars 11:01 and 11:31). VWAP at 11:30 contains bar 11:00, which had ended by then; the decision is the same. long: in 135.21, out 128.79, -6.427 a share, x 757 = -4865.239; short: in 128.79, out 128.01, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E0",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -4052.978,
+        "ret": -0.04052978,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "11:00",
+        "entry_ref": 135.1,
+        "entry_price": 135.11,
+        "entry_class": "idealised:zero_latency_next_print",
+        "exit_bar": "11:30",
+        "exit_ref": 128.9,
+        "exit_price": 128.89,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "signal",
+        "result_per_share": -6.227,
+        "net": -4713.839,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "11:30",
+        "entry_ref": 128.9,
+        "entry_price": 128.89,
+        "entry_class": "idealised:zero_latency_next_print",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.873,
+        "net": 660.861,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00003370748644,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        },
+        "11:30": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00118137062205,
+         "band_window_status": "complete",
+         "position_before": 1,
+         "action": "reverse_to_short",
+         "flags": []
+        }
+       }
+      },
+      "orders": [
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": 1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:00:00",
+        "data_available_ts": "11:00:00",
+        "decision_ts": "11:00:00",
+        "order_submit_ts": "11:00:00",
+        "order_live_ts": "11:00:00",
+        "fill_ref_bar_start_ts": "11:00:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "11:01:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:00:00",
+        "ref_price": 135.1,
+        "fill_class": "idealised:zero_latency_next_print"
+       },
+       {
+        "date": "2099-01-27",
+        "kind": "close",
+        "side": 1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:30:00",
+        "data_available_ts": "11:30:00",
+        "decision_ts": "11:30:00",
+        "order_submit_ts": "11:30:00",
+        "order_live_ts": "11:30:00",
+        "fill_ref_bar_start_ts": "11:30:00",
+        "lifetime_rule": null,
+        "entry_expiry_ts": null,
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:30:00",
+        "ref_price": 128.9,
+        "fill_class": "idealised:zero_latency_next_print"
+       },
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": -1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:30:00",
+        "data_available_ts": "11:30:00",
+        "decision_ts": "11:30:00",
+        "order_submit_ts": "11:30:00",
+        "order_live_ts": "11:30:00",
+        "fill_ref_bar_start_ts": "11:30:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "11:31:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:30:00",
+        "ref_price": 128.9,
+        "fill_class": "idealised:zero_latency_next_print"
+       }
+      ]
+     },
+     "why": "E0: the fill is the open of bar tau, so it follows the change: 135.10 and 128.90. long: in 135.11, out 128.89, -6.227 a share, x 757 = -4713.839; short: in 128.89, out 128.01, 0.873 a share, x 757 = 660.861."
+    }
+   ]
+  },
+  {
+   "case": "bars 11:00 and 11:30 changed",
+   "note": "Long at 11:00, reversed at 11:30. The two cases differ only in bars 11:00 and 11:30, the bars that start at a decision time, in all five fields.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "10:58",
+        "132.00",
+        1000
+       ],
+       [
+        "10:59",
+        "10:59",
+        "135.00",
+        1
+       ],
+       [
+        "11:01",
+        "11:28",
+        "135.20",
+        1
+       ],
+       [
+        "11:29",
+        "11:29",
+        "129.00",
+        1
+       ],
+       [
+        "11:31",
+        "15:58",
+        "128.80",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "128.00",
+        1
+       ]
+      ],
+      "bars": {
+       "11:00": [
+        "140.00",
+        "141.00",
+        "120.00",
+        "121.00",
+        999
+       ],
+       "11:30": [
+        "125.00",
+        "139.00",
+        "124.00",
+        "138.00",
+        777
+       ]
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -4280.078,
+        "ret": -0.04280078,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "11:01",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "11:31",
+        "exit_ref": 128.8,
+        "exit_price": 128.79,
+        "exit_class": "next_bar_open_proxy",
+        "exit_type": "signal",
+        "result_per_share": -6.427,
+        "net": -4865.239,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "11:31",
+        "entry_ref": 128.8,
+        "entry_price": 128.79,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00003370748644,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        },
+        "11:30": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.94921192060337,
+         "band_window_status": "complete",
+         "position_before": 1,
+         "action": "reverse_to_short",
+         "flags": []
+        }
+       }
+      },
+      "orders": [
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": 1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:00:00",
+        "data_available_ts": "11:00:01",
+        "decision_ts": "11:00:01",
+        "order_submit_ts": "11:00:02",
+        "order_live_ts": "11:00:03",
+        "fill_ref_bar_start_ts": "11:01:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "11:02:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:01:00",
+        "ref_price": 135.2,
+        "fill_class": "next_bar_open_proxy"
+       },
+       {
+        "date": "2099-01-27",
+        "kind": "close",
+        "side": 1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:30:00",
+        "data_available_ts": "11:30:01",
+        "decision_ts": "11:30:01",
+        "order_submit_ts": "11:30:02",
+        "order_live_ts": "11:30:03",
+        "fill_ref_bar_start_ts": "11:31:00",
+        "lifetime_rule": null,
+        "entry_expiry_ts": null,
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:31:00",
+        "ref_price": 128.8,
+        "fill_class": "next_bar_open_proxy"
+       },
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": -1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:30:00",
+        "data_available_ts": "11:30:01",
+        "decision_ts": "11:30:01",
+        "order_submit_ts": "11:30:02",
+        "order_live_ts": "11:30:03",
+        "fill_ref_bar_start_ts": "11:31:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "11:32:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:31:00",
+        "ref_price": 128.8,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "E1: decision, size, orders and fills are the same in both cases (135.20 and 128.80, the opens of bars 11:01 and 11:31). VWAP at 11:30 contains bar 11:00, which had ended by then; the decision is the same. long: in 135.21, out 128.79, -6.427 a share, x 757 = -4865.239; short: in 128.79, out 128.01, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E0",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -13666.878,
+        "ret": -0.13666878,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "11:00",
+        "entry_ref": 140,
+        "entry_price": 140.01,
+        "entry_class": "idealised:zero_latency_next_print",
+        "exit_bar": "11:30",
+        "exit_ref": 125,
+        "exit_price": 124.99,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "signal",
+        "result_per_share": -15.027,
+        "net": -11375.439,
+        "flags": []
+       },
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "11:30",
+        "entry_ref": 125,
+        "entry_price": 124.99,
+        "entry_class": "idealised:zero_latency_next_print",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": -3.027,
+        "net": -2291.439,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "11:00": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00003370748644,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        },
+        "11:30": {
+         "p": 129,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 131.94921192060337,
+         "band_window_status": "complete",
+         "position_before": 1,
+         "action": "reverse_to_short",
+         "flags": []
+        }
+       }
+      },
+      "orders": [
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": 1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:00:00",
+        "data_available_ts": "11:00:00",
+        "decision_ts": "11:00:00",
+        "order_submit_ts": "11:00:00",
+        "order_live_ts": "11:00:00",
+        "fill_ref_bar_start_ts": "11:00:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "11:01:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:00:00",
+        "ref_price": 140,
+        "fill_class": "idealised:zero_latency_next_print"
+       },
+       {
+        "date": "2099-01-27",
+        "kind": "close",
+        "side": 1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:30:00",
+        "data_available_ts": "11:30:00",
+        "decision_ts": "11:30:00",
+        "order_submit_ts": "11:30:00",
+        "order_live_ts": "11:30:00",
+        "fill_ref_bar_start_ts": "11:30:00",
+        "lifetime_rule": null,
+        "entry_expiry_ts": null,
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:30:00",
+        "ref_price": 125,
+        "fill_class": "idealised:zero_latency_next_print"
+       },
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": -1,
+        "shares": 757,
+        "decision_bar_end_ts": "11:30:00",
+        "data_available_ts": "11:30:00",
+        "decision_ts": "11:30:00",
+        "order_submit_ts": "11:30:00",
+        "order_live_ts": "11:30:00",
+        "fill_ref_bar_start_ts": "11:30:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "11:31:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "11:30:00",
+        "ref_price": 125,
+        "fill_class": "idealised:zero_latency_next_print"
+       }
+      ]
+     },
+     "why": "E0: the fill is the open of bar tau, so it follows the change: 140.00 and 125.00. long: in 140.01, out 124.99, -15.027 a share, x 757 = -11375.439; short: in 124.99, out 128.01, -3.027 a share, x 757 = -2291.439."
+    }
+   ]
+  }
+ ],
+ "not_applicable": [
+  {
+   "specs": [
+    "A1-paper.touch",
+    "A1-paper.through",
+    "A2-paper.touch",
+    "A2-paper.through",
+    "A-nb2025",
+    "A-nb2026",
+    "A1-exec",
+    "A2-exec"
+   ],
+   "reason": "Strategy A file; the row is about Strategy B."
+  },
+  {
+   "specs": [
+    "B0-paper",
+    "B1-paper",
+    "B2-paper",
+    "B1-code-py",
+    "B1-code-matlab",
+    "B2-code-py",
+    "B2-code-matlab"
+   ],
+   "reason": "The row compares E0 with E1, which only the -exec files have."
+  }
+ ],
+ "withheld": [],
+ "spec_questions": []
+}

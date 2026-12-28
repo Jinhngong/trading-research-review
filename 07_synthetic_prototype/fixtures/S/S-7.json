@@ -1,0 +1,3164 @@
+{
+ "fixture": "S-7",
+ "title": "A cell whose equity rises, falls and rises again",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "A: five sessions",
+   "note": "Session 1 gains, 2 and 3 are stopped out (long, then short), 4 is flat and does not trade, 5 gains less than was lost. The running peak is the equity after session 1: above the start, and not reached again.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "100.60",
+        1000
+       ],
+       [
+        "09:37",
+        "10:59",
+        "102.00",
+        1000
+       ],
+       [
+        "11:00",
+        "15:58",
+        "106.00",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "107.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "100.60",
+        1000
+       ],
+       [
+        "09:37",
+        "15:58",
+        "100.70",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ],
+       "11:00": [
+        "100.70",
+        "100.70",
+        "98.80",
+        "99.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "99.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "99.40",
+        1000
+       ],
+       [
+        "09:37",
+        "15:59",
+        "99.30",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.20",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "101.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.00",
+        "99.75",
+        "99.75",
+        1000
+       ],
+       "11:00": [
+        "99.30",
+        "101.20",
+        "99.30",
+        "100.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "flat"
+     },
+     "2099-01-09": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "100.60",
+        1000
+       ],
+       [
+        "09:37",
+        "15:58",
+        "102.00",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "103.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ]
+      }
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-05"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 1078.834,
+        "ret": 0.04315336,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       },
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 26078.834,
+        "net": -259.673,
+        "ret": -0.009957231983607855,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       },
+       "2099-01-07": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25819.161,
+        "net": -258.172,
+        "ret": -0.009999240486551828,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       },
+       "2099-01-08": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25560.989,
+        "net": 0,
+        "ret": 0,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 0
+       },
+       "2099-01-09": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25560.989,
+        "net": 424.83,
+        "ret": 0.016620248926987918,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-05",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "15:59",
+        "exit_ref": 107,
+        "exit_price": 107,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 6.499,
+        "net": 1078.834,
+        "R_real": 1.5,
+        "R_budget": 4.315336,
+        "R_stop": 4.332666666666666,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       },
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 173,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "11:00",
+        "exit_ref": 99,
+        "exit_price": 99,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.501,
+        "net": -259.673,
+        "R_real": 1.5,
+        "R_budget": -0.9957231983607856,
+        "R_stop": -1.0006666666666666,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       },
+       {
+        "date": "2099-01-07",
+        "side": -1,
+        "shares": 172,
+        "entry_bar": "09:35",
+        "entry_ref": 99.5,
+        "entry_price": 99.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 101,
+        "target": 84.5,
+        "exit_bar": "11:00",
+        "exit_ref": 101,
+        "exit_price": 101,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.501,
+        "net": -258.172,
+        "R_real": 1.5,
+        "R_budget": -0.9999240486551829,
+        "R_stop": -1.0006666666666666,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       },
+       {
+        "date": "2099-01-09",
+        "side": 1,
+        "shares": 170,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "15:59",
+        "exit_ref": 103,
+        "exit_price": 103,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 2.499,
+        "net": 424.83,
+        "R_real": 1.5,
+        "R_budget": 1.662024892698792,
+        "R_stop": 1.666,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ],
+      "cell": {
+       "class": "complete",
+       "n_sessions": 5,
+       "n_priced": 5,
+       "n_unpriced": 0,
+       "n_warmup": 0,
+       "unpriced_own": [],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "headline": {
+        "total_return": 0.03943276,
+        "mean_ret": 0.007963427291365647,
+        "ann_vol": 0.35677895171036367,
+        "sharpe": 5.624725527679861,
+        "max_drawdown": 0.019856907712975203
+       },
+       "descriptive": null,
+       "or_low": null,
+       "or_high": null
+      }
+     },
+     "why": "Each session is sized from the equity the one before wrote. The largest fall runs from the equity after session 1 to that after session 3 and is divided by the first of the two, not by 25,000. The flat session is a zero in the series: five returns, divisor 4. Drawdown (26078.834 - 25560.989)/26078.834. long: in 100.50, out 107.00, 6.499 a share, x 166 = 1078.834; long: in 100.50, out 99.00, -1.501 a share, x 173 = -259.673; short: in 99.50, out 101.00, -1.501 a share, x 172 = -258.172; long: in 100.50, out 103.00, 2.499 a share, x 170 = 424.83."
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-05",
+      "overrides": {
+       "equity_rule": "fre"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 1078.834,
+        "ret": 0.04315336,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       },
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -249.166,
+        "ret": -0.00996664,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       },
+       "2099-01-07": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -249.166,
+        "ret": -0.00996664,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       },
+       "2099-01-08": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 0,
+        "ret": 0,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 0
+       },
+       "2099-01-09": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 414.834,
+        "ret": 0.01659336,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-05",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "15:59",
+        "exit_ref": 107,
+        "exit_price": 107,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 6.499,
+        "net": 1078.834,
+        "R_real": 1.5,
+        "R_budget": 4.315336,
+        "R_stop": 4.332666666666666,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       },
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "11:00",
+        "exit_ref": 99,
+        "exit_price": 99,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.501,
+        "net": -249.166,
+        "R_real": 1.5,
+        "R_budget": -0.996664,
+        "R_stop": -1.0006666666666666,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       },
+       {
+        "date": "2099-01-07",
+        "side": -1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 99.5,
+        "entry_price": 99.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 101,
+        "target": 84.5,
+        "exit_bar": "11:00",
+        "exit_ref": 101,
+        "exit_price": 101,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.501,
+        "net": -249.166,
+        "R_real": 1.5,
+        "R_budget": -0.996664,
+        "R_stop": -1.0006666666666666,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       },
+       {
+        "date": "2099-01-09",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "15:59",
+        "exit_ref": 103,
+        "exit_price": 103,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 2.499,
+        "net": 414.834,
+        "R_real": 1.5,
+        "R_budget": 1.659336,
+        "R_stop": 1.666,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ],
+      "cell": {
+       "class": "complete",
+       "n_sessions": 5,
+       "n_priced": 5,
+       "n_unpriced": 0,
+       "n_warmup": 0,
+       "unpriced_own": [],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "headline": {
+        "total_return": 0.03981344,
+        "mean_ret": 0.007962688,
+        "ann_vol": 0.3566643628323355,
+        "sharpe": 5.626010291763527,
+        "max_drawdown": 0.019108676407848604
+       },
+       "descriptive": null,
+       "or_low": null,
+       "or_high": null
+      }
+     },
+     "why": "fre: every session is sized from A_ref = 25,000 and its return is the result over 25,000. The total is the sum of the returns; the drawdown is measured on one plus the running sum. Drawdown 498.332/26078.834. long: in 100.50, out 107.00, 6.499 a share, x 166 = 1078.834; long: in 100.50, out 99.00, -1.501 a share, x 166 = -249.166; short: in 99.50, out 101.00, -1.501 a share, x 166 = -249.166; long: in 100.50, out 103.00, 2.499 a share, x 166 = 414.834."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-05",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 1274.6,
+        "ret": 0.050984,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       },
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 26274.6,
+        "net": -341.67,
+        "ret": -0.013003813568998195,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       },
+       "2099-01-07": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25932.93,
+        "net": -336.789,
+        "ret": -0.012986924346766833,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.75,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       },
+       "2099-01-08": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25596.141,
+        "net": 0,
+        "ret": 0,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 0
+       },
+       "2099-01-09": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25596.141,
+        "net": 484.092,
+        "ret": 0.018912694690969237,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-05",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "15:59",
+        "exit_ref": 107,
+        "exit_price": 106.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 6.373,
+        "net": 1274.6,
+        "R_real": 1.6,
+        "R_budget": 5.0984,
+        "R_stop": 3.983125,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       },
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 210,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "11:00",
+        "exit_ref": 99,
+        "exit_price": 98.99,
+        "exit_class": "resting_order_level",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.627,
+        "net": -341.67,
+        "R_real": 1.6,
+        "R_budget": -1.3003813568998197,
+        "R_stop": -1.016875,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       },
+       {
+        "date": "2099-01-07",
+        "side": -1,
+        "shares": 207,
+        "entry_bar": "09:36",
+        "entry_ref": 99.4,
+        "entry_price": 99.39,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 101,
+        "target": 83.4,
+        "exit_bar": "11:00",
+        "exit_ref": 101,
+        "exit_price": 101.01,
+        "exit_class": "resting_order_level",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.627,
+        "net": -336.789,
+        "R_real": 1.6,
+        "R_budget": -1.2986924346766833,
+        "R_stop": -1.016875,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       },
+       {
+        "date": "2099-01-09",
+        "side": 1,
+        "shares": 204,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "15:59",
+        "exit_ref": 103,
+        "exit_price": 102.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 2.373,
+        "net": 484.092,
+        "R_real": 1.6,
+        "R_budget": 1.8912694690969236,
+        "R_stop": 1.483125,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "cell": {
+       "class": "complete",
+       "n_sessions": 5,
+       "n_priced": 5,
+       "n_unpriced": 0,
+       "n_warmup": 0,
+       "unpriced_own": [],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "headline": {
+        "total_return": 0.04320932,
+        "mean_ret": 0.008781191355040841,
+        "ann_vol": 0.42811689467132885,
+        "sharpe": 5.168822461839856,
+        "max_drawdown": 0.02582185837272499
+       },
+       "descriptive": null,
+       "or_low": null,
+       "or_high": null
+      }
+     },
+     "why": "E1, S1, M-1x. Each session is sized from the equity the one before wrote. The largest fall runs from the equity after session 1 to that after session 3 and is divided by the first of the two, not by 25,000. The flat session is a zero in the series: five returns, divisor 4. Drawdown (26274.6 - 25596.141)/26274.6. long: in 100.61, out 106.99, 6.373 a share, x 200 = 1274.6; long: in 100.61, out 98.99, -1.627 a share, x 210 = -341.67; short: in 99.39, out 101.01, -1.627 a share, x 207 = -336.789; long: in 100.61, out 102.99, 2.373 a share, x 204 = 484.092."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-05",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2",
+      "overrides": {
+       "equity_rule": "fre"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 1274.6,
+        "ret": 0.050984,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       },
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -325.4,
+        "ret": -0.013016,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       },
+       "2099-01-07": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -325.4,
+        "ret": -0.013016,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.75,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       },
+       "2099-01-08": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 0,
+        "ret": 0,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 0
+       },
+       "2099-01-09": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 474.6,
+        "ret": 0.018984,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-05",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "15:59",
+        "exit_ref": 107,
+        "exit_price": 106.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 6.373,
+        "net": 1274.6,
+        "R_real": 1.6,
+        "R_budget": 5.0984,
+        "R_stop": 3.983125,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       },
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "11:00",
+        "exit_ref": 99,
+        "exit_price": 98.99,
+        "exit_class": "resting_order_level",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.627,
+        "net": -325.4,
+        "R_real": 1.6,
+        "R_budget": -1.3016,
+        "R_stop": -1.016875,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       },
+       {
+        "date": "2099-01-07",
+        "side": -1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 99.4,
+        "entry_price": 99.39,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 101,
+        "target": 83.4,
+        "exit_bar": "11:00",
+        "exit_ref": 101,
+        "exit_price": 101.01,
+        "exit_class": "resting_order_level",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.627,
+        "net": -325.4,
+        "R_real": 1.6,
+        "R_budget": -1.3016,
+        "R_stop": -1.016875,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       },
+       {
+        "date": "2099-01-09",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "15:59",
+        "exit_ref": 103,
+        "exit_price": 102.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 2.373,
+        "net": 474.6,
+        "R_real": 1.6,
+        "R_budget": 1.8984,
+        "R_stop": 1.483125,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "cell": {
+       "class": "complete",
+       "n_sessions": 5,
+       "n_priced": 5,
+       "n_unpriced": 0,
+       "n_warmup": 0,
+       "unpriced_own": [],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "headline": {
+        "total_return": 0.043936,
+        "mean_ret": 0.0087872,
+        "ann_vol": 0.4283557774822233,
+        "sharpe": 5.169474806702931,
+        "max_drawdown": 0.024769168702853707
+       },
+       "descriptive": null,
+       "or_low": null,
+       "or_high": null
+      }
+     },
+     "why": "E1, S1, M-1x. fre: every session is sized from A_ref = 25,000 and its return is the result over 25,000. The total is the sum of the returns; the drawdown is measured on one plus the running sum. Drawdown 650.8/26274.6. long: in 100.61, out 106.99, 6.373 a share, x 200 = 1274.6; long: in 100.61, out 98.99, -1.627 a share, x 200 = -325.4; short: in 99.39, out 101.01, -1.627 a share, x 200 = -325.4; long: in 100.61, out 102.99, 2.373 a share, x 200 = 474.6."
+    }
+   ]
+  },
+  {
+   "case": "B: three sessions",
+   "note": "Sessions 2099-01-27 to 2099-01-29. A long that gains, a long that loses at the close and a short that gains less than was lost. Each opens at the close before it, and the average move stays between 1/64 and 0.0171, far inside each entry.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ],
+     [
+      "2099-01-28",
+      "16:00"
+     ],
+     [
+      "2099-01-29",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "10:28",
+        "132.00",
+        1000
+       ],
+       [
+        "10:29",
+        "10:29",
+        "135.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "135.10",
+        1
+       ],
+       [
+        "10:31",
+        "15:58",
+        "135.20",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "139.00",
+        1
+       ]
+      ]
+     },
+     "2099-01-28": {
+      "segments": [
+       [
+        "09:30",
+        "10:28",
+        "139.00",
+        1000
+       ],
+       [
+        "10:29",
+        "10:29",
+        "142.50",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "142.60",
+        1
+       ],
+       [
+        "10:31",
+        "15:58",
+        "142.70",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "140.00",
+        1
+       ]
+      ]
+     },
+     "2099-01-29": {
+      "segments": [
+       [
+        "09:30",
+        "10:28",
+        "140.00",
+        1000
+       ],
+       [
+        "10:29",
+        "10:29",
+        "136.50",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "136.40",
+        1
+       ],
+       [
+        "10:31",
+        "15:58",
+        "136.30",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "134.00",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper",
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 3021.187,
+        "ret": 0.03021187,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "PC": 132
+       },
+       "2099-01-28": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 103021.187,
+        "net": -1859.169,
+        "ret": -0.01804647232418318,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 139,
+        "PC": 139
+       },
+       "2099-01-29": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 101162.018,
+        "net": 1798.502,
+        "ret": 0.01777843142670404,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 140,
+        "PC": 140
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 139,
+        "exit_price": 138.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 3.991,
+        "net": 3021.187,
+        "flags": []
+       },
+       {
+        "date": "2099-01-28",
+        "side": 1,
+        "shares": 741,
+        "entry_bar": "10:29",
+        "entry_ref": 142.5,
+        "entry_price": 142.501,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 140,
+        "exit_price": 139.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": -2.509,
+        "net": -1859.169,
+        "flags": []
+       },
+       {
+        "date": "2099-01-29",
+        "side": -1,
+        "shares": 722,
+        "entry_bar": "10:29",
+        "entry_ref": 136.5,
+        "entry_price": 136.499,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 134,
+        "exit_price": 134.001,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 2.491,
+        "net": 1798.502,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-28": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-29": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_short"
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "n_sessions": 3,
+       "n_priced": 3,
+       "n_unpriced": 0,
+       "n_warmup": 0,
+       "unpriced_own": [],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "headline": {
+        "total_return": 0.0296052,
+        "mean_ret": 0.009981276367506954,
+        "ann_vol": 0.39775499060421715,
+        "sharpe": 6.323696003891407,
+        "max_drawdown": 0.01804647232418318
+       },
+       "descriptive": null,
+       "or_low": null,
+       "or_high": null
+      }
+     },
+     "why": "Each session is sized from the equity the one before wrote. The fall of session 2 is divided by the peak after session 1. long: in 135.001, out 138.999, 3.991 a share, x 757 = 3021.187; long: in 142.501, out 139.999, -2.509 a share, x 741 = -1859.169; short: in 136.499, out 134.001, 2.491 a share, x 722 = 1798.502."
+    },
+    {
+     "specs": [
+      "B0-paper",
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "equity_rule": "fre"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 3021.187,
+        "ret": 0.03021187,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "PC": 132
+       },
+       "2099-01-28": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -1803.971,
+        "ret": -0.01803971,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 139,
+        "PC": 139
+       },
+       "2099-01-29": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1778.574,
+        "ret": 0.01778574,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 140,
+        "PC": 140
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 139,
+        "exit_price": 138.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 3.991,
+        "net": 3021.187,
+        "flags": []
+       },
+       {
+        "date": "2099-01-28",
+        "side": 1,
+        "shares": 719,
+        "entry_bar": "10:29",
+        "entry_ref": 142.5,
+        "entry_price": 142.501,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 140,
+        "exit_price": 139.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": -2.509,
+        "net": -1803.971,
+        "flags": []
+       },
+       {
+        "date": "2099-01-29",
+        "side": -1,
+        "shares": 714,
+        "entry_bar": "10:29",
+        "entry_ref": 136.5,
+        "entry_price": 136.499,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 134,
+        "exit_price": 134.001,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 2.491,
+        "net": 1778.574,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-28": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-29": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_short"
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "n_sessions": 3,
+       "n_priced": 3,
+       "n_unpriced": 0,
+       "n_warmup": 0,
+       "unpriced_own": [],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "headline": {
+        "total_return": 0.0299579,
+        "mean_ret": 0.009985966666666667,
+        "ann_vol": 0.3977130057880728,
+        "sharpe": 6.327335448871226,
+        "max_drawdown": 0.017510679623600145
+       },
+       "descriptive": null,
+       "or_low": null,
+       "or_high": null
+      }
+     },
+     "why": "fre: sizes from A_ref = 100,000; returns over 100,000; total and drawdown on their running sum. long: in 135.001, out 138.999, 3.991 a share, x 757 = 3021.187; long: in 142.501, out 139.999, -2.509 a share, x 719 = -1803.971; short: in 136.499, out 134.001, 2.491 a share, x 714 = 1778.574."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 5834.842,
+        "ret": 0.05834842,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "PC": 132,
+        "vol_window_status": "complete",
+        "sigma_d": 0.010359198177731534
+       },
+       "2099-01-28": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 105834.842,
+        "net": -2240.537,
+        "ret": -0.021170126563802117,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 139,
+        "PC": 139,
+        "vol_window_status": "complete",
+        "sigma_d": 0.01703691532418086
+       },
+       "2099-01-29": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 103594.305,
+        "net": 2172.152,
+        "ret": 0.020967870772432905,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 140,
+        "PC": 140,
+        "vol_window_status": "complete",
+        "sigma_d": 0.016970575263644292
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1462,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 139,
+        "exit_price": 138.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 3.991,
+        "net": 5834.842,
+        "flags": []
+       },
+       {
+        "date": "2099-01-28",
+        "side": 1,
+        "shares": 893,
+        "entry_bar": "10:29",
+        "entry_ref": 142.5,
+        "entry_price": 142.501,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 140,
+        "exit_price": 139.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": -2.509,
+        "net": -2240.537,
+        "flags": []
+       },
+       {
+        "date": "2099-01-29",
+        "side": -1,
+        "shares": 872,
+        "entry_bar": "10:29",
+        "entry_ref": 136.5,
+        "entry_price": 136.499,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 134,
+        "exit_price": 134.001,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 2.491,
+        "net": 2172.152,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-28": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-29": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_short"
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "n_sessions": 3,
+       "n_priced": 3,
+       "n_unpriced": 0,
+       "n_warmup": 0,
+       "unpriced_own": [],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "headline": {
+        "total_return": 0.05766457,
+        "mean_ret": 0.019382054736210262,
+        "ann_vol": 0.6315353134723922,
+        "sharpe": 7.73397415683629,
+        "max_drawdown": 0.021170126563802117
+       },
+       "descriptive": null,
+       "or_low": null,
+       "or_high": null
+      }
+     },
+     "why": "Each session is sized from the equity the one before wrote. The fall of session 2 is divided by the peak after session 1. 0.02/sd = 1.93065, 1.17392, 1.17851. long: in 135.001, out 138.999, 3.991 a share, x 1462 = 5834.842; long: in 142.501, out 139.999, -2.509 a share, x 893 = -2240.537; short: in 136.499, out 134.001, 2.491 a share, x 872 = 2172.152."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "equity_rule": "fre"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 5834.842,
+        "ret": 0.05834842,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "PC": 132,
+        "vol_window_status": "complete",
+        "sigma_d": 0.010359198177731534
+       },
+       "2099-01-28": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -2117.596,
+        "ret": -0.02117596,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 139,
+        "PC": 139,
+        "vol_window_status": "complete",
+        "sigma_d": 0.01703691532418086
+       },
+       "2099-01-29": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 2094.931,
+        "ret": 0.02094931,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 140,
+        "PC": 140,
+        "vol_window_status": "complete",
+        "sigma_d": 0.016970575263644292
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1462,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 139,
+        "exit_price": 138.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 3.991,
+        "net": 5834.842,
+        "flags": []
+       },
+       {
+        "date": "2099-01-28",
+        "side": 1,
+        "shares": 844,
+        "entry_bar": "10:29",
+        "entry_ref": 142.5,
+        "entry_price": 142.501,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 140,
+        "exit_price": 139.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": -2.509,
+        "net": -2117.596,
+        "flags": []
+       },
+       {
+        "date": "2099-01-29",
+        "side": -1,
+        "shares": 841,
+        "entry_bar": "10:29",
+        "entry_ref": 136.5,
+        "entry_price": 136.499,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 134,
+        "exit_price": 134.001,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 2.491,
+        "net": 2094.931,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-28": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-29": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_short"
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "n_sessions": 3,
+       "n_priced": 3,
+       "n_unpriced": 0,
+       "n_warmup": 0,
+       "unpriced_own": [],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "headline": {
+        "total_return": 0.05812177,
+        "mean_ret": 0.019373923333333334,
+        "ann_vol": 0.6315766543037153,
+        "sharpe": 7.7302234760124815,
+        "max_drawdown": 0.020008495878890243
+       },
+       "descriptive": null,
+       "or_low": null,
+       "or_high": null
+      }
+     },
+     "why": "fre: sizes from A_ref = 100,000; returns over 100,000; total and drawdown on their running sum. 0.02/sd = 1.93065, 1.17392, 1.17851. long: in 135.001, out 138.999, 3.991 a share, x 1462 = 5834.842; long: in 142.501, out 139.999, -2.509 a share, x 844 = -2117.596; short: in 136.499, out 134.001, 2.491 a share, x 841 = 2094.931."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 2856.161,
+        "ret": 0.02856161,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "PC": 132
+       },
+       "2099-01-28": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 102856.161,
+        "net": -2015.253,
+        "ret": -0.019592924530792085,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 139,
+        "PC": 139
+       },
+       "2099-01-29": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100840.908,
+        "net": 1636.56,
+        "ret": 0.016229127964615314,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 140,
+        "PC": 140
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 139,
+        "exit_price": 138.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 3.773,
+        "net": 2856.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       },
+       {
+        "date": "2099-01-28",
+        "side": 1,
+        "shares": 739,
+        "entry_bar": "10:31",
+        "entry_ref": 142.7,
+        "entry_price": 142.71,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 140,
+        "exit_price": 139.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": -2.727,
+        "net": -2015.253,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       },
+       {
+        "date": "2099-01-29",
+        "side": -1,
+        "shares": 720,
+        "entry_bar": "10:31",
+        "entry_ref": 136.3,
+        "entry_price": 136.29,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 134,
+        "exit_price": 134.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 2.273,
+        "net": 1636.56,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-28": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-29": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_short"
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "n_sessions": 3,
+       "n_priced": 3,
+       "n_unpriced": 0,
+       "n_warmup": 0,
+       "unpriced_own": [],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "headline": {
+        "total_return": 0.02477468,
+        "mean_ret": 0.008399271144607742,
+        "ann_vol": 0.3970832251160837,
+        "sharpe": 5.330409834921578,
+        "max_drawdown": 0.019592924530792085
+       },
+       "descriptive": null,
+       "or_low": null,
+       "or_high": null
+      }
+     },
+     "why": "E1, S1, M-1x. Each session is sized from the equity the one before wrote. The fall of session 2 is divided by the peak after session 1. long: in 135.21, out 138.99, 3.773 a share, x 757 = 2856.161; long: in 142.71, out 139.99, -2.727 a share, x 739 = -2015.253; short: in 136.29, out 134.01, 2.273 a share, x 720 = 1636.56."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "equity_rule": "fre"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 2856.161,
+        "ret": 0.02856161,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "PC": 132
+       },
+       "2099-01-28": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -1960.713,
+        "ret": -0.01960713,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 139,
+        "PC": 139
+       },
+       "2099-01-29": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1622.922,
+        "ret": 0.01622922,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 140,
+        "PC": 140
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 139,
+        "exit_price": 138.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 3.773,
+        "net": 2856.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       },
+       {
+        "date": "2099-01-28",
+        "side": 1,
+        "shares": 719,
+        "entry_bar": "10:31",
+        "entry_ref": 142.7,
+        "entry_price": 142.71,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 140,
+        "exit_price": 139.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": -2.727,
+        "net": -1960.713,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       },
+       {
+        "date": "2099-01-29",
+        "side": -1,
+        "shares": 714,
+        "entry_bar": "10:31",
+        "entry_ref": 136.3,
+        "entry_price": 136.29,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 134,
+        "exit_price": 134.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 2.273,
+        "net": 1622.922,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-28": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-29": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_short"
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "n_sessions": 3,
+       "n_priced": 3,
+       "n_unpriced": 0,
+       "n_warmup": 0,
+       "unpriced_own": [],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "headline": {
+        "total_return": 0.0251837,
+        "mean_ret": 0.008394566666666667,
+        "ann_vol": 0.39720963253694186,
+        "sharpe": 5.325728851259058,
+        "max_drawdown": 0.01906266946906564
+       },
+       "descriptive": null,
+       "or_low": null,
+       "or_high": null
+      }
+     },
+     "why": "E1, S1, M-1x. fre: sizes from A_ref = 100,000; returns over 100,000; total and drawdown on their running sum. long: in 135.21, out 138.99, 3.773 a share, x 757 = 2856.161; long: in 142.71, out 139.99, -2.727 a share, x 719 = -1960.713; short: in 136.29, out 134.01, 2.273 a share, x 714 = 1622.922."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 2856.161,
+        "ret": 0.02856161,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "PC": 132,
+        "vol_window_status": "complete",
+        "sigma_d": 0.010359198177731534
+       },
+       "2099-01-28": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 102856.161,
+        "net": -2015.253,
+        "ret": -0.019592924530792085,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 139,
+        "PC": 139,
+        "vol_window_status": "complete",
+        "sigma_d": 0.01703691532418086
+       },
+       "2099-01-29": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100840.908,
+        "net": 1636.56,
+        "ret": 0.016229127964615314,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 140,
+        "PC": 140,
+        "vol_window_status": "complete",
+        "sigma_d": 0.016970575263644292
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 139,
+        "exit_price": 138.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 3.773,
+        "net": 2856.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       },
+       {
+        "date": "2099-01-28",
+        "side": 1,
+        "shares": 739,
+        "entry_bar": "10:31",
+        "entry_ref": 142.7,
+        "entry_price": 142.71,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 140,
+        "exit_price": 139.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": -2.727,
+        "net": -2015.253,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       },
+       {
+        "date": "2099-01-29",
+        "side": -1,
+        "shares": 720,
+        "entry_bar": "10:31",
+        "entry_ref": 136.3,
+        "entry_price": 136.29,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 134,
+        "exit_price": 134.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 2.273,
+        "net": 1636.56,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-28": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-29": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_short"
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "n_sessions": 3,
+       "n_priced": 3,
+       "n_unpriced": 0,
+       "n_warmup": 0,
+       "unpriced_own": [],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "headline": {
+        "total_return": 0.02477468,
+        "mean_ret": 0.008399271144607742,
+        "ann_vol": 0.3970832251160837,
+        "sharpe": 5.330409834921578,
+        "max_drawdown": 0.019592924530792085
+       },
+       "descriptive": null,
+       "or_low": null,
+       "or_high": null
+      }
+     },
+     "why": "E1, S1, M-1x. 0.02/sd is above 1 on each day, so cap_d = 1.00 binds. Each session is sized from the equity the one before wrote. The fall of session 2 is divided by the peak after session 1. long: in 135.21, out 138.99, 3.773 a share, x 757 = 2856.161; long: in 142.71, out 139.99, -2.727 a share, x 739 = -2015.253; short: in 136.29, out 134.01, 2.273 a share, x 720 = 1636.56."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "equity_rule": "fre"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 2856.161,
+        "ret": 0.02856161,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "PC": 132,
+        "vol_window_status": "complete",
+        "sigma_d": 0.010359198177731534
+       },
+       "2099-01-28": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": -1960.713,
+        "ret": -0.01960713,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 139,
+        "PC": 139,
+        "vol_window_status": "complete",
+        "sigma_d": 0.01703691532418086
+       },
+       "2099-01-29": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1622.922,
+        "ret": 0.01622922,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 140,
+        "PC": 140,
+        "vol_window_status": "complete",
+        "sigma_d": 0.016970575263644292
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 139,
+        "exit_price": 138.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 3.773,
+        "net": 2856.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       },
+       {
+        "date": "2099-01-28",
+        "side": 1,
+        "shares": 719,
+        "entry_bar": "10:31",
+        "entry_ref": 142.7,
+        "entry_price": 142.71,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 140,
+        "exit_price": 139.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": -2.727,
+        "net": -1960.713,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       },
+       {
+        "date": "2099-01-29",
+        "side": -1,
+        "shares": 714,
+        "entry_bar": "10:31",
+        "entry_ref": 136.3,
+        "entry_price": 136.29,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 134,
+        "exit_price": 134.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 2.273,
+        "net": 1622.922,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-28": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_long"
+        }
+       },
+       "2099-01-29": {
+        "10:30": {
+         "position_before": 0,
+         "action": "open_short"
+        }
+       }
+      },
+      "cell": {
+       "class": "complete",
+       "n_sessions": 3,
+       "n_priced": 3,
+       "n_unpriced": 0,
+       "n_warmup": 0,
+       "unpriced_own": [],
+       "unpriced_equity_only": [],
+       "equity_unknown_from": null,
+       "headline": {
+        "total_return": 0.0251837,
+        "mean_ret": 0.008394566666666667,
+        "ann_vol": 0.39720963253694186,
+        "sharpe": 5.325728851259058,
+        "max_drawdown": 0.01906266946906564
+       },
+       "descriptive": null,
+       "or_low": null,
+       "or_high": null
+      }
+     },
+     "why": "E1, S1, M-1x. 0.02/sd is above 1 on each day, so cap_d = 1.00 binds. fre: sizes from A_ref = 100,000; returns over 100,000; total and drawdown on their running sum. long: in 135.21, out 138.99, 3.773 a share, x 757 = 2856.161; long: in 142.71, out 139.99, -2.727 a share, x 719 = -1960.713; short: in 136.29, out 134.01, 2.273 a share, x 714 = 1622.922."
+    }
+   ]
+  }
+ ],
+ "not_applicable": [
+  {
+   "specs": [
+    "A-nb2025",
+    "A-nb2026"
+   ],
+   "reason": "The cell of a notebook file is null (INTERFACE 3.5)."
+  },
+  {
+   "specs": [
+    "B1-code-py",
+    "B1-code-matlab",
+    "B2-code-py",
+    "B2-code-matlab"
+   ],
+   "reason": "The cell of a code file holds no figure (F-B12), and the file has no equity_rule."
+  }
+ ],
+ "withheld": [],
+ "spec_questions": []
+}

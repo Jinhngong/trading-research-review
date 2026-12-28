@@ -1,0 +1,91 @@
+{
+ "$comment": "prototype, provisional configuration. A run, schemas/INTERFACE.md section 2. The implementation, not this schema, decides the refusals.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "spec_id",
+  "overrides",
+  "history_start",
+  "first",
+  "last",
+  "entry_level",
+  "delays",
+  "lambda_stop",
+  "cost",
+  "margin"
+ ],
+ "properties": {
+  "spec_id": {
+   "type": "string"
+  },
+  "overrides": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "history_start": {
+   "type": "string",
+   "pattern": "^2099-\\d\\d-\\d\\d$"
+  },
+  "first": {
+   "type": "string",
+   "pattern": "^2099-\\d\\d-\\d\\d$"
+  },
+  "last": {
+   "type": "string",
+   "pattern": "^2099-\\d\\d-\\d\\d$"
+  },
+  "entry_level": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "delays": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "feed",
+    "wait",
+    "proc",
+    "tx"
+   ],
+   "properties": {
+    "feed": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "string"
+    },
+    "proc": {
+     "type": "string"
+    },
+    "tx": {
+     "type": "string"
+    }
+   }
+  },
+  "lambda_stop": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "cost": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "margin": {
+   "type": [
+    "object",
+    "null"
+   ]
+  }
+ }
+}

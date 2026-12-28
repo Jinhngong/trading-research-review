@@ -1,0 +1,258 @@
+{
+ "label": "prototype, provisional configuration",
+ "version": "0.5",
+ "register": {
+  "file": "06_final_reconciliation/supporting/FINAL_STRATEGY_SPEC_REGISTER.md",
+  "revision": 10,
+  "sha256": "80600653078fcacfdfd05f55197a170284a626465cb4d22944ba977443e95b75"
+ },
+ "protocol": {
+  "file": "06_final_reconciliation/supporting/FINAL_VALIDATION_PROTOCOL.md",
+  "revision": 10,
+  "sha256": "3bc434b5e901a219f836a632880ff2961e1d9bd41908c7b2ffc723af6c2aad6f"
+ },
+ "rule_modules": [
+  {
+   "id": "R-0.0",
+   "file": "rules/R-0.0_conventions.md",
+   "sha256": "40c9bf4e16d6c289a765376638ed0c1715ff4a569f736f0f165071349e1ca652"
+  },
+  {
+   "id": "R-0.3",
+   "file": "rules/R-0.3_account_equity.md",
+   "sha256": "5bcda1d21c13302f9a5089b847011590194526d1a37e7dfcc58b1fe49affab85"
+  },
+  {
+   "id": "R-1.1",
+   "file": "rules/R-1.1_A_paper.md",
+   "sha256": "7efb4db45d5bde043b50c35b2915b3cca70432e6c8a8a9b849582ede5fd95d91"
+  },
+  {
+   "id": "R-1.2",
+   "file": "rules/R-1.2_A2_paper.md",
+   "sha256": "75f6a0965ca653a80c0da9f4a53b08203a94990a6719ac345b989a09b1b7b35c"
+  },
+  {
+   "id": "R-1.3",
+   "file": "rules/R-1.3_A_notebooks.md",
+   "sha256": "70c914c508b2b5b4a499a99be6927669a21ab3d498fba28dbda652314ff38ed1"
+  },
+  {
+   "id": "R-1.5",
+   "file": "rules/R-1.5_two_R_units.md",
+   "sha256": "548ed340aeff3b5e753d893a8f400cdffdcd656aa694f26141996dc1f50b89fd"
+  },
+  {
+   "id": "R-2.1",
+   "file": "rules/R-2.1_A_event_sequence.md",
+   "sha256": "16273d0281eada8d3dcb6b287284e6e78ddaece8f9d790020279b15c2bd8746d"
+  },
+  {
+   "id": "R-2.2",
+   "file": "rules/R-2.2_A_entry_levels.md",
+   "sha256": "1f7a61be35763e251ff174774084caf01e33ecf1a867cd32697a56f4570dcf46"
+  },
+  {
+   "id": "R-2.3",
+   "file": "rules/R-2.3_A_sizing_and_orders.md",
+   "sha256": "43eca6cb2f780a2e82aa330ee690d864f4fc156d505737390b9f1c7b4b1fe02b"
+  },
+  {
+   "id": "R-2.4",
+   "file": "rules/R-2.4_A2_exec.md",
+   "sha256": "849a5904acf57bb9e82f64a3cbf33183f0dae11e82de3a97eb4da4d9fda08b17"
+  },
+  {
+   "id": "R-2.5",
+   "file": "rules/R-2.5_missing_fill_reference.md",
+   "sha256": "53f4d991b2ec47e9685b0bcfac49ae6cc2546618fc9f04d18cf82abd630f32aa"
+  },
+  {
+   "id": "R-2.6",
+   "file": "rules/R-2.6_missing_bar_in_session.md",
+   "sha256": "04617e66a64a49e97b0e495884423ab828355315a7b8f005fb9aa076dbde857a"
+  },
+  {
+   "id": "R-2.7",
+   "file": "rules/R-2.7_missing_opening_bar.md",
+   "sha256": "d369e9ba60268db5baf8560e769576351ea714a1632aa59c40d5e50da837be8b"
+  },
+  {
+   "id": "R-3",
+   "file": "rules/R-3_margin_scenarios.md",
+   "sha256": "7bcb7d8d9a99e522db2f12202143a9be0f9e82e938619785d883a05e26ad73ec"
+  },
+  {
+   "id": "R-4.1",
+   "file": "rules/R-4.1_B_definitions.md",
+   "sha256": "1daeb4d4e96bdaeeb8ada25295f52f9e13413761bf104eb067cd85dcb9de9765"
+  },
+  {
+   "id": "R-4.2",
+   "file": "rules/R-4.2_B_position_rules.md",
+   "sha256": "d669ff538922f9721ffae00b74e2021fe77aeefc3b4c3a35cfdf505df5a0311d"
+  },
+  {
+   "id": "R-4.3",
+   "file": "rules/R-4.3_B_sizing.md",
+   "sha256": "7fd69226c96a8ed59525784e94150844928c3bdd0865f79f97a2579ba3881824"
+  },
+  {
+   "id": "R-4.4",
+   "file": "rules/R-4.4_B_paper_against_code.md",
+   "sha256": "a5c3bc5c8ff5fd6a7dbd00fd9f9a93e5503efc677aac5a182c6616f466752f5e"
+  },
+  {
+   "id": "R-4.5",
+   "file": "rules/R-4.5_B_band_window.md",
+   "sha256": "cf069b414aed0914fd30e2298f2e37ca98dfeb7c817bd9afcfe00df188cbf2ca"
+  },
+  {
+   "id": "R-4.6",
+   "file": "rules/R-4.6_B_executable.md",
+   "sha256": "349f08bc2bb674bc06b944494b0141917f2eb0e783cfcd9b62194d67e659b828"
+  },
+  {
+   "id": "R-4.8",
+   "file": "rules/R-4.8_B_previous_close.md",
+   "sha256": "edb39dde742e55522478479241ea762c453ceaa012925ca74607df675cc238d1"
+  },
+  {
+   "id": "R-4.9",
+   "file": "rules/R-4.9_B_volatility_window.md",
+   "sha256": "8bce9da0d320e8c98a0eef555c8aa5d056d791b7835b7de531ea288c3d96371e"
+  },
+  {
+   "id": "R-4.10",
+   "file": "rules/R-4.10_B_code_files.md",
+   "sha256": "b4f9013f36bc7d3b9346620f220fbfbf3d03c714506cb0f3b30b48c154921584"
+  },
+  {
+   "id": "R-5.1",
+   "file": "rules/R-5.1_cost_parameters.md",
+   "sha256": "94e32506483287d3017da865596173c546724fb2a3f85f3bd27813dc80478a99"
+  },
+  {
+   "id": "R-5.2",
+   "file": "rules/R-5.2_cost_CM-bar.md",
+   "sha256": "6c930bcdbabb28cdd755442d83c040a84396568a6d611f11478b789b7ef8ce2b"
+  },
+  {
+   "id": "R-5.4",
+   "file": "rules/R-5.4_cost_scenarios.md",
+   "sha256": "c31bb19c6c0cc40a14fcba9aac05fff89ef31b2bfe61cd3d8c80ccf1c4ee8fa5"
+  },
+  {
+   "id": "V-8.1",
+   "file": "rules/V-8.1_estimators.md",
+   "sha256": "294fcd2eb0d03d01598219da6af41b4942e85b132996c51d5bc76685e84610fd"
+  },
+  {
+   "id": "V-8.5",
+   "file": "rules/V-8.5_sessions_with_no_return.md",
+   "sha256": "391c410d9d1fa1f3e7799db06772e2f9ef1fdf565991c9fb28f5298a9adde340"
+  },
+  {
+   "id": "IC",
+   "file": "rules/IC_IMPLEMENTATION_CONVENTIONS.md",
+   "sha256": "23bdc4c0a27481aa0c0c02983a21755161af92322a17df062bd56fc4d01b6302"
+  }
+ ],
+ "specs": [
+  {
+   "spec_id": "A1-paper.touch",
+   "file": "A1-paper.touch.md",
+   "sha256": "d0dc184a5015676798deb067a9eb960895af8b7e9d9bcbd0212e0b5f08dae3b5"
+  },
+  {
+   "spec_id": "A1-paper.through",
+   "file": "A1-paper.through.md",
+   "sha256": "4cc3bfa4e396363479468c88d77a363d280bc7499ff32a44d7961c2f90ae6187"
+  },
+  {
+   "spec_id": "A2-paper.touch",
+   "file": "A2-paper.touch.md",
+   "sha256": "6a2a1bafce643ee1e1000a482d688cb89cb07356184b7f09d97cabda2b4cf0f1"
+  },
+  {
+   "spec_id": "A2-paper.through",
+   "file": "A2-paper.through.md",
+   "sha256": "cba9c8c6e03e1a2c3156fa48e66b80be365d0b90bf407342da0bc96eec65ac93"
+  },
+  {
+   "spec_id": "A-nb2025",
+   "file": "A-nb2025.md",
+   "sha256": "01f913ca9a5c9f225b6bdfeeaf2304c4ee84fb85ed961569fc3b3dd2888421b0"
+  },
+  {
+   "spec_id": "A-nb2026",
+   "file": "A-nb2026.md",
+   "sha256": "7a69ca160156447dde24acd137375c9615c34cd36f7e87ac8206fcd7cb5d1a79"
+  },
+  {
+   "spec_id": "A1-exec",
+   "file": "A1-exec.md",
+   "sha256": "6d594de9e1313f0999ccfdbfddb3e71a03e467b3ba51b6a290e06c593b08c5cb"
+  },
+  {
+   "spec_id": "A2-exec",
+   "file": "A2-exec.md",
+   "sha256": "7732390420c8e09e73eb9344eb53fb96a4b3c35f01e70644ef75183627de9d6d"
+  },
+  {
+   "spec_id": "B0-paper",
+   "file": "B0-paper.md",
+   "sha256": "1a6ce074834b47093191095ca6dc0522200a4868d40cb4e45e0fc6d747bbbf67"
+  },
+  {
+   "spec_id": "B1-paper",
+   "file": "B1-paper.md",
+   "sha256": "20d3af7b9e81ce554cbd89f6989afe76544641aa64e2a54fd95616319e081034"
+  },
+  {
+   "spec_id": "B2-paper",
+   "file": "B2-paper.md",
+   "sha256": "2538cc21bb04409e2e0548d651d910584785d234a55684cf63988f2809aeb4d0"
+  },
+  {
+   "spec_id": "B1-code-py",
+   "file": "B1-code-py.md",
+   "sha256": "5211bb54573acb1e74797c162a369ef5024b4e514385e918fd6352a759b5d690"
+  },
+  {
+   "spec_id": "B1-code-matlab",
+   "file": "B1-code-matlab.md",
+   "sha256": "954f56300ada00c9373cdcbb610afeea62cdb3a3ac92f1bb619cda89fd79833e"
+  },
+  {
+   "spec_id": "B2-code-py",
+   "file": "B2-code-py.md",
+   "sha256": "29224b1873841dae8d731afd8b7ca50c7c367804ccb9b3f50bf6f9abfb6811b1"
+  },
+  {
+   "spec_id": "B2-code-matlab",
+   "file": "B2-code-matlab.md",
+   "sha256": "cbd2c7f391369e44a87eb2f22a1bb1f7a8a621f3259c5c44918af5a152cbaeb6"
+  },
+  {
+   "spec_id": "B1-exec.text",
+   "file": "B1-exec.text.md",
+   "sha256": "d322fdf4abcaeaa680457d9c4f5d2d06d7a5b2f1638e52aa5746f8c5c48afc6c"
+  },
+  {
+   "spec_id": "B1-exec.code",
+   "file": "B1-exec.code.md",
+   "sha256": "ad804c6ad5e4d0eaa818b9823e1f6a533996578b0205b0f43ca95d903cf67717"
+  },
+  {
+   "spec_id": "B2-exec.text",
+   "file": "B2-exec.text.md",
+   "sha256": "b562547c03232080269cbe0c5e9ac848490f5bf01e0987cc4250afa5829a0af4"
+  },
+  {
+   "spec_id": "B2-exec.code",
+   "file": "B2-exec.code.md",
+   "sha256": "48f77bcb11b3fa446c77c8d30168edb9016074e1aebaf129515e60e061c7b009"
+  }
+ ]
+}

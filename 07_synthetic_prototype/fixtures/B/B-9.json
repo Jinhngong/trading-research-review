@@ -1,0 +1,4583 @@
+{
+ "fixture": "B-9",
+ "title": "Half-day inside the window",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "position open at 13:30",
+   "note": "Session 10 (2099-01-16) closes at 13:00. It has a value at the decisions up to 13:00 (bar 12:59 exists) and none from 13:30 on. Its daily close is that of bar 12:59, so the volatility window of B2 has all 15 closes. The code files also run on days 15 and 16 of the file. Their bands there are wider than any history bar moves, so they open nothing before day 17.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "13:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "up",
+      "omit": [
+       "13:00-15:59"
+      ]
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "10:28",
+        "132.00",
+        1000
+       ],
+       [
+        "10:29",
+        "10:29",
+        "135.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "135.10",
+        1
+       ],
+       [
+        "10:31",
+        "13:28",
+        "135.20",
+        1
+       ],
+       [
+        "13:29",
+        "13:29",
+        "135.40",
+        1
+       ],
+       [
+        "13:30",
+        "13:30",
+        "135.50",
+        1
+       ],
+       [
+        "13:31",
+        "15:58",
+        "135.60",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "136.50",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1128.687,
+        "ret": 0.01128687,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136.5,
+        "exit_price": 136.499,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 1.491,
+        "net": 1128.687,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": null,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": null,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. At 13:30 session 10 is passed over and session 2 takes the 14th slot. That day moved 1/32, so the average is (13/64 + 1/32)/14 = 15/896 and UB = 132 x 911/896 = 134.2098. The long of 10:30 stays above it and is held. 757 = floor(100000/132.00 = 757.58). long: in 135.001, out 136.499, 1.491 a share, x 757 = 1128.687."
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1128.687,
+        "ret": 0.01128687,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136.5,
+        "exit_price": 136.499,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 1.491,
+        "net": 1128.687,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00816385183683,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00978523512615,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.01160257384606,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. At 13:30 session 10 is passed over and session 2 takes the 14th slot. That day moved 1/32, so the average is (13/64 + 1/32)/14 = 15/896 and UB = 132 x 911/896 = 134.2098. The long of 10:30 stays above it and is held. 757 = floor(100000/132.00 = 757.58). long: in 135.001, out 136.499, 1.491 a share, x 757 = 1128.687."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 2331.924,
+        "ret": 0.02331924,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132,
+        "vol_window_status": "complete",
+        "sigma_d": 0.009686985275277109
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1564,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136.5,
+        "exit_price": 136.499,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 1.491,
+        "net": 2331.924,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00816385183683,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00978523512615,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.01160257384606,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. At 13:30 session 10 is passed over and session 2 takes the 14th slot. That day moved 1/32, so the average is (13/64 + 1/32)/14 = 15/896 and UB = 132 x 911/896 = 134.2098. The long of 10:30 stays above it and is held. sd of 14 returns = 0.00968699, 0.02/sd = 2.06463, 1564 = floor(100000 x 2.06463 / 132.00). long: in 135.001, out 136.499, 1.491 a share, x 1564 = 2331.924."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 963.661,
+        "ret": 0.00963661,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136.5,
+        "exit_price": 136.49,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 1.273,
+        "net": 963.661,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00816385183683,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00978523512615,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.01160257384606,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. At 13:30 session 10 is passed over and session 2 takes the 14th slot. That day moved 1/32, so the average is (13/64 + 1/32)/14 = 15/896 and UB = 132 x 911/896 = 134.2098. The long of 10:30 stays above it and is held. E1, S1. 757 = floor(100000/132.00 = 757.58). long: in 135.21, out 136.49, 1.273 a share, x 757 = 963.661."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 963.661,
+        "ret": 0.00963661,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132,
+        "vol_window_status": "complete",
+        "sigma_d": 0.009686985275277109
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136.5,
+        "exit_price": 136.49,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 1.273,
+        "net": 963.661,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00816385183683,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00978523512615,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.01160257384606,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. At 13:30 session 10 is passed over and session 2 takes the 14th slot. That day moved 1/32, so the average is (13/64 + 1/32)/14 = 15/896 and UB = 132 x 911/896 = 134.2098. The long of 10:30 stays above it and is held. E1, S1, M-1x. sd = 0.00968699, min(1, 0.02/sd = 2.06463), 757 = floor of the quotient. long: in 135.21, out 136.49, 1.273 a share, x 757 = 963.661."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 2,
+        "gross": 1137.0,
+        "commission": 5.306,
+        "net": 1131.694,
+        "ret": 0.01131694,
+        "aum": 101131.694,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 758,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.5,
+        "exit_price": 136.5,
+        "exit_type": "scheduled",
+        "result_per_share": 1.5,
+        "net": 1131.694,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00816385183683,
+         "signal": 1
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00978523512615,
+         "signal": 1
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.01160257384606,
+         "signal": 1
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. At 13:30 session 10 is passed over and session 2 takes the 14th slot. That day moved 1/32, so the average is (13/64 + 1/32)/14 = 15/896 and UB = 132 x 911/896 = 134.2098. The long of 10:30 stays above it and is held. Doubles, fills at the decision row's close. 758 = round(100000/132.00 = 757.58). long: in 135.00, out 136.50, x 758, less 2 x 2.6530 = 1131.694000."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1360,
+        "orders": 2,
+        "gross": 2040.0,
+        "commission": 9.52,
+        "net": 2030.48,
+        "ret": 0.0203048,
+        "aum": 102030.48,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011138572712747789
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1360,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.5,
+        "exit_price": 136.5,
+        "exit_type": "scheduled",
+        "result_per_share": 1.5,
+        "net": 2030.48,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00816385183683,
+         "signal": 1
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00978523512615,
+         "signal": 1
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.01160257384606,
+         "signal": 1
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. At 13:30 session 10 is passed over and session 2 takes the 14th slot. That day moved 1/32, so the average is (13/64 + 1/32)/14 = 15/896 and UB = 132 x 911/896 = 134.2098. The long of 10:30 stays above it and is held. Doubles, fills at the decision row's close. sd of 14 returns ending at t-2 = 0.01113857, 1360 = round(100000 x 1.79556 / 132.00). long: in 135.00, out 136.50, x 1360, less 2 x 4.7600 = 2030.480000."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1372,
+        "orders": 2,
+        "gross": 2058.0,
+        "commission": 9.604000000000001,
+        "net": 2048.396,
+        "ret": 0.020483960000000002,
+        "aum": 102048.396,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011042873975093119
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1372,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.5,
+        "exit_price": 136.5,
+        "exit_type": "scheduled",
+        "result_per_share": 1.5,
+        "net": 2048.396,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00816385183683,
+         "signal": 1
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00978523512615,
+         "signal": 1
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.01160257384606,
+         "signal": 1
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. At 13:30 session 10 is passed over and session 2 takes the 14th slot. That day moved 1/32, so the average is (13/64 + 1/32)/14 = 15/896 and UB = 132 x 911/896 = 134.2098. The long of 10:30 stays above it and is held. Doubles, fills at the decision row's close. sd of 15 returns ending at t-1 = 0.01104287, 1372 = round(100000 x 1.81112 / 132.00). long: in 135.00, out 136.50, x 1372, less 2 x 4.8020 = 2048.396000."
+    },
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "window_rule": "W-strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 295.987,
+        "ret": 0.00295987,
+        "flags": [
+         "band_undefined_market_fact",
+         "closed_band_undefined"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "13:29",
+        "exit_ref": 135.4,
+        "exit_price": 135.399,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "signal",
+        "result_per_share": 0.391,
+        "net": 295.987,
+        "flags": [
+         "closed_band_undefined"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": null,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 1,
+         "action": "close",
+         "flags": [
+          "band_undefined_market_fact",
+          "closed_band_undefined"
+         ]
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": null,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact"
+         ]
+        }
+       }
+      }
+     },
+     "why": "W-strict with strict_undefined_action = exit. The 14 sessions before t include the half-day, so from 13:30 there is no band. The long is closed by one order at 13:30 and nothing is opened later; the session is priced. 757 = floor(100000/132.00 = 757.58). long: in 135.001, out 135.399, 0.391 a share, x 757 = 295.987."
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "window_rule": "W-strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 295.987,
+        "ret": 0.00295987,
+        "flags": [
+         "band_undefined_market_fact",
+         "closed_band_undefined"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "13:29",
+        "exit_ref": 135.4,
+        "exit_price": 135.399,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "signal",
+        "result_per_share": 0.391,
+        "net": 295.987,
+        "flags": [
+         "closed_band_undefined"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00816385183683,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.00978523512615,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 1,
+         "action": "close",
+         "flags": [
+          "band_undefined_market_fact",
+          "closed_band_undefined"
+         ]
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.01160257384606,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact"
+         ]
+        }
+       }
+      }
+     },
+     "why": "W-strict with strict_undefined_action = exit. The 14 sessions before t include the half-day, so from 13:30 there is no band. The long is closed by one order at 13:30 and nothing is opened later; the session is priced. 757 = floor(100000/132.00 = 757.58). long: in 135.001, out 135.399, 0.391 a share, x 757 = 295.987."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "window_rule": "W-strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 611.524,
+        "ret": 0.00611524,
+        "flags": [
+         "band_undefined_market_fact",
+         "closed_band_undefined"
+        ],
+        "unpriced_context": [],
+        "vol_window_status": "complete",
+        "sigma_d": 0.009686985275277109
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1564,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "13:29",
+        "exit_ref": 135.4,
+        "exit_price": 135.399,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "signal",
+        "result_per_share": 0.391,
+        "net": 611.524,
+        "flags": [
+         "closed_band_undefined"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00816385183683,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.00978523512615,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 1,
+         "action": "close",
+         "flags": [
+          "band_undefined_market_fact",
+          "closed_band_undefined"
+         ]
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.01160257384606,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact"
+         ]
+        }
+       }
+      }
+     },
+     "why": "W-strict with strict_undefined_action = exit. The 14 sessions before t include the half-day, so from 13:30 there is no band. The long is closed by one order at 13:30 and nothing is opened later; the session is priced. sd of 14 returns = 0.00968699, 0.02/sd = 2.06463, 1564 = floor(100000 x 2.06463 / 132.00). long: in 135.001, out 135.399, 0.391 a share, x 1564 = 611.524."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "window_rule": "W-strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 282.361,
+        "ret": 0.00282361,
+        "flags": [
+         "band_undefined_market_fact",
+         "closed_band_undefined"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "13:31",
+        "exit_ref": 135.6,
+        "exit_price": 135.59,
+        "exit_class": "next_bar_open_proxy",
+        "exit_type": "signal",
+        "result_per_share": 0.373,
+        "net": 282.361,
+        "flags": [
+         "closed_band_undefined"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00816385183683,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.00978523512615,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 1,
+         "action": "close",
+         "flags": [
+          "band_undefined_market_fact",
+          "closed_band_undefined"
+         ]
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.01160257384606,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact"
+         ]
+        }
+       }
+      },
+      "orders": [
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": 1,
+        "shares": 757,
+        "decision_bar_end_ts": "10:30:00",
+        "data_available_ts": "10:30:01",
+        "decision_ts": "10:30:01",
+        "order_submit_ts": "10:30:02",
+        "order_live_ts": "10:30:03",
+        "fill_ref_bar_start_ts": "10:31:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "10:32:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "10:31:00",
+        "ref_price": 135.2,
+        "fill_class": "next_bar_open_proxy"
+       },
+       {
+        "date": "2099-01-27",
+        "kind": "close",
+        "side": 1,
+        "shares": 757,
+        "decision_bar_end_ts": "13:30:00",
+        "data_available_ts": "13:30:01",
+        "decision_ts": "13:30:01",
+        "order_submit_ts": "13:30:02",
+        "order_live_ts": "13:30:03",
+        "fill_ref_bar_start_ts": "13:31:00",
+        "lifetime_rule": null,
+        "entry_expiry_ts": null,
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "13:31:00",
+        "ref_price": 135.6,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "W-strict with strict_undefined_action = exit. The 14 sessions before t include the half-day, so from 13:30 there is no band. The long is closed by one order at 13:30 and nothing is opened later; the session is priced. long: in 135.21, out 135.59, 0.373 a share, x 757 = 282.361."
+    },
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "window_rule": "W-strict",
+       "strict_undefined_action": "hold"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1128.687,
+        "ret": 0.01128687,
+        "flags": [
+         "band_undefined_market_fact",
+         "held_band_undefined"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136.5,
+        "exit_price": 136.499,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 1.491,
+        "net": 1128.687,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": null,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 1,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact",
+          "held_band_undefined"
+         ]
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": null,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 1,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact",
+          "held_band_undefined"
+         ]
+        }
+       }
+      }
+     },
+     "why": "W-strict with strict_undefined_action = hold: no order, no stop check and no entry check from 13:30 on; the scheduled exit closes the position. long: in 135.001, out 136.499, 1.491 a share, x 757 = 1128.687."
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "window_rule": "W-strict",
+       "strict_undefined_action": "hold"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1128.687,
+        "ret": 0.01128687,
+        "flags": [
+         "band_undefined_market_fact",
+         "held_band_undefined"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136.5,
+        "exit_price": 136.499,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 1.491,
+        "net": 1128.687,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00816385183683,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.00978523512615,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 1,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact",
+          "held_band_undefined"
+         ]
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.01160257384606,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 1,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact",
+          "held_band_undefined"
+         ]
+        }
+       }
+      }
+     },
+     "why": "W-strict with strict_undefined_action = hold: no order, no stop check and no entry check from 13:30 on; the scheduled exit closes the position. long: in 135.001, out 136.499, 1.491 a share, x 757 = 1128.687."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "window_rule": "W-strict",
+       "strict_undefined_action": "hold"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 2331.924,
+        "ret": 0.02331924,
+        "flags": [
+         "band_undefined_market_fact",
+         "held_band_undefined"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1564,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136.5,
+        "exit_price": 136.499,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 1.491,
+        "net": 2331.924,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00816385183683,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.00978523512615,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 1,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact",
+          "held_band_undefined"
+         ]
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.01160257384606,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 1,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact",
+          "held_band_undefined"
+         ]
+        }
+       }
+      }
+     },
+     "why": "W-strict with strict_undefined_action = hold: no order, no stop check and no entry check from 13:30 on; the scheduled exit closes the position. long: in 135.001, out 136.499, 1.491 a share, x 1564 = 2331.924."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "window_rule": "W-strict",
+       "strict_undefined_action": "hold"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 963.661,
+        "ret": 0.00963661,
+        "flags": [
+         "band_undefined_market_fact",
+         "held_band_undefined",
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136.5,
+        "exit_price": 136.49,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 1.273,
+        "net": 963.661,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 135.2,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00816385183683,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 1,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 135.4,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.00978523512615,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 1,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact",
+          "held_band_undefined"
+         ]
+        },
+        "14:00": {
+         "p": 135.6,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.01160257384606,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 1,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact",
+          "held_band_undefined"
+         ]
+        }
+       }
+      },
+      "orders": [
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": 1,
+        "shares": 757,
+        "decision_bar_end_ts": "10:30:00",
+        "data_available_ts": "10:30:01",
+        "decision_ts": "10:30:01",
+        "order_submit_ts": "10:30:02",
+        "order_live_ts": "10:30:03",
+        "fill_ref_bar_start_ts": "10:31:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "10:32:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "10:31:00",
+        "ref_price": 135.2,
+        "fill_class": "next_bar_open_proxy"
+       }
+      ]
+     },
+     "why": "W-strict with strict_undefined_action = hold: no order, no stop check and no entry check from 13:30 on; the scheduled exit closes the position. long: in 135.21, out 136.49, 1.273 a share, x 757 = 963.661."
+    }
+   ]
+  },
+  {
+   "case": "flat at 13:30",
+   "note": "Session 10 (2099-01-16) closes at 13:00. It has a value at the decisions up to 13:00 (bar 12:59 exists) and none from 13:30 on. Its daily close is that of bar 12:59, so the volatility window of B2 has all 15 closes. Nothing happens before 13:30. At 13:30 the price is 134.15, between the band of 14 ordinary days (134.0625) and the band of the substituted window (134.2098); at 14:00 it is above both.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "13:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "up",
+      "omit": [
+       "13:00-15:59"
+      ]
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "13:28",
+        "132.00",
+        1000
+       ],
+       [
+        "13:29",
+        "13:58",
+        "134.15",
+        1
+       ],
+       [
+        "13:59",
+        "13:59",
+        "135.00",
+        1
+       ],
+       [
+        "14:00",
+        "14:00",
+        "135.10",
+        1
+       ],
+       [
+        "14:01",
+        "15:58",
+        "135.20",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "136.00",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "13:59",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 134.15,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": null,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "14:00": {
+         "p": 135,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": null,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. UB at 13:30 is 132 x 911/896 = 134.2098, so 134.15 opens nothing; at 14:00 135.00 is above it: long. 757 = floor(100000/132.00 = 757.58). long: in 135.001, out 135.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "13:59",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 134.15,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00000899577827,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "14:00": {
+         "p": 135,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00028239015023,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. UB at 13:30 is 132 x 911/896 = 134.2098, so 134.15 opens nothing; at 14:00 135.00 is above it: long. 757 = floor(100000/132.00 = 757.58). long: in 135.001, out 135.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1549.924,
+        "ret": 0.01549924,
+        "flags": [],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132,
+        "vol_window_status": "complete",
+        "sigma_d": 0.009686985275277109
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1564,
+        "entry_bar": "13:59",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 1549.924,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 134.15,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00000899577827,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "14:00": {
+         "p": 135,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00028239015023,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. UB at 13:30 is 132 x 911/896 = 134.2098, so 134.15 opens nothing; at 14:00 135.00 is above it: long. sd of 14 returns = 0.00968699, 0.02/sd = 2.06463, 1564 = floor(100000 x 2.06463 / 132.00). long: in 135.001, out 135.999, 0.991 a share, x 1564 = 1549.924."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 585.161,
+        "ret": 0.00585161,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "14:01",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 134.15,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00000899577827,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "14:00": {
+         "p": 135,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00028239015023,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. UB at 13:30 is 132 x 911/896 = 134.2098, so 134.15 opens nothing; at 14:00 135.00 is above it: long. E1, S1. 757 = floor(100000/132.00 = 757.58). long: in 135.21, out 135.99, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 585.161,
+        "ret": 0.00585161,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "Oday": 132,
+        "pc_status": "last_bar",
+        "PC_raw": 132,
+        "PC": 132,
+        "vol_window_status": "complete",
+        "sigma_d": 0.009686985275277109
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "14:01",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 134.15,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00000899577827,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "14:00": {
+         "p": 135,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00028239015023,
+         "band_window_status": "substituted",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07",
+          "2099-01-06"
+         ],
+         "passed_over": [
+          [
+           "2099-01-16",
+           "absent_calendar"
+          ]
+         ],
+         "position_before": 0,
+         "action": "open_long",
+         "flags": []
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. UB at 13:30 is 132 x 911/896 = 134.2098, so 134.15 opens nothing; at 14:00 135.00 is above it: long. E1, S1, M-1x. sd = 0.00968699, min(1, 0.02/sd = 2.06463), 757 = floor of the quotient. long: in 135.21, out 135.99, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 2,
+        "gross": 758.0,
+        "commission": 5.306,
+        "net": 752.694,
+        "ret": 0.007526939999999999,
+        "aum": 100752.694,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 758,
+        "entry_bar": "13:59",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 752.694,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "13:30": {
+         "p": 134.15,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00000899577827,
+         "signal": 0
+        },
+        "14:00": {
+         "p": 135,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00028239015023,
+         "signal": 1
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. UB at 13:30 is 132 x 911/896 = 134.2098, so 134.15 opens nothing; at 14:00 135.00 is above it: long. Doubles, fills at the decision row's close. 758 = round(100000/132.00 = 757.58). long: in 135.00, out 136.00, x 758, less 2 x 2.6530 = 752.694000."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1360,
+        "orders": 2,
+        "gross": 1360.0,
+        "commission": 9.52,
+        "net": 1350.48,
+        "ret": 0.0135048,
+        "aum": 101350.48,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011138572712747789
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1360,
+        "entry_bar": "13:59",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1350.48,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "13:30": {
+         "p": 134.15,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00000899577827,
+         "signal": 0
+        },
+        "14:00": {
+         "p": 135,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00028239015023,
+         "signal": 1
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. UB at 13:30 is 132 x 911/896 = 134.2098, so 134.15 opens nothing; at 14:00 135.00 is above it: long. Doubles, fills at the decision row's close. sd of 14 returns ending at t-2 = 0.01113857, 1360 = round(100000 x 1.79556 / 132.00). long: in 135.00, out 136.00, x 1360, less 2 x 4.7600 = 1350.480000."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1372,
+        "orders": 2,
+        "gross": 1372.0,
+        "commission": 9.604000000000001,
+        "net": 1362.396,
+        "ret": 0.01362396,
+        "aum": 101362.396,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011042873975093119
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1372,
+        "entry_bar": "13:59",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1362.396,
+        "flags": []
+       }
+      ],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "signal": 0
+        },
+        "13:30": {
+         "p": 134.15,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00000899577827,
+         "signal": 0
+        },
+        "14:00": {
+         "p": 135,
+         "sigma": 0.016741071428571428,
+         "UB": 134.20982142857142,
+         "LB": 129.79017857142858,
+         "vwap": 132.00028239015023,
+         "signal": 1
+        }
+       }
+      }
+     },
+     "why": "W-substitute, and what the listings do. UB at 13:30 is 132 x 911/896 = 134.2098, so 134.15 opens nothing; at 14:00 135.00 is above it: long. Doubles, fills at the decision row's close. sd of 15 returns ending at t-1 = 0.01104287, 1372 = round(100000 x 1.81112 / 132.00). long: in 135.00, out 136.00, x 1372, less 2 x 4.8020 = 1362.396000."
+    },
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "window_rule": "W-strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "band_undefined_market_fact"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 134.15,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": null,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact"
+         ]
+        },
+        "14:00": {
+         "p": 135,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": null,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact"
+         ]
+        }
+       }
+      }
+     },
+     "why": "W-strict: no band from 13:30 on, so no position is opened. A known outcome: zero, priced."
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "window_rule": "W-strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "band_undefined_market_fact"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 134.15,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.00000899577827,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact"
+         ]
+        },
+        "14:00": {
+         "p": 135,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.00028239015023,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact"
+         ]
+        }
+       }
+      }
+     },
+     "why": "W-strict: no band from 13:30 on, so no position is opened. A known outcome: zero, priced."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "overrides": {
+       "window_rule": "W-strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "band_undefined_market_fact"
+        ],
+        "unpriced_context": [],
+        "vol_window_status": "complete",
+        "sigma_d": 0.009686985275277109
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 134.15,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.00000899577827,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact"
+         ]
+        },
+        "14:00": {
+         "p": 135,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.00028239015023,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact"
+         ]
+        }
+       }
+      }
+     },
+     "why": "W-strict: no band from 13:30 on, so no position is opened. A known outcome: zero, priced."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "window_rule": "W-strict"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "band_undefined_market_fact"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "13:00": {
+         "p": 132,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132,
+         "band_window_status": "complete",
+         "window_dates": [
+          "2099-01-26",
+          "2099-01-23",
+          "2099-01-22",
+          "2099-01-21",
+          "2099-01-20",
+          "2099-01-19",
+          "2099-01-16",
+          "2099-01-15",
+          "2099-01-14",
+          "2099-01-13",
+          "2099-01-12",
+          "2099-01-09",
+          "2099-01-08",
+          "2099-01-07"
+         ],
+         "passed_over": [],
+         "position_before": 0,
+         "action": "none",
+         "flags": []
+        },
+        "13:30": {
+         "p": 134.15,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.00000899577827,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact"
+         ]
+        },
+        "14:00": {
+         "p": 135,
+         "sigma": null,
+         "UB": null,
+         "LB": null,
+         "vwap": 132.00028239015023,
+         "band_window_status": "undefined_market_fact",
+         "window_dates": null,
+         "passed_over": null,
+         "position_before": 0,
+         "action": "none",
+         "flags": [
+          "band_undefined_market_fact"
+         ]
+        }
+       }
+      },
+      "orders": []
+     },
+     "why": "W-strict: no band from 13:30 on, so no position is opened. A known outcome: zero, priced."
+    }
+   ]
+  }
+ ],
+ "not_applicable": [
+  {
+   "specs": [
+    "A1-paper.touch",
+    "A1-paper.through",
+    "A2-paper.touch",
+    "A2-paper.through",
+    "A-nb2025",
+    "A-nb2026",
+    "A1-exec",
+    "A2-exec"
+   ],
+   "reason": "Strategy A file; the row is about Strategy B."
+  }
+ ],
+ "withheld": [],
+ "spec_questions": []
+}
