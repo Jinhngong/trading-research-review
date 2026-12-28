@@ -4,7 +4,7 @@ Rows are the rows present. Nothing here knows why a row is missing.
 """
 import math
 
-from .common import OPEN, div, m2t, num
+from .common import OPEN, dbl, div, m2t, num
 
 IDEAL = "idealised:zero_latency_next_print"
 K = 5                                       # rows in the opening range
@@ -15,12 +15,13 @@ def run_file(cfg, tab):
     days = {}
     for d in tab.raw_dates():
         if cfg.history_start <= d <= cfg.last:
-            rows = [(m, b, [float(x) for x in t[:4]])
+            rows = [(m, b, [dbl(x) for x in t[:4]])
                     for m, (b, t) in sorted(tab.raw_day(d).items())
                     if keep_all or d not in tab.close or m < tab.close[d]]
             if rows:
                 days[d] = rows
     A = float(cfg.A_0)
+    cfg.fee = float(cfg.fixed["commission_per_share"])
     records, trades = {}, []
     for i, (d, rows) in enumerate(days.items()):
         rec = {"date": d, "A": None if i == 0 else A, "net": None, "ret": None,
@@ -32,7 +33,7 @@ def run_file(cfg, tab):
         rec.update(net=0, ret=0)
         t = one_day(cfg, d, rows, A, rec)
         if t:
-            aum = A + t["shares"] * t.pop("_pnl") - t["shares"] * 0.0005 * 2
+            aum = A + t["shares"] * t.pop("_pnl") - t["shares"] * cfg.fee * 2
             t["net"] = num(aum - A)
             rec.update(net=num(aum - A), ret=num((aum - A) / A), aum=num(aum))
             trades.append(t)
@@ -71,13 +72,14 @@ def one_day(cfg, d, rows, A, rec):
     rec["stop_ratio"] = stop
     if stop == 0:
         return None
-    size = min(div(A * 0.01, entry * stop), div(4 * A, entry))
+    size = min(div(A * float(cfg.fixed["risk_fraction"]), entry * stop),
+               div(float(cfg.fixed["cap"]) * A, entry))
     if not math.isfinite(size):                         # IC-69
         return None
     shares = math.floor(size)
     if shares == 0:
         return None
-    R = float(cfg.settings["target_R"])
+    R = float(cfg.target_R)
     touch = cfg.fixed["target_test"] == "touch"
     if side == 1:
         S = entry * (1 - stop)
@@ -114,7 +116,8 @@ def one_day(cfg, d, rows, A, rec):
             "stop": S, "target": T if math.isfinite(R) else None,
             "exit_bar": m2t(rows[K + i][0]), "exit_ref": num(ref),
             "exit_price": num(ref), "exit_class": IDEAL, "exit_type": kind,
-            "stop_exit_ref": how, "result_per_share": num(pnl - 0.0005 * 2),
+            "stop_exit_ref": how, "result_per_share": num(pnl - cfg.fee * 2),
             "net": None, "R_real": None, "R_budget": None, "R_stop": None,
             "adv_exit_ref": None, "adv_exit_price": None, "adv_net": None,
+            "account_risk": None, "entry_participation": None, "exit_participation": None,
             "flags": sorted(t_flags), "_pnl": pnl}

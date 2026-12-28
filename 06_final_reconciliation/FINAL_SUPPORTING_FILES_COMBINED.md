@@ -1,6 +1,6 @@
 # FINAL_SUPPORTING_FILES_COMBINED.md
 
-**Final reconciliation — the seven supporting files in one document.** Compiled 26 December 2026; recompiled 28 December 2026 from revision 10 (see the ten correction addenda, of which `FINAL_CORRECTION_ADDENDUM_R10.md` is the latest).
+**Final reconciliation — the seven supporting files in one document.** Compiled 26 December 2026; recompiled 28 December 2026 from revision 10.1 (see the eleven correction addenda, of which `FINAL_CORRECTION_ADDENDUM_R10_1.md` is the latest).
 
 Each part below is a word-for-word copy of the file of the same name in `06_final_reconciliation/supporting/`. The main report, `FINAL_RECONCILIATION_REPORT.md`, is separate and is not included here.
 
@@ -44,6 +44,8 @@ This file supersedes `STRATEGY_SPEC_AUDIT.md` (Medium) and `HIGH_STRATEGY_SPEC_C
 **Revision 9, 28 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R9.md` after an audit of the whole package; tags `[Z1]` to `[Z7]`. Revision 8 is kept in `revision_8_2026-12-27/`.
 
 **Revision 10, 28 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10.md`, which records your approvals G-1 and G-2 and puts into force the gate structure they accept; tags `[AA2]`. No trading rule, fixture output or decision status changed. Revision 9 is kept in `revision_9_2026-12-28/`.
+
+**Revision 10.1, 29 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10_1.md`, after a review of what the synthetic prototype showed; tags `[AB1]` and `[AB2]`. No trading rule and no decision status changed, and nothing is approved. Revision 10 is kept in `revision_10_2026-12-28/`.
 
 Evidence labels: **DIRECT** (I read the page, code or rule myself), **AGENT** (a research helper read it and returned pinpoints), **AUTHOR** (authors' claim), **INFERENCE** (my reasoning), **FILL-IN** (a rule the source does not state, which the spec must state anyway).
 
@@ -373,6 +375,7 @@ Size              N = floor( min( 0.01·A / R_plan , cap_d · A / P_ref ) )     
 - Neither condition can be guaranteed from bar data. Every table therefore labels both figures as conditional scenarios. Revision 1 called them a "central figure" and an "adverse bound" inside a "bracket"; those words and the third, favourable, figure are withdrawn.
 - `s_stop` and commission are charged on each scenario as for any stop exit (§5.2). If bar `b+1` is missing, the closing-order rows of §2.5 apply `[D3]`.
 - The exit stands even if the market is back inside the stop at `O[b+1]`. The position is not re-opened.
+- **`SX-adv` can be the entry's own print `[AB1]`.** When bar `b` opens at its own low (its high, for a short) and `O[b+1]` is not worse, the formula returns `O[b]`, which is the entry's price. That conflicts with "The entry print is never used as the exit price" above and with VAL A-16. It is not resolved and waits for your answer (DEC, point IC-93). Until then the formula stands, provisionally. `SX-next`, the result of record, is not touched.
 - The trade is flagged `filled_through_stop`, counted in P&L and `R_budget`, and excluded from `R_stop` statistics. Every result table reports the number of such trades, their share of the net result, and the net result under `SX-next` and under `SX-adv`. If the two differ in sign, the summary says so.
 - The reconciliation review of 26 December asked for these trades to be rejected. That version is recorded as a non-causal alternative and is not used.
 
@@ -428,6 +431,7 @@ This replaces the provisional rule of revision 1. It applies to every `-exec` fi
 - Every order row in the event ledger carries `lifetime_rule` and the `entry_expiry_ts` that rule gives (ARCH §6). Every trial-ledger row carries the same `lifetime_rule` (VAL §8.4).
 - Direction, stop and size are not recomputed for the later price. A sensitivity fill at or beyond the stop is treated as in §2.3.
 - Both prices are bar-open proxies, as in §2.1.
+- **A fill that leaves no later bar for the exit `[AB1]`.** The bar that an extended order fills in can be the last one of the session, or, in a Strategy B paper file, the one whose close is the next decision price. The exit is then priced at the close of the entry's own bar, which VAL §3, assertion 7, forbids. The conflict is not resolved (DEC, point IC-83, cases 7b and 7c). Assertion 7 lets these two cases through under exact conditions, provisionally. Under `F-AX3` neither can occur.
 - Closing orders never expire, so they need no override.
 
 **Opening orders.**
@@ -438,6 +442,8 @@ This replaces the provisional rule of revision 1. It applies to every `-exec` fi
 | `G-halt`, not known at the decision: the halt begins later, or its notice arrives later | Sent | That an order was sent and no eligible print exists in its lifetime. Not whether it executed before the halt, was held, or was cancelled | No return recorded; `execution_unobservable`; reported separately | `SG-reopen`: extended lifetime; fill at the open of the first bar after the recorded resumption, same session only `[J2]` |
 | `G-notrade` | Sent; live through the fill-reference minute; cancelled at expiry | That no qualifying trade printed. Not that a real market order would have gone unfilled: it would execute against the quote, at a price bars do not show | No modelled fill; zero return; `entry_expired_no_print`; counted; reported separately. Pending your decision H-12 `[J4]` | `SG-nextbar`: extended lifetime; fill at the open of the next bar that exists `[J2]` |
 | `G-data` | Sent | Nothing about the market | No return recorded; `data_quality_unresolved`; reported separately. The next observed bar's open is not treated as the first executable price | None |
+
+**When a halt ends `[AB1]`.** The first row gives the notice that a halt has begun its own `data_available_ts`. It says nothing about the notice that trading has resumed. The prototype takes the recorded resumption time with no delay, provisionally, so an order can be sent before the strategy could have heard that trading resumed. VAL §3, assertion 6, can be read as forbidding that. The point waits for your answer (DEC, point IC-17).
 
 The zero in the `G-notrade` row is a convention of the modelled order, which found no proxy price inside its lifetime. It is not an observation that a real order went unfilled. Here this register enters a return for a session whose real outcome is unknown, which is why it is a pending decision (H-12). A second such case, found in revision 4, was a no-trade day caused by a data gap in an opening bar. §2.7 removes it `[P2]`. The decision is recorded with "no return recorded" among the alternatives `[J4]`.
 
@@ -501,6 +507,10 @@ Pending your decision H-14. Not approved. FILL-IN F-AX4 for Strategy A and F-BX1
 | `G-notrade` | The close of the latest existing bar, which is the last traded price. A bar-based scenario, not a fill (`fill_class = conditional_bar_scenario`) | `scheduled_exit_carried` |
 | `G-data` | No exit price is assumed. No return is recorded | `data_quality_unresolved` |
 
+**When no bar exists after the entry's own `[AB1]`.** The latest existing bar is then the bar the entry was priced in, and the `G-notrade` row above takes the exit from it. VAL §3, assertion 7, forbids that. The two texts conflict. The conflict is not resolved and waits for your answer (DEC, "Points found while the prototype was built"). Until then the prototype follows the row above, provisionally, and assertion 7 lets the case through under the exact conditions of its case 7a. No approval is implied.
+
+**When a halt begins inside the last minute `[AB1]`.** The minute is covered only in part, so by the Principle above it is `G-notrade` if nothing printed in the rest of it. The halt is still in force at the close. The first two rows of the table then disagree. That is point IC-91 in the same section of DEC. It is not resolved either. The prototype goes by the class, provisionally. When something did print in that minute before the halt, its bar exists and the exit is the ordinary scheduled exit at its close, with the halt in force at the close here too. The question covers both halves.
+
 **What happens to an affected session.**
 - Recovery from a second licensed source is attempted first, for every `G-data` gap in a regular session of the sample, before any strategy run (VAL §8.5).
 - A session left with no recorded return is unpriced, and the evaluation that contains it is `incomplete` (VAL §8.5).
@@ -558,7 +568,7 @@ A named parameter of every `-exec` file. None of these is a statement of what an
 
 | Scenario | Long cap | Short cap | What it is |
 |---|---|---|---|
-| `M-paper` | 4.00 | 4.00 | The papers' assumption. Paper files only |
+| `M-paper` | 4.00 | 4.00 | The papers' assumption. Paper files only. A fixed source figure, not a scenario that an `-exec` run can select `[AB2]` |
 | `M-1x` | 1.00 | 1.00 | No leverage. Shorting still needs a margin account |
 | `M-maint-ref` QQQ, SPY | 4.00 | 3.33 | **Maintenance-only reference ratio**: equity ÷ FINRA minimum maintenance rate (25% long, 30% short) |
 | `M-maint-ref` TQQQ | 1.33 | 1.11 | Same, with 75% long and 90% short for a 3× fund |
@@ -575,6 +585,8 @@ Further limits on these ratios:
 Detail and sources are in `FINAL_RECONCILIATION_REPORT.md`, issue 1.
 
 Provisional planning assumption, not an approval: executable results are shown under `M-1x` and `M-maint-ref` side by side. Nothing is labelled broker-feasible without `M-broker-written`.
+
+**What `M-paper` is `[AB2]`.** It is listed in the table above for comparison. It is a figure the papers state, and it is written as a fixed cap of 4 in the files that reproduce a leveraged paper rule: the four Strategy A paper files and `B2-paper`. `B0-paper` and `B1-paper` trade the full notional and have no cap. It is not an answer to H-05, not an alternative within H-05, and not a level of the margin dimension in VAL §5. Until revision 10.1 the configuration register listed it as a defined alternative.
 
 ---
 
@@ -1127,7 +1139,7 @@ Each order pays exactly one of `s_in`, `s_out`, `s_stop`, or nothing (a limit fi
 
 The prices `CM-bar` produces are bar-based modelled prices of four kinds: a proxy at a bar's open (`E1` and `E2` entries, the `SG` prices), an order's own level (`S` or `T`), a bar's close (the scheduled exit), and a conditional scenario (`SX-next`, `SX-adv`). None is an observed broker execution `[K4]`.
 
-The second stop row applies when `R_real ≤ 0` (§2.3). In the first stop row, a stop that triggers in the fill bar belongs to an entry that was inside the stop, so `worse(S, O_b)` is `S`. No row uses the entry print as an exit price `[C2]`. Both figures in the second stop row are conditional scenarios, not fills (§2.3) `[D2]`.
+The second stop row applies when `R_real ≤ 0` (§2.3). In the first stop row, a stop that triggers in the fill bar belongs to an entry that was inside the stop, so `worse(S, O_b)` is `S`. No row uses the entry print as an exit price `[C2]`. One case is open: the formula of `SX-adv` can return a price equal to the entry print (§2.3; DEC, point IC-93) `[AB1]`. Both figures in the second stop row are conditional scenarios, not fills (§2.3) `[D2]`.
 
 ### 5.3 `CM-quote` (needs licensed quote data)
 
@@ -1766,6 +1778,8 @@ This file supersedes `VALIDATION_PROTOCOL.md` (Medium) and Part 2 of `HIGH_ARCHI
 
 **Revision 10, 28 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10.md`, which records your approvals G-1 and G-2 and puts into force the gate structure they accept; tags `[AA1]` and `[AA2]`. No trading rule, fixture output or decision status changed. Revision 9 is kept in `revision_9_2026-12-28/`.
 
+**Revision 10.1, 29 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10_1.md`, after a review of what the synthetic prototype showed; tags `[AB1]` and `[AB3]`. No trading rule and no decision status changed, and nothing is approved. Revision 10 is kept in `revision_10_2026-12-28/`.
+
 ---
 
 ## 1. Gates
@@ -1801,6 +1815,7 @@ Which decisions each gate needs `[C4]`:
 - **The code-file fixtures B-58 to B-63 divide in two `[Z1]`.** Their reconciliation-table outputs, which are B-58 to B-62 and the first output of B-63, are the listings' own arithmetic. They are read from the source. They do not wait on H-17 or on F-B12. Four things rest on F-B12, because each says how a code-file session counts outside the reconciliation table: the second output of B-63, which is every other output of a code file; the clause of B-55 that begins "for every other purpose"; the other-output clause of assertion 21, which says that no figure of the reconciliation table appears in another output for a session rule 7 leaves unpriced; and the two sentences of §8.5 about `literal_skipped_row`. They need two things: an answer to H-17 question (a), and your separate confirmation of F-B12 (DEC H-17). A yes to question (a) or (b) is not that confirmation. Neither is a yes to H-13. Until it is given, those outputs are not written, that clause is not checked, and no code file is reported as matching outside its reconciliation table. S2 and S5 can pass without them, with each listed as withheld. Nothing else in S1 to S5 waits for it.
 - **Status when revision 10 was issued, 28 December 2026 `[AA1]`.** You gave G-1 and G-2 on that day. They are recorded word for word in DEC ("Approvals on record") and in `07_synthetic_prototype/S0_RECORD_2026-12-28.md`, and the configuration register is written (`07_synthetic_prototype/CONFIGURATION_REGISTER.md`). You reviewed the register the same day, in the words "Reviewed, pass S0", and S0 is passed. F0 is not passed: H-06, H-07, H-13, H-15, H-16, H-17, H-18, the H-08 structure and the F-B12 confirmation are unanswered. No other gate was passed, and no project code had been written. From here on the status of every gate is kept in one place, `07_synthetic_prototype/GATE_STATUS.md`. This file states the gates and does not track them.
 - **The division of S0 proposed in `FINAL_CORRECTION_ADDENDUM_R9.md` §8 is in force from revision 10 `[AA2]`.** You accepted it on 28 December 2026 (G-2). It lets a parameterised synthetic prototype start before the answers that F0 needs, with every open decision carried as a labelled setting and no result citable. At revision 9 it was a proposal `[Z5]`. The tables of this section are now that structure.
+- **Ten points found while the prototype was built also wait for your answer `[AB1]`.** They are listed in DEC ("Points found while the prototype was built"), with the reading that is built and the gate each is needed at. No Phase S gate needs them: the built reading is provisional and labelled. A specification cannot be frozen at F1 with one of them open, so they are answered with the F0 decisions, or before the second step of F1 where DEC says so.
 
 **Controls on Phase S `[AA2]`.** These are the controls of `FINAL_CORRECTION_ADDENDUM_R9.md` §8.4, with the conditions you attached to G-1 and G-2.
 1. No market data, no vendor, no key and no broker at any point before R0 to R2. Phase S code reads hand-built synthetic bars only. G-1 and G-2 authorise no real market data, vendor download, broker connection, purchase, paper order or live order.
@@ -1985,7 +2000,7 @@ Assertions:
 4. A fill with `fill_class = next_bar_open_proxy` takes its price from the open of a bar that starts at or after `fill_ref_bar_start_ts`, which is 60 seconds after the end of the latest bar its decision read `[D1]`. No field of that bar, or of any bar between it and the decision bar, is an input to the decision, the size, or whether the order was sent. A `quote_based` fill takes a quote stamped strictly later than `order_live_ts` `[C1]`.
 5. `E0` fills and paper fills carry `fill_class = idealised` with a sub-label (`zero_latency_next_print` for A paper and all `E0`; `same_print_as_decision` for B paper). They are reported as idealised references or replications and never as executable results `[J1]`. The one exception is a price or an order outcome that SPEC §2.5 or §2.6 supplies in place of a missing bar in a paper file under `paper_gap_rule`: it keeps the fill class given there `[Z2]`.
 6. Order size depends on nothing with `data_available_ts > decision_ts`. The same holds for whether an order is sent, and for inputs that are not prices: a short-sale restriction flag, a halt notice, a dividend amount and the calendar each carry a `data_available_ts` and are read only if it is at or before `decision_ts` `[Z4]`.
-7. No price observation is both the entry fill and an exit fill of the same trade. Every exit has a `fill_ts` strictly later than its entry's. In bars, an exit that is not at a resting order's level (`S` or `T`) takes its price from a bar that starts after the entry's fill bar starts `[C2]`.
+7. No price observation is both the entry fill and an exit fill of the same trade. Every exit has a `fill_ts` strictly later than its entry's. In bars, an exit that is not at a resting order's level (`S` or `T`) takes its price from a bar that starts after the entry's fill bar starts `[C2]`. Three cases, 7a to 7c below, break this and follow from other rules of SPEC. They are let through **provisionally**. You have not approved them, and this assertion is not settled for them `[AB1]`. Any other exit in the entry's own bar is a failure. The assertion binds paper and `-exec` files. A notebook or code file takes what its code takes: on a day of exactly six rows, a notebook enters at the open of the sixth row and leaves at its close.
 8. No order exists for a session where `R_plan ≤ 0`; the session carries `no_order_zero_risk` `[C3]`.
 9. A closing order after a fill at or beyond the stop has `exit_live_ts − fill_ts = λ_stop > 0`. With bars, its price carries `fill_class = conditional_bar_scenario` and is never reported as a fill or as a bound `[D2]`.
 10. Every missing fill-reference bar carries a `gap_class` with its evidence reference. Every opening order carries a `lifetime_rule`. Under `F-AX3`, the specification of record, no opening order has a fill at or after its `entry_expiry_ts`. Under `SG-reopen` or `SG-nextbar` the row carries that rule and its extended `entry_expiry_ts`, and the fill is before it. A `G-data` gap yields no fill price and no recorded return under any rule `[D3]` `[J2]`.
@@ -2001,6 +2016,21 @@ Assertions:
 20. Once `equity_status` is `unknown` in a run, it is `unknown` in every later session of that run. No output of a `fre` run appears in the cell of a compounding file `[U3]`.
 21. Every calendar session of a Strategy B code file carries `literal_row`, which is `not_in_loop` for the first day of the file, and every processed day carries `literal_aum_source`. The literal equity follows the listing in every case: a processed day's row is written, a skipped day's row keeps the starting capital, an absent session has no row. The rule of SPEC §0.3 is never put in place of that arithmetic, and no figure of the reconciliation table appears in another output for a session that SPEC §4.10 rule 7 leaves unpriced. The literal equity column is not `A`: "never reset" in assertion 19 is about `A`, and the restart after a skipped row exists in the reconciliation table only `[Y1]`. The clause above about another output ("no figure of the reconciliation table appears in another output") rests on F-B12. That clause is checked only once the confirmation is given (§1) `[Z1]`.
 
+**Exits in the entry's own bar, let through provisionally `[AB1]`.** SPEC §2.6 and the extended order lifetimes of SPEC §2.5 lead to exits that assertion 7 forbids. Revision 10 did not say so. The conflict is recorded here and in DEC. It is not resolved. Until you decide, the test lets through an exit only when every condition of one row holds, and counts each one it lets through.
+
+| Case | Conditions, all of them | The two prices | Where it can occur |
+|---|---|---|---|
+| 7a. Carried scheduled exit | The exit is the scheduled exit. The last regular bar is missing with class `G-notrade`. Every regular minute after the entry's fill bar is missing, each with class `G-notrade` or `G-halt`. The price is the close of the fill bar. The trade carries `scheduled_exit_carried` and the class `conditional_bar_scenario`. In Strategy A the entry is inside the stop, and the fill bar reached neither the stop nor the target, by the file's own test of each | A Strategy B paper file entered at a decision bar's close: **one print is both the entry and the exit**, and the trade loses its costs. Any other entry: the open and the close of one bar | Every paper and `-exec` file, at the settings of record too |
+| 7b. Ordinary scheduled exit | The exit is the scheduled exit, at the close of the last regular bar. The opening order was extended (`SG-reopen`, `SG-nextbar` or `nextbar_fill`), and it filled at the open of that same bar. In Strategy A the condition of 7a on the stop and the target holds here too | The open and the close of one bar | Only under an extended order lifetime |
+| 7c. Signal exit | A Strategy B paper file. The opening order was extended and filled at the open of bar `τ − 1`. The decision at `τ` closes the position at `p[τ]`, the close of that same bar | The open and the close of one bar | Only under an extended order lifetime. Not in an `-exec` file: its orders are priced after the decision |
+
+- In 7b and 7c the exit's price is observed after the entry's, because a bar closes after it opens. The bar stamps cannot show that: `fill_ts` is the start of the bar for both. If the bar holds a single trade, the two prices are one print.
+- The exception covers nothing else. It does not cover an exit after a fill at or beyond the stop, whose price comes from a later bar (SPEC §2.3). It does not cover a stop or a target that the entry's bar never reached. It does not cover a session in which one minute after the entry is `G-data` or has no class, or whose last regular minute is `G-halt`: such a session has no recorded return (SPEC §2.6). It does not cover a session with any later bar: the exit is then priced in that bar.
+- An exit at a resting level in the entry's own bar needs both of these: the entry was inside the level, and the bar's range reached it.
+- A stop or a target that a bar reached, by the file's own test, is never passed over for a later or a scheduled exit. That holds with no bar after the entry too: an entry bar that reaches the stop gives the exit at the stop. After a fill at or beyond the stop with no later bar, there is no exit price and no recorded return (SPEC §2.5).
+- `SX-adv` is a second figure beside the result of record, not an exit of the trade record. Its formula reads the fill bar and can return the entry's own print (SPEC §2.3; DEC, point IC-93). The test recomputes it and counts such cases.
+- The alternatives, and what each would change, are in DEC.
+
 Tests:
 - **Future perturbation.** Randomise every price and volume after a time `T`; everything stamped at or before `T` must be identical. At least 200 values of `T`, including mid-session. The same test is run on the inputs that are not prices: a restriction flag, a halt record or a dividend amount dated after `T` changes nothing at or before `T` `[Z4]`.
 - **Truncation.** Trades from data ending on day `D` must be a prefix of trades from data ending on `D + k`.
@@ -2008,6 +2038,7 @@ Tests:
 - **Delay boundary `[D1]`.** A manifest whose declared delays give `order_live_ts ≥ fill_ref_bar_start_ts`, or a total delay of zero, is refused for `E1` and `E2`.
 - **Gap class `[D3]`.** Remove a fill-reference bar and supply each gap class in turn, then none. The outputs must differ only as SPEC §2.5 says, and with no class supplied the gap is treated as `G-data`.
 - **Lifetime rule `[J2]`.** Run one missing-bar fixture under `F-AX3`, `SG-reopen` and `SG-nextbar`. Only a row whose `lifetime_rule` is an `SG` rule may have a fill at or after the F-AX3 expiry.
+- **Exits in the entry's own bar `[AB1]`.** Build each of the cases 7a to 7c, and the cases next to them: one later bar kept; a halt between the entry and the close; a last regular minute of class `G-halt`; one minute with `G-data` or no class; a fill one bar before the last; the same gaps under `F-AX3`. Only 7a to 7c may show an exit in the entry's bar that is not at a resting level.
 - **Gap in an open position `[K3]`.** Remove a bar while a position is open and supply each gap class in turn, then none. With `G-data` or no class, the session has no recorded return whatever the neighbouring bars show.
 - **Opening input and previous close `[P1]` `[P2]`.** Remove each opening input bar, then the last regular bar of the previous session, and supply each gap class in turn, then none. With `G-data` or no class, the session has no recorded return.
 - **Historical windows `[Q1]` `[Q2]`.** Remove a decision bar, the 09:30 bar and the last regular bar from one window session. Supply each gap class in turn, then none. With a verified class the result follows the window rule. With `G-data` or no class, every session whose window reaches the gap has no recorded return, except a `B2` session whose volatility alone is unresolved and in which no position is opened (SPEC §4.9). Changing any bar older than a window's last slot does not change that window's value.
@@ -2068,6 +2099,8 @@ Reporting rules:
 
 Data-cleaning policy: rules that change the data come only from the exchange calendar and documented vendor conventions and are fixed before any strategy run. No bar is removed or repaired because of its effect on a result. Suspect prints are flagged and shown as a sensitivity.
 
+What makes a print suspect is not defined, and SPEC §4.8 sets no outlier test and no threshold. Neither is what the sensitivity does with such a print. Both are defined here before the first run on real data `[AB3]`.
+
 ---
 
 ## 6. Parameter neighbourhood
@@ -2127,6 +2160,7 @@ None of these repairs look-ahead, wrong fills, wrong costs or a contaminated win
 - Annualised Sharpe ratio: the mean daily net return over that standard deviation, times √252, with a risk-free rate of zero. Zero-return no-trade days are in the series. Warm-up sessions are not.
 - The papers do not state their estimators (SPEC §6 item 8). The ORB notebooks divide by n, and the 2025 one subtracts a risk-free term (SPEC §1.3). The Strategy B listings print their own statistics. A reconciliation run reports the source's own figure beside this one. A difference that comes from the estimator is attributed to it in the metric bridge of §4 and is not a replication failure.
 - A different estimator is a change to this section, registered before the run that uses it.
+- **Figures that are required and not yet defined `[AB3]`.** Five figures have a requirement in this package and no formula: the hit rate (named in §8.5); the opening-range size and the overnight gap of an unpriced session (§8.5, step 3); the break-even all-in cost per share "read off the grid" (§5, SPEC §5.4); and the net result of a whole cell under `SX-adv` (SPEC §2.3), which does not say whether equity compounds on the `SX-adv` figures. Each gets its definition in this section, registered before the first run that reports it. None is defined here. The breakdowns of §7 name their figures and leave choices open: which volatility and which sample fix the terciles, the overnight gap again, how the last 12 months are counted, the percentile rule, and the lag of the standard errors. So does the share of the net result that trades filled beyond the stop make up (SPEC §2.3) when the net result is near zero or negative. Those are defined in the same way, before the gate that reports them. The state of every required output is in `07_synthetic_prototype/reports/REPORTING_REQUIREMENTS.md`.
 
 ### 8.2 Minimum effect, chosen before confirmatory evaluation
 
@@ -2322,6 +2356,8 @@ Names used here (`E0`, `E1`, `S1`, `S2`, `M-1x`, `M-maint-ref`, `M-broker-writte
 
 **Revision 10, 28 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10.md`, which records your approvals G-1 and G-2 and puts into force the gate structure they accept; tags `[AA1]` and `[AA2]`. No trading rule, fixture output or decision status changed. Revision 9 is kept in `revision_9_2026-12-28/`.
 
+**Revision 10.1, 29 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10_1.md`, after a review of what the synthetic prototype showed; tags `[AB1]` and `[AB2]`. No trading rule and no decision status changed, and nothing is approved. Revision 10 is kept in `revision_10_2026-12-28/`.
+
 ---
 
 ## Approvals on record `[AA1]`
@@ -2374,6 +2410,7 @@ When each decision is needed `[C4]`:
 |---|---|
 | The synthetic prototype starts (gate S0) | No H-numbered decision. Your approvals G-1 and G-2, given on 28 December 2026, and the configuration register reviewed by you `[AA1]` `[AA2]` |
 | The research specification is frozen (gates F0 and F1, before R3) | H-06, H-07 (three parts), H-17 (questions (a) and (b)), the structure of H-08 `[U1]` `[U2]` `[U3]`. Until revision 9 these four were needed at S0. F0 also needs H-13, H-15, H-16, H-18 and the F-B12 confirmation, which the rows below name as well `[AA2]` |
+| The same gates, for the points found while the prototype was built `[AB1]` | F0: IC-71, IC-72, IC-73, and case 7a of IC-83 and IC-91 for the paper files. Second step of F1: IC-17, IC-74, IC-75, IC-93, IC-83 and IC-91 for the `-exec` files, and IC-83 for the extended lifetimes. They are listed after H-18 |
 | A code-file output outside the reconciliation table is written or checked: the second output of fixture B-63 and one clause of B-55 (inside S2), the other-output clause of assertion 21 (inside S5) | The separate F-B12 confirmation under H-17, together with an answer to H-17 (a). Nothing else in S1 to S5 waits for it `[Z1]` |
 | The run zone is built (gate S6, then R1) | H-09 |
 | The first run of any file on real data (gate R3) | H-13, H-15, H-16, H-18. In Phase S, H-15, H-16 and H-18 are declared parameters and the fixtures cover every defined setting; H-13 is specified at its default `[P1]` `[P2]` `[Z5]` |
@@ -2444,6 +2481,7 @@ When each decision is needed `[C4]`:
 | Alternatives | Name a broker now and obtain its schedule: the only route to a feasible figure. `M-1x` only: simplest; removes leverage from the question |
 | Depends on / blocks | Blocks any statement that a result is achievable. Needed before the grid is fixed at R4. Does not block replication, and is not needed for any Phase S gate `[C4]` |
 | PA-5 | `M-1x` and `M-maint-ref` side by side; `M-broker-written` unset. Not approved `[Z7]` |
+| Not part of this decision `[AB2]` | `M-paper`, the cap of 4 in the paper files. It is a figure of the source, fixed in those files, and no executable file can select it (SPEC §3) |
 | **Question** | **Do you have a broker and account type in mind? If yes, which broker entity and account type, so the written margin questions can be addressed to it? If no, do you accept the two reference scenarios side by side with no feasibility claim?** |
 
 ## H-06 — Which Strategy B signal is evaluated · NOT APPROVED
@@ -2635,12 +2673,31 @@ Added in revision 9 `[Z2]` `[Z3]`.
 
 ---
 
+## Points found while the prototype was built · NOT APPROVED `[AB1]`
+
+Building and testing the prototype showed ten points where two passages of this package disagree, or where a rule leads somewhere its own principle does not. They are not H-numbered. One reading of each is built, so that the programs can run. **That reading is provisional and no choice has been made for you.** The full text is in `07_synthetic_prototype/specs/rules/IC_IMPLEMENTATION_CONVENTIONS.md`, section 15.
+
+| Point | The conflict | Built, provisionally | The other reading, and what it changes | Needed |
+|---|---|---|---|---|
+| IC-71 | Strategy B, no position, price above the upper band and exactly on VWAP (or the mirror). SPEC §4.1 and VAL B-7: no entry in any file. SPEC §4.2: `B0-paper` and `B1-paper` test the band only | SPEC §4.2. `B0-paper`, `B1-paper`, `B2-paper` and both `.text` files enter | SPEC §4.1: they do not enter. Changes trades in those five files, only at an exact tie | F0 |
+| IC-72 | Strategy A paper files and `E2`. A flat first candle on a day whose 09:35 bar is lost to a data gap. The table of SPEC §2.7: unpriced. The principle above that table: a zero, because the strategy would not have traded | The table: unpriced | The principle: a zero. Fewer incomplete evaluations | F0 |
+| IC-73 | The observed range of an incomplete cell. VAL §8.5: "the priced sessions of the same cell". The same section keeps the zeros after equity became unknown out of every descriptive figure | The sessions before the first unpriced one | All priced sessions, later zeros included. Two descriptive figures change | F0, with H-13 |
+| IC-74 | SPEC §2.3 gives `λ_stop` no upper limit. At 60 seconds or more the closing order goes live after the open that `SX-next` prices it at | Accepted, as the text stands | Refuse 60 seconds or more | Second step of F1 |
+| IC-75 | Strategy B, `SG-nextbar` or `nextbar_fill`. An extended order never fills, so the day's result is a certain zero, and a later input is unknown | Unpriced | A zero, by the principle of SPEC §2.7 | Second step of F1, with H-11 and H-12 |
+| IC-83, case 7a | No bar exists after the entry's own. SPEC §2.6 prices the scheduled exit at the close of the latest bar, which is the entry's. VAL §3, assertion 7, forbids an exit there. In a Strategy B paper file the entry and the exit are then one print | SPEC §2.6, flagged `scheduled_exit_carried`; assertion 7 lets it through under exact conditions | (1) No recorded return for such a session. Assertion 7 then stands without this case, and the evaluation becomes incomplete (H-13). (2) Keep the price and drop the prohibition for this case: that would settle what is built | F0 for the paper files, with H-18; second step of F1 for `-exec`, with H-14 |
+| IC-83, cases 7b and 7c | An extended opening order fills at the open of a bar whose close then prices the exit: the scheduled exit at the last regular bar (7b), or a signal exit of a Strategy B paper file (7c). 7c was found in this review and was not recorded before | The prices as SPEC gives them; assertion 7 lets them through under exact conditions | No fill for an extended order that leaves no later bar for its exit, or no recorded return. It changes sensitivity runs only | Second step of F1, with H-11 and H-12 |
+| IC-91 | A halt begins inside the last regular minute, and nothing printed in the rest of that minute. SPEC §2.6 records no return when a halt is in force at the close, because the position cannot be closed. Its table goes by the class of the last minute, and a minute covered only in part is `G-notrade`. The same question arises when something did print in that minute before the halt: its bar exists, and the exit is priced at its close as an ordinary scheduled exit | The class or the bar: the exit is priced in both cases, flagged `scheduled_exit_carried` in the first and only `scheduled_exit_approx` in the second | The halt record: no recorded return in either case. A session of a market-wide halt at the close would become unpriced | F0 for the paper files, with H-18; second step of F1 for `-exec`, with H-14 |
+| IC-93 | Strategy A `-exec`, a fill at or beyond the stop. SPEC §2.3 gives the adverse scenario `SX-adv` as the worse of the fill bar's low and the next open (its high, for a short). The same section says the entry print is never the exit price, and VAL A-16 says the two prints differ. When the fill bar opens at its low and the next open is not worse, `SX-adv` is the entry print | The formula. Only the adverse figures shown beside the result can be affected | Leave the entry print out. Bars do not show the low of the prints after it, so the figure needs a new definition or an upper limit | Second step of F1 |
+| IC-17 | The end of a halt, for an opening order. SPEC §2.5 and VAL §3, assertion 6, give the notice of a halt its own arrival time. Neither says whether the resumption is such a notice. VAL A-53 tests a case in which the order is sent after the recorded end | The recorded end, with no delay. An order can be sent before the strategy could have heard that trading resumed | The recorded end plus the declared `δ_feed`. Some orders are then not sent. No price changes | Second step of F1, with H-11 |
+
+---
+
 ## Not decisions — settled unless you object
 
 - `E0` is an idealised reference and never the promotion result; `E1` is the bar-only result of record. Both are reference prices, not fills `[J1]`.
 - `E1` reads nothing from bar 09:35 (A) or from the bar that starts at the decision time (B). It is causally admissible for a total delay under 60 seconds, counted from the end of the decision bar to the order being live `[C1]` `[D1]`. It is a next-bar-open proxy: a market order live in the intervening minute would execute earlier, at a price bars do not show `[J1]`.
 - `E2` (Strategy A only: check on the 09:35 close, fill at the 09:37 open) is a sensitivity, accepted in review on 27 December. It is reported apart from the `E1` headline and counted in the trial ledger `[C1]` `[D1]`.
-- A fill at or beyond the stop stands and is not rejected after the fact. It is closed at a later price, never at the entry print. With bars the exit is priced by two conditional scenarios, the next bar's open (the result of record) and an adverse one; neither is called a fill or a bound `[C2]` `[D2]`.
+- A fill at or beyond the stop stands and is not rejected after the fact. It is closed at a later price, never at the entry print. This is about the result of record. Whether the adverse scenario may equal the entry print is open and not settled: point IC-93 above `[AB1]`. With bars the exit is priced by two conditional scenarios, the next bar's open (the result of record) and an adverse one; neither is called a fill or a bound `[C2]` `[D2]`.
 - A missing bar at a fill reference is classed as a verified halt, a verified no-trade minute, or a data gap. A data gap is never priced at the next observed bar `[D3]`. Three choices inside that rule are **not** settled and are not on this list: they are H-11, H-12 and H-13 `[J4]`. The handling of a missing bar while a position is open is H-14, also not settled `[K3]`. Nor are the record for a day with a missing opening bar (H-15) or the previous-close rule (H-16) `[P1]` `[P2]`. Nor is the window rule for Strategy B (H-07) `[Q1]`. Nor is the rule for account equity after an unpriced session (H-17) `[U3]`. Nor is a bar missing after the entry in a paper file (H-18) `[Z2]` `[Z3]`.
 - To be proposed for prospective tracking a candidate must meet your H-08 minimum effect on the published sample. A merely positive result is not enough `[D4]`.
 - Planned risk of zero or less sends no order, logged `[C3]`.
@@ -2694,6 +2751,8 @@ Gate names (S0–S6, F0, F1, R0–R11 `[AA2]`) are those in `FINAL_VALIDATION_PR
 
 **Revision 10, 28 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10.md`, which records your approvals G-1 and G-2 and puts into force the gate structure they accept; tags `[AA1]` and `[AA2]`. No trading rule, fixture output or decision status changed. Revision 9 is kept in `revision_9_2026-12-28/`.
 
+**Revision 10.1, 29 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10_1.md`, after a review of what the synthetic prototype showed; tags `[AB1]`. No trading rule and no decision status changed, and nothing is approved. Revision 10 is kept in `revision_10_2026-12-28/`.
+
 ---
 
 ## Stage 0 — Review of this package
@@ -2724,6 +2783,7 @@ Gate names (S0–S6, F0, F1, R0–R11 `[AA2]`) are those in `FINAL_VALIDATION_PR
 | 1.5 | Record the answers to 1.1–1.3 and 1.7, and to item 4.10, in a dated decisions file (gate F0, with item 1.9; until revision 9 this was gate S0, without 4.10) `[AA2]` | Assistant | 1.1–1.3, 1.7, 4.10 |
 | 1.8 | Give or withhold the separate F-B12 confirmation under H-17: how a code file's sessions count outside the reconciliation table. A yes to H-17 (a) or (b) does not give it. It is not a condition of S0; your answer is recorded at F0 `[AA2]`. It is needed for item 3.3 to write the second output of fixture B-63 and one clause of B-55, and for item 3.6 to check the other-output clause of assertion 21 (VAL §1) `[Z1]` | You | — |
 | 1.9 | Record the F-B12 answer in the same decisions file `[Z1]` | Assistant | 1.8 |
+| 1.13 | Answer the ten points found while the prototype was built (DEC, after H-18). Five are needed at F0 and the others before the second step of F1. No Phase S gate waits for them `[AB1]` | You | — |
 
 **1B. Needed only before the run zone is built (gate S6, then R1). Does not hold up 1A or items 3.1–3.6.**
 
@@ -2831,6 +2891,7 @@ Broker connection, order code of any kind (paper or live), position sizing for r
 - **Revision 7, 27 December 2026.** Section U gives the corrections after an eighth review of three points in revision 6; the full text is in `FINAL_CORRECTION_ADDENDUM_R7.md`. Row Q2 is qualified by U1, row Q1 by U2, and the open point of revision 6 (SPEC §6 item 18) is closed by U3. The letters R, S and T are not used as tags: R and S already name the gates.
 - **Revision 8, 27 December 2026.** Section Y gives two corrections after a ninth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R8.md`. Row U3 is qualified by Y1 and row U1 by Y2. The letters V, W and X are not used as tags: they already name settings and a fill-in.
 - **Revision 9, 28 December 2026.** Section Z lists the corrections made after an audit of the whole package; the full text, the decision sheet and the gate proposal are in `FINAL_CORRECTION_ADDENDUM_R9.md`. Row Y1 is qualified by Z1. No rule that an earlier review accepted is reversed.
+- **Revision 10.1, 29 December 2026.** Section AB records three corrections that building the synthetic prototype showed to be needed; the full text is in `FINAL_CORRECTION_ADDENDUM_R10_1.md`. Row L2 is qualified by AB1. No trading rule and no decision status changed.
 - **Revision 10, 28 December 2026.** Section AA records your approvals G-1 and G-2 and the gate structure they put into force; the full text is in `FINAL_CORRECTION_ADDENDUM_R10.md`. Row L4 is qualified by AA2. No trading rule, fixture output or decision status changed. The two-letter tag follows Z and names no setting.
 
 ---
@@ -3118,3 +3179,15 @@ Revision 10 is not a correction. On 28 December 2026 you answered the two questi
 | AA2 `[AA2]` | S0 was "Specification decisions recorded" and held S1 to S5 behind H-06, H-07, H-17 and the H-08 structure. The division of S0 was a proposal and not in force | S0 is "Prototype configuration recorded": G-1, G-2 and the configuration register, reviewed by you. New gates F0 ("Decisions recorded") and F1 ("Research specification frozen") stand before R3; the `-exec` files are frozen in a second step before R4. The answers S0 used to need are needed at F0, with H-13, H-15, H-16, H-18 and the F-B12 confirmation. Six controls on Phase S are written into VAL §1. S1 to S6 and R0 to R11 are otherwise as they were | Decision · You | VAL §1; DEC rank 17, the needed-before table, H-06, H-07, H-08, H-17; CHECK Stage 1, items 1.5, 3.1, 3.12, 5.3, 5.4; SPEC §6; REPORT §1 |
 
 Unchanged by revision 10: every trading rule; every fixture row and assertion; the status, question and recommended default of H-01 to H-18; the F-B12 confirmation, which is still not given; gates S1 to S6 and R0 to R11 apart from the two "Requires" clauses on R3 and R4; `FINAL_ARCHITECTURE_AND_THREAT_MODEL.md` and `FINAL_DATA_AND_LICENCE_DECISION.md`, which were not edited. G-1 and G-2 are the approvals of `FINAL_CORRECTION_ADDENDUM_R9.md` §7.0; they are not the High package's gates "G-1 to G11" of row F5.
+
+## AB. Revision 10.1 — three corrections after the prototype was built
+
+Revision 10.1 answers a review of the synthetic prototype. It corrects the text where building the prototype showed a conflict or a gap. It settles none of the open points. Each tag matches `FINAL_CORRECTION_ADDENDUM_R10_1.md`.
+
+| # | Revision 10 | Revision 10.1 | Type · Origin | Where |
+|---|---|---|---|---|
+| AB1 `[AB1]` | SPEC §2.6 priced a scheduled exit in the entry's own bar when nothing traded afterwards, and VAL §3, assertion 7, forbade it. Neither text named the other. Two further cases under an extended order lifetime broke the same assertion, and one of them, a signal exit in a Strategy B paper file, had not been noticed. Five more conflicts found while building were recorded in folder 07 only. Three more were found during this review: a halt that begins inside the last minute, the end of a halt used before its notice, and an adverse scenario that can be the entry's own print | The conflict is written into both passages. Assertion 7 lets through three cases, 7a to 7c, each under exact conditions, provisionally and without approval. A test of those cases and of the cases next to them is added. DEC lists the ten open points, with the built reading, the alternative and the gate | Correct · Review and own | VAL §1, §3; SPEC §2.3, §2.5, §2.6; DEC "Points found while the prototype was built" and the needed-before table; CHECK 1.13 |
+| AB2 `[AB2]` | `M-paper` stood in the table of margin scenarios of the `-exec` files, and the configuration register called it a defined alternative | It is a source figure, fixed in the paper files that have a cap. It is not an alternative within H-05 | Correct · Review | SPEC §3; DEC H-05 |
+| AB3 `[AB3]` | Five figures were required in reports and had no formula. "Suspect prints" had no rule that says what one is | VAL §8.1 names the five figures, and the choices that the breakdowns of §7 leave open, and says that each is defined there before the first run that reports it. VAL §5 says the same of suspect prints. None is defined yet | Gap · Review and own | VAL §5, §8.1 |
+
+Unchanged by revision 10.1: every trading rule; every fixture row of VAL §2; assertions 1 to 6 and 8 to 21; the status, question and recommended default of H-01 to H-18; the F-B12 confirmation, which is still not given; the gate tables. `FINAL_ARCHITECTURE_AND_THREAT_MODEL.md` and `FINAL_DATA_AND_LICENCE_DECISION.md` were not edited.

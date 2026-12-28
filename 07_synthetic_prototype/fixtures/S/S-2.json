@@ -128,13 +128,7 @@
        "proc": "1",
        "tx": "1"
       },
-      "cost": {
-       "s_in": "0.03",
-       "s_out": "0.005",
-       "s_stop": "0.05",
-       "c": "0.001",
-       "scenario": "fixture"
-      },
+      "cost": null,
       "margin": {
        "scenario": "M-1x"
       },
@@ -209,7 +203,15 @@
        }
       ]
      },
-     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. The entry pays s_in, the stop s_stop below its own level. long: in 100.63, out 98.95, -1.682 a share, x 200 = -336.4."
+     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. The entry pays s_in, the stop s_stop below its own level. long: in 100.63, out 98.95, -1.682 a share, x 200 = -336.4.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
     }
    ]
   },
@@ -338,13 +340,7 @@
        "proc": "1",
        "tx": "1"
       },
-      "cost": {
-       "s_in": "0.03",
-       "s_out": "0.005",
-       "s_stop": "0.05",
-       "c": "0.001",
-       "scenario": "fixture"
-      },
+      "cost": null,
       "margin": {
        "scenario": "M-1x"
       },
@@ -419,7 +415,15 @@
        }
       ]
      },
-     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. min(99.00, 98.50) = 98.50, less s_stop. long: in 100.63, out 98.45, -2.182 a share, x 200 = -436.4."
+     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. min(99.00, 98.50) = 98.50, less s_stop. long: in 100.63, out 98.45, -2.182 a share, x 200 = -436.4.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
     }
    ]
   },
@@ -548,13 +552,7 @@
        "proc": "1",
        "tx": "1"
       },
-      "cost": {
-       "s_in": "0.03",
-       "s_out": "0.005",
-       "s_stop": "0.05",
-       "c": "0.001",
-       "scenario": "fixture"
-      },
+      "cost": null,
       "margin": {
        "scenario": "M-1x"
       },
@@ -629,7 +627,15 @@
        }
       ]
      },
-     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. A limit fill at T pays no slippage, only commission. T is counted from the reference 100.60, not from 100.63. long: in 100.63, out 116.60, 15.968 a share, x 200 = 3193.6."
+     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. A limit fill at T pays no slippage, only commission. T is counted from the reference 100.60, not from 100.63. long: in 100.63, out 116.60, 15.968 a share, x 200 = 3193.6.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
     }
    ]
   },
@@ -751,13 +757,7 @@
        "proc": "1",
        "tx": "1"
       },
-      "cost": {
-       "s_in": "0.03",
-       "s_out": "0.005",
-       "s_stop": "0.05",
-       "c": "0.001",
-       "scenario": "fixture"
-      },
+      "cost": null,
       "margin": {
        "scenario": "M-1x"
       },
@@ -836,7 +836,15 @@
        }
       ]
      },
-     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. The scheduled exit pays s_out. long: in 100.63, out 100.995, 0.363 a share, x 200 = 72.6."
+     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. The scheduled exit pays s_out. long: in 100.63, out 100.995, 0.363 a share, x 200 = 72.6.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
     }
    ]
   },
@@ -972,13 +980,7 @@
        "proc": "1",
        "tx": "1"
       },
-      "cost": {
-       "s_in": "0.03",
-       "s_out": "0.005",
-       "s_stop": "0.05",
-       "c": "0.001",
-       "scenario": "fixture"
-      },
+      "cost": null,
       "margin": {
        "scenario": "M-1x"
       },
@@ -1077,7 +1079,15 @@
        }
       ]
      },
-     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. The entry pays s_in, the closing order s_stop on both scenarios: SX-next 99.25, SX-adv min(98.60, 99.25). R_real = 98.90 - 99.00 = -0.10, before s_in. long: in 98.93, out 99.20, 0.268 a share, x 200 = 53.6 (SX-adv 98.55, net -76.4)."
+     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. The entry pays s_in, the closing order s_stop on both scenarios: SX-next 99.25, SX-adv min(98.60, 99.25). R_real = 98.90 - 99.00 = -0.10, before s_in. long: in 98.93, out 99.20, 0.268 a share, x 200 = 53.6 (SX-adv 98.55, net -76.4).",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
     }
    ]
   },
@@ -1206,13 +1216,7 @@
        "proc": "1",
        "tx": "1"
       },
-      "cost": {
-       "s_in": "0.03",
-       "s_out": "0.005",
-       "s_stop": "0.05",
-       "c": "0.001",
-       "scenario": "fixture"
-      },
+      "cost": null,
       "margin": {
        "scenario": "M-1x"
       },
@@ -1287,7 +1291,15 @@
        }
       ]
      },
-     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. A short sells s_in lower and buys back s_stop above the stop. short: in 99.27, out 101.05, -1.782 a share, x 200 = -356.4."
+     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. A short sells s_in lower and buys back s_stop above the stop. short: in 99.27, out 101.05, -1.782 a share, x 200 = -356.4.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
     }
    ]
   },
@@ -1416,13 +1428,7 @@
        "proc": "1",
        "tx": "1"
       },
-      "cost": {
-       "s_in": "0.03",
-       "s_out": "0.005",
-       "s_stop": "0.05",
-       "c": "0.001",
-       "scenario": "fixture"
-      },
+      "cost": null,
       "margin": {
        "scenario": "M-1x"
       },
@@ -1497,7 +1503,15 @@
        }
       ]
      },
-     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. max(101.00, 101.60) = 101.60, plus s_stop. short: in 99.27, out 101.65, -2.382 a share, x 200 = -476.4."
+     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. max(101.00, 101.60) = 101.60, plus s_stop. short: in 99.27, out 101.65, -2.382 a share, x 200 = -476.4.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
     }
    ]
   },
@@ -1626,13 +1640,7 @@
        "proc": "1",
        "tx": "1"
       },
-      "cost": {
-       "s_in": "0.03",
-       "s_out": "0.005",
-       "s_stop": "0.05",
-       "c": "0.001",
-       "scenario": "fixture"
-      },
+      "cost": null,
       "margin": {
        "scenario": "M-1x"
       },
@@ -1707,7 +1715,15 @@
        }
       ]
      },
-     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. A limit fill at T pays no slippage. short: in 99.27, out 82.30, 16.968 a share, x 200 = 3393.6."
+     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. A limit fill at T pays no slippage. short: in 99.27, out 82.30, 16.968 a share, x 200 = 3393.6.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
     }
    ]
   },
@@ -1829,13 +1845,7 @@
        "proc": "1",
        "tx": "1"
       },
-      "cost": {
-       "s_in": "0.03",
-       "s_out": "0.005",
-       "s_stop": "0.05",
-       "c": "0.001",
-       "scenario": "fixture"
-      },
+      "cost": null,
       "margin": {
        "scenario": "M-1x"
       },
@@ -1914,7 +1924,15 @@
        }
       ]
      },
-     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. The scheduled exit pays s_out. short: in 99.27, out 98.805, 0.463 a share, x 200 = 92.6."
+     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. The scheduled exit pays s_out. short: in 99.27, out 98.805, 0.463 a share, x 200 = 92.6.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
     }
    ]
   },
@@ -2050,13 +2068,7 @@
        "proc": "1",
        "tx": "1"
       },
-      "cost": {
-       "s_in": "0.03",
-       "s_out": "0.005",
-       "s_stop": "0.05",
-       "c": "0.001",
-       "scenario": "fixture"
-      },
+      "cost": null,
       "margin": {
        "scenario": "M-1x"
       },
@@ -2155,7 +2167,15 @@
        }
       ]
      },
-     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. SX-next 100.80, SX-adv max(101.50, 100.80), both plus s_stop. short: in 101.12, out 100.85, 0.268 a share, x 200 = 53.6 (SX-adv 101.55, net -86.4)."
+     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. R_plan 1.25, 200 shares. SX-next 100.80, SX-adv max(101.50, 100.80), both plus s_stop. short: in 101.12, out 100.85, 0.268 a share, x 200 = 53.6 (SX-adv 101.55, net -86.4).",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
     }
    ]
   },
@@ -2821,13 +2841,7 @@
        "proc": "1",
        "tx": "1"
       },
-      "cost": {
-       "s_in": "0.03",
-       "s_out": "0.005",
-       "s_stop": "0.05",
-       "c": "0.001",
-       "scenario": "fixture"
-      },
+      "cost": null,
       "margin": {
        "scenario": "M-1x"
       }
@@ -3057,7 +3071,15 @@
        }
       ]
      },
-     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. Every entry pays s_in; the signal exit at 10:30, the closing half of the reversal at 11:30 and the scheduled exit pay s_out; s_stop is never paid. 757 = floor(100000/132); in B2-exec cap_d = 1.00 binds. long: in 135.23, out 133.095, -2.137 a share, x 757 = -1617.709; short: in 128.77, out 135.705, -6.937 a share, x 757 = -5251.309; long: in 135.73, out 136.995, 1.263 a share, x 757 = 956.091."
+     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. Every entry pays s_in; the signal exit at 10:30, the closing half of the reversal at 11:30 and the scheduled exit pay s_out; s_stop is never paid. 757 = floor(100000/132); in B2-exec cap_d = 1.00 binds. long: in 135.23, out 133.095, -2.137 a share, x 757 = -1617.709; short: in 128.77, out 135.705, -6.937 a share, x 757 = -5251.309; long: in 135.73, out 136.995, 1.263 a share, x 757 = 956.091.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
     },
     {
      "specs": [
@@ -3073,13 +3095,7 @@
        "proc": "1",
        "tx": "1"
       },
-      "cost": {
-       "s_in": "0.03",
-       "s_out": "0.005",
-       "s_stop": "0.05",
-       "c": "0.001",
-       "scenario": "fixture"
-      },
+      "cost": null,
       "margin": {
        "scenario": "M-1x"
       }
@@ -3311,7 +3327,15 @@
        }
       ]
      },
-     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. Every entry pays s_in; the signal exit at 10:30, the closing half of the reversal at 11:30 and the scheduled exit pay s_out; s_stop is never paid. 757 = floor(100000/132); in B2-exec cap_d = 1.00 binds. long: in 135.23, out 133.095, -2.137 a share, x 757 = -1617.709; short: in 128.77, out 135.705, -6.937 a share, x 757 = -5251.309; long: in 135.73, out 136.995, 1.263 a share, x 757 = 956.091."
+     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. Every entry pays s_in; the signal exit at 10:30, the closing half of the reversal at 11:30 and the scheduled exit pay s_out; s_stop is never paid. 757 = floor(100000/132); in B2-exec cap_d = 1.00 binds. long: in 135.23, out 133.095, -2.137 a share, x 757 = -1617.709; short: in 128.77, out 135.705, -6.937 a share, x 757 = -5251.309; long: in 135.73, out 136.995, 1.263 a share, x 757 = 956.091.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
     }
    ]
   },
@@ -3977,13 +4001,7 @@
        "proc": "1",
        "tx": "1"
       },
-      "cost": {
-       "s_in": "0.03",
-       "s_out": "0.005",
-       "s_stop": "0.05",
-       "c": "0.001",
-       "scenario": "fixture"
-      },
+      "cost": null,
       "margin": {
        "scenario": "M-1x"
       }
@@ -4213,7 +4231,15 @@
        }
       ]
      },
-     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. Every entry pays s_in; the signal exit at 10:30, the closing half of the reversal at 11:30 and the scheduled exit pay s_out; s_stop is never paid. 757 = floor(100000/132); in B2-exec cap_d = 1.00 binds. short: in 128.77, out 130.805, -2.037 a share, x 757 = -1542.009; long: in 135.23, out 128.195, -7.037 a share, x 757 = -5327.009; short: in 128.17, out 127.005, 1.163 a share, x 757 = 880.391."
+     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. Every entry pays s_in; the signal exit at 10:30, the closing half of the reversal at 11:30 and the scheduled exit pay s_out; s_stop is never paid. 757 = floor(100000/132); in B2-exec cap_d = 1.00 binds. short: in 128.77, out 130.805, -2.037 a share, x 757 = -1542.009; long: in 135.23, out 128.195, -7.037 a share, x 757 = -5327.009; short: in 128.17, out 127.005, 1.163 a share, x 757 = 880.391.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
     },
     {
      "specs": [
@@ -4229,13 +4255,7 @@
        "proc": "1",
        "tx": "1"
       },
-      "cost": {
-       "s_in": "0.03",
-       "s_out": "0.005",
-       "s_stop": "0.05",
-       "c": "0.001",
-       "scenario": "fixture"
-      },
+      "cost": null,
       "margin": {
        "scenario": "M-1x"
       }
@@ -4467,7 +4487,15 @@
        }
       ]
      },
-     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. Every entry pays s_in; the signal exit at 10:30, the closing half of the reversal at 11:30 and the scheduled exit pay s_out; s_stop is never paid. 757 = floor(100000/132); in B2-exec cap_d = 1.00 binds. short: in 128.77, out 130.805, -2.037 a share, x 757 = -1542.009; long: in 135.23, out 128.195, -7.037 a share, x 757 = -5327.009; short: in 128.17, out 127.005, 1.163 a share, x 757 = 880.391."
+     "why": "s_in 0.03, s_out 0.005, s_stop 0.05, c 0.001 a share on each side. Every entry pays s_in; the signal exit at 10:30, the closing half of the reversal at 11:30 and the scheduled exit pay s_out; s_stop is never paid. 757 = floor(100000/132); in B2-exec cap_d = 1.00 binds. short: in 128.77, out 130.805, -2.037 a share, x 757 = -1542.009; long: in 135.23, out 128.195, -7.037 a share, x 757 = -5327.009; short: in 128.17, out 127.005, 1.163 a share, x 757 = 880.391.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
     }
    ]
   }

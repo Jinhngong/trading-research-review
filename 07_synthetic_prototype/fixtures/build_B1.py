@@ -372,11 +372,10 @@ def r_paper(first=T, **ov):
     return dict({"first": first}, **({"overrides": ov} if ov else {}))
 
 
-def r_exec(first=T, lvl="E1", cost="S1", margin="M-1x", dl=DEL, **ov):
-    m = margin if isinstance(margin, dict) else {"scenario": margin}
+def r_exec(first=T, lvl="E1", cost="S1", margin="M-1x", dl=DEL, test=None, **ov):
     return dict({"first": first, "entry_level": lvl, "delays": dict(dl),
-                 "cost": {"scenario": cost}, "margin": m},
-                **({"overrides": ov} if ov else {}))
+                 "cost": {"scenario": cost}, "margin": margin and {"scenario": margin}},
+                **dict({"overrides": ov} if ov else {}, **({"test": test} if test else {})))
 
 
 def clean(x):
@@ -429,7 +428,7 @@ class Fx:
         if trades:
             why = why.rstrip() + " " + "; ".join(t["_why"] for t in trades) + "."
         self.o["cases"][-1]["runs"].append(
-            {"specs": specs, "run": run, "expect": clean(e), "why": why})
+            ff.run_entry(specs, run, clean(e), why))
         self.raw[-1][2].append((specs, run, e))
         return self
 
@@ -1367,7 +1366,7 @@ for nm, segs, rows, d1, d2 in (
          "Long: min(4.00, %.5f) = %.5f, 2825 = floor(100000 x %.5f / 132 = 2825.58). Short: "
          "min(3.33, %.5f) = 3.33, 2522 = floor(333000/132 = 2522.73). The count changes on the "
          "reversal." % (lev, lev, lev, lev))
-    go16(X2, r_exec(margin={"scenario": "fixture", "long": "2.00", "short": "1.50"}),
+    go16(X2, r_exec(margin=None, test={"cap": {"long": "2.00", "short": "1.50"}}),
          {1: is_floor(1515, 100000, 2, "132.00"), -1: is_floor(1136, 100000, F("1.50"), "132.00")},
          "cap_d set directly: long 2.00, 1515 = floor(200000/132); short 1.50, 1136 = "
          "floor(150000/132).")

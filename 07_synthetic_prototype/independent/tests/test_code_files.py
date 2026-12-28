@@ -4,9 +4,8 @@ test from the listing lines quoted there, or worked by hand."""
 import math
 import unittest
 
-from independent import run
 from independent.codefiles import round_shares
-from independent.tests.synth import Data, mins, spec, weekdays
+from independent.tests.synth import Data, mins, run_tested, spec, weekdays
 
 FILES = ("B1-code-py", "B1-code-matlab", "B2-code-py", "B2-code-matlab")
 DATES = weekdays(22)
@@ -26,8 +25,8 @@ def signal_day(data, date, price="104", start="10:29", end="15:58"):
     return data.flat(date, start, end, price)
 
 
-def go(data, spec_id, dates=DATES, **changes):
-    return run(data.build(), spec(spec_id, dates, **changes))
+def go(data, spec_id, dates=DATES, test_inputs=None, **changes):
+    return run_tested(data.build(), spec(spec_id, dates, **changes), test_inputs)
 
 
 def by_date(out):
@@ -88,7 +87,7 @@ class Table(unittest.TestCase):
     def test_reversal_is_two_orders_and_the_minimum_applies(self):
         data = signal_day(market(), DATES[15], "104", "10:29", "11:28")
         signal_day(data, DATES[15], "96", "11:29", "15:58")
-        out = go(data, "B1-code-py", last=DATES[15], overrides={"A_0": "5000"})
+        out = go(data, "B1-code-py", last=DATES[15], test_inputs={"A_0": "5000"})
         row = out["sessions"][15]
         self.assertEqual((row["shares"], row["orders"]), (50, 4))
         self.assertAlmostEqual(row["commission"], 4 * 0.35)

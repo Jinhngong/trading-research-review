@@ -220,11 +220,7 @@
      "specs": [
       "A-nb2025"
      ],
-     "run": {
-      "overrides": {
-       "target_R": "10"
-      }
-     },
+     "run": {},
      "expect": {
       "status": "completed",
       "sessions": {
@@ -269,7 +265,10 @@
        }
       ]
      },
-     "why": "With the target set by the fixture (IC-06): tie to the stop, flagged. | 2099-01-06: ratio = abs(99.0/100.6 - 1) = 0.015904572564612307; stop level 99.0, target 116.59999999999998; shares = floor(min(25000.0*0.01/(100.6*ratio) = 156.2500, 4*25000.0/100.6 = 994.0358)) = 156; net = 156*(-1.5999999999999943) - 156*0.0005*2 = -249.756000"
+     "why": "With the target set by the fixture (IC-06): tie to the stop, flagged. | 2099-01-06: ratio = abs(99.0/100.6 - 1) = 0.015904572564612307; stop level 99.0, target 116.59999999999998; shares = floor(min(25000.0*0.01/(100.6*ratio) = 156.2500, 4*25000.0/100.6 = 994.0358)) = 156; net = 156*(-1.5999999999999943) - 156*0.0005*2 = -249.756000",
+     "test_inputs": {
+      "target_R": "10"
+     }
     },
     {
      "specs": [

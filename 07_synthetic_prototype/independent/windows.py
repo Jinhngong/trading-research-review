@@ -44,16 +44,18 @@ def session_close(session, pc_rule):
 
 
 class Windows(object):
-    """Window rules over the calendar sessions from history_start on."""
+    """Window rules over the calendar sessions from history_start on.  The
+    lengths come from the specification file and have no default here (IC-94)."""
 
-    def __init__(self, market, history_start, settings, fixed):
+    def __init__(self, market, history_start, pc_rule, window_rule=None, length=None,
+                 returns=None, divisor=None):
         self.market = market
         self.start = market.index_from(history_start)
-        self.pc_rule = settings.get("pc_rule", "carry_verified")
-        self.window_rule = settings.get("window_rule", "W-substitute")
-        self.length = fixed.get("window", 14)
-        self.returns = fixed.get("vol_returns", 14)
-        self.divisor = fixed.get("vol_divisor", 13)
+        self.pc_rule = pc_rule
+        self.window_rule = window_rule
+        self.length = length      # sessions in the band window
+        self.returns = returns    # daily returns in the volatility window
+        self.divisor = divisor    # of their variance
         self._observations = {}
         self._closes = {}
 
@@ -109,7 +111,7 @@ class Windows(object):
         return self._formed("substituted" if passed else "complete", used, passed)
 
     def _strict(self, index, m):
-        """The 14 calendar sessions before t and no others."""
+        """The calendar sessions before t, 14 of them, and no others."""
         if index - self.start < self.length:
             return Band(INSUFFICIENT, None, None, None, False)
         used = [(s, self.observation(s, m))

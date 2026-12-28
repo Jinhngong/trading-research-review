@@ -23,14 +23,14 @@ LEVELS = {"E0": (RANGE_LAST, NEXT_BAR), "E1": (RANGE_LAST, NEXT_BAR + 1),
 
 
 class StrategyA(object):
-    with_r = True
+    counts_band_vwap = False
 
     def __init__(self, config, market):
         fixed = config.fixed
         self.config = config
         self.market = market
         self.costs = config.costs
-        self.risk = Fraction(fixed["risk_fraction"])
+        self.risk = self.r_unit = Fraction(fixed["risk_fraction"])
         self.target_r = Fraction(fixed["target_R"])
         self.target_test = fixed["target_test"]
         if config.is_exec:
@@ -187,6 +187,10 @@ class StrategyA(object):
                       fill.ref + side * self.costs.s_in, fill_class)
         trade.stop = stop
         r_real = side * (fill.ref - stop)
+        if self.config.is_exec:  # IC-90; I and f are zero (§5.1)
+            trade.entry_volume = fill.bar.v
+            trade.risk_at_stop = (r_real + self.costs.s_in + self.costs.s_stop
+                                  + 2 * self.costs.c)
         if r_real > 0:
             trade.target = fill.ref + self.target_r * side * r_real
         return trade
@@ -242,7 +246,7 @@ class StrategyA(object):
         slip = trade.side * self.costs.s_stop
         trade.close(fill.minute, fill.ref, fill.ref - slip, CONDITIONAL, "through_stop",
                     {"normal": "next_bar_open_scenario", "after_halt": "after_halt",
-                     "delayed": "delayed"}[fill.kind])
+                     "delayed": "delayed"}[fill.kind], fill.bar.v)
         entry_bar = session.bar(b)
         trade.adv_exit_ref = (min(entry_bar.l, fill.ref) if trade.side == 1
                               else max(entry_bar.h, fill.ref))
@@ -278,13 +282,15 @@ class StrategyA(object):
             gapped = side * (bar.o - stop) < 0
             ref = bar.o if gapped else stop
             trade.close(m, ref, ref - side * self.costs.s_stop, self._level_class(),
-                        "stop", "gap_open" if gapped else "resting_level")
+                        "stop", "gap_open" if gapped else "resting_level",
+                        self._volume(bar))
             return True
         if reached:
             ref = target
             if self.config.is_paper and side * (bar.o - target) > 0:
                 ref = bar.o  # F-A7; an -exec limit order fills at T (§2.3)
-            trade.close(m, ref, ref, self._level_class(), "target")
+            trade.close(m, ref, ref, self._level_class(), "target",
+                        volume=self._volume(bar))
             return True
         return False
 
@@ -294,6 +300,10 @@ class StrategyA(object):
         if self.config.is_exec:
             return beyond >= self.tick      # through by at least one tick (§2.3)
         return beyond >= 0 if self.target_test == "touch" else beyond > 0
+
+    def _volume(self, bar):
+        """IC-90: participation is reported by an -exec file only."""
+        return bar.v if self.config.is_exec else None
 
     def _level_class(self):
         return IDEALISED if self.config.is_paper else "resting_order_level"
@@ -314,6 +324,6 @@ class StrategyA(object):
             fill_class = "scheduled_close"
             trade.flags.add("scheduled_exit_approx")  # IC-29
         trade.close(exit_.minute, exit_.ref, exit_.ref - trade.side * self.costs.s_out,
-                    fill_class, "scheduled")
+                    fill_class, "scheduled", volume=self._volume(exit_.bar))
 
 

@@ -1,56 +1,101 @@
-vwap_reads_next_bar                  caught   future perturbation; intervening-bar perturbation; 1 inputs are available at the decision; 4 the latest bar read is the decision bar
-decision_reads_next_close            caught   future perturbation; intervening-bar perturbation; 1 inputs are available at the decision; 4 the latest bar read is the decision bar
-band_window_includes_today           caught   historical windows; 1 inputs are available at the decision; 4 the latest bar read is the decision bar; 16 the window is the sessions before t, none le
-volatility_includes_today            caught   future perturbation; historical windows; 1 inputs are available at the decision; 4 the latest bar read is the decision bar
-size_from_fill_price                 caught   fill-bar perturbation, open; future perturbation; intervening-bar perturbation; 1 inputs are available at the decision; 4 the latest bar read is the d
-e1_checks_the_0935_close             caught   intervening-bar perturbation; 1 inputs are available at the decision; 4 the latest bar read is the decision bar
+Prototype, provisional configuration. Written by tools/run_all.py --log.
+Each line is a rule broken on purpose, and the checks that noticed.
+
+python3 tests/mutants.py WORKDIR/a causality
+vwap_reads_next_bar                  caught   intervening-bar perturbation
+decision_reads_next_close            caught   2 every entry has its order, or its decision in a paper file; 2 every signal exit has its order, or its decision in a paper file
+band_window_includes_today           caught   16 the window is the sessions before t, none left out
+volatility_includes_today            caught   future perturbation
+size_from_fill_price                 caught   fill-bar perturbation, open; intervening-bar perturbation
+e1_checks_the_0935_close             caught   intervening-bar perturbation
 data_gap_is_carried                  caught   gap in an open position
-unclassed_gap_is_no_trade            caught   gap class; gap in an open position; historical windows; no class counts as G-data; opening input and previous close
-window_skips_unknown                 caught   historical windows; 16 the window is the sessions before t, none left out
+unclassed_gap_is_no_trade            caught   gap class; gap in an open position; no class counts as G-data; no silent fallback: one missing bar is logged with its class; opening input and previou
+window_skips_unknown                 caught   historical windows
 equity_carried_after_a_gap           caught   equity state: no size after an unpriced session; equity state: nothing later depends on A_0; equity state: only zeros after an unpriced session
-lifetime_ignores_the_rule            caught   gap class; lifetime rule; 10 lifetime rule and expiry
-sixty_second_delay_accepted          caught   delay boundary; 2 order of timestamps
-future_halt_known                    caught   future perturbation; gap class; gap in an open position
+lifetime_ignores_the_rule            caught   gap class; lifetime rule
+sixty_second_delay_accepted          caught   delay boundary
+future_halt_known                    caught   future perturbation
 future_restriction_known             caught   future perturbation
-previous_close_from_older_session    caught   historical windows; opening input and previous close
+previous_close_from_older_session    caught   opening input and previous close
 stop_exit_without_a_delay            caught   9 lambda_stop
-order_priced_at_the_bar_high         caught   4 the entry price is a price of the bar named; 4 the reference price is the open of the bar named
-known_halt_ignored                   caught   6 no order into a halt that is known
+order_priced_at_the_bar_high         caught   4 the entry price is a price of the bar named; 4 the reference price is the open of the bar named; 7a and next to it: nothing after, both reached: exi
+known_halt_ignored                   caught   6 no order into a halt that is known; 7b, 7c and next to them: no extended lifetime, no fill
 known_restriction_ignored            caught   6 no short order under a restriction that is known
-carried_exit_not_flagged             caught   an exit in the entry's bar is flagged as carried; 7 exit after entry
-gaps_not_logged                      caught   no silent fallback: every gap is logged
-stop_needs_a_trade_through           caught   S-1
-target_wins_a_tie                    caught   A-7 A-18
-stop_never_gaps                      caught   A-6 A-16 A-18 A-21 A-22 A-23 A-38 A-51 A-52 S-2
-target_pays_costs                    caught   A-4 A-8 A-9 A-18 A-19 A-36 A-37 A-44 A-45 A-46 A-47 A-48 A-49 S-2
-long_cap_used_for_shorts             caught   A-18 A-19 A-52
+carried_exit_not_flagged             caught   the exception: let through as it stands
+gaps_not_logged                      caught   no silent fallback: one missing bar is logged with its class
+fill_beyond_the_stop_leaves_at_the_stop caught   4 the price of a stop or a target: its level, or the open beyond it; 7 a resting exit: entry inside the level, and a bar that reached it; 7 exit after
+target_that_the_bar_never_reached    caught   7 no stop, target or fill beyond the stop is passed over
+adverse_scenario_without_the_fill_bar caught   9 SX-adv is the worse of the fill bar's extreme and the exit of record
+through_stop_leaves_in_the_fill_bar  caught   2 fill not before its reference; 7 exit after entry, or one of the cases 7a to 7c; 7 no stop, target or fill beyond the stop is passed over; 7b, 7c an
+carried_exit_ignores_a_later_bar     caught   7 exit after entry, or one of the cases 7a to 7c; 7a and next to it: one later bar: the exit is there
+carried_exit_over_an_unverified_minute caught   7 exit after entry, or one of the cases 7a to 7c; 7a and next to it: a halt record that does not cover the minute: no return; 7a and next to it: one u
+carried_exit_under_a_halt_at_the_close caught   7 exit after entry, or one of the cases 7a to 7c; 7a and next to it: a halt in force at the close: no return
+stop_in_the_entry_bar_at_its_open    caught   4 the price of a stop or a target: its level, or the open beyond it; 7 exit after entry, or one of the cases 7a to 7c; 7a and next to it: nothing afte
+fill_beyond_the_stop_leaves_at_the_close_of_its_bar caught   the exception: let through as it stands
+stop_passed_over_when_nothing_follows caught   7 exit after entry, or one of the cases 7a to 7c; 7 no stop, target or fill beyond the stop is passed over; 7a and next to it: nothing after, both rea
+later_stop_never_gaps                caught   4 the price of a stop or a target: its level, or the open beyond it
+signal_exit_priced_in_an_earlier_bar caught   2 at E0 the price minute starts where the decision bar ends
+ledger_row_without_the_gap_context   caught   13 a row about a missing bar has its class, its context and the evidence
+previous_close_names_the_wrong_bar   caught   15 the previous close names its bar
+35 planted faults, 35 caught, 0 known gap, 0 missed
+
+python3 tests/mutants.py WORKDIR/b fixtures
+stop_needs_a_trade_through           caught   S-1 S-19
+target_wins_a_tie                    caught   A-7 A-18 S-19
+stop_never_gaps                      caught   A-6 A-16 A-18 A-21 A-22 A-23 A-38 A-51 A-52 S-2 S-17
+target_pays_costs                    caught   A-4 A-8 A-9 A-18 A-19 A-36 A-37 A-44 A-45 A-46 A-47 A-48 A-49 S-2 S-13 S-16 S-19
+long_cap_used_for_shorts             caught   A-18 A-19 A-52 S-13
 target_from_planned_risk             caught   A-1 A-3 A-4 A-5 A-6 A-7 A-8 A-9 A-10 A-11 A-12 A-13 A-14 A-15 A-16 A-17 A-18 A-19 A-27 A-28 A-30 A-31 A-32 A-33 A-35 A-36 A-37 A-38 A-39 A-40 A-41 A-4
 one_commission_a_side_missing        caught   A-1 A-3 A-4 A-5 A-6 A-7 A-8 A-9 A-10 A-11 A-12 A-13 A-14 A-15 A-16 A-17 A-18 A-19 A-20 A-21 A-22 A-23 A-24 A-25 A-26 A-27 A-28 A-30 A-31 A-33 A-34 A-3
-vwap_stop_not_strict                 caught   B-7
-band_test_not_strict                 caught   B-7
-re_entry_at_the_same_decision        caught   B-5 B-50
+vwap_stop_not_strict                 caught   B-7 S-17
+band_test_not_strict                 caught   B-7 S-17
+re_entry_at_the_same_decision        caught   B-5 B-50 S-17
 divisor_14                           caught   B-1 B-2 B-3 B-4 B-5 B-6 B-7 B-9 B-10 B-11 B-12 B-14 B-16 B-25 B-26 B-27 B-28 B-29 B-30 B-32 B-33 B-34 B-35 B-36 B-37 B-38 B-39 B-40 B-44 B-45 B-46 B-4
 dividend_ignored                     caught   B-12 B-30
 close_after_an_early_close           caught   B-14 B-52 B-53 B-56
 python_rounds_half_up                MISSED   
                                      not testable: B-10 avoids the exact half
 no_minimum_commission                caught   B-27
-matlab_reads_the_python_window       caught   B-1 B-2 B-3 B-4 B-5 B-6 B-7 B-9 B-10 B-11 B-12 B-13 B-14 B-26 B-27 B-28 B-29 B-30 B-40 B-41 B-45 B-55 B-59 B-61 B-62 B-63 S-4 S-5 S-9 S-10
+matlab_reads_the_python_window       caught   B-1 B-2 B-3 B-4 B-5 B-6 B-7 B-9 B-10 B-11 B-12 B-13 B-14 B-26 B-27 B-28 B-29 B-30 B-40 B-41 B-45 B-55 B-59 B-61 B-62 B-63 S-4 S-5 S-9 S-10 S-12 S-13 S
 skipped_row_carries_equity           caught   B-58 B-59 B-63
 notebook_target_by_touch             caught   A-8
 incomplete_cell_gets_a_headline      caught   A-11 A-23 A-30 A-31 A-32 A-34 A-35 A-36 A-38 A-40 A-41 A-42 A-43 A-44 A-45 A-47 A-48 A-49 A-50 A-51 B-13 B-18 B-19 B-21 B-22 B-23 B-24 B-25 B-26 B-27 
-a_stop_pays_the_market_exit_cost     caught   S-2 S-12
+a_stop_pays_the_market_exit_cost     caught   S-2 S-12 S-16
 a_through_stop_pays_the_market_exit_cost caught   S-2
-a_scheduled_exit_pays_the_entry_cost caught   S-2
+a_scheduled_exit_pays_the_entry_cost caught   S-2 S-13
 b_exit_pays_the_entry_cost           caught   S-2
 nextbar_rule_used_on_a_halt          caught   S-3
 reopen_rule_used_on_a_no_trade_minute caught   S-3
+invalid_second_source_bar_is_used    caught   S-18
+invalid_second_source_bar_is_no_evidence caught   S-18
+stop_passed_over_in_the_last_bar_of_the_day caught   S-15 S-19
+any_fraction_is_a_number             caught   S-12 S-13
 recovery_inside_a_halt               caught   S-4
 invalid_close_accepted               caught   B-27 S-5
 halt_still_on_at_the_resumption      caught   S-6
 halt_known_only_after_its_notice     caught   A-30 A-42 S-6
-drawdown_in_absolute_terms           caught   S-7
+drawdown_in_absolute_terms           caught   S-7 S-17
 skipped_days_count_in_the_class      caught   S-9
 order_row_always_says_known          caught   S-11
 any_grid_level_accepted              caught   S-12
-54 planted faults, 53 caught, 1 known gap, 0 missed
+target_accepted_as_an_override       caught   S-12 S-13
+json_number_accepted_as_a_test_input caught   S-13
+m_paper_accepted_in_an_exec_file     caught   S-12 S-13
+test_input_beside_the_field_it_replaces caught   S-13
+account_risk_without_the_entry_cost  caught   S-16
+participation_from_the_entry_bar_only caught   S-16
+band_vwap_counts_a_tie               caught   S-17
+flags_counted_once_a_cell            caught   S-17
+annualised_over_365_days             caught   S-17
+annualised_return_in_a_fixed_reference_run caught   S-17
+47 planted faults, 46 caught, 1 known gap, 0 missed
+
+python3 tests/mutants.py WORKDIR/c frozen
+target_multiple_in_the_code          caught   A1-exec:target_R A1-paper.through:target_R A1-paper.touch:target_R A2-exec:target_R A2-paper.through:target_R A2-paper.touch:target_R
+risk_fraction_in_the_code            caught   A1-exec:risk_fraction A1-paper.through:risk_fraction A1-paper.touch:risk_fraction A2-exec:risk_fraction A2-paper.through:risk_fraction A2-paper.touch:
+r_budget_with_its_own_percent        caught   A1-exec:risk_fraction A1-paper.through:risk_fraction A1-paper.touch:risk_fraction A2-exec:risk_fraction A2-paper.through:risk_fraction A2-paper.touch:
+settings_not_checked                 caught   A-nb2025:alternative not built: settings.target_R A-nb2026:alternative not built: settings.target_R A1-exec:alternative not built: settings.equity_rul
+missing_keys_not_checked             caught   A-nb2025:missing key: fixed.arithmetic A-nb2026:missing key: fixed.arithmetic A1-exec:missing key: fixed.level_of_record A1-exec:missing key: fixed.st
+window_not_checked                   caught   B0-paper:window B1-exec.code:window B1-exec.text:window B1-paper:window B2-exec.code:window B2-exec.text:window B2-paper:window
+rounding_not_checked                 caught   B1-code-matlab:rounding B1-code-py:rounding B2-code-matlab:rounding B2-code-py:rounding
+7 planted faults, 7 caught, 0 known gap, 0 missed

@@ -7,7 +7,6 @@ from .session import Session, new_trade
 
 RANGE = range(OPEN, OPEN + 5)               # bars 09:30 to 09:34
 M0934, M0935 = OPEN + 4, OPEN + 5
-RISK, CENT = Fraction(1, 100), Fraction(1, 100)
 
 
 def sign(x):
@@ -40,7 +39,8 @@ def decide(cfg, tab, s, d, clock, paper):
     needed = list(RANGE)
     if paper or cfg.level == "E2":
         needed.append(M0935)                            # SPEC 2.7
-    bars = {m: s.see(tab.bar(d, m)) for m in needed}
+    with tab.led.where("opening_input"):
+        bars = {m: s.see(tab.bar(d, m)) for m in needed}
     missing = [tab.gap_class(d, m) for m in needed if bars[m] is None]
     if missing:
         if (cfg.settings["opening_gap_record"] == "by_cause"
@@ -79,7 +79,8 @@ def decide(cfg, tab, s, d, clock, paper):
 
 def size(cfg, eq, p):
     """(shares, which term set it). Shares are None when A is unknown."""
-    per_risk, per_cap = RISK / p.R_plan, cfg.cap[p.d] / p.P_ref
+    per_risk = Fraction(cfg.fixed["risk_fraction"]) / p.R_plan
+    per_cap = cfg.cap[p.d] / p.P_ref
     rule = "cap" if per_cap < per_risk else "risk"      # IC-30
     if not eq.known:
         return None, rule
@@ -115,7 +116,7 @@ def enter(cfg, tab, led, s, d, p, shares, rule, clock, paper):
     if t["_R_real"] <= 0:                               # -exec only: F-A3 stops paper
         through_stop(cfg, tab, led, s, d, t, minute)
         return
-    t["target"] = price + 10 * p.d * t["_R_real"]
+    t["target"] = price + Fraction(cfg.fixed["target_R"]) * p.d * t["_R_real"]
     scan(cfg, tab, s, d, t, minute, paper)
 
 
@@ -157,13 +158,14 @@ def scan(cfg, tab, s, d, t, start, paper):
     last = tab.last(d)
     ideal = "idealised:zero_latency_next_print"
     resting = ideal if paper else "resting_order_level"
-    test = cfg.fixed["target_test"]
+    test, tick = cfg.fixed["target_test"], Fraction(cfg.fixed.get("tick", "0"))
     for m in range(start, last + 1):
         b = s.see(tab.bar(d, m))
         if b is None:
             if m == last:
                 break                                   # IC-27
             k = tab.gap_class(d, m)
+            tab.led.gap(tab, d, m, "open_position")
             if k not in VERIFIED:
                 s.fail("data_quality_unresolved", "open_position")
                 return
@@ -174,7 +176,7 @@ def scan(cfg, tab, s, d, t, start, paper):
         stop_hit = side * (near - S) <= 0
         reach = side * (far - T)
         target_hit = {"touch": reach >= 0, "through": reach > 0,
-                      "through by one tick": reach >= CENT}[test]
+                      "through by one tick": reach >= tick}[test]
         if stop_hit:
             if target_hit:
                 t["flags"].add("ambiguous_bar")
@@ -202,6 +204,8 @@ def scheduled_exit(cfg, tab, s, d, t, last, ordinary, approx):
             t["flags"].add("scheduled_exit_approx")
     else:
         k = tab.gap_class(d, last) if b is None else "G-data"
+        if b is None:
+            tab.led.gap(tab, d, last, "scheduled_exit")
         if k == "G-halt":
             s.fail("execution_unobservable", "scheduled_exit")
             return

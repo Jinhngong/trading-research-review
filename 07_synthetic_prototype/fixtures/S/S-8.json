@@ -1656,7 +1656,5 @@
   }
  ],
  "withheld": [],
- "spec_questions": [
-  "size_rule when the two terms are equal. IC-30 gives the test (cap strictly smaller than risk) for the flag cap_bound; its heading, 'Which rule set the size', and row S-8 read it as the test for size_rule too, which gives risk. SPEC 0.3 speaks only of 'the smaller term'. Written as risk. One sentence in IC-30 naming size_rule would close it."
- ]
+ "spec_questions": []
 }

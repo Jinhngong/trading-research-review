@@ -10,12 +10,14 @@ import argparse
 import collections
 from fractions import Fraction
 import copy
+import functools
 import importlib
 import inspect
 import json
 import multiprocessing as mp
 import os
 import random
+import re
 import sys
 import time
 
@@ -36,9 +38,14 @@ A_EXEC = ["A1-exec", "A2-exec"]
 B_EXEC = [s for s in EXEC if s[0] == "B"]
 PAPER = [s for s in IDS if "-paper" in s]
 VERIFIED = ("G-halt", "G-notrade")
+CONTEXTS = ("fill_reference", "open_position", "decision_bar", "vwap_input", "scheduled_exit",
+            "opening_input", "previous_close", "band_window", "vol_window")
 SAME = "idealised:same_print_as_decision"
+IDEAL = "idealised:zero_latency_next_print"
+SPEC = {s: runs.spec(s) for s in IDS}
 RUN = None
 WITH_LEDGER = False
+NUMBER = re.compile(r"-?[0-9]+(\.[0-9]+)?").fullmatch      # IC-87, the form of a price
 
 
 def spec_run(sid, data, level="E1", first=0, **more):
@@ -312,6 +319,13 @@ def gap_classes(rep, seed):
                                        }.get(k, "data_quality_unresolved") and
                    (session(x, d)["status"] == "unpriced") == (k != "G-notrade"),
                    (seed, s, d, k, q))
+        if WITH_LEDGER:                                  # one bar gone, whatever its class
+            for k in ("G-halt", "G-notrade", "G-data", None):
+                x = RUN(remove(data, d, m, k), dict(r, last=d), ledger=True)
+                q = [y for y in x["log"] if (y["date"], y["minute"], y["kind"]) ==
+                     (d, m, "missing_bar")]
+                rep.ok("no silent fallback: one missing bar is logged with its class",
+                       len(q) == 1 and q[0]["gap_class"] == k, (seed, s, d, k, q))
         clean = copy.deepcopy((got["G-data"], got[None]))
         for y in clean:
             for q in y["orders"]:
@@ -364,35 +378,288 @@ def gap_classes(rep, seed):
                 rep.ok("opening input and previous close", good, (seed, s, where, m, k, x))
 
 
-def nothing_after_entry(rep, seed):
-    """Bars missing from the minute after the entry to the close, class G-notrade: the
-    conflict IC-83. The exit is carried to the entry's own bar, and must say so."""
+def cut(data, d, classes, halts=()):
+    """Remove minutes of a day: {minute: class}. Halt records are given apart."""
+    out = with_rows(data, {(d, m): None for m in classes})
+    out["gaps"] = data["gaps"] + [[d, m2t(m), k] for m, k in classes.items() if k]
+    out["halts"] = data["halts"] + [
+        {"date": d, "start": m2t(a) + ":00", "end": None if b is None else m2t(b) + ":00"}
+        for a, b in halts]
+    return out
+
+
+def leaves(o, d, entry):
+    """(case or bar of the exit, session) of the trade that entered at `entry`."""
+    t = [x for x in o["trades"] if x["date"] == d and x["entry_bar"] == m2t(entry)]
+    return (t[-1] if t else None), session(o, d)
+
+
+def same_bar_cases(rep, seed):
+    """Cases 7a, 7b and 7c of VAL 3, assertion 7, and the cases next to each of them. The
+    expected outcome is stated here from SPEC 2.5 and 2.6; output_assertions() then tests
+    every condition of the case. IC-83: provisional, not approved."""
     rnd = random.Random(seed)
     data = synthetic.dataset(4500 + seed, n=20, trouble="none")
     cal = [d for d, _ in data["calendar"]]
     ends = {d: t2m(c) for d, c in data["calendar"]}
+    at = rows_of(data)
+    flat = lambda d, m, c: [d, m2t(m), c, c, c, c, 100]   # touches no level but its own
     for s in EXEC + PAPER:
         i0 = 16 if s[0] == "B" else 0
-        base = RUN(data, spec_run(s, data, first=i0))
-        if not base["trades"]:
-            continue
-        t = rnd.choice(base["trades"])
-        d, m = t["date"], t2m(t["entry_bar"])
-        gone = [(d, x) for x in range(m + 1, ends[d])]
-        p = with_rows(data, {k: None for k in gone})
-        p["gaps"] = data["gaps"] + [[d, m2t(x), "G-notrade"] for _, x in gone]
-        r = dict(spec_run(s, p, first=cal.index(d)), last=d)
+        for level in (("E0", "E1") + (("E2",) if s[0] == "A" else ()) if s in EXEC else (None,)):
+            kw = {"level": level} if level else {}
+            base = RUN(data, spec_run(s, data, first=i0, **kw))
+            pool = [t for t in base["trades"] if t["exit_type"] != "through_stop" and
+                    t2m(t["entry_bar"]) + 3 < ends[t["date"]] - 1]
+            for t in rnd.sample(pool, min(2, len(pool))):
+                d, m, end = t["date"], t2m(t["entry_bar"]), ends[t["date"]]
+                day = data
+                if s[0] == "B":                          # no decision may lie after the
+                    end = min(end, m + rnd.randrange(8, 30))    # entry: an early close
+                    day = dict(data, calendar=[[x, m2t(end) if x == d else y]
+                                               for x, y in data["calendar"]])
+                last, w = end - 1, (seed, s, level, t["date"], t["entry_bar"])
+                row = list(data["primary"][at[d, m]])
+                if s[0] == "A":                          # an entry bar that touches no level
+                    row = flat(d, m, row[2])
+                clean = with_rows(day, {(d, m): row})
+                run = lambda x: (lambda q: (q, output_assertions(rep, x, q["run"], q))[0])(
+                    RUN(x, dict(spec_run(s, x, first=cal.index(d), **kw), last=d)))
+                gone = {x: "G-notrade" for x in range(m + 1, end)}
+                name = "7a and next to it: "
+
+                def expect(what, x, good):
+                    tr, se = leaves(run(x), d, m)
+                    rep.ok(name + what, tr is not None and good(tr, se), w + (what, tr, se))
+
+                carried = lambda bar: lambda q, se: (
+                    q["exit_type"] == "scheduled" and q["exit_bar"] == m2t(bar) and
+                    "scheduled_exit_carried" in q["flags"] and
+                    q["exit_class"] == "conditional_bar_scenario" and
+                    se["status"] == "priced")
+                nothing = lambda flag, ctx: lambda q, se: (
+                    q["exit_bar"] is None and se["status"] == "unpriced" and
+                    flag in se["flags"] and se["unpriced_context"] == [ctx])
+                expect("nothing trades after the entry: exit in its bar", cut(clean, d, gone),
+                       carried(m))
+                mid = rnd.randrange(m + 1, last - 1)
+                stop = rnd.randrange(mid + 1, last)
+                if s[0] == "A":                          # what the entry's bar reached comes first
+                    side, S, T, o = t["side"], t["stop"], t["target"], float(row[2])
+                    reach = lambda *p: with_rows(cut(clean, d, gone), {(d, m): [
+                        d, m2t(m), row[2], "%.4f" % max(p + (o,)), "%.4f" % min(p + (o,)),
+                        row[2], 100]})
+                    left = lambda kind, p, both: lambda q, se: (
+                        q["exit_type"] == kind and q["exit_bar"] == m2t(m) and
+                        abs(q["exit_ref"] - p) < 1e-9 and se["status"] == "priced" and
+                        ("ambiguous_bar" in q["flags"]) == both)
+                    if min(S, T) > 1:
+                        near, far = S - side * 0.1, T + side * 0.1
+                        expect("nothing after, the stop reached: exit at the stop",
+                               reach(near), left("stop", S, False))
+                        expect("nothing after, the target reached: exit at the target",
+                               reach(far), left("target", T, False))
+                        expect("nothing after, both reached: exit at the stop",
+                               reach(near, far), left("stop", S, True))
+                        if s in EXEC:
+                            x = with_rows(cut(clean, d, gone), {
+                                (d, m): flat(d, m, "%.4f" % (S - side * 0.5))})
+                            expect("nothing after a fill beyond the stop: no exit price", x,
+                                   nothing("data_quality_unresolved", "fill_reference"))
+                expect("a halt that ends before the close, then no trade: exit in its bar",
+                       cut(clean, d, {**gone, **{x: "G-halt" for x in range(mid, stop)}},
+                           [(mid, stop)]), carried(m))
+                # one later bar takes the exit away, wherever it lies
+                for k in sorted({m + 1, mid, last - 1}):
+                    x = cut(clean, d, {y: c for y, c in gone.items() if y != k})
+                    x = with_rows(x, {(d, k): flat(d, k, row[5] if s[0] == "B" else row[2])})
+                    expect("one later bar: the exit is there", x, carried(k))
+                x = with_rows(cut(clean, d, {y: c for y, c in gone.items() if y != last}),
+                              {(d, last): flat(d, last, row[2])})
+                expect("the last bar exists: an ordinary scheduled exit", x, lambda q, se: (
+                    q["exit_bar"] == m2t(last) and q["exit_type"] == "scheduled" and
+                    "scheduled_exit_carried" not in q["flags"]))
+                for k in sorted({m + 1, mid, last}):     # one minute that is not verified
+                    for c in ("G-data", None):
+                        ctx = "open_position" if s[0] == "A" and k < last else "scheduled_exit"
+                        expect("one unverified minute: no return", cut(
+                            clean, d, {**gone, k: c}), nothing("data_quality_unresolved", ctx))
+                expect("a halt in force at the close: no return", cut(
+                    clean, d, {**gone, **{x: "G-halt" for x in range(mid, end)}}, [(mid, None)]),
+                    nothing("execution_unobservable", "scheduled_exit"))
+                x = cut(clean, d, gone)                  # IC-91: provisional, not approved
+                x["halts"] = x["halts"] + [{"date": d, "start": m2t(last) + ":30",
+                                            "end": None}]
+                expect("a halt that begins inside the last minute: by its class", x,
+                       carried(m))
+                x = with_rows(clean, {(d, last): flat(d, last, row[2])})
+                if s[0] == "A":                          # no bar after the entry reaches a level
+                    x = with_rows(x, {(d, y): flat(d, y, row[2]) for y in range(m + 1, last)})
+                x = dict(x, halts=x["halts"] + [{"date": d, "start": m2t(last) + ":30",
+                                                 "end": None}])
+                expect("the same halt when the last bar exists: that bar's close", x,
+                       lambda q, se: (           # IC-91, second half: provisional too
+                           q["exit_bar"] == m2t(last) and q["exit_type"] == "scheduled" and
+                           "scheduled_exit_carried" not in q["flags"] and
+                           se["status"] == "priced"))
+                expect("a halt record that does not cover the minute: no return",
+                       cut(clean, d, {**gone, mid: "G-halt"}), nothing(
+                           "data_quality_unresolved",
+                           "open_position" if s[0] == "A" else "scheduled_exit"))
+
+
+def extended_cases(rep, seed):
+    """7b and 7c: an order that waits for the next bar, by class, rule and landing bar."""
+    rnd = random.Random(seed)
+    data = synthetic.dataset(4700 + seed, n=20, trouble="none")
+    cal = [d for d, _ in data["calendar"]]
+    ends = {d: t2m(c) for d, c in data["calendar"]}
+    rules = [("G-halt", {"lifetime_rule": "SG-reopen"}),
+             ("G-notrade", {"lifetime_rule": "SG-nextbar"}),
+             ("G-notrade", {"notrade_record": "nextbar_fill"})]
+    for s in EXEC + [p for p in PAPER if p[0] == "B"]:
+        i0 = 16 if s[0] == "B" else 0
+        for level in ("E0", "E1") if s in EXEC else (None,):
+            kw = {"level": level} if level else {}
+            base = RUN(data, spec_run(s, data, first=i0, **kw))
+            if s in EXEC:
+                opened = [(o["date"], int(sec(o["fill_ref_bar_start_ts"])) // 60)
+                          for o in base["orders"] if o["kind"] == "open"]
+            else:
+                opened = [(t["date"], t2m(t["entry_bar"])) for t in base["trades"]]
+            seen_day, first = set(), []
+            for d, m in opened:                          # the first opening order of a day
+                if d not in seen_day and m + 32 < ends[d]:
+                    first.append((d, m))
+                seen_day.add(d)
+            for d, m in rnd.sample(first, min(2, len(first))):
+                last, w = ends[d] - 1, (seed, s, level, d, m2t(m))
+                dec_tau = None                           # paper B: the decision after the gap
+                if s in PAPER:
+                    dec_tau = m + 1 + 30
+                lands = {"on the last bar": last, "one bar before the last": last - 1}
+                if dec_tau:
+                    lands["on the bar the next decision reads"] = dec_tau - 1
+                    lands["one bar before that"] = dec_tau - 2
+                for where, x in lands.items():
+                    for k, ov in rules + [("G-halt", {}), ("G-notrade", {})]:
+                        gone = {y: k for y in range(m, x)}
+                        p = cut(data, d, gone, [(m, x)] if k == "G-halt" else ())
+                        o = RUN(p, dict(spec_run(s, p, first=cal.index(d), overrides=ov, **kw),
+                                        last=d))
+                        output_assertions(rep, p, o["run"], o)
+                        got = [t for t in o["trades"] if t["entry_bar"] == m2t(x) and
+                               t["entry_class"] == "next_bar_open_proxy"]
+                        same = [t for t in got if t["exit_bar"] == t["entry_bar"]]
+                        z = w + (where, k, ov, o["trades"])
+                        if s in PAPER and not any(       # the carried price opens nothing
+                                x["tau"] == m2t(m + 1) and x["action"].startswith("open")
+                                for x in o["decisions"]):
+                            continue
+                        late = [t for t in same if t["exit_type"] not in ("stop", "target")]
+                        # a paper file sends no order into a halt (IC-20); at E0 the halt
+                        # that begins at the fill bar is known at the decision (IC-17)
+                        halted = k == "G-halt" and (s in PAPER or level == "E0")
+                        if not ov or halted:             # expired, unobservable or not sent
+                            rep.ok("7b, 7c and next to them: no extended lifetime, no fill",
+                                   not got, z)
+                        elif where == "on the last bar":
+                            rep.ok("7b: the fill and the scheduled exit share the last bar",
+                                   len(got) == 1 and (late == got or not late and
+                                   got[0]["exit_type"] in ("stop", "target", "through_stop") or
+                                   got[0]["exit_bar"] is None), z)
+                            rep.seen["7b built"] += len(late)
+                        elif where == "on the bar the next decision reads":
+                            rep.ok("7c: only a signal exit may share the fill bar", all(
+                                t["exit_type"] == "signal" for t in late), z)
+                            rep.seen["7c built"] += len(late)
+                        else:
+                            rep.ok("7b, 7c and next to them: a later bar exists, no exit in "
+                                   "the fill bar", not late, z)
+
+
+def exception_is_narrow(rep, seed):
+    """The exception itself. Take an exit that each case lets through, break one condition
+    at a time in the data, the run or the output, and the test must refuse it."""
+    rnd = random.Random(seed)
+    data = synthetic.dataset(4900 + seed, n=20, trouble="none")
+    cal = [d for d, _ in data["calendar"]]
+    ends = {d: t2m(c) for d, c in data["calendar"]}
+
+    def check_one(case, s, d, bar, p, r):
         o = RUN(p, r)
-        last = [x for x in o["trades"] if x["entry_bar"] == t["entry_bar"]]
-        # Strategy B can order an exit at a later decision; it then finds no price at all
-        ordered = any(x["action"] in ("close", "reverse_to_long", "reverse_to_short") and
-                      t2m(x["tau"]) > m for x in o["decisions"])
-        rep.ok("an exit in the entry's bar is flagged as carried", len(last) == 1 and (
-            last[0]["exit_type"] in ("stop", "target") or
-            (last[0]["exit_bar"] is None and session(o, d)["status"] == "unpriced"
-             if ordered else last[0]["exit_bar"] == t["entry_bar"] and
-             "scheduled_exit_carried" in last[0]["flags"])), (seed, s, d, last))
-        output_assertions(rep, p, r, o)
+        t = [x for x in o["trades"] if x["date"] == d and x["entry_bar"] == x["exit_bar"] ==
+             m2t(bar) and x["exit_type"] not in ("stop", "target", "through_stop")]
+        if not t:
+            return
+        t, last = t[0], ends[d] - 1
+        ask = lambda t=t, p=p, r=r, o=o: same_bar_case(r, p, t, bar, bar, o)
+        rep.ok("the exception: let through as it stands", ask() == case, (s, d, t))
+        row = next(x for x in data["primary"] if x[0] == d and x[1] == m2t(bar))
+        cl = lambda m, k: dict(p, gaps=[[x, y, k if (x, y) == (d, m2t(m)) else z]
+                                        for x, y, z in p["gaps"]])
+        wrong = {"another price": ask(t=dict(t, exit_ref=t["exit_ref"] + 0.01)),
+                 "a stop": ask(t=dict(t, exit_type="through_stop")),
+                 "a target priced at the close": ask(t=dict(t, exit_type="target"))}
+        if s[0] == "A":
+            h, l, side = float(row[3]), float(row[4]), t["side"]
+            wrong.update({
+                "the bar reached the stop": ask(t=dict(t, stop=l if side == 1 else h)),
+                "the bar reached the target": ask(t=dict(
+                    t, target=(h if side == 1 else l) - side * 0.02)),
+                "a fill beyond the stop": ask(t=dict(t, stop=t["entry_ref"] + side * 0.5))})
+        if case == "7a":
+            wrong.update({
+                "no flag": ask(t=dict(t, flags=[])),
+                "another class": ask(t=dict(t, exit_class="scheduled_close")),
+                "called a signal exit": ask(t=dict(t, exit_type="signal")),
+                "one minute is a data gap": ask(p=cl(rnd.randrange(bar + 1, last), "G-data")),
+                "one minute has no class": ask(p=cl(rnd.randrange(bar + 1, last + 1), None)),
+                "the last minute is a halt": ask(p=dict(
+                    cl(last, "G-halt"), halts=p["halts"] + [
+                        {"date": d, "start": m2t(last) + ":00", "end": None}])),
+                "a halt with no record": ask(p=cl(bar + 1, "G-halt")),
+                "a later bar in the file": ask(p=dict(p, primary=p["primary"] + [
+                    [d, m2t(rnd.randrange(bar + 1, last + 1))] + row[2:]])),
+                "a later bar in the second source": ask(p=dict(p, second={
+                    "adjusted": False, "convention_proof": True, "rows": [
+                        [d, m2t(rnd.randrange(bar + 1, last + 1))] + row[2:]]}))})
+        else:
+            wrong.update({
+                "no extended lifetime in the run": ask(r=dict(r, overrides={})),
+                "an entry that was not extended": ask(t=dict(t, entry_class=SAME)),
+                "flagged as carried": ask(t=dict(t, flags=["scheduled_exit_carried"])),
+                "another exit class": ask(t=dict(t, exit_class="conditional_bar_scenario"))})
+            if s in EXEC:
+                wrong["no such order"] = ask(o=dict(o, orders=[]))
+                wrong["a signal exit in an -exec file"] = ask(t=dict(t, exit_type="signal"))
+        if case == "7c":
+            wrong["no decision ends that bar"] = ask(o=dict(o, decisions=[
+                x for x in o["decisions"] if x["tau"] != m2t(bar + 1)]))
+            wrong["the decision did not close"] = ask(o=dict(o, decisions=[
+                dict(x, action="none") for x in o["decisions"]]))
+        for k, got in wrong.items():
+            rep.ok("the exception: refused when one condition fails", got is None,
+                   (case, s, k, got))
+        rep.seen["conditions broken one at a time, case " + case] += len(wrong)
+
+    for s in EXEC + PAPER:
+        base = RUN(data, spec_run(s, data, first=16 if s[0] == "B" else 0))
+        for t in base["trades"][:6]:
+            d, m = t["date"], t2m(t["entry_bar"])
+            last = ends[d] - 1
+            r = dict(spec_run(s, data, first=cal.index(d)), last=d)
+            if s[0] == "A" or last - m <= 32:
+                check_one("7a", s, d, m, cut(data, d, dict.fromkeys(
+                    range(m + 1, last + 1), "G-notrade")), r)
+            if s[0] == "A" and s in PAPER:
+                continue
+            ext = dict(r, overrides={"lifetime_rule": "SG-nextbar"})
+            check_one("7b", s, d, last, cut(data, d, dict.fromkeys(
+                range(m, last), "G-notrade")), ext)
+            if s in PAPER and m + 30 < last:
+                check_one("7c", s, d, m + 30, cut(data, d, dict.fromkeys(
+                    range(m, m + 30), "G-notrade")), ext)
 
 
 def windows(rep, seed):
@@ -449,9 +716,9 @@ def equity_state(rep, seed):
         first = 16 if s[0] == "B" else 0
         g = first + rnd.randrange(1, 6)
         p = remove(data, cal[g], OPEN, "G-data")
-        o = [RUN(p, spec_run(s, p, first=first, overrides={"A_0": a}))
+        o = [RUN(p, spec_run(s, p, first=first), test_inputs={"A_0": a})
              for a in ("100000", "250000")]
-        full = [RUN(data, spec_run(s, data, first=first, overrides={"A_0": a}))
+        full = [RUN(data, spec_run(s, data, first=first), test_inputs={"A_0": a})
                 for a in ("100000", "250000")]
         pick = lambda y, k, late: [x for x in y[k] if (x["date"] > cal[g]) == late]
         for k in ("sessions", "trades", "orders", "decisions"):
@@ -460,7 +727,8 @@ def equity_state(rep, seed):
         early = [pick(y, "trades", False) for y in o]
         rep.equal("equity state: A_0 changes no price before the gap",
                   *[[{k: v for k, v in t.items() if k not in (
-                      "shares", "net", "R_budget", "adv_net")} for t in y] for y in early],
+                      "shares", "net", "R_budget", "adv_net", "account_risk",
+                      "entry_participation", "exit_participation")} for t in y] for y in early],
                   (seed, s))
         for x, y in zip(*early):
             rep.ok("equity state: every size before the gap changes with A_0",
@@ -494,16 +762,61 @@ def adjusted_source(rep, seed):
                       out[0]["sessions"], x["sessions"], (seed, s))
 
 
+def input_errors(rep, seed):
+    """IC-80 and IC-87: an input no rule covers stops the program. It gives no figures."""
+    data = synthetic.dataset(7500 + seed, n=20, trouble="none")
+    cal = [d for d, _ in data["calendar"]]
+    volume = [list(r) for r in data["primary"]]
+    volume[700][6] = 0
+    broken = {
+        "two dividend records for one date": dict(data, dividends=[
+            {"ex_date": cal[17], "amount": "0.50"}, {"ex_date": cal[17], "amount": "2.00"}]),
+        "a volume of zero": dict(data, primary=volume)}
+    for s in IDS:
+        for what, x in broken.items():
+            try:
+                out = RUN(x, spec_run(s, x))["status"]
+            except Exception:
+                out = "stopped"
+            rep.ok("an input error stops the program: " + what, out == "stopped", (seed, s, out))
+        r = spec_run(s, data)
+        wrong = [("overrides", "setting_not_defined")]
+        if s in EXEC:
+            wrong += [("delays", "delay_condition"), ("margin", "margin_not_defined"),
+                      ("cost", "cost_not_defined")]
+        odd = [list(x) for x in data["primary"]]
+        blank = [list(x) for x in odd]
+        for i, p in zip(range(400, len(odd), 977), (".5", "1e2", "1/3", "+100", " 100") * 99):
+            odd[i][2 + i % 4], blank[i][2 + i % 4] = p, "NaN"
+        a, b = [RUN(dict(data, primary=x), r) for x in (odd, blank)]
+        rep.ok("a price that is no decimal string is not a number", a == b, (seed, s))
+        for field, why in wrong[2:]:                    # the scenario itself is no name
+            for held in (["S1"], {"scenario": "S1"}, 1):
+                o = RUN(data, dict(r, **{field: {"scenario": held}}))
+                rep.ok("a scenario that is no name is refused with its reason",
+                       o["status"] == "refused" and o["refusal"] == why, (seed, s, field, held))
+        for held in ("Gross", ["1"], 1):                # no fixture can hold these
+            for field, why in wrong:
+                o = RUN(data, dict(r, **{field: held}))
+                rep.ok("a field that should hold an object is refused with its reason",
+                       o["status"] == "refused" and o["refusal"] == why, (seed, s, field, held))
+            o = RUN(data, r, test_inputs=held)
+            rep.ok("a field that should hold an object is refused with its reason",
+                   o["status"] == "refused" and o["refusal"] == "test_input_not_defined",
+                   (seed, s, "test_inputs", held))
+
+
 # ---- assertions 1 to 21 on every output ------------------------------------------
 def assertions(rep, seed):
     rnd = random.Random(seed)
     rare = seed >= 24
-    data = synthetic.rare_dataset(8000 + seed, n=32) if rare else synthetic.dataset(
-        8000 + seed, trouble=("none", "verified", "mixed")[seed % 3], n=26)
-    for r in (runs.rare_run_list if rare else runs.run_list)(data, rnd):
+    data = (synthetic.boundary_dataset(8000 + seed) if seed >= 40 else
+            synthetic.rare_dataset(8000 + seed, n=32) if rare else synthetic.dataset(
+                8000 + seed, trouble=("none", "verified", "mixed")[seed % 3], n=26))
+    for r, test in (runs.rare_run_list if rare else runs.run_list)(data, rnd):
         if r["overrides"] and rnd.random() < 0.5:
             continue
-        o = RUN(data, r, ledger=True) if WITH_LEDGER else RUN(data, r)
+        o = RUN(data, r, test_inputs=test, **({"ledger": True} if WITH_LEDGER else {}))
         rep.seen["runs in the assertions part"] += 1
         if o["status"] == "refused":                    # a rare list asks for 60 s
             rep.ok("4 a delay of 60 s is refused", o["refusal"] == "delay_condition" and
@@ -549,6 +862,37 @@ def ledger_assertions(rep, data, r, o):
                                    x["date"]) == exact(x["decision_bar_end_ts"]), x)
                 rep.ok("2 total delay", x["total_delay"] == exact(x["order_live_ts"]) -
                        exact(x["decision_bar_end_ts"]) > 0, x)
+    about = ("gap_class", "gap_context", "evidence")
+    rows = [x for x in o["ledger"] if x["row"] in ("input", "gap")]
+    rep.many("13 a row about a missing bar has its class, its context and the evidence",
+             len(rows), [(r["spec_id"], x) for x in rows if (
+                 any(x[k] is not None for k in about) if x.get("present") else
+                 x["gap_class"] not in ("G-halt", "G-notrade", "G-data", "none") or
+                 x["gap_context"] not in CONTEXTS or not x["evidence"])])
+    if r["spec_id"] in PAPER + EXEC:
+        met = {(x["session"], x["gap_context"]) for x in o["ledger"] if x["row"] == "gap"}
+        for t in o["trades"]:
+            f = set(t["flags"])
+            carried = r["spec_id"][0] == "A" and f & {"carried_through_halt",
+                                                      "carried_through_notrade"}
+            rep.ok("13 a gap met by an open position is in the ledger",
+                   (not carried or (t["date"], "open_position") in met) and
+                   ("scheduled_exit_carried" not in f or
+                    (t["date"], "scheduled_exit") in met), (r["spec_id"], t))
+    if r["spec_id"][0] == "B" and "-code-" not in r["spec_id"]:
+        pc = {x["session"]: x for x in o["ledger"] if x["row"] == "window" and x["what"] == "pc"}
+        for s in o["sessions"]:
+            if s["pc_status"] is None:
+                continue
+            x = pc.get(s["date"])
+            good = x is not None and x["status"] == s["pc_status"] and x["price"] == s["PC_raw"]
+            if good and x["sources"]:
+                (day, at, source), = x["sources"]
+                pool = data["primary"] if source == "primary" else data["second"]["rows"]
+                good = any(y[0] == day and y[1] == at and float(y[5]) == x["price"]
+                           for y in pool)
+            rep.ok("15 the previous close names its bar", good and
+                   (x["sources"] is None) == (s["PC_raw"] is None), (r["spec_id"], s, x))
     held = set(rows_of(data))
     second = data["second"] or {"rows": []}
     spare = {(x[0], t2m(x[1])) for x in second["rows"]}
@@ -560,19 +904,180 @@ def ledger_assertions(rep, data, r, o):
                 gone <= logged), (r["spec_id"], d))
 
 
-def same_bar_exit(rep, data, t, a, b):
-    """IC-83 only: a scheduled exit carried back to the entry's bar over minutes in which
-    nothing traded. Counted, so that the report shows how often it was let through."""
-    last = t2m(dict(map(tuple, data["calendar"]))[t["date"]]) - 1
-    held = {m for d, m in rows_of(data) if d == t["date"]}
-    if b == a == last and t["exit_type"] == "scheduled":
-        rep.seen["let through: entry at the open of the last bar, exit at its close"] += 1
+@functools.lru_cache(maxsize=400000)
+def prices(*row):
+    """The four prices of a delivered row as (all usable, close in range, open in range)."""
+    if not all(isinstance(x, str) and NUMBER(x) for x in row):
+        return False, False, False
+    o, h, l, c = [Fraction(x) for x in row]
+    good = min(o, h, l, c) > 0
+    return good, good and l <= c <= h, good and l <= o <= h
+
+
+def usable(sid, row):
+    """IC-07 for one delivered row of a regular minute other than 09:30."""
+    return prices(*row[2:6])[0 if sid[0] == "A" else 1]
+
+
+def sound(row):
+    """IC-92 for one row of the second source: finite prices above zero, and both its open
+    and its close inside its own range."""
+    return all(prices(*row[2:6]))
+
+
+def day_view(data, sid, d):
+    """(bars held after recovery, class of every missing regular minute), read from the
+    input by the rules of IC-07, IC-19, IC-63, IC-64 and IC-92. No program is asked."""
+    close = t2m(dict(map(tuple, data["calendar"]))[d])
+    halts = [(exact(h["start"]), None if h["end"] is None else exact(h["end"]))
+             for h in data["halts"] if h["date"] == d]
+    over = lambda m: any(a <= m * 60 and (b is None or b >= (m + 1) * 60) for a, b in halts)
+    second = data["second"]
+    spare = {t2m(x[1]): x for x in second["rows"] if x[0] == d} if second and not \
+        second["adjusted"] and second["convention_proof"] else {}
+    given = {t2m(t): k for x, t, k in data["gaps"] if x == d}
+    rows = {t2m(x[1]): x for x in data["primary"] if x[0] == d}
+    held, gone = {}, {}
+    for m in range(OPEN, close):
+        row = rows.get(m)
+        if row is not None and (m == OPEN or usable(sid, row)):
+            held[m] = row
+            continue
+        if m in spare and not over(m) and sound(spare[m]):
+            held[m] = spare[m]
+            continue
+        k = "G-data" if row is not None else given.get(m)
+        if k == "G-notrade" and m in spare and not over(m):
+            k = "G-data"                                # an unsound bar is still evidence
+        gone[m] = "G-data" if k == "G-halt" and not over(m) else k
+    return held, gone
+
+
+def same_bar_case(r, data, t, a, b, o):
+    """The case of VAL 3, assertion 7, that lets this exit through, or None. Every condition
+    of the row is tested. The three cases are provisional: nobody has approved them."""
+    sid, d = r["spec_id"], t["date"]
+    if a != b or (sid not in PAPER and sid not in EXEC):
+        return None
+    held, gone = day_view(data, sid, d)
+    last = t2m(dict(map(tuple, data["calendar"]))[d]) - 1
+    if a not in held or abs(float(held[a][5]) - t["exit_ref"]) > 1e-9:
+        return None                                     # all three take the bar's close
+    flag = "scheduled_exit_carried" in t["flags"]
+    if sid[0] == "A" and passed_over(sid, t, held, a, b):
+        return None                                     # the stop or the target comes first
+    if t["exit_type"] == "scheduled" and a < last:
+        after = [gone.get(m) for m in range(a + 1, last + 1)]
+        return "7a" if after[-1] == "G-notrade" and set(after) <= set(VERIFIED) and flag \
+            and t["exit_class"] == "conditional_bar_scenario" else None
+    ov = r["overrides"]
+    extended = t["entry_class"] == "next_bar_open_proxy" and (
+        ov.get("lifetime_rule") in ("SG-reopen", "SG-nextbar") or
+        ov.get("notrade_record") == "nextbar_fill")
+    if sid in EXEC:                                     # the order row must say so too
+        extended = extended and any(
+            q["date"] == d and q["kind"] == "open" and q["fill_ts"] and
+            int(sec(q["fill_ts"])) == a * 60 > sec(q["fill_ref_bar_start_ts"])
+            for q in o["orders"])
+    if not extended or flag:
+        return None
+    if t["exit_type"] == "scheduled":
+        return "7b" if t["exit_class"] == (
+            "scheduled_close" if sid in EXEC else IDEAL if sid[0] == "A" else SAME) else None
+    if t["exit_type"] == "signal" and sid in PAPER and sid[0] == "B" and \
+            t["exit_class"] == SAME:
+        return "7c" if any(
+            x["date"] == d and t2m(x["tau"]) == a + 1 and
+            x["action"] in ("close", "reverse_to_long", "reverse_to_short")
+            for x in o["decisions"]) else None
+    return None
+
+
+CASES = {"7a": "7a, carried scheduled exit", "7b": "7b, scheduled exit after an extended fill",
+         "7c": "7c, signal exit after an extended fill"}
+
+
+def touched(sid, t, row):
+    """Does the bar's range reach the stop, and the target by the file's test?"""
+    h, l, side = float(row[3]), float(row[4]), t["side"]
+    near, far = (l, h) if side == 1 else (h, l)
+    beyond = side * (far - t["target"]) if t["target"] is not None else -1
+    test = SPEC[sid]["fixed"]["target_test"]
+    return side * (near - t["stop"]) <= 1e-9, (
+        beyond >= -1e-9 if test == "touch" else beyond >= 0.01 - 1e-9
+        if test == "through by one tick" else beyond > 1e-9)
+
+
+def passed_over(sid, t, held, a, b):
+    """Strategy A, paper and -exec: True when the exit of the record ignores something that
+    came first. A fill at or beyond the stop leaves in a later bar and in no other way. A
+    level that a bar reached takes the trade out there, the stop before the target. The
+    bars are read again here, from the input."""
+    if t["side"] * (t["entry_ref"] - t["stop"]) <= 1e-9:
+        return t["exit_type"] != "through_stop" or b <= a
+    for m in range(a, b + 1):
+        if m in held:
+            stop, target = touched(sid, t, held[m])
+            if m < b or t["exit_type"] == "scheduled":
+                if stop or target:
+                    return True
+            elif t["exit_type"] == "target" and stop:
+                return True
+    return t["exit_type"] == "through_stop"
+
+
+def resting_price(sid, t, row):
+    """SPEC 1.1 and 5.2: the exit reference of a stop or a target in the bar `row`."""
+    o, side = float(row[2]), t["side"]
+    if t["exit_type"] == "stop":
+        gap = side * (o - t["stop"]) < -1e-9
+        return (o, "gap_open") if gap else (t["stop"], "resting_level")
+    gap = sid in PAPER and side * (o - t["target"]) > 1e-9
+    return (o if gap else t["target"]), None
+
+
+def level_reached(sid, t, rows):
+    """A stop or a target can take a trade out only if the entry was inside the level and
+    the bar's range reached it, by the target test of the file (F-A4, F-A6). `rows` are the
+    delivered rows of the exit's minute, the primary source first."""
+    nb, side, kind = "-nb" in sid, t["side"], t["exit_type"]
+    row = next((x for x in rows if nb or usable(sid, x)), None)
+    if row is None or t[kind] is None:
+        return False
+    slack = 0 if nb else 1e-9                           # a notebook's level is its double
+    h, l = float(row[3]), float(row[4])
+    if kind == "stop":
+        near = l if side == 1 else h
+        return side * (t["entry_ref"] - t["stop"]) > 0 and side * (near - t["stop"]) <= slack
+    beyond = side * ((h if side == 1 else l) - t["target"])
+    test = SPEC[sid]["fixed"]["target_test"]
+    return side * (t["target"] - t["entry_ref"]) > 0 and (
+        beyond >= -slack if test == "touch" else beyond >= 0.01 - slack
+        if test == "through by one tick" else beyond > slack)
+
+
+def exit_after_entry(rep, r, data, t, a, b, o, reached):
+    """Assertion 7. A stop or a target may leave in the entry's bar at its own level only,
+    and only if the entry was inside that level and the bar reached it."""
+    if b > a:
         return True
-    if b == a and t["exit_type"] == "scheduled" and "scheduled_exit_carried" in t["flags"] \
-            and not held & set(range(a + 1, last + 1)):
-        rep.seen["let through: carried exit in the entry bar (IC-83)"] += 1
-        return True
-    return False
+    if b == a and t["exit_type"] == "stop":
+        return reached and t["stop_exit_ref"] == "resting_level" and \
+            t["exit_ref"] == t["stop"]
+    if b == a and t["exit_type"] == "target":
+        return reached and t["exit_ref"] == t["target"]
+    if "-nb" in r["spec_id"]:                           # as coded: a day of exactly six rows
+        n = sum(x[0] == t["date"] and x[1] <= "15:59" for x in data["primary"])
+        if b == a and t["exit_type"] == "scheduled" and n == 6:
+            rep.seen["notebook as coded: in and out in the sixth and last row"] += 1
+            return True
+        return False
+    case = same_bar_case(r, data, t, a, b, o)
+    if case:
+        rep.seen["let through provisionally: " + CASES[case]] += 1
+        rep.seen["of those, one print is both the entry and the exit"] += (
+            t["entry_class"] == SAME)
+    return case is not None
 
 
 def output_assertions(rep, data, r, o):
@@ -586,6 +1091,19 @@ def output_assertions(rep, data, r, o):
     bars = collections.defaultdict(list)
     for x in data["primary"] + (data["second"] or {"rows": []})["rows"]:
         bars[x[0], t2m(x[1])].append(x)
+    by_day, views = collections.defaultdict(lambda: ([], [])), {}
+    if sid[0] == "A" and (paper or ex):
+        for i, rows in enumerate((data["primary"], (data["second"] or {"rows": []})["rows"])):
+            for x in rows:
+                by_day[x[0]][i].append(x)
+
+    def held(d):
+        """The bars of the day after recovery, read from the input."""
+        if d not in views:
+            p, s = by_day[d]
+            views[d] = day_view(dict(data, primary=p, second=data["second"] and dict(
+                data["second"], rows=s)), sid, d)[0]
+        return views[d]
 
     def price(d, bar, field, p):
         return any(abs(float(x[field]) - p) < 1e-9 for x in bars[d, bar])
@@ -611,6 +1129,9 @@ def output_assertions(rep, data, r, o):
             if level != "E0":
                 rep.ok("2 order of timestamps", ts == sorted(ts) and ts[4] > ts[0] and
                        ts[4] < ref == ts[0] + 60, w(q))
+            else:                                       # no delay: the next print
+                rep.ok("2 at E0 the price minute starts where the decision bar ends",
+                       ref == ts[0] == ts[4] and ts == sorted(ts), w(q))
         fill = sec(q["fill_ts"])
         rep.ok("2 fill not before its reference", fill is None or fill >= ref, w(q))
         if level != "E0" and q["kind"] == "open" and fill is not None:
@@ -623,7 +1144,29 @@ def output_assertions(rep, data, r, o):
                or fill is None, w(q))
         rep.ok("10 a missing fill bar has a class", (q["gap_class"] is None) == (
             fill == ref), w(q))
+    acts = {"open": ("open_long", "open_short", "reverse_to_long", "reverse_to_short"),
+            "close": ("close", "reverse_to_long", "reverse_to_short")}
+    decided = {(x["date"], t2m(x["tau"])): x for x in o.get("decisions") or ()}
+    sent = {(q["date"], q["kind"], q["fill_ts"] and int(sec(q["fill_ts"])) // 60,
+             q["ref_price"]) for q in o["orders"]}
+
+    def backed(t, leg, kind):
+        """The leg belongs to an order that filled there, or in a Strategy B paper file to
+        a decision taken at the end of its bar, at that decision's price."""
+        bar, p = t2m(t[leg + "_bar"]), t[leg + "_ref"]
+        if ex:
+            return (t["date"], kind, bar, p) in sent
+        x = decided.get((t["date"], bar + 1))
+        return x is not None and x["action"] in acts[kind] and x["p"] == p
     for t in o["trades"]:
+        if ex or paper and sid[0] == "B" and t["entry_class"] == SAME:
+            rep.ok("2 every entry has its order, or its decision in a paper file",
+                   backed(t, "entry", "open"), w(t))
+        ordered = ex and t["exit_type"] in ("signal", "through_stop")
+        if t["exit_bar"] and (ordered or paper and t["exit_type"] == "signal" and
+                              t["exit_class"] == SAME):
+            rep.ok("2 every signal exit has its order, or its decision in a paper file",
+                   backed(t, "exit", "close"), w(t))
         rep.ok("4 the entry price is a price of the bar named", price(
             t["date"], t2m(t["entry_bar"]), 5 if t["entry_class"] == SAME else 2,
             t["entry_ref"]), w(t))
@@ -632,8 +1175,20 @@ def output_assertions(rep, data, r, o):
                    t["entry_class"] in supplied, w(t))
         if t["exit_bar"]:
             a, b = t2m(t["entry_bar"]), t2m(t["exit_bar"])
-            rep.ok("7 exit after entry", b > a or t["exit_type"] in ("stop", "target")
-                   and b == a or same_bar_exit(rep, data, t, a, b), w(t))
+            resting = t["exit_type"] in ("stop", "target")
+            reached = resting and level_reached(sid, t, bars[t["date"], b])
+            rep.ok("7 exit after entry, or one of the cases 7a to 7c",
+                   exit_after_entry(rep, r, data, t, a, b, o, reached), w(t))
+            if resting:
+                rep.ok("7 a resting exit: entry inside the level, and a bar that reached it",
+                       reached, w(t))
+            if sid[0] == "A" and (paper or ex):
+                rep.ok("7 no stop, target or fill beyond the stop is passed over",
+                       not passed_over(sid, t, held(t["date"]), a, b), w(t))
+                if resting:
+                    p, ref = resting_price(sid, t, held(t["date"])[b])
+                    rep.ok("4 the price of a stop or a target: its level, or the open beyond it",
+                           abs(p - t["exit_ref"]) < 1e-9 and t["stop_exit_ref"] == ref, w(t))
             if t["exit_type"] in ("scheduled", "signal", "through_stop"):
                 close = t["exit_type"] == "scheduled" or t["exit_class"] == SAME
                 rep.ok("4 the exit price is a price of the bar named", price(
@@ -641,6 +1196,16 @@ def output_assertions(rep, data, r, o):
         if t["exit_type"] == "through_stop":
             rep.ok("9 class of a through-stop exit",
                    t["exit_class"] == "conditional_bar_scenario", w(t))
+            fill = next(x for x in bars[t["date"], t2m(t["entry_bar"])] if usable(sid, x))
+            rep.ok("9 SX-adv is the worse of the fill bar's extreme and the exit of record",
+                   abs(t["adv_exit_ref"] - (min(float(fill[4]), t["exit_ref"])
+                                            if t["side"] == 1 else
+                                            max(float(fill[3]), t["exit_ref"]))) < 1e-9, w(t))
+            rep.seen["the adverse scenario is the entry's own print (IC-93, provisional)"] += (
+                t["adv_exit_ref"] == t["entry_ref"])
+        else:
+            rep.ok("9 no adverse scenario on another exit", t["adv_exit_ref"] is None and
+                   t["adv_exit_price"] is None and t["adv_net"] is None, w(t))
     if code:
         for i, s in enumerate(o["sessions"]):
             rep.ok("18, 21 literal_row and input status", s["literal_row"] in (
@@ -659,7 +1224,8 @@ def output_assertions(rep, data, r, o):
                                                    "processed" else "unwritten"), w(s))
             else:
                 rep.ok("21 a skipped row keeps the starting capital",
-                       s["aum"] == 100000 and s["ret"] is None, w(s))
+                       s["aum"] == float((o["test_inputs"] or {}).get("A_0", 100000)) and
+                       s["ret"] is None, w(s))
         return
     if not (paper or ex):
         return
@@ -732,8 +1298,12 @@ def output_assertions(rep, data, r, o):
     c = o["cell"]
     n = sum(s["status"] == "unpriced" for s in o["sessions"])
     rep.ok("12 completeness class", c["n_unpriced"] == n and
-           (c["class"] == "incomplete") == (n > 0) and (c["headline"] is None) == (n > 0),
-           w(c))
+           (c["class"] == "incomplete") == (n > 0) and (c["headline"] is None) ==
+           (n > 0 or not c["n_sessions"]) and (c["class"] is None) == (not c["n_sessions"]),
+           w(c))                                        # IC-67: no session, no class
+    count = collections.Counter(f for s in o["sessions"] if s["status"] != "warmup"
+                                for f in s["flags"])
+    rep.ok("12 sessions counted under each flag", c["flag_sessions"] == dict(count), w(c))
     if any(g in s["flags"] for s in o["sessions"] for g in ["data_quality_unresolved"]):
         rep.ok("13 a data gap leaves the session unpriced", all(
             s["status"] == "unpriced" for s in o["sessions"]
@@ -741,8 +1311,9 @@ def output_assertions(rep, data, r, o):
 
 
 PLAN = [(future_perturbation, 80), (truncation, 18), (bar_perturbation, 14),
-        (delay_boundary, 1), (gap_classes, 14), (nothing_after_entry, 6), (windows, 10), (equity_state, 10),
-        (adjusted_source, 6), (assertions, 40)]
+        (delay_boundary, 1), (gap_classes, 14), (same_bar_cases, 8),
+        (extended_cases, 12), (exception_is_narrow, 24), (windows, 10), (equity_state, 10),
+        (adjusted_source, 6), (input_errors, 2), (assertions, 52)]
 NOT_RUN = {
     "bar-stamp convention": "it tests a vendor's file; no vendor data is authorised",
     "daylight-saving changes": "the synthetic input is in exchange time; there is no "
@@ -780,14 +1351,23 @@ def main():
     a.add_argument("--scale", type=float, default=1.0,
                    help="share of the seeds; below 1 is for mutation checks only")
     a.add_argument("--show", type=int, default=15)
+    a.add_argument("--until-fail", action="store_true",
+                   help="stop at the first failed check: for planted faults, never for a pass")
     a = a.parse_args()
     # a share of the seeds is spread over the whole list, so that it holds rare sets too
     share = lambda n: sorted({k * n // max(1, int(n * a.scale))
                               for k in range(max(1, int(n * a.scale)))})
     jobs = [(f.__name__, i, a.impl, a.path) for f, n in PLAN for i in share(n)
             if not a.only or a.only in f.__name__]
+    if a.until_fail:                                    # one seed of every part comes first
+        rank = collections.Counter()
+        jobs = sorted(jobs, key=lambda j: (rank.update([j[0]]), rank[j[0]])[1])
+    res = []
     with mp.Pool(a.workers) as pool:
-        res = pool.map(job, jobs, chunksize=1)
+        for r in pool.imap_unordered(job, jobs, chunksize=1):
+            res.append(r)
+            if a.until_fail and any(n in r[1] for n, _ in r[2]):
+                break                                   # leaving the block ends the pool
     checks, bad, spent = collections.Counter(), [], collections.Counter()
     seen = collections.Counter()
     for name, c, b, x, t in res:
@@ -796,7 +1376,7 @@ def main():
         bad += b
         spent[name] += t
     failed = collections.Counter(n for n, _ in bad)
-    for n in sorted(checks, key=lambda x: (x[0].isdigit() and int(x.split()[0].strip(",")), x)):
+    for n in sorted(checks, key=lambda x: (int((re.match(r"\d+", x) or [0])[0]), x)):
         print("%-62s %8d checks  %s" % (n, checks[n], "FAIL %d" % failed[n]
                                         if failed[n] else "pass"))
     for n in failed:

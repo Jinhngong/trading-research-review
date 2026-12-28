@@ -6,9 +6,9 @@ the class that the data set states for it (SPEC §2.5, §4.5)."""
 
 from bisect import bisect_left
 from collections import namedtuple
-from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 
+from .decimals import exact, is_decimal
 from .timeutil import LAST_FILE_MIN, OPEN_MIN, minute, seconds
 
 VERIFIED = ("G-halt", "G-notrade")  # the two verified market facts (§2.5)
@@ -28,16 +28,11 @@ _price_cache = {}
 
 
 def price(text):
-    """A finite number above zero as a Fraction, else None (IC-07)."""
-    if text in _price_cache:
-        return _price_cache[text]
-    try:
-        number = Decimal(str(text))
-        value = Fraction(number) if number.is_finite() and number > 0 else None
-    except InvalidOperation:
-        value = None
-    _price_cache[text] = value
-    return value
+    """A decimal string above zero as a Fraction, else None (IC-07, IC-87)."""
+    if text not in _price_cache:
+        number = exact(text)
+        _price_cache[text] = number if number is not None and number > 0 else None
+    return _price_cache[text]
 
 
 def exact_bar(row):
@@ -57,6 +52,14 @@ def open_in_range(bar):
     return bar.l <= bar.o <= bar.h
 
 
+def second_source_bar(row):
+    """IC-92, may the bar recover a minute: all four prices valid, and both the
+    open and the close in the bar's own range.  The same test for every file and
+    every minute."""
+    bar = exact_bar(row)
+    return bar is not None and open_in_range(bar) and close_in_range(bar)
+
+
 class Market(object):
     """The calendar, the bars after recovery, the gap classes and the halts."""
 
@@ -72,9 +75,7 @@ class Market(object):
             end = halt.get("end")
             self.halts.setdefault(halt["date"], []).append(
                 Halt(seconds(halt["start"]), None if end is None else seconds(end)))
-        self.dividends = {}
-        for record in data.get("dividends") or []:
-            self.dividends.setdefault(record["ex_date"], []).append(record["amount"])
+        self.dividends = _load_dividends(data.get("dividends") or [])
         self.ssr = {}
         for record in data.get("ssr") or []:
             self.ssr.setdefault(record["date"], []).append(record)
@@ -88,30 +89,32 @@ class Market(object):
         """Recovery from the second source, before any rule runs (VAL §8.5,
         IC-08, IC-09).  Regular minutes of calendar sessions only."""
         # IC-63: a source that cannot be used neither recovers nor contradicts.
+        # AMBIGUOUS: (AMB-59) IC-80 stops at an invalid volume and IC-63 says such a source is not used at all; its rows are not read, so their volumes are not tested either.
         if not second or second["adjusted"] or not second["convention_proof"]:
             return
         for date, rows in _load_rows(second["rows"]).items():
             if date not in self.close_of:
                 continue
             for m, row in rows.items():
-                if not OPEN_MIN <= m < self.close_of[date]:
-                    continue
-                if exact_bar(row) is None:
-                    continue  # it counts as missing itself (IC-07)
-                if m in self.rows.get(date, {}) and self.row_invalid(m, row):
-                    continue  # one invalid bar does not repair another
-                if self._may_recover(date, m):
-                    self.rows.setdefault(date, {})[m] = row._replace(recovered=True)
+                # IC-92: "in any minute of a regular session".
+                if OPEN_MIN <= m < self.close_of[date]:
+                    self._use_second(date, m, row)
 
-    def _may_recover(self, date, m):
-        # IC-64: a second-source bar inside a halt record never recovers the
-        # minute, whatever its class; an invalid primary bar is no exception.
+    def _use_second(self, date, m, row):
+        """One regular minute for which the second source has a bar."""
+        # IC-64: inside a halt record the bar neither recovers the minute nor
+        # changes its class; an invalid primary bar is no exception.
         if self.halt_covering(date, m):
-            return False
-        # §4.8 [Q5]: a G-notrade minute with a second-source bar is contradicted
-        # and becomes G-data; G-data and unclassified minutes are recovered.
+            return
         held = self.rows.get(date, {}).get(m)
-        return held is None or self.row_invalid(m, held)  # §4.8 case 7, IC-08
+        if held is not None and not self.row_invalid(m, held):
+            return  # the primary value is used (§4.8)
+        # §4.8 [Q5], IC-92: any bar contradicts G-notrade, for every file; one
+        # that passes recovers the minute, whatever its class was (IC-08).
+        if self.classes.get((date, m)) == "G-notrade":
+            self.classes[date, m] = "G-data"
+        if second_source_bar(row):
+            self.rows.setdefault(date, {})[m] = row._replace(recovered=True)
 
     def row_invalid(self, m, row):
         """Would a rule of this strategy count the bar as missing? (IC-07)"""
@@ -159,10 +162,22 @@ class Market(object):
 
     def dividend(self, date):
         """(amount, known) for the ex-dividend date `date`; 0 when none."""
-        amounts = self.dividends.get(date, [])
-        if any(amount is None for amount in amounts):
-            return None, False
-        return sum((Fraction(amount) for amount in amounts), Fraction(0)), True
+        amount = self.dividends.get(date, "0")
+        return (None, False) if amount is None else (Fraction(amount), True)
+
+
+def _load_dividends(records):
+    """{ex-dividend date: amount as delivered, or None when it is missing}."""
+    amounts = {}
+    for record in records:
+        date, amount = record["ex_date"], record["amount"]
+        if date in amounts:  # IC-87: add up or replace is not for us to guess
+            raise InputError("two dividend records for " + date)
+        # Another form of an amount is a fault of the input, not defined further (IC-87).
+        if amount is not None and not is_decimal(amount):
+            raise InputError("dividend amount %r on %s" % (amount, date))
+        amounts[date] = amount
+    return amounts
 
 
 def _load_rows(rows):
@@ -171,8 +186,13 @@ def _load_rows(rows):
         # IC-07, IC-80: an invalid volume is an error and not a refused run.
         if isinstance(volume, bool) or not isinstance(volume, int) or volume <= 0:
             raise InputError("volume %r at %s %s" % (volume, date, time))
+        # A price that is no string: a fault of the input, not defined further (IC-87).
+        if not all(isinstance(text, str) for text in (o, h, l, c)):
+            raise InputError("a price that is no string at %s %s" % (date, time))
         m = minute(time)
         if OPEN_MIN <= m <= LAST_FILE_MIN:
+            # Two rows for one minute break the form of the data and are for the audit at
+            # R2 to find (IC-87); here the last one counts.
             table.setdefault(date, {})[m] = Row(o, h, l, c, volume, False)
     return table
 
@@ -202,7 +222,11 @@ class Session(object):
         return self.bars.get(m)
 
     def gap_class(self, m):
-        """Class of a minute whose bar is missing; None when unclassified."""
+        """Class of a minute whose bar is missing; None when unclassified.  A
+        minute at or after the close is no minute of the session and has none,
+        whatever the data set lists for it (INTERFACE §3.4)."""
+        if m >= self.close:
+            return None
         if m in self.invalid:
             return "G-data"  # IC-07
         return self.market.stated_class(self.date, m)

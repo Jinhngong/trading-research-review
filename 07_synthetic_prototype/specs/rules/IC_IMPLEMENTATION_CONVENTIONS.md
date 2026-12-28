@@ -1,12 +1,12 @@
 # Implementation conventions
 
-**Prototype, provisional configuration.** Written 28 December 2026 while the specification files were being split out. Version 0.5. Sections 14 to 19 were added the same day, after the fixture authors, the blind implementer and the auditor had reported what the text left open.
+**Prototype, provisional configuration.** Written 28 December 2026 while the specification files were being split out. Version 0.6. Sections 14 to 20 were added that day and the next, after the fixture authors, the blind implementer and the auditor had reported what the text left open, after your review R10.1, and after the fresh review that it asked for.
 
-The register (SPEC, revision 10) is silent on the points below. Two people building from it could reasonably do different things. Each point therefore gets one stated convention here, in the specification text, so that no fixture and no implementation settles it quietly.
+The register (SPEC, revision 10.1) is silent on the points below. Two people building from it could reasonably do different things. Each point therefore gets one stated convention here, in the specification text, so that no fixture and no implementation settles it quietly.
 
 - Each convention is **PROVISIONAL**. It is my reading, not a rule of either paper, and you have not approved it.
-- None of them answers an H-numbered decision. Section 18 lists the conventions that work inside a rule still waiting for one.
-- A convention was chosen for being the plainest reading of the neighbouring rule. Sections 1 to 13 were written before any program was run. Sections 14 to 19 were written after runs on synthetic bars, to settle a wording and never a figure.
+- None of them answers an H-numbered decision. Section 19 lists the conventions that work inside a rule still waiting for one.
+- A convention was chosen for being the plainest reading of the neighbouring rule. Sections 1 to 13 were written before any program was run. Sections 14 to 20 were written after runs on synthetic bars, to settle a wording and never a figure.
 - Lines marked **SOURCE FACT** are not conventions. They were read from the authors' own notebook or listing and were missing from the register.
 
 ---
@@ -25,7 +25,7 @@ The register (SPEC, revision 10) is silent on the points below. Two people build
 
 **IC-05. SOURCE FACT, short days.** Both notebooks take no trade on a day with five rows or fewer. The exit scan starts at the sixth row. The day's result is `shares·(price move) − shares·0.0005·2`.
 
-**IC-06. The 2025 target.** `A-nb2025` has no target as coded. Its strict target test exists in the code and is reached only if a target multiple is set. The setting `target_R` is `inf` in the specification file. The value `10` may be given by a fixture so that the strict test can be checked (VAL A-8). It is not a variant of the strategy.
+**IC-06. The 2025 target.** `A-nb2025` has no target as coded: `target_R` is `inf`. That is a source fact. It is SETTLED and has no alternative. The strict target test stands in the notebook's code and is reached only when a target multiple is set. A test may set one as a test input (IC-89), for example 10, so that the coded calculation can be checked (VAL A-8). A target multiple is not a setting, not an alternative and not a variant of the strategy, and an ordinary run that asks for one is refused.
 
 ## 3. What an invalid price does inside the session being traded
 
@@ -35,7 +35,7 @@ The register (SPEC, revision 10) is silent on the points below. Two people build
 - *Strategy B, session `t` itself.* A close outside its own bar's range makes that bar count as missing with `G-data` for every rule that reads it: the decision price, VWAP, a fill reference and the scheduled exit. An open outside its range does the same for bar 09:30 as an opening input. In any other bar such an open is used as delivered.
 - A volume that is not a whole number above zero is refused by the loader. No rule covers a bar without volume.
 
-**IC-08. Recovery of an invalid bar.** A bar that counts as missing under IC-07 can be recovered from the second source like any other `G-data` gap.
+**IC-08. Recovery of an invalid bar.** A bar that counts as missing under IC-07 can be recovered from the second source like any other `G-data` gap. What the second source's own bar must pass is IC-92.
 
 ## 4. Recovered bars
 
@@ -71,7 +71,7 @@ The register (SPEC, revision 10) is silent on the points below. Two people build
 
 ## 6. Halts
 
-**IC-17. Known and in force.** A halt stops an opening order when both hold at `decision_ts`: its notice has arrived (`start + δ_feed ≤ decision_ts`), and it is in force by the recorded times (`start ≤ decision_ts < resumption`). The recorded resumption time is used as it stands; no delay is added to it. VAL A-53 fixes this for the case it tests.
+**IC-17. Known and in force.** A halt stops an opening order when both hold at `decision_ts`: its notice has arrived (`start + δ_feed ≤ decision_ts`), and it is in force by the recorded times (`start ≤ decision_ts < resumption`). The recorded resumption time is used as it stands; no delay is added to it. VAL A-53 tests one such case. Assertion 6 of VAL §3 can be read the other way, and DEC lists the point for your answer: see section 15.
 
 **IC-18. The first bar after a resumption** is the first existing bar that ends after the recorded resumption time. Nothing prints during a halt, so its open is a print made after trading resumed.
 
@@ -97,7 +97,7 @@ The register (SPEC, revision 10) is silent on the points below. Two people build
 
 **IC-27. Last regular bar missing.** That minute is governed by the scheduled-exit table of SPEC §2.6 alone. The flags `carried_through_halt` and `carried_through_notrade` belong to earlier minutes.
 
-**IC-28. The latest existing bar.** Its close stands in for the missing last close only if every minute after it is `G-halt` or `G-notrade`. One `G-data` minute among them makes the exit unknown. SPEC §4.8 case 2 and §2.6 say this for the previous close and the decision price.
+**IC-28. The latest existing bar.** Its close stands in for the missing last close only if every minute after it is `G-halt` or `G-notrade`. One `G-data` minute among them makes the exit unknown. SPEC §4.8 case 2 and §2.6 say this for the previous close and the decision price. The table of SPEC §2.6 for Strategy B says that a `G-data` minute after the last decision has no effect on the model. That row holds while the last regular bar exists. When it is missing, a `G-data` minute after the latest existing bar leaves nothing to show that this bar holds the last traded price. A `G-data` minute before the latest existing bar changes nothing: Strategy B tests nothing there, and later trades are known.
 
 **IC-29. `scheduled_exit_approx`** is carried by every `-exec` trade that exits at the close of the last regular bar. A carried exit carries `scheduled_exit_carried` instead.
 
@@ -240,7 +240,18 @@ These are not silences. Two passages say different things, or a passage leads so
 
 **IC-75. An extended order that never fills, and a later input that is unknown** (`SG-nextbar` and `nextbar_fill` only, Strategy B). The order works to the close, so nothing could have traded later and the result is a certain zero. That is the principle of SPEC §2.7. IC-59 leaves the session unpriced, as for any other unknown input. Built: IC-59.
 
-**IC-83. An entry and a scheduled exit at the same print.** Bars from the entry onward are missing to the close with class `G-notrade`. SPEC §2.6 prices the scheduled exit at the close of the latest existing bar. VAL §3, assertion 7, says that an exit which is not at a resting level takes its price from a later bar, and that no print is both the entry and the exit. In a paper file of Strategy B the latest bar is the entry's own bar, so both are the same print. In Strategy A they are the open and the close of one bar. Built: SPEC §2.6, with the flag `scheduled_exit_carried`. The same conflict arises when an extended order (IC-21) fills at the open of the last regular bar and the scheduled exit takes that bar's close. The causality test lets through these two cases, counts them, and lets through nothing else.
+**IC-83. An exit in the entry's own bar.** Not approved, and not settled. SPEC §2.6 and the extended order lifetimes of SPEC §2.5 lead to exits that VAL §3, assertion 7, otherwise forbids. From revision 10.1 both texts name the conflict, and DEC lists it for your answer. Built, provisionally: the prices as SPEC gives them, in three cases and no others. This convention is about paper and `-exec` files. A notebook on a day of exactly six rows also enters and leaves in one row, because its code does (SPEC §1.3).
+- **7a, carried scheduled exit.** The last regular bar is missing with class `G-notrade`, and every regular minute after the entry's fill bar is missing with class `G-notrade` or `G-halt`. The latest existing bar is then the fill bar, and SPEC §2.6 takes the exit from its close. In Strategy A this is so only when the entry is inside the stop and the fill bar reached neither the stop nor the target. "Reached" means by the file's own test: a price at the target is enough in a `.touch` file and not in a `.through` or `-exec` file (SPEC §1.1, §2.3). Flag `scheduled_exit_carried`, class `conditional_bar_scenario`. In a paper file of Strategy B whose entry is the close of its decision bar, the exit is that same close: one print is both, and the trade loses its costs. In every other case the two prices are the open and the close of one bar.
+- **7b, ordinary scheduled exit.** An extended opening order (IC-21) fills at the open of the last regular bar. The scheduled exit takes that bar's close. In Strategy A the bar reached neither level, as in 7a.
+- **7c, signal exit.** A paper file of Strategy B. An extended opening order fills at the open of bar `τ − 1`. The decision at `τ` closes the position at `p[τ]`, the close of that bar. An `-exec` file cannot do this: its orders are priced after the decision.
+- **Outside the three cases** the only exit in the entry's bar is a stop or a target at its own level. One later bar, whatever its minute, takes the carried exit away from the entry's bar. When no bar exists after the entry, one `G-data` minute, or one without a class, leaves the session unpriced (IC-28). So does a last regular minute of class `G-halt` (SPEC §2.6). The class of that minute decides, and not the halt record: see IC-91. An exit after a fill at or beyond the stop is never priced in the fill bar (SPEC §2.3). With no later bar in the session it has no price, and the session is unpriced (SPEC §2.5).
+
+**IC-91. A halt that begins inside the last minute.** SPEC §2.6 records no return when the last bar is missing and a halt is in force at the close, because the position cannot be closed in the session. Its table goes by the class of the last minute. A minute that a halt covers only in part, with no trade in the rest, is `G-notrade` (SPEC §2.6, "Principle"). The table then prices the exit, although the halt is in force at the close. Built: the class as listed (IC-64), so the exit is priced, flagged `scheduled_exit_carried`. The other reading looks at the halt record and records no return. The point was found by the independent implementer.
+- *The same halt, with a bar for the last minute.* Something printed in that minute before the halt began, so the bar exists and no row of the table is reached. The exit is the ordinary scheduled exit at that bar's close, flagged `scheduled_exit_approx` only, and the halt is in force at the close here too. Built: that ordinary exit. The two halves are one question, and one answer should cover both.
+
+**IC-17, the resumption time.** Not approved. The notice that a halt has begun counts from its arrival (`start + δ_feed`). The end of the halt counts from the recorded time, with no delay. VAL §3, assertion 6, says a halt notice is read only from its `data_available_ts` on, and it does not say whether the resumption is such a notice. If it is, an order sent between the resumption and its arrival is sent on something the strategy could not know. Built: the recorded time (section 6). The other reading adds `δ_feed` to the resumption as well: no order is sent until the strategy has heard that trading resumed. It changes whether an order is sent, never the price of one.
+
+**IC-93. The adverse scenario can be the entry's own print.** Not approved. SPEC §2.3 prices `SX-adv` for a long at `min(L[b], O[b+1])`, with `b` the fill bar, and says in the same section that the entry print is never used as the exit price. VAL A-16 says the entry and exit reference prints differ. When the fill bar opens at its own low (its high, for a short) and the next bar does not open beyond it, the minimum is the open of the fill bar, which is the entry's price. Built: the formula as it stands. The figures concerned are `adv_exit_ref`, `adv_exit_price` and `adv_net`. `SX-next`, the result of record, is not touched. The other reading leaves out the entry print; bars do not show the low of the prints after it, so that reading needs a definition of its own.
 
 ## 16. Added in version 0.3: remaining points of the blind implementer
 
@@ -248,6 +259,7 @@ These are not silences. Two passages say different things, or a passage leads so
 - The bars a session needs for its first test are read together, whether or not that test ends the day. For a paper file of Strategy A, and `E2`, that is bars 09:30 to 09:35; for `E0` and `E1`, 09:30 to 09:34; for a notebook, the first six rows, or all rows of a shorter day.
 - At a decision, the decision bar, the VWAP bars and the band window are read together, also when one of them leaves the decision `unresolved`.
 - A window that was formed used its observations. A window that was not formed used none and raises no flag.
+- A warm-up session carries no flag, whatever it read (IC-14).
 
 **IC-77. A closing order whose search fails** stops the modelling at the decision that sent it. Later decisions have no record.
 
@@ -267,13 +279,42 @@ These are not silences. Two passages say different things, or a passage leads so
 
 **IC-85. `equity_status` stands on every order row** (SPEC §0.3; VAL §3, assertion 19). It is the status of the session.
 
-**IC-86. Cost values.** `Grid` takes the levels of VAL §5 and no others: `s_in = s_out` and `s_stop` each from 0, 0.0025, 0.005, 0.01, 0.015, 0.02 and 0.03 dollars; `c` from the file's own paper commission, 0.0035 and 0.005. The scenario `fixture` takes any four decimals of zero or more. It exists so that a test can tell the four costs apart. It is not a cost scenario of the register.
+**IC-86. Cost values.** `Grid` takes the levels of VAL §5 and no others: `s_in = s_out` and `s_stop` each from 0, 0.0025, 0.005, 0.01, 0.015, 0.02 and 0.03 dollars; `c` from the file's own paper commission, 0.0035 and 0.005. No other cost can be set in a run. Until version 0.5 a run could carry a scenario called `fixture`; it is now a test input (IC-89).
 
-**IC-87. Values that no rule covers are errors of the input.** `history_start`, `first` and `last` are calendar sessions in that order; anything else stops the loader, as an invalid volume does (IC-80). Notebook and code files have no use for `first`, and it is not checked there. A run that is refused is refused before its data and dates are looked at. In a `fixture` margin both caps are decimals above zero; anything else is refused with `margin_not_defined`. An extra key inside `cost` or `margin` is refused with that field's reason.
+**IC-87. Values that no rule covers are errors of the input.** `history_start`, `first` and `last` are calendar sessions in that order; anything else stops the loader, as an invalid volume does (IC-80). Notebook and code files have no use for `first`, and it is not checked there. A run that is refused is refused before its data and dates are looked at. An extra key inside `cost` or `margin` is refused with that field's reason. A run has the form of `schemas/run.schema.json` and INTERFACE §2, in which every number is a decimal string. A JSON number there breaks the form, and what a program does with it is not defined.
+- *A decimal string* is an optional minus sign, one or more digits, and an optional point followed by one or more digits. `1/3`, `1e3`, `.5`, `+1` and a string with a space are not decimal strings. As a price such a string is not a number; in a run or a test input it is refused with the reason of its field.
+- *The form of the data* is that of INTERFACE §1 and `schemas/input.schema.json`: one calendar entry for a date, one row for a minute in `primary`, in `second` and in `gaps`, and prices and dividend amounts as strings. Data in another form are a fault of the input, and what a program does with them is not defined here. Two rows for one minute are for the data audit at R2 to find (VAL §1).
+- *Two dividend records for one ex-dividend date* are an error of the input and stop the loader. The register does not say whether they add up or one replaces the other, and a guess would change the previous close.
+- *A field of a run that should hold an object* (`overrides`, `delays`, `margin`, `cost`) and holds something else that is not `null` is refused with that field's reason. A `test_inputs` that is neither an object nor `null` is refused with `test_input_not_defined`.
+- *A field that a run does not use is not looked at*, whatever it holds: `delays` at `E0`, where all four count as zero (INTERFACE §2), and `delays` and `lambda_stop` in a file that has neither (IC-79).
 
 **IC-88. Completeness of a code file.** Row B-41 of VAL §2 makes a cell `incomplete` when a session the listing *processed* has unresolved inputs. How a skipped day or an absent session counts is F-B12. The class is therefore `incomplete` when at least one processed day is `unresolved`, and `null`, not decided here, otherwise.
 
-## 18. Conventions inside a rule that waits for your decision
+## 18. Added in version 0.6: your review R10.1
+
+**IC-89. Test inputs.** Some tests need a number that no specification file has: a target multiple in `A-nb2025`, another starting capital, another `cap_d`, or four costs that differ from each other. These are **test inputs**. A test input is not a setting. It has none of the four states of the register, it is in no configuration block, and it is no strategy, scenario, alternative or sensitivity. It is handed to a program beside the run, never inside it, so an ordinary run cannot carry one. Every number is a decimal string, as in a run; a JSON number is refused. An empty object is the same as none.
+- `target_R`: `A-nb2025` only. A decimal above zero, the multiple in the notebook's strict target test. `inf` is not a decimal: it is the file's own value and is not handed over.
+- `A_0`: any file. A decimal of zero or more, the starting capital.
+- `cap`: `-exec` files only. `{"long", "short"}`, two decimals above zero, used as `cap_d`. The run's `margin` is then `null`.
+- `cost`: `-exec` files only. `{"s_in", "s_out", "s_stop", "c"}`, four decimals of zero or more. The run's `cost` is then `null`.
+- Anything else is refused with `test_input_not_defined`: another key, a value outside these bounds, a key the file does not take, or a run that also sets the field a test input replaces. For `cost` and `cap` that field is `cost` and `margin`, set to anything but `null`. For `target_R` and `A_0` it is the key of the same name inside `overrides`, at any value.
+- The output shows the test inputs in a field of its own. The `settings` it lists are those of the run.
+- An ordinary run follows INTERFACE §2 without an exception. `A_0` is in no file's settings, so any `A_0` inside `overrides` is refused with `setting_not_defined`. So is `target_R`, unless the file has that setting and the value is the file's own, which changes nothing: `inf` in `A-nb2025`, 10 in `A-nb2026`. A cost or margin scenario called `fixture` is refused with that field's reason. `M-paper` is refused in every `-exec` run: it is a fixed figure of the paper files (SPEC §3).
+
+**IC-90. Reported figures added in version 0.6.** Each has its rule in SPEC or VAL. None changes a price, a size or an order.
+- `account_risk`, on a Strategy A `-exec` trade (SPEC §2.3): `N·(R_real + s_in + s_stop + 2c) / A`. `I` and `f` are zero (SPEC §5.1). `null` when `N` or `A` is unknown. It is formed at the entry, so a position that is never priced out has it. After a fill at or beyond the stop it is the same expression, and it does not describe the exit that is modelled.
+- `entry_participation` and `exit_participation`, on every trade of an `-exec` file (SPEC §2.3; VAL §7): the shares over the volume of the bar whose price is used. `null` when the shares are unknown; the second also when there is no exit. Nothing reads them.
+- `band_vwap`, in the cell of a file with the position rule `B1-paper` (SPEC §4.2, F-B4): the number of recorded decisions with `p > UB` and `p < vwap`, and the number with `p < LB` and `p > vwap`. Every recorded decision that has the figures counts, whatever the position and whether or not the session is priced.
+- `flag_sessions`, in the cell (SPEC §2.5): for each flag that occurs, the number of sessions that carry it. Warm-up sessions are left out. The count of days without planned risk (F-A3) is its entry `no_order_zero_risk`.
+- `ann_return` and `mean_ret_252`, beside the other figures of a series (VAL §8.1): (1 + total return) to the power 252/n, less one, with n the number of sessions in the series; and the mean daily return times 252. `ann_return` is `null` in a `fre` run, whose equity does not compound, when 1 + total return is zero or less, and when the figure is too large for a double.
+
+**IC-92. What a bar of the second source must pass.** A bar of the second source is used only if all four prices are finite numbers above zero and both its open and its close lie in its own low–high range. The test is the same for every file and every minute. A bar that fails recovers nothing. It is still a bar of the second source for that minute, so it contradicts the class `G-notrade` as SPEC §4.8 says: the minute is `G-data`, and it stays so, because there is nothing to recover it with. SPEC §4.8 calls a price outside its own bar's range invalid, and it would make no sense to repair a gap with an invalid price. The test is stricter than IC-07 is for a delivered bar, because nothing requires this bar to be used. A bar that passes contradicts the class too, and the minute is recovered. Both hold in any minute of a regular session and for every file. The sentence that says so stands in SPEC §4.8, on the previous close, and is worded for "a minute" without limit. A halt record still governs (IC-64), and a second source that cannot be used contradicts nothing (IC-63).
+
+**IC-94. The frozen values.** The `fixed` block of a specification file is what a program trades. A program takes each value from the file. Where it does not, it holds the value it was written for, compares, and stops with an error when the file says something else. It never runs with a value of its own under the hash of a file that holds another one. The 1% in `R_budget` (SPEC §1.5) is `risk_fraction`, the same figure in the sizing rule.
+- *Settings and manifest fields.* The same holds for the `settings` block, for the margin scenarios with their cap table, and for the cost model. A program runs only under a `value` that it implements, and only with `defined_alternatives` and scenarios that it implements. A label listed under `not_built` is implemented by nobody. A file that gives one as its value or as an alternative stops the program, so no output carries the name of a rule that was not built.
+- *Keys.* A key that is missing from one of these blocks, or one that the program does not know, stops it too. The lists under `not_built`, the state labels and the notes are read by people and not by a program.
+
+## 19. Conventions inside a rule that waits for your decision
 
 A different answer to the decision can change or remove the convention. None of them answers it.
 
@@ -281,23 +322,21 @@ A different answer to the decision can change or remove the convention. None of 
 |---|---|
 | H-07 (a), (c) band window | IC-15, IC-41, IC-42, IC-58, IC-76, IC-78 |
 | H-07 (b) volatility window | IC-14, IC-37 |
+| H-05 margin | IC-31, IC-32 |
 | H-08 costs | IC-34, IC-39, IC-86 |
-| H-11 order lifetime | IC-21, IC-22, IC-23, IC-26, IC-50, IC-53, IC-54, IC-75 |
-| H-12 no-trade minute | IC-23, IC-24, IC-25, IC-53, IC-61, IC-75 |
+| H-11 order lifetime | IC-21, IC-22, IC-23, IC-26, IC-50, IC-53, IC-54, IC-75, IC-83 (7b, 7c), IC-17 |
+| H-12 no-trade minute | IC-23, IC-24, IC-25, IC-53, IC-61, IC-75, IC-83 (7b, 7c) |
 | H-13 completeness | IC-11, IC-39, IC-67, IC-73 |
-| H-14, H-18 a bar missing in the session | IC-18, IC-20, IC-27, IC-28, IC-57, IC-77, IC-83 |
+| H-14, H-18 a bar missing in the session | IC-18, IC-20, IC-27, IC-28, IC-57, IC-77, IC-83 (7a), IC-91 |
 | H-15 missing opening bar | IC-14, IC-16, IC-61, IC-72 |
-| H-16 previous close | IC-28, IC-51, IC-60, IC-65, IC-66 |
+| H-16 previous close | IC-28, IC-51, IC-60, IC-65, IC-66, IC-92 |
 | H-17 equity | IC-37, IC-38, IC-59, IC-62, IC-85 |
 | F-B12 | IC-42, IC-88 |
 
-## 19. What the specification files leave out
+## 20. What the specification files leave out
 
 **Sections of SPEC that are in no rule module.** §0.1 and §0.2, whose content is in each configuration block. §1.4 and §4.7, the authors' published figures: they are targets for a reconciliation with real data. The preamble of §4, on sources. §5.3, `CM-quote`, which is not built. §6, the list of open items.
 
-**Figures the register asks for that no output holds yet.** None affects a trade. They belong to the reporting step and have no fixture.
-- realised account risk at the stop, and participation `N/V` (SPEC §2.3);
-- the count of `B1-paper` decisions above the band and below VWAP (SPEC §4.2);
-- the annualised return, and a hit rate, which VAL §8.1 names and does not define;
-- the opening-range size and the overnight gap of unpriced sessions (VAL §8.5, step 3);
-- the break-even all-in cost per share (VAL §5).
+**Outputs the register asks for that no program writes yet.** The reporting system is **not complete**. `reports/REPORTING_REQUIREMENTS.md` lists every required output with its source, its field or calculation, the gate that needs it, its test and its state. Version 0.6 added the figures of IC-90. What is left falls in two groups:
+- *Defined, and formed from records the programs already write.* The tables and counts of SPEC §2.3 to §2.7 and VAL §4, §5, §7, §8 and §8.5. They belong to a reporting step that is not written. Those that a paper, notebook or code file needs must exist and pass their tests before the first step of F1 closes, and those that an `-exec` file needs before the second.
+- *Required, with no definition.* The hit rate, the opening-range size and the overnight gap of an unpriced session, the break-even all-in cost per share, the net result of a whole cell under `SX-adv` (VAL §8.1, `[AB3]`), and what makes a print suspect (VAL §5, `[AB3]`). No convention is given here, because each needs a choice that is not a matter of form.

@@ -325,11 +325,7 @@
      "specs": [
       "A-nb2025"
      ],
-     "run": {
-      "overrides": {
-       "target_R": "10"
-      }
-     },
+     "run": {},
      "expect": {
       "status": "completed",
       "sessions": {
@@ -370,7 +366,10 @@
        }
       ]
      },
-     "why": "Strict test: 110.00 is not above 110.00000000000001. | 2099-01-06: ratio = abs(99.0/100.0 - 1) = 0.010000000000000009; stop level 99.0, target 110.00000000000001; shares = floor(min(25000.0*0.01/(100.0*ratio) = 250.0000, 4*25000.0/100.0 = 1000.0000)) = 249; net = 249*(6.0) - 249*0.0005*2 = 1493.751000"
+     "why": "Strict test: 110.00 is not above 110.00000000000001. | 2099-01-06: ratio = abs(99.0/100.0 - 1) = 0.010000000000000009; stop level 99.0, target 110.00000000000001; shares = floor(min(25000.0*0.01/(100.0*ratio) = 250.0000, 4*25000.0/100.0 = 1000.0000)) = 249; net = 249*(6.0) - 249*0.0005*2 = 1493.751000",
+     "test_inputs": {
+      "target_R": "10"
+     }
     },
     {
      "specs": [
@@ -1012,11 +1011,7 @@
      "specs": [
       "A-nb2025"
      ],
-     "run": {
-      "overrides": {
-       "target_R": "10"
-      }
-     },
+     "run": {},
      "expect": {
       "status": "completed",
       "sessions": {
@@ -1057,7 +1052,10 @@
        }
       ]
      },
-     "why": "The high equals the coded level; the test is strict: no fill. | 2099-01-06: ratio = abs(99.0/100.0 - 1) = 0.010000000000000009; stop level 99.0, target 110.00000000000001; shares = floor(min(25000.0*0.01/(100.0*ratio) = 250.0000, 4*25000.0/100.0 = 1000.0000)) = 249; net = 249*(6.0) - 249*0.0005*2 = 1493.751000"
+     "why": "The high equals the coded level; the test is strict: no fill. | 2099-01-06: ratio = abs(99.0/100.0 - 1) = 0.010000000000000009; stop level 99.0, target 110.00000000000001; shares = floor(min(25000.0*0.01/(100.0*ratio) = 250.0000, 4*25000.0/100.0 = 1000.0000)) = 249; net = 249*(6.0) - 249*0.0005*2 = 1493.751000",
+     "test_inputs": {
+      "target_R": "10"
+     }
     },
     {
      "specs": [
@@ -1552,11 +1550,7 @@
      "specs": [
       "A-nb2025"
      ],
-     "run": {
-      "overrides": {
-       "target_R": "10"
-      }
-     },
+     "run": {},
      "expect": {
       "status": "completed",
       "sessions": {
@@ -1597,7 +1591,10 @@
        }
       ]
      },
-     "why": "Strictly through the coded level: fills at that level. | 2099-01-06: ratio = abs(99.0/100.0 - 1) = 0.010000000000000009; stop level 99.0, target 110.00000000000001; shares = floor(min(25000.0*0.01/(100.0*ratio) = 250.0000, 4*25000.0/100.0 = 1000.0000)) = 249; net = 249*(10.000000000000014) - 249*0.0005*2 = 2489.751000"
+     "why": "Strictly through the coded level: fills at that level. | 2099-01-06: ratio = abs(99.0/100.0 - 1) = 0.010000000000000009; stop level 99.0, target 110.00000000000001; shares = floor(min(25000.0*0.01/(100.0*ratio) = 250.0000, 4*25000.0/100.0 = 1000.0000)) = 249; net = 249*(10.000000000000014) - 249*0.0005*2 = 2489.751000",
+     "test_inputs": {
+      "target_R": "10"
+     }
     },
     {
      "specs": [

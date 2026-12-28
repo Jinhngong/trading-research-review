@@ -794,11 +794,7 @@
       "cost": {
        "scenario": "S1"
       },
-      "margin": {
-       "scenario": "fixture",
-       "long": "2.00",
-       "short": "1.50"
-      }
+      "margin": null
      },
      "expect": {
       "status": "completed",
@@ -939,7 +935,13 @@
        }
       ]
      },
-     "why": "cap_d set directly: long 2.00, 1515 = floor(200000/132); short 1.50, 1136 = floor(150000/132). long: in 135.21, out 128.79, -6.427 a share, x 1515 = -9736.905; short: in 128.79, out 128.01, 0.773 a share, x 1136 = 878.128."
+     "why": "cap_d set directly: long 2.00, 1515 = floor(200000/132); short 1.50, 1136 = floor(150000/132). long: in 135.21, out 128.79, -6.427 a share, x 1515 = -9736.905; short: in 128.79, out 128.01, 0.773 a share, x 1136 = 878.128.",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": "1.50"
+      }
+     }
     },
     {
      "specs": [
@@ -2056,11 +2058,7 @@
       "cost": {
        "scenario": "S1"
       },
-      "margin": {
-       "scenario": "fixture",
-       "long": "2.00",
-       "short": "1.50"
-      }
+      "margin": null
      },
      "expect": {
       "status": "completed",
@@ -2201,7 +2199,13 @@
        }
       ]
      },
-     "why": "cap_d set directly: long 2.00, 1515 = floor(200000/132); short 1.50, 1136 = floor(150000/132). short: in 128.79, out 135.21, -6.427 a share, x 1136 = -7301.072; long: in 135.21, out 135.99, 0.773 a share, x 1515 = 1171.095."
+     "why": "cap_d set directly: long 2.00, 1515 = floor(200000/132); short 1.50, 1136 = floor(150000/132). short: in 128.79, out 135.21, -6.427 a share, x 1136 = -7301.072; long: in 135.21, out 135.99, 0.773 a share, x 1515 = 1171.095.",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": "1.50"
+      }
+     }
     },
     {
      "specs": [

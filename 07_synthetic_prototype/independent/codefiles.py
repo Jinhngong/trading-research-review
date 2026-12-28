@@ -9,6 +9,7 @@ import math
 from bisect import bisect_left, bisect_right
 from collections import namedtuple
 
+from .decimals import double
 from .notebooks import file_days
 from .record import Trade, divide, number
 from .timeutil import OPEN_MIN, bar_name
@@ -48,7 +49,7 @@ def prepare_days(raw_days, matlab, with_vol):
     returns = []
     for d, (date, rows) in enumerate(raw_days):
         minutes = [m for m, _ in rows]
-        o, h, l, c = ([float(getattr(row, name)) for _, row in rows] for name in "ohlc")
+        o, h, l, c = ([double(getattr(row, name)) for _, row in rows] for name in "ohlc")
         sigma, starts = [], []
         for m in minutes:
             earlier = by_minute.get(m, [])
@@ -116,14 +117,16 @@ class _Listing(object):
         self.market = market
         self.matlab = fixed["listing"] == "MATLAB"
         self.with_vol = fixed["sizing_type"] == "vol_target"
-        self.target_vol = float(fixed["target_vol"]) if "target_vol" in fixed else None
-        self.max_leverage = float(fixed["max_leverage"]) if "max_leverage" in fixed else None
+        self.target_vol = float(fixed["target_vol"])
+        self.max_leverage = float(fixed["max_leverage"])
         self.commission = float(fixed["commission_per_share"])
         self.min_commission = float(fixed["min_commission_per_order"])
         self.A_0 = float(config.A_0)
         self.days = prepare_days(file_days(config, market, False), self.matlab,
                                  self.with_vol)
-        self.windows = Windows(market, config.history_start, {}, {})  # for the audit
+        # For the audit, which reads single observations and daily closes (IC-41).
+        # A code file has no pc_rule: a carried close is known, as in §4.8.
+        self.windows = Windows(market, config.history_start, "carry_verified")
         self.rows, self.trades, self.decisions = {}, [], []
 
     # -- the day loop --------------------------------------------------------
@@ -206,8 +209,7 @@ class _Listing(object):
 
     def _dividend(self, date):
         """A missing amount is zero in both listings (§4.8)."""
-        return sum(float(amount) for amount in self.market.dividends.get(date, [])
-                   if amount is not None)
+        return float(self.market.dividends.get(date) or "0")
 
     def _shares(self, equity, day_open, vol):
         size = divide(equity, day_open)
@@ -352,7 +354,7 @@ class _Listing(object):
     def _trade_row(trade, per_order):
         """Result per share before commission; net after the commission of the
         two orders, each with its minimum (INTERFACE §3.2)."""
-        written = trade.as_dict(0, None, True, with_r=False)
+        written = trade.as_dict(0, None, True)
         gross = trade.net(0)
         written["net"] = number(None if gross is None else gross - 2 * per_order)
         return written

@@ -2,10 +2,12 @@
 from fractions import Fraction
 from functools import lru_cache
 import math
+import re
 
 OPEN = 9 * 60 + 30          # minute of bar 09:30
 LABEL = "prototype, provisional configuration"
 VERIFIED = ("G-halt", "G-notrade")
+DECIMAL = re.compile(r"-?[0-9]+(\.[0-9]+)?").fullmatch        # IC-87: the form of a number
 
 
 def t2m(t):
@@ -37,11 +39,13 @@ def fmt_ts(x):
 
 @lru_cache(maxsize=200000)
 def dec(s):
-    """Decimal string -> Fraction, or None when it is not a finite number."""
-    try:
-        return Fraction(s)
-    except (ValueError, ZeroDivisionError):
-        return None
+    """Decimal string (INTERFACE 1) -> Fraction, or None when it is anything else."""
+    return Fraction(s) if isinstance(s, str) and DECIMAL(s) else None
+
+
+def dbl(s):
+    """The same for the programs that work in doubles: not a number when it is none."""
+    return float(s) if dec(s) is not None else math.nan
 
 
 def num(x):

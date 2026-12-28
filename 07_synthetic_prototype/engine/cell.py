@@ -1,10 +1,12 @@
 """Completeness of one evaluation (VAL 8.1, 8.5; IC-39)."""
+import collections
 import math
 
 
 def figures(r, fre):
-    """The five figures of a series of daily net returns."""
-    keys = ("total_return", "mean_ret", "ann_vol", "sharpe", "max_drawdown")
+    """The seven figures of a series of daily net returns (VAL 8.1, IC-90)."""
+    keys = ("total_return", "ann_return", "mean_ret", "mean_ret_252", "ann_vol", "sharpe",
+            "max_drawdown")
     if not r:
         return dict.fromkeys(keys)
     mean = sum(r) / len(r)
@@ -19,11 +21,15 @@ def figures(r, fre):
         sd = math.sqrt(sum((x - mean) ** 2 for x in r) / (len(r) - 1))
         if sd > 0 and len(set(r)) > 1:
             vol, sharpe = sd * math.sqrt(252), mean / sd * math.sqrt(252)
-    return dict(zip(keys, (curve - 1, mean, vol, sharpe, worst)))
+    try:
+        grown = None if fre or curve <= 0 else curve ** (252 / len(r)) - 1
+    except OverflowError:                               # IC-90
+        grown = None
+    return dict(zip(keys, (curve - 1, grown, mean, mean * 252, vol, sharpe, worst)))
 
 
 def cell(done, fre):
-    """`done` holds (date, session, status, ret) in order."""
+    """`done` holds (date, session, status, ret, flags) in order."""
     live = [x for x in done if x[2] != "warmup"]
     unpriced = [x for x in live if x[2] == "unpriced"]
     recovered = [x[0] for x in live if "recovered_second_source" in x[1].flags]
@@ -36,7 +42,9 @@ def cell(done, fre):
            "equity_unknown_from": next(
                (x[0] for x in done if not x[1].equity_was_known), None),
            "recovered": recovered, "headline": None, "descriptive": None,
-           "or_low": None, "or_high": None}
+           "or_low": None, "or_high": None, "band_vwap": None,
+           "flag_sessions": dict(sorted(collections.Counter(
+               f for x in live for f in x[4]).items()))}
     if not live:                                        # IC-67
         out["class"] = None
         return out

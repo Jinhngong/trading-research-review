@@ -1,6 +1,6 @@
 # Interface: inputs and outputs
 
-**Prototype, provisional configuration.** Version 0.5, 28 December 2026.
+**Prototype, provisional configuration.** Version 0.6, 29 December 2026.
 
 This file says what goes into an implementation and what comes out. It holds no trading rule. The rules are in `specs/`. Both implementations and every fixture use this one format, so that their outputs can be compared field by field.
 
@@ -10,16 +10,16 @@ All data is synthetic. Every date is in the year 2099, so no synthetic row can b
 
 ## 1. The input data set
 
-One JSON object. Prices are **strings** holding a decimal number, exactly as delivered. A price that is not a number is written `"NaN"`.
+One JSON object. Prices are **strings** holding a decimal number, exactly as delivered. A price that is not a number is written `"NaN"`. IC-87 says what a decimal string is.
 
 | Key | Content |
 |---|---|
 | `calendar` | List of `[date, close]`, one for each exchange session, in order. `close` is `"16:00"` or the early close. A weekday that is not in the list is not a session |
-| `primary` | List of rows `[date, time, open, high, low, close, volume]`, sorted. `time` is the bar's start, `"HH:MM"`. `volume` is an integer. Rows can lie outside the session: the vendor may deliver them |
+| `primary` | List of rows `[date, time, open, high, low, close, volume]`, sorted, one for a minute (IC-87). `time` is the bar's start, `"HH:MM"`. `volume` is an integer. Rows can lie outside the session: the vendor may deliver them |
 | `second` | `null`, or `{"adjusted": bool, "convention_proof": bool, "rows": [...]}` with rows in the same form. Usable for recovery only when `adjusted` is false and `convention_proof` is true |
 | `gaps` | List of `[date, time, class]`: the class of one missing minute, `G-halt`, `G-notrade` or `G-data`. A missing minute that is not listed has no class |
 | `halts` | List of `{"date", "start", "end"}`. Times are `"HH:MM:SS"`. `end` is the recorded resumption, or `null` when trading did not resume that day |
-| `dividends` | List of `{"ex_date", "amount"}`. `amount` is a decimal string, or `null` when the record has the date and no amount |
+| `dividends` | List of `{"ex_date", "amount"}`. `amount` is a decimal string, or `null` when the record has the date and no amount. One record for a date; two are an error of the input (IC-87) |
 | `ssr` | Short-sale restrictions: `{"date", "carried": true}`, or `{"date", "time": "HH:MM:SS"}` when triggered in that session |
 
 A compact form of the same data is used in fixture files. `tools/fixture_format.py` expands it. An implementation reads the expanded form only.
@@ -29,26 +29,29 @@ A compact form of the same data is used in fixture files. `tools/fixture_format.
 | Key | Content |
 |---|---|
 | `spec_id` | One of the nineteen |
-| `overrides` | Settings of the specification file changed for this run, for example `{"window_rule": "W-strict"}`. A value that the file does not list as its default or as a defined alternative is refused. `A_0` may be given as a decimal string. `target_R` may be given for `A-nb2025` |
+| `overrides` | Settings of the specification file changed for this run, for example `{"window_rule": "W-strict"}`. A value that the file does not list as its default or as a defined alternative is refused |
 | `history_start` | First calendar session of the data |
 | `first`, `last` | The date range of the run. Notebook and code files start at `history_start` and ignore `first` |
 | `entry_level` | `-exec` files: `E0`, `E1`, or for Strategy A also `E2`. Other files: `null` |
 | `delays` | `-exec` files: `{"feed", "wait", "proc", "tx"}`, decimal strings in seconds. At `E0` all four count as zero, whatever is declared. Other files: `null` |
 | `lambda_stop` | Strategy A `-exec` files: decimal string, seconds, above zero. Other files: `null` |
-| `cost` | `-exec` files: `{"scenario": "Gross"}`, `"Paper cost"`, `"S1"`, `"S2"`, or `{"scenario": "Grid", "s_in", "s_out", "s_stop", "c"}`, or the same four values with the scenario `"fixture"` (IC-86). All four are decimal strings. Other files: `null` |
-| `margin` | `-exec` files: `{"scenario": "M-1x"}` or `"M-maint-ref"`, or `{"scenario": "fixture", "long", "short"}`, which sets `cap_d` directly. Other files: `null` |
+| `cost` | `-exec` files: `{"scenario": "Gross"}`, `"Paper cost"`, `"S1"`, `"S2"`, or `{"scenario": "Grid", "s_in", "s_out", "s_stop", "c"}`. All four are decimal strings, each a level of VAL §5 (IC-86). Other files: `null` |
+| `margin` | `-exec` files: `{"scenario": "M-1x"}` or `"M-maint-ref"`. The caps are in the configuration block, under `manifest_fields.margin_scenarios.cap_table`, `[long, short]`. Other files: `null`. The cap of a paper file is `fixed.cap` |
 
-**Refusals.** The output is `{"status": "refused", "refusal": <reason>}` and nothing else, apart from the label and the settings. Reasons, tested in this order:
+**Test inputs.** A second object, handed over beside the run and never inside it: `run(data, run, test_inputs=...)`. IC-89 says what it can hold. An ordinary run has none. It is not part of a run manifest, and no specification file lists one
+
+**Refusals.** The output is `{"status": "refused", "refusal": <reason>}` and nothing else, apart from the label and the settings. Those are the file's own values, before any override, and `null` for an unknown spec ID. The test inputs are shown there too. Reasons, tested in this order:
 
 | Reason | When |
 |---|---|
 | `unknown_spec` | The spec ID is not one of the nineteen |
 | `unknown_field` | The run has a key that is not in the table above |
+| `test_input_not_defined` | A test input that IC-89 does not allow, or a run that also sets the field it replaces: `cost`, `margin`, or the same key inside `overrides` |
 | `setting_not_defined` | An override names a setting the file does not have, or a value that is neither its default nor a defined alternative |
 | `entry_level_not_defined` | The entry level is not defined for the file |
 | `delay_condition` | At `E1` or `E2`, the four delays do not give `0 < Δ < 60 s`, or one of them is negative; or `lambda_stop` is not above zero |
-| `margin_not_defined` | The margin scenario is not one of those above, or IC-87 |
-| `cost_not_defined` | The cost scenario is not one of those above, a `Grid` value is not a level of VAL §5, or a `fixture` value is not a decimal of zero or more (IC-86) |
+| `margin_not_defined` | The margin scenario is not one of those above, or the object has another key. Not tested when a test input sets `cap` |
+| `cost_not_defined` | The cost scenario is not one of those above, a `Grid` value is not a level of VAL §5 (IC-86), or the object has another key. Not tested when a test input sets `cost` |
 
 ## 3. The output
 
@@ -56,6 +59,7 @@ A compact form of the same data is used in fixture files. `tools/fixture_format.
 { "label": "prototype, provisional configuration",
   "status": "completed",
   "spec_id": ..., "settings": { every setting and its value }, "run": { the run as given },
+  "test_inputs": { as given } or null (also for an empty object),
   "sessions": [...], "trades": [...], "decisions": [...], "orders": [...], "cell": {...} }
 ```
 
@@ -128,6 +132,8 @@ One record for each position, in order of entry.
 | `net` | `shares × result_per_share`; for a code file, less the commission of its two orders. `null` in an unpriced session |
 | `R_real`, `R_budget`, `R_stop` | Strategy A, paper and `-exec`. `R_real = d·(entry_ref − stop)`. `R_budget = net / (0.01·A)`, `null` when `net` is. `R_stop = result_per_share / R_real`, `null` when `R_real ≤ 0` |
 | `adv_exit_ref`, `adv_exit_price`, `adv_net` | The `SX-adv` scenario, for `through_stop` exits; `null` otherwise. `adv_net` is `null` when `net` is |
+| `account_risk` | Strategy A `-exec` files: the realised account risk at the stop (IC-90). `null` in every other file |
+| `entry_participation`, `exit_participation` | `-exec` files: shares over the volume of `entry_bar`, and of `exit_bar` (IC-90). `null` in every other file |
 | `flags` | The flags that belong to this trade |
 
 Flags that belong to a trade: `ambiguous_bar`, `filled_through_stop`, `cap_bound`, `exit_after_halt`, `exit_ref_delayed`, `carried_through_halt`, `carried_through_notrade`, `scheduled_exit_carried`, `scheduled_exit_approx`, `closed_band_undefined`. A position still open when modelling stops has `null` in every exit field and in `result_per_share`.
@@ -162,7 +168,7 @@ Strategy B, paper and `-exec` files. One record for each decision taken, in orde
 | `decision_bar_end_ts`, `data_available_ts`, `decision_ts`, `order_submit_ts`, `order_live_ts`, `fill_ref_bar_start_ts` | SPEC §2.1, §4.6. For the closing order after a fill at or beyond the stop, only `order_live_ts` (the fill time plus `lambda_stop`) and `fill_ref_bar_start_ts` (the start of bar `b+1`) are given |
 | `lifetime_rule`, `entry_expiry_ts` | Opening orders; `null` for closing orders |
 | `outcome` | `filled`, `expired`, `unobservable` or `data_quality_unresolved` |
-| `gap_class` | Class of the fill-reference minute when it is missing; `none` when it is missing without a class; `null` when the bar exists |
+| `gap_class` | Class of the fill-reference minute when it is missing; `none` when it is missing without a class, and when the minute lies at or after the close; `null` when the bar exists |
 | `fill_ts`, `ref_price`, `fill_class` | `null` when not filled |
 
 A closing order that finds no price has the outcome `data_quality_unresolved`.
@@ -177,10 +183,12 @@ A closing order that finds no price has the outcome `data_quality_unresolved`.
 | `unpriced_equity_only` | Dates unpriced only because equity is unknown |
 | `equity_unknown_from` | First date read with unknown equity, or `null` |
 | `recovered` | Dates that carry `recovered_second_source` |
-| `headline` | `null` when the class is `incomplete`. Otherwise `total_return`, `mean_ret`, `ann_vol`, `sharpe`, `max_drawdown` |
-| `descriptive`, `or_low`, `or_high` | `null` unless the class is `incomplete`. The same five figures. `descriptive` also has `n` and `of`. IC-67 says what they hold when there is nothing to describe |
+| `headline` | `null` when the class is `incomplete`. Otherwise `total_return`, `ann_return`, `mean_ret`, `mean_ret_252`, `ann_vol`, `sharpe`, `max_drawdown` |
+| `descriptive`, `or_low`, `or_high` | `null` unless the class is `incomplete`. The same seven figures. `descriptive` also has `n` and `of`. IC-67 says what they hold when there is nothing to describe |
+| `band_vwap` | Files with the position rule `B1-paper`: `{"above_band_below_vwap": n, "below_band_above_vwap": n}` (IC-90). `null` in every other file |
+| `flag_sessions` | `{flag: number of sessions}` for every flag that occurs, warm-up sessions left out (IC-90). An empty object when there is none |
 
-`total_return` is the product of (1 + ret), less one; in a `fre` run it is the sum of the returns. `ann_vol` and `sharpe` follow VAL §8.1 and are `null` with fewer than two sessions or a zero deviation. In a `fre` run, `max_drawdown` is measured on one plus the running sum.
+`total_return` is the product of (1 + ret), less one; in a `fre` run it is the sum of the returns. `ann_return`, `mean_ret_252`, `ann_vol` and `sharpe` follow VAL §8.1 and IC-90. `ann_vol` and `sharpe` are `null` with fewer than two sessions or a zero deviation. In a `fre` run, `max_drawdown` is measured on one plus the running sum.
 
 **Notebook files:** `cell` is `null`. **Code files:** `cell` is `{"withheld": "F-B12", "class": "incomplete" or null}`. The class is `incomplete` when at least one processed day has the status `unresolved`; otherwise it is `null`, not decided here (IC-88).
 
@@ -189,4 +197,4 @@ A closing order that finds no price has the outcome `data_quality_unresolved`.
 - A fixture states some fields. Every stated field must agree. A stated list of trades must have the same length and order as the output's list.
 - The two implementations are compared on every field of `sessions`, `trades`, `decisions`, `orders` and `cell`.
 - Tolerance: IC-02.
-- The event ledger of ARCH §6 is written by the engine only, on request. It holds the fields that this interface does not: `total_delay`, `gap_context`, `fill_price_source`, the evidence for a gap class, and the status of every window observation.
+- The event ledger of ARCH §6 is written by the engine only, on request. It holds the fields that this interface does not: `total_delay`, `gap_class`, `gap_context` and the evidence for the class on every missing bar a decision read, `fill_price_source`, the source bar of the previous close with the dividend taken off it, and the status of every window observation.

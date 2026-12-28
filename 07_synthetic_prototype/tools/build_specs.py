@@ -5,7 +5,7 @@ Prototype, provisional configuration.
 
 Each specification file holds one configuration block (JSON), the reading of the
 shared rules that applies to that file, and the SHA-256 of every rule module it
-uses. The rule modules are verbatim extracts of the register, revision 10, cut by
+uses. The rule modules are verbatim extracts of the register, revision 10.1, cut by
 heading. The hash of a specification file therefore covers its settings and every
 word of its rules.
 
@@ -26,7 +26,8 @@ REGISTER = os.path.join(
 PROTOCOL = os.path.join(os.path.dirname(REGISTER),
                         "FINAL_VALIDATION_PROTOCOL.md")
 SPECS = os.path.join(ROOT, "specs")
-VERSION = "0.5"
+VERSION = "0.6"
+REVISION = "10.1"                       # of the register and the protocol
 LABEL = "prototype, provisional configuration"
 
 PD = "PROVISIONAL DEFAULT"
@@ -132,7 +133,7 @@ RUN_CLASS = {"paper": "baseline_replication", "nb": "source_reconciliation",
 MANIFEST_EXEC = {
     "margin_scenarios": {
         "values": ["M-1x", "M-maint-ref"], "state": PD, "decision": "H-05",
-        "fixture_only": "cap_d set directly",
+        "defined_alternatives": [], "alternatives_state": None,
         "not_built": ["M-broker-written"]},
     "cost_model": {
         "value": "CM-bar", "state": PD, "decision": "H-08",
@@ -143,12 +144,19 @@ MANIFEST_EXEC = {
 }
 
 
+def manifest_exec(maint):
+    """The two fields a run sets, with the caps of each margin scenario (SPEC 3)."""
+    m = json.loads(json.dumps(MANIFEST_EXEC))
+    m["margin_scenarios"]["cap_table"] = {"M-1x": ["1.00", "1.00"], "M-maint-ref": maint}
+    return m
+
+
 def build():
     raw = read(REGISTER)
     lines = raw.decode("utf-8").split("\n")
     register = {"file": "06_final_reconciliation/supporting/"
                         "FINAL_STRATEGY_SPEC_REGISTER.md",
-                "revision": 10, "sha256": sha(raw)}
+                "revision": REVISION, "sha256": sha(raw)}
     vraw = read(PROTOCOL)
     vlines = vraw.decode("utf-8").split("\n")
     out, mods = {}, {}
@@ -156,9 +164,9 @@ def build():
         val = mid.startswith("V-")
         i, j, text = extract(vlines if val else lines, a, b)
         body = ("<!-- Rule module %s. Prototype, provisional configuration.\n"
-                "     Verbatim extract of the %s, revision 10, lines %d to %d.\n"
+                "     Verbatim extract of the %s, revision %s, lines %d to %d.\n"
                 "     Do not edit: change the source and rebuild. -->\n\n%s"
-                % (mid, "validation protocol" if val else "register", i, j,
+                % (mid, "validation protocol" if val else "register", REVISION, i, j,
                    text)).encode("utf-8")
         out["rules/" + fn] = body
         mods[mid] = {"id": mid, "file": "rules/" + fn, "sha256": sha(body)}
@@ -170,7 +178,7 @@ def build():
         "label": LABEL, "version": VERSION, "register": register,
         "protocol": {"file": "06_final_reconciliation/supporting/"
                              "FINAL_VALIDATION_PROTOCOL.md",
-                     "revision": 10, "sha256": sha(vraw)},
+                     "revision": REVISION, "sha256": sha(vraw)},
         "rule_modules": [mods[m[0]] for m in MODULES + MODULES_VAL]
         + [mods["IC"]],
         "specs": [{"spec_id": s["id"], "file": s["id"] + ".md",
@@ -228,6 +236,8 @@ def spec_table():
                 "effect.",
                 "The two target variants differ in the target test and in nothing "
                 "else. Neither was chosen by result.",
+                "The cap of 4 is `M-paper` of SPEC §3: a figure of the source, fixed in "
+                "this file. It is not a margin scenario that a run can select.",
             ]})
     for inst, a in (("QQQ", "A1"), ("TQQQ", "A2")):
         for tg in ("touch", "through"):
@@ -243,13 +253,12 @@ def spec_table():
                       "target_test": test, "commission_per_share": "0.0005",
                       "bars_after_early_close": early,
                       "arithmetic": "IEEE double, coded order"},
-            "settings": {"target_R": {
-                "value": tgt, "state": ST, "decision": None,
-                "defined_alternatives": ["10"] if year == "2025" else [],
-                "alternatives_state": "fixture only (IC-06)"
-                if year == "2025" else None,
-                "not_built": [], "defined_in": "SPEC §1.3"}},
-            "reading": [
+            "settings": {"target_R": setting(tgt, ST, None, where="SPEC §1.3")},
+            "reading": ([
+                "`target_R` is `inf`: the notebook as coded has no target. That is a "
+                "source fact and has no alternative. The strict target test in the code "
+                "is reached only by a test input (IC-06, IC-89), which no ordinary run "
+                "can carry."] if year == "2025" else []) + [
                 "The %s column of SPEC §1.3, as coded. IC-04 and IC-05 add the "
                 "share count and the short-day test." % year,
                 "Rows are counted, not clock minutes. The day's rows are those "
@@ -271,13 +280,11 @@ def spec_table():
                       "target_R": "10", "target_test": "through by one tick",
                       "tick": "0.01", "entry_levels": ["E0", "E1", "E2"],
                       "level_of_record": "E1",
-                      "stop_exit_of_record": "SX-next",
-                      "cap_table": {"M-1x": ["1.00", "1.00"],
-                                    "M-maint-ref": ["4.00", "3.33"]
-                                    if inst == "QQQ" else ["1.33", "1.11"]}},
+                      "stop_exit_of_record": "SX-next"},
             "settings": {"equity_rule": EQUITY, "opening_gap_record": OPENING,
                          "lifetime_rule": LIFE, "notrade_record": NOTRADE},
-            "manifest": MANIFEST_EXEC,
+            "manifest": manifest_exec(["4.00", "3.33"] if inst == "QQQ"
+                                      else ["1.33", "1.11"]),
             "reading": [
                 "SPEC §2 is the rule set. From §1.1 it takes the opening range, "
                 "the direction and the stop; the entry, the size, the target and "
@@ -293,11 +300,12 @@ def spec_table():
                 "`f` is 0 and flagged as unset: no broker is named.",
             ]})
 
-    def b(sid, family, modules, fixed, settings, reading, manifest=None):
+    def b(sid, family, modules, fixed, settings, reading, manifest=None, follows=None):
         t.append({"id": sid, "strategy": "B", "family": family,
                   "instrument": "SPY", "modules": modules, "fixed": fixed,
                   "settings": settings, "reading": reading,
-                  "manifest": manifest})
+                  "manifest": manifest, "follows": follows or {}})
+    vol_follows = {"vol_returns": "vol_window_rule", "vol_divisor": "vol_window_rule"}
     bset = {"equity_rule": EQUITY, "opening_gap_record": OPENING,
             "pc_rule": PCRULE, "window_rule": WINDOW,
             "strict_undefined_action": STRICT, "lifetime_rule": LIFE,
@@ -331,7 +339,10 @@ def spec_table():
            vol_target="0.02", cap="4", vol_returns=14, vol_divisor=13),
       dict(pset, vol_window_rule=VOLWIN),
       ["The signal is that of `B1-paper`. Only the share count differs: SPEC "
-       "§4.3 and §4.9."] + common_paper)
+       "§4.3 and §4.9.",
+       "The cap of 4 is `M-paper` of SPEC §3: a figure of the source, fixed in this "
+       "file. It is not a margin scenario that a run can select."] + common_paper,
+      follows=vol_follows)
 
     cfix = {"A_0": "100000", "commission_per_share": "0.0035",
             "min_commission_per_order": "0.35",
@@ -375,13 +386,10 @@ def spec_table():
         for rd in ("text", "code"):
             mods = B_EXEC + (["R-4.9"] if n == "2" else [])
             fixed = {"A_0": "100000", "window": 14,
-                     "signal_reading": rd,
                      "position_rule": "B1-paper" if rd == "text" else "B1-code",
                      "previous_close": "raw" if rd == "text"
                      else "less the cash dividend on the ex-dividend date",
                      "entry_levels": ["E0", "E1"], "level_of_record": "E1",
-                     "cap_table": {"M-1x": ["1.00", "1.00"],
-                                   "M-maint-ref": ["4.00", "3.33"]},
                      "sizing": "floor(A/Oday)" if n == "1"
                      else "floor(A*min(cap_d, 0.02/sd)/Oday), by side"}
             if n == "2":
@@ -406,7 +414,9 @@ def spec_table():
                 "The share count is formed once a day for each side, from "
                 "`cap_d` of that side."),
                "SPEC §2.6 is built as written (F-BX1, pending H-14)."],
-              MANIFEST_EXEC)
+              manifest_exec(["4.00", "3.33"]),
+              dict(vol_follows if n == "2" else {}, position_rule="signal_reading",
+                   previous_close="signal_reading"))
     return t
 
 
@@ -416,13 +426,15 @@ def render(s, mods, register):
         "gate": "S1 draft; not a freeze", "run_class": RUN_CLASS[s["family"]],
         "strategy": s["strategy"], "family": s["family"],
         "instrument": s["instrument"], "register": register,
-        "fixed": s["fixed"], "settings": s["settings"],
+        "fixed": s["fixed"], "fixed_state": ST,
+        "fixed_follows_setting": s.get("follows") or {},
+        "settings": s["settings"],
         "manifest_fields": s.get("manifest"),
         "rule_modules": [mods[m] for m in s["modules"]],
     }
     L = ["# %s" % s["id"], "",
          "**Prototype, provisional configuration.** Specification draft, version "
-         "%s, 28 December 2026. Not frozen. Run class `%s`; %s, synthetic bars "
+         "%s, 29 December 2026. Not frozen. Run class `%s`; %s, synthetic bars "
          "only." % (VERSION, RUN_CLASS[s["family"]], s["instrument"]), "",
          "The rules of this file are the configuration block, the reading below "
          "it, and the rule modules it lists. The modules are verbatim extracts of "
@@ -443,6 +455,11 @@ def render(s, mods, register):
                 k, v["value"], v["state"], v["decision"],
                 ", ".join("`%s`" % a for a in v["defined_alternatives"]) or "—",
                 "; ".join(v["not_built"]) or "—"))
+    L += ["", "Every entry of `fixed` is SETTLED: a source fact, or a rule an earlier "
+          "review accepted. An entry named in `fixed_follows_setting` is the consequence "
+          "of that open setting and is as open as it is. The conventions `IC-01` onward "
+          "are not settings and have no state: each is provisional, and your review of "
+          "this file is where you accept or change it."]
     if s.get("manifest"):
         L += ["", "Set in the run and not in this file, and open as well: the "
               "margin scenario (H-05) and the cost scenario (H-08). `M-1x` and "

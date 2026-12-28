@@ -1,6 +1,6 @@
 # Triage log, synthetic prototype
 
-**Prototype, provisional configuration.** 28 December 2026. Synthetic data only. Nothing here is a research result.
+**Prototype, provisional configuration.** 28 and 29 December 2026. Synthetic data only. Nothing here is a research result.
 
 R9 §9.1 step 5 asks for exactly one cause per mismatch: **specification** (the text allowed two readings), **fixture** (the expected output was wrong) or **implementation** (the code did not follow the text). A specification cause is fixed in the text, never in a fixture and never by making one program copy the other.
 
@@ -52,15 +52,46 @@ Found while these corrections were made:
 | T-22 | Engine | A bad price after an early close did not make a code-file day `unresolved` | Implementation (engine): IC-41 says "wherever it stands in the day" | Engine corrected |
 | T-23 | Planted-fault runner | It never ran the ledger checks, and its share of the seeds held no rare sets. Three planted faults were missed for that reason only | Test | Runner corrected. All three are caught |
 
-No mismatch was put down to a fixture. One question from the supplementary fixtures (S-8, the size rule at a tie) was closed in IC-30.
+Found in the pass that answers your review R10.1 (specification version 0.6):
+
+| # | Where | What was wrong | Cause | What was done |
+|---|---|---|---|---|
+| T-24 | Causality test, assertion 7 | The exception for IC-83 was wider than IC-83. It did not test the class of the missing minutes, and it let any stop leave in the entry's bar at any price | Test | Written again as three cases, each with every condition. The exception itself is now tested by breaking one condition at a time |
+| T-25 | VAL §3 against SPEC §2.5 | A second conflict of the same kind: under an extended order lifetime, a signal exit of a Strategy B paper file is priced in the bar that filled the entry | Specification | Recorded as case 7c. **Not settled.** Your decision |
+| T-26 | Engine | The class of a closing order whose minute lies at or after the close was `null`. The independent program wrote `none`. None of the 4,312 earlier comparison runs reached it, because no set had a fill in the last bar | Specification: INTERFACE did not name this minute | INTERFACE §3.4 names it. Both programs changed (an earlier version of this row named the engine only). A third kind of data set, gaps that end next to the close or to a decision, was added to the comparison |
+| T-27 | Engine, ledger | Rows about a missing closing bar in the volatility window had no `gap_context` | Implementation (engine), found by a new check | Engine corrected |
+| T-28 | Causality tests | At `E0`, nothing tested that the price minute starts where the decision bar ends. A planted fault got through | Test | Check added. Every trade is now tied to its order, or in a paper file to its decision |
+| T-29 | IC-89, first draft | It refused every `target_R` inside `overrides`. INTERFACE §2 allows a file's own value | Specification, found by the fixture author | IC-89 corrected. One fixture row follows the new text |
+| T-30 | SPEC §2.6, within itself | A halt that begins inside the last minute: the class of the minute says priced, "in force at the close" says no return. Both programs go by the class | Specification, found by the independent implementer | Recorded as IC-91. **Not settled.** Your decision |
+| T-31 | Engine and independent, by reading | A JSON number as a test input: refused by one, accepted by the other. The settings a refused run shows. An annualised return too large for a number: `null` in one, a crash in the other | Specification: no text | IC-89, IC-90 and INTERFACE §2 say it. Both changed |
+| T-32 | Causality tests | The planted fault `gaps_not_logged` got through once the data sets of one group changed. The full suite caught it. The one-fifth sample used for planted faults did not | Test | A directed check of its own, on a bar removed under each class |
+| T-33 | Causality tests, assertion 7 | A planted fault got through the whole suite: a fill beyond the stop that leaves at the stop in the same bar. The test never asked whether the entry was inside the stop | Test, found by the fresh reviewer (RV-01) | An exit at a resting level needs an entry inside the level and a bar that reached it. Two planted faults |
+| T-34 | Engine and independent, by the reviewer's own data | A bar of the second source that is itself invalid: 4 of 2,700 runs differed. The project's generator never made such a bar | Specification: no text (RV-02) | IC-92, fixture S-18, such bars in the random sets |
+| T-35 | Engine | An edited value of a specification file was ignored, and the run still carried the edited file's hash | Implementation (engine), found by the fresh reviewer (RV-03) | IC-94 and `tests/frozen_values.py`. The engine reads the value or stops. The second program passed over text values and was changed as well |
+| T-36 | Engine and independent, by the reviewer's own data | Two dividend records for one date; "1/3" as a number; text where an object belongs | Specification: no text (RV-08, RV-09) | IC-87. Both changed |
+| T-37 | SPEC §2.3, within itself | `SX-adv` can return the entry's own print | Specification, found by the fresh reviewer (RV-06) | Recorded as IC-93. **Not settled.** Your decision |
+| T-38 | IC-17 against VAL §3, assertion 6 | The end of a halt is used without a notice delay | Specification, found by the fresh reviewer (RV-07) | Recorded as an open point. **Not settled.** Your decision |
+| T-39 | Record of T-26 | The engine's author told the second implementer that the change of INTERFACE §3.4 (`gap_class`) did not follow from a program's result. It did: the difference was seen first | Process | Corrected with the implementer and recorded here and in `AUDIT_DISPOSITION.md` |
+| T-40 | Fixture author, writing S-12 | A malformed delay in a run that uses no delay: refused, or not looked at? | Specification: no text | IC-87: a field that a run does not use is not looked at. The engine tested the shape of `delays` in every run; it changed. So did the second program |
+| T-41 | Fixture author, writing S-18 | A sound second-source bar overrides the class `G-notrade`. SPEC says so only in §4.8, on the previous close | Specification: scope not stated | IC-92 says: any minute of a regular session, every file. Both programs already did that |
+| T-42 | Second implementer, points AMB-53 to AMB-62 | Data in a form the interface does not have, such as two rows for one minute or a price that is no string | Specification: no text | IC-87 and INTERFACE §1 name the form. Data in another form are a fault of the input, for the data audit at R2. IC-94 ties `R_budget` to `risk_fraction`, and the engine now reads it. AMB-58, 59, 61 and 63 to 65 stay in its list: they concern a damaged file or a source that cannot be used, and change no ordinary run. AMB-57 is T-46 |
+| T-43 | Frozen-values test | In the first full run after T-42 one planted fault was missed. `risk_fraction` now has two uses, and the change in `R_budget` hid a trade size that ignored the file | Test | The test asks for each use apart. A fifth fault is planted, for `R_budget`. Everything was run again on the final files |
+| T-44 | Causality tests, assertion 7 | With no bar after the entry, two wrong exits got through as case 7a: a fill beyond the stop that leaves at its own bar's close, and a stop that the entry's bar reached and the trade ignored. No fixture had the second one | Test and text, found by the reviewer's second reading (RV-01) | VAL §3, 7a and 7b, and IC-83 state the condition. The test reads every bar from entry to exit again. Fixture S-19. The faults are planted |
+| T-45 | IC-92 against SPEC §4.8 | IC-92 said that an invalid bar of the second source "contradicts nothing". SPEC says that a bar of the second source contradicts `G-notrade`. The convention was narrower than its source, and both programs followed it | Convention, found by the second reading (RV-12) | IC-92 now follows SPEC. Both programs and fixture S-18 changed. Such a session has no recorded return, where it had a price before |
+| T-46 | Engine and independent | A frozen file whose setting named a rule that was not built ran with the default rule, and the output carried the other name | Specification: scope of IC-94 too narrow (RV-11). T-42 called this a damaged file, which was wrong | IC-94 covers settings, scenarios, the cap table and the cost model. Both programs stop |
+| T-47 | Engine | A missing key of a frozen file went unnoticed. A list as a scenario name crashed the engine. Code and notebook files read `.5` or `1e2` as a price | Implementation (engine), found by the second reading (RV-03, RV-09) | The engine stops, refuses, or reads no number, as IC-94 and IC-87 say |
+| T-48 | DEC and SPEC §5.2 against IC-93 | Two sentences still said that no row uses the entry print as an exit price, while IC-93 is open | Specification, found by the second reading (RV-06) | Both sentences now name the open point |
+| T-49 | Random rare-event sets | They held no invalid bar of the second source at a `G-notrade` minute, so the comparison agreed without ever testing the corrected IC-92 | Test data | The generator makes such bars. With the old rule put back into a copy of the engine, 45 of 570 runs differ. Everything was run again |
+
+No mismatch was put down to a fixture that did not follow the text it was written from. One question from the supplementary fixtures (S-8, the size rule at a tie) was closed in IC-30.
 
 ## 2. What the text left open
 
-The fixture authors and the blind implementer raised more than 80 points, many of them the same. Each is now a numbered convention in `specs/rules/IC_IMPLEMENTATION_CONVENTIONS.md` (IC-43 to IC-70 and IC-76 to IC-88), or a field the fixtures leave unasserted. The conventions are mine, provisional and not approved. None was chosen by looking at a profit figure.
+The fixture authors and the blind implementer raised more than 80 points, many of them the same. Each is now a numbered convention in `specs/rules/IC_IMPLEMENTATION_CONVENTIONS.md` (IC-43 to IC-70 and IC-76 to IC-91), or a field the fixtures leave unasserted. The conventions are mine, provisional and not approved. None was chosen by looking at a profit figure.
 
 ## 3. Conflicts in the register
 
-Two passages disagree. One reading is built. None is settled.
+Two passages disagree. One reading is built. None is settled. Since revision 10.1 they are also in `FINAL_USER_DECISIONS.md`, after H-18, with the gate that needs each answer.
 
 | # | The two passages | Built | If you choose the other |
 |---|---|---|---|
@@ -68,26 +99,28 @@ Two passages disagree. One reading is built. None is settled.
 | IC-72 | A flat first candle with bar 09:35 lost to a data gap. SPEC §2.7 table: unpriced. The principle above that table: zero | The table | One test order in each program changes |
 | IC-73 | The observed range. VAL §8.5: "the priced sessions of the same cell". The same section keeps later zeros out of every descriptive figure | Sessions before the first unpriced one | Two figures of an incomplete cell change |
 | IC-75 | Strategy B, `SG-nextbar` or `nextbar_fill`. An order that never fills works to the close, so the result is a certain zero (the principle of SPEC §2.7). A later unknown input leaves any other session unpriced | Unpriced | A few sessions become zeros, in these two sensitivities only |
-| IC-83 | Nothing trades from the entry to the close. SPEC §2.6 prices the exit at the close of the latest bar, which is the entry's own. VAL §3 assertion 7 forbids that | SPEC §2.6, with the flag `scheduled_exit_carried` | Such sessions would need another price or no return |
+| IC-83, 7a | Nothing trades from the entry to the close. SPEC §2.6 prices the exit at the close of the latest bar, which is the entry's own. VAL §3 assertion 7 forbids that | SPEC §2.6, with the flag `scheduled_exit_carried` | Such sessions would need another price or no return |
+| IC-83, 7b and 7c | An extended order fills at the open of a bar, and that bar's close prices the exit: the scheduled exit, or a signal exit of a Strategy B paper file. VAL §3 assertion 7 forbids that | The prices SPEC gives | No fill, or no return, for such an order. Sensitivity runs only |
+| IC-91 | A halt begins inside the last minute and is in force at the close. If nothing printed in that minute, its class is `G-notrade`. SPEC §2.6, first row of the scheduled-exit table: no return when a halt is in force at the close. Second row: the carried price. If something printed, the bar exists and no row is reached | Priced, by the class or by the bar | Such sessions become unpriced |
+| IC-93 | SPEC §2.3 gives `SX-adv` as the worse of the fill bar's low and the next open. The same section, and VAL A-16, say the entry print is never the exit price | The formula | The adverse figure needs another definition. The result of record does not change |
+| IC-17 | VAL §3, assertion 6: a halt notice counts from its arrival. Nothing says whether the end of a halt is such a notice | The recorded end, with no delay | Some orders are not sent |
 | IC-74 | SPEC §2.3 sets no upper limit on `λ_stop`. At 60 s or more, the closing order is live only after the open that prices it | Accepted | One more refusal |
 
 ## 4. Gaps in the register for its next revision
 
 - Both notebooks' share count, the five-row test, the direction and entry lines and the short-side expressions are not in SPEC §1.3 (IC-04, IC-05, IC-43, IC-44).
-- `target_R` of `A-nb2025` is a parameter of the notebook and is not in the configuration register.
-- Two sensitivities that SPEC names are not in the configuration register: a short entry taken under the short-sale restriction, and a scheduled exit at the last bar's open. Neither is built.
 - SPEC has no short-sale rule for Strategy B.
-- SPEC gives `Paper cost` no value for `s_stop` (IC-34), and VAL §8.1 names a hit rate it does not define.
+- SPEC gives `Paper cost` no value for `s_stop` (IC-34).
 - VAL B-46 names a field `vol_window_source_dates`. The interface calls it `vol_dates`.
 - VAL B-40 lists the unresolved code-file sessions as `s+1` to `s+16`. IC-41 also makes `s` unresolved.
 - VAL B-58 says `literal_input_status` is `resolved` on every day. The file's first day has no status, because it is not processed.
 
-These are notes for a later revision. Folder 06 was not changed.
+These are notes for a later revision. Revision 10.1 did not take them up: none changes a result, and your review asked for other points. Two notes that stood here are done. The register now lists `target_R` and three sensitivities that are not built (its sections 3.1 and 3.2). VAL §8.1 now names the report figures that have no definition.
 
 ## 5. Limits
 
 - The engine, the fixtures and the independent program were written by the same model family in separate contexts. A misreading they share would not show up as a mismatch. Your review at S1 is the check on that.
 - The interface and the conventions were written before the fixtures by the engine's author. They settle points of form for everybody.
-- The conventions from version 0.2 on were written after the first comparison. The blind implementer received the new text and no result, fixture or engine code.
+- The conventions from version 0.2 on were written after the first comparison. The blind implementer received the new text and no fixture, engine code or figure. Several of those texts were changed after a difference between the programs had been seen (T-26, T-34 to T-36 among them), so later agreement on them is agreement on a text written with that knowledge.
 - NOT VERIFIED: what the authors' own listings do with prices that are not numbers, and `round` at an exact half (B-40, SPEC §4.10).
 - Withheld until F-B12 is confirmed: the second output of B-63, one clause of B-55, the other-output clause of assertion 21, and two sentences of VAL §8.5.

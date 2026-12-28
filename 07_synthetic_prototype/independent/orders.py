@@ -110,15 +110,21 @@ def price_closing(session, ref_minute):
 
 def scheduled_exit(session):
     """The final exit at the close of the last regular bar (§2.6, IC-27/28).
-    A carried exit can use the bar that filled the entry (IC-83)."""
+    It can lie in the bar that priced the entry: a carried exit when no bar
+    exists after that one (IC-83, 7a), and an ordinary one when an extended
+    order filled in the last regular bar (7b)."""
     last = session.last_minute
     bar = session.usable_bar(last)
     if bar is not None:
         return Scheduled("last", last, bar.c, bar, None)
+    # The class of that minute decides and not the halt record: a halt that begins
+    # inside it leaves it G-notrade, and the exit is priced (IC-83, IC-91, IC-64).
     name = session.usable_class(last)
     if name == "G-halt":
         return Scheduled(None, None, None, None, "execution_unobservable")
     if name == "G-notrade":
+        # IC-28: only the minutes after the latest bar count.  An unknown minute
+        # before it changes nothing in Strategy B; Strategy A has stopped there.
         state, m, bar = session.last_traded(last)
         if state == "bar":
             return Scheduled("carried", m, bar.c, bar, "scheduled_exit_carried")

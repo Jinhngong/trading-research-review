@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Do the tests catch a planted fault? Prototype, provisional configuration.
 
-    python3 tests/mutants.py WORKDIR [causality|fixtures] [NAME ...]
+    python3 tests/mutants.py WORKDIR [causality|fixtures|frozen] [NAME ...]
 
 Each mutant is a copy of the engine with one deliberate error, written under WORKDIR.
 The first list breaks causality or the handling of gaps: the causality tests must fail
 on every one. The second list breaks a rule: the fixtures must fail on every one. The
-engine itself is not touched.
+causality run stops at its first failed check, so the checks named are the first that
+noticed and not all; a fault that is missed has had the whole run. The third puts a value of the frozen file into the code: tests/frozen_values.py must fail on
+every one. The engine itself is not touched.
 """
 import concurrent.futures as cf
 import os
@@ -58,6 +60,47 @@ MUTANTS = [
      '"scheduled_exit_approx"'),
     ("gaps_not_logged", "table.py", "if m not in self._bars.get(d, {})]",
      "if m not in self._bars.get(d, {}) and self.gap_class(d, m)]"),
+    # the exception of VAL 3, assertion 7, made wider than its three cases
+    ("fill_beyond_the_stop_leaves_at_the_stop", "strategy_a.py",
+     "        through_stop(cfg, tab, led, s, d, t, minute)\n",
+     '        leave(cfg, t, minute, p.S, p.S - p.d * cfg.s_stop, "resting_order_level", "stop",\n'
+     '              "resting_level")\n'),
+    ("target_that_the_bar_never_reached", "strategy_a.py",
+     '"through by one tick": reach >= tick}[test]',
+     '"through by one tick": reach >= -50 * tick and m == start}[test]'),
+    ("adverse_scenario_without_the_fill_bar", "strategy_a.py",
+     "adv = min(fill_bar.l, f.price) if side == 1 else max(fill_bar.h, f.price)",
+     "adv = f.price"),
+    ("through_stop_leaves_in_the_fill_bar", "strategy_a.py",
+     'f = closing_order(tab, d, b + 1, "conditional_bar_scenario")',
+     'f = closing_order(tab, d, b, "conditional_bar_scenario")'),
+    ("carried_exit_ignores_a_later_bar", "strategy_a.py",
+     'm = tab.latest_bar(d, last) if k == "G-notrade" else None',
+     'm = tab.latest_bar(d, last) and int(t["entry_bar"][:2]) * 60 + int(t["entry_bar"][3:]) '
+     'if k == "G-notrade" else None'),
+    ("carried_exit_over_an_unverified_minute", "table.py",
+     "            if self.gap_class(d, x) not in VERIFIED:\n                return None\n"
+     "            x -= 1", "            x -= 1"),
+    ("carried_exit_under_a_halt_at_the_close", "strategy_a.py",
+     '        if k == "G-halt":\n            s.fail("execution_unobservable", "scheduled_exit")\n'
+     '            return\n        m = tab.latest_bar(d, last) if k == "G-notrade" else None',
+     '        m = tab.latest_bar(d, last) if k in VERIFIED else None'),
+    ("stop_in_the_entry_bar_at_its_open", "strategy_a.py", "ref = b.o if beyond else S",
+     "ref = b.o if beyond or m == start else S"),
+    ("fill_beyond_the_stop_leaves_at_the_close_of_its_bar", "strategy_a.py",
+     "    if not f.filled:\n        s.fail(f.flag, f.context)\n        return\n    s.see(tab.bar(d, f.minute))",
+     "    if not f.filled:\n        scheduled_exit(cfg, tab, s, d, t, tab.last(d), 'scheduled_close', True)\n"
+     "        return\n    s.see(tab.bar(d, f.minute))"),
+    ("stop_passed_over_when_nothing_follows", "strategy_a.py", "        if stop_hit:\n",
+     "        if stop_hit and (m > start or tab.latest_bar(d, last) != m):\n"),
+    ("later_stop_never_gaps", "strategy_a.py", "ref = b.o if beyond else S", "ref = S"),
+    ("signal_exit_priced_in_an_earlier_bar", "strategy_b.py",
+     'ref = tau - 1 if day.paper else tau if cfg.level == "E0" else tau + 1',
+     'ref = tau - 1 if day.paper or cfg.level == "E0" and day.pos == 1 else tau if cfg.level == "E0" else tau + 1'),
+    ("ledger_row_without_the_gap_context", "strategy_b.py",
+     'with day.led.where("vwap_input"):', "with day.led.where(None):"),
+    ("previous_close_names_the_wrong_bar", "strategy_b.py",
+     "[before[0], m2t(pc.bar),", "[before[0], m2t(tab.last(before[0]) - 1),"),
 ]
 RULES = [
     ("stop_needs_a_trade_through", "strategy_a.py", "stop_hit = side * (near - S) <= 0",
@@ -70,7 +113,7 @@ RULES = [
     ("long_cap_used_for_shorts", "strategy_a.py", "cfg.cap[p.d] / p.P_ref",
      "cfg.cap[1] / p.P_ref"),
     ("target_from_planned_risk", "strategy_a.py",
-     't["target"] = price + 10 * p.d * t["_R_real"]',
+     't["target"] = price + Fraction(cfg.fixed["target_R"]) * p.d * t["_R_real"]',
      't["target"] = price + 10 * p.d * p.R_plan'),
     ("one_commission_a_side_missing", "strategy_a.py",
      '    t["rps"] = t["side"] * (price - t["entry_price"]) - 2 * cfg.c',
@@ -115,6 +158,14 @@ RULES = [
     ("reopen_rule_used_on_a_no_trade_minute", "orders.py",
      'extend = rule == "SG-nextbar" or record == "nextbar_fill"',
      'extend = rule in ("SG-nextbar", "SG-reopen") or record == "nextbar_fill"'),
+    ("invalid_second_source_bar_is_used", "table.py",
+     "not (good and inside and self.open_ok(b)):                       # IC-92",
+     "not self._usable(good, inside, m):"),
+    ("invalid_second_source_bar_is_no_evidence", "table.py",
+     '                self._gap[d, m] = "G-data"\n        for (d, m), s', '        for (d, m), s'),
+    ("stop_passed_over_in_the_last_bar_of_the_day", "strategy_a.py", "        if stop_hit:\n",
+     "        if stop_hit and (m > start or tab.latest_bar(d, last) != m):\n"),
+    ("any_fraction_is_a_number", "common.py", "(\\.[0-9]+)?", "([./][0-9]+)?"),
     ("recovery_inside_a_halt", "table.py",
      "            if self.halt_over(d, m) is not None:        # IC-64: the record governs\n",
      "            if False:\n"),
@@ -130,14 +181,59 @@ RULES = [
      "            rec[\"flags\"] = [\"literal_input_unresolved\"]\n            incomplete = True\n"),
     ("order_row_always_says_known", "orders.py", '"equity_status": status,',
      '"equity_status": "known",'),
-    ("any_grid_level_accepted", "config.py", 'if name == "Grid" and not (', "if False and not ("),
+    ("any_grid_level_accepted", "config.py",
+     "        if not (                                        # IC-86",
+     "        if False and not (                              # IC-86"),
+    # version 0.6: test inputs and reported figures
+    ("target_accepted_as_an_override", "config.py",
+     '        if s is None or v not in [s["value"]] + s["defined_alternatives"]:',
+     '        if k == "target_R" and s:\n            c.target_R = v\n            continue\n'
+     '        if s is None or v not in [s["value"]] + s["defined_alternatives"]:'),
+    ("json_number_accepted_as_a_test_input", "config.py",
+     "def _number(v, least, strict):\n    x = dec(v) if isinstance(v, str) else None",
+     "def _number(v, least, strict):\n    x = dec(str(v))"),
+    ("m_paper_accepted_in_an_exec_file", "config.py",
+     'isinstance(m["scenario"], str) and m["scenario"] in c.caps:\n        lo, sh = c.caps[m["scenario"]]',
+     'isinstance(m["scenario"], str) and m["scenario"] in dict(c.caps, **{"M-paper": 0}):\n'
+     '        lo, sh = c.caps.get(m["scenario"], ("4", "4"))'),
+    ("test_input_beside_the_field_it_replaces", "config.py",
+     'ex and run.get("cost") is None and isinstance(v, dict)', "ex and isinstance(v, dict)"),
+    ("account_risk_without_the_entry_cost", "session.py",
+     "r + cfg.s_in + cfg.s_stop + 2 * cfg.c", "r + cfg.s_stop + 2 * cfg.c"),
+    ("participation_from_the_entry_bar_only", "runner.py",
+     'Fraction(t["shares"], tab.bar(d, t2m(t[leg + "_bar"])).v))',
+     'Fraction(t["shares"], tab.bar(d, t2m(t["entry_bar"])).v))'),
+    ("band_vwap_counts_a_tie", "strategy_b.py", "s.band_vwap[0] += UB < p < vwap",
+     "s.band_vwap[0] += UB < p <= vwap"),
+    ("flags_counted_once_a_cell", "cell.py", "collections.Counter(\n               f for x in live for f in x[4])",
+     "collections.Counter(\n               {f for x in live for f in x[4]})"),
+    ("annualised_over_365_days", "cell.py", "curve ** (252 / len(r)) - 1",
+     "curve ** (365 / len(r)) - 1"),
+    ("annualised_return_in_a_fixed_reference_run", "cell.py", "None if fre or curve <= 0 else",
+     "None if curve <= 0 else"),
 ]
 # VAL B-10 tells the fixtures to avoid a share count at an exact half, so no fixture can
 # tell the two roundings apart. It is listed so that the gap stays visible.
+WORKERS = "3"
+# IC-94: a program that trades something else than its frozen file says.
+FROZEN = [
+    ("target_multiple_in_the_code", "strategy_a.py", 'Fraction(cfg.fixed["target_R"]) * p.d',
+     "10 * p.d"),
+    ("risk_fraction_in_the_code", "strategy_a.py", 'Fraction(cfg.fixed["risk_fraction"])',
+     "Fraction(1, 100)"),
+    ("r_budget_with_its_own_percent", "session.py", 'Fraction(cfg.fixed["risk_fraction"])',
+     "Fraction(1, 100)"),
+    ("settings_not_checked", "config.py", "<= set(SETTINGS[k])", "<= {v['value'], *v['defined_alternatives']}"),
+    ("missing_keys_not_checked", "config.py", "        if set(x) != set(keys.split()):",
+     "        if set(x) - set(keys.split()):"),
+    ("window_not_checked", "config.py", '"window": (14,)', '"window": (14, 9)'),
+    ("rounding_not_checked", "config.py", "        if k not in read and v not in allowed.get(k, ()):",
+     '        if k not in read and k != "rounding" and v not in allowed.get(k, ()):'),
+]
 KNOWN_GAP = {"python_rounds_half_up": "not testable: B-10 avoids the exact half"}
 
 
-def one(m, work, rule=False):
+def one(m, work, kind="causality"):
     name, fn, old, new = m
     d = os.path.join(work, name)
     shutil.rmtree(d, ignore_errors=True)
@@ -151,21 +247,27 @@ def one(m, work, rule=False):
     with open(p, "w", encoding="utf-8") as f:
         f.write(s.replace(old, new))
     env = dict(os.environ, SPECS_DIR=os.path.join(ROOT, "specs"))
-    cmd = ([os.path.join(ROOT, "tools", "run_fixtures.py")] if rule else
-           [os.path.join(HERE, "causality.py"), "--scale", "0.2"])
+    cmd = {"fixtures": [os.path.join(ROOT, "tools", "run_fixtures.py")],
+           "frozen": [os.path.join(HERE, "frozen_values.py")],
+           "causality": [os.path.join(HERE, "causality.py"), "--scale", "0.2",
+                         "--until-fail"]}[kind]
     r = subprocess.run([sys.executable] + cmd + ["--impl", "mutant", "--path", d,
-                        "--workers", "2", "--show", "0"],
+                        "--workers", WORKERS, "--show", "0"],
                        capture_output=True, text=True, env=env)
-    hit = (re.findall(r"^  FAIL\s+\d+\s+(.*)$", r.stdout, re.M) if rule else
-           re.findall(r"^(.*?)\s+(?:\d+ checks\s+FAIL|ERROR)", r.stdout, re.M))
+    hit = (re.findall(r"^(.*?)\s+\d+ checks\s+FAIL", r.stdout, re.M) if kind == "causality"
+           else re.findall(r"^  FAIL\s+\d+\s+(.*)$", r.stdout, re.M))
+    crash = re.findall(r"^(\S+)\s+ERROR", r.stdout, re.M) if kind == "causality" else []
+    if r.returncode and not hit and crash:              # stopped with an error: no check failed
+        return name, "CRASHED", crash
     return name, "caught" if r.returncode and hit else "MISSED", hit
 
 
 def main():
     work, which = (sys.argv[1:] + [None])[:2]
     names = sys.argv[3:]
-    jobs = [(m, False) for m in MUTANTS if which != "fixtures"] + [
-        (m, True) for m in RULES if which != "causality"]
+    jobs = [(m, kind) for kind, some in (("causality", MUTANTS), ("fixtures", RULES),
+                                         ("frozen", FROZEN))
+            for m in some if which in (None, kind)]
     jobs = [j for j in jobs if not names or j[0][0] in names]
     with cf.ThreadPoolExecutor(4) as ex:
         res = list(ex.map(lambda j: one(j[0], work, j[1]), jobs))

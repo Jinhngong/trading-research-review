@@ -41,6 +41,8 @@ class Table:
             v.sort(key=lambda x: (x[0], x[1] is None, x[1] or 0))
         self.ssr = data["ssr"]
         self.dividends = {x["ex_date"]: x["amount"] for x in data["dividends"]}
+        if len(self.dividends) != len(data["dividends"]):       # IC-87
+            raise ValueError("two dividend records for one date")
         self.log = []
         self._bars, self._raw = {}, {}
         self._gap = {}
@@ -70,15 +72,19 @@ class Table:
         self._recover(second)
 
     def _second(self, s):
-        out = {}
+        out, self._unsound = {}, []
         self._can_recover = bool(s and not s["adjusted"] and s["convention_proof"])
         for d, t, o, h, l, c, v in (s["rows"] if s else ()):
             m = t2m(t)
             b, good, inside = parse(o, h, l, c, v, True)
-            if self._regular(d, m) and self._usable(good, inside, m):
-                out[d, m] = b
-                self._raw_text = getattr(self, "_raw_text", {})
-                self._raw_text[d, m] = (o, h, l, c, v)
+            if not self._regular(d, m):
+                continue
+            if not (good and inside and self.open_ok(b)):                       # IC-92
+                self._unsound.append((d, m))
+                continue
+            out[d, m] = b
+            self._raw_text = getattr(self, "_raw_text", {})
+            self._raw_text[d, m] = (o, h, l, c, v)
         return out
 
     def _usable(self, good, inside, m):
@@ -96,6 +102,11 @@ class Table:
         """VAL 8.5 step 1: every G-data or unclassed gap, before any strategy run."""
         if not self._can_recover:                       # IC-63: not used at all
             return
+        for d, m in self._unsound:                      # recovers nothing, but is evidence
+            if m not in self._bars.get(d, {}) and self.halt_over(d, m) is None and \
+                    self.gap_class(d, m) == "G-notrade":
+                self._note(d, m, "notrade_contradicted")
+                self._gap[d, m] = "G-data"
         for (d, m), s in second.items():
             if self.halt_over(d, m) is not None:        # IC-64: the record governs
                 self._note(d, m, "halt_second_source_bar")
@@ -130,7 +141,7 @@ class Table:
     def bar(self, d, m):
         """The bar, or None when it is missing. Logged when a decision asks."""
         b = self._bars.get(d, {}).get(m)
-        self.led.read(d, m, b)
+        self.led.read(d, m, b, self)
         return b
 
     def gap_class(self, d, m):

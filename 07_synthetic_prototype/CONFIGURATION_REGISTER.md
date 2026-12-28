@@ -1,10 +1,10 @@
 # CONFIGURATION_REGISTER.md
 
-**Configuration register for the parameterised synthetic prototype.** Version 0.1, written 28 December 2026. **Prototype, provisional configuration.**
+**Configuration register for the parameterised synthetic prototype.** Version 0.2, 29 December 2026. Version 0.1 was written and reviewed on 28 December. **Prototype, provisional configuration.**
 
 This is the register that gate S0 requires (`06_final_reconciliation/supporting/FINAL_VALIDATION_PROTOCOL.md` §1). It is the table of `FINAL_CORRECTION_ADDENDUM_R9.md` §8.4, which you accepted as part of G-2, written out as a file with a state label on every entry. It adds no setting and no rule.
 
-**You reviewed this file on 28 December 2026, and gate S0 is passed.** Section 6 says what the review confirmed. It approved none of the fifteen settings.
+**You reviewed version 0.1 on 28 December 2026, and gate S0 is passed.** Section 6 says what the review confirmed. It approved none of the fifteen settings. **Version 0.2 corrects two entries after your review R10.1 and has not been reviewed by you.** Section 7 lists the corrections. No default, no built alternative and no decision changed.
 
 Short names: SPEC, VAL and DEC are `FINAL_STRATEGY_SPEC_REGISTER.md`, `FINAL_VALIDATION_PROTOCOL.md` and `FINAL_USER_DECISIONS.md` in `06_final_reconciliation/supporting/`.
 
@@ -47,13 +47,33 @@ Every row is an open decision. None is approved.
 | 11 | `notrade_record` | SPEC §2.5 | H-12 | `zero_no_fill` | `nextbar_fill`, `unpriced` | — |
 | 12 | A missing bar in an open position | SPEC §2.6 | H-14 | SPEC §2.6 as written | — | A stricter rule; a looser rule |
 | 13 | Completeness rule for a headline | VAL §8.5 | H-13 | VAL §8.5 as written | — | Leaving the rule out; an ex-ante bound |
-| 14 | `cap_d` and the margin scenario | SPEC §3 | H-05 | `M-1x` and `M-maint-ref`, side by side, no broker named | `M-paper`, for paper files | `M-broker-written`, which needs a broker's written schedule |
+| 14 | `cap_d` and the margin scenario | SPEC §3 | H-05 | `M-1x` and `M-maint-ref`, side by side, no broker named | — | `M-broker-written`, which needs a broker's written schedule |
 | 15 | Cost model and cost scenario | SPEC §5 | H-08 | `CM-bar`; Gross, Paper cost, `S1` and `S2` as labels only | The grid levels of VAL §5 | `CM-quote` and `EQ`, which need quote data |
 
 Notes on single rows:
 - **Row 5.** A different answer to H-17 (a) is the largest rework a decision can cause: the equity state rule in both implementations and fixtures A-44 to A-50 and B-52 to B-57.
 - **Row 6.** Four things stay withheld until F-B12 is answered: the second output of fixture B-63, one clause of B-55, the other-output clause of assertion 21, and two sentences of VAL §8.5. They are listed as withheld wherever they would appear.
+- **Row 14.** Version 0.1 listed `M-paper` as a defined alternative. It is not one (section 3.1).
 - **Row 15.** No hurdle, cost range or horizon is set. The H-08 numbers are yours and are needed before R7.
+
+### 3.1 Source facts that look like settings, and are not
+
+| Entry | Value | State | Why it is not a setting |
+|---|---|---|---|
+| `target_R` in `A-nb2025` | `inf`: the notebook as coded has no target | SETTLED | It is read from the notebook. It has no alternative. Another multiple can be given only as a test input, so that the coded calculation can be checked. Version 0.5 of the specification file listed 10 as an alternative under a label that is not one of the four states |
+| `M-paper`, the cap in `A1-paper.*`, `A2-paper.*` and `B2-paper` | 4.00, long and short | SETTLED | It is a figure the papers state (SPEC §3). Each of those files holds it as a fixed value. No run can change it there, and every `-exec` run that names it is refused. It is no answer to H-05 |
+
+**Test inputs** (convention IC-89) are numbers a test hands to a program beside the run: a target multiple, a starting capital, a cap or four costs. They are in no state, because they are no setting. They are in no specification file and cannot be written into a run.
+
+### 3.2 Sensitivities the specification names and no program can run
+
+VAL §5 lists these dimensions. They need no answer from you before F0, and none is built.
+
+| Dimension | Where | State |
+|---|---|---|
+| A short entry taken although a short-sale restriction is known | SPEC §2.3; VAL §5 | NOT BUILT |
+| The scheduled exit at the open of the last regular bar | SPEC §2.3; VAL §5 | NOT BUILT |
+| Larger account sizes with the cap on the median volume of the same minute | SPEC §2.3; VAL §5 | NOT BUILT |
 
 ## 4. The specification files the prototype covers
 
@@ -96,3 +116,4 @@ If you want a NOT BUILT alternative built for testing, or a DEFINED ALTERNATIVE 
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 28 December 2026 | First written, from `FINAL_CORRECTION_ADDENDUM_R9.md` §8.4. Reviewed by you the same day, in the words "Reviewed, pass S0". No setting was changed or approved |
+| 0.2 | 29 December 2026 | After your review R10.1. Row 14: `M-paper` removed from the defined alternatives; it is a fixed source figure. New section 3.1 for the two source facts, and section 3.2 for three sensitivities that SPEC names and that were in no list. No default and no built alternative changed. **Not yet reviewed by you** |

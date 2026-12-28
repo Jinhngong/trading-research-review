@@ -6,7 +6,7 @@ on F-B12, which waits for the user's decision.
 import math
 from decimal import ROUND_HALF_UP, Decimal
 
-from .common import OPEN, VERIFIED, div, m2t, num
+from .common import OPEN, VERIFIED, dbl, div, m2t, num
 from .windows import observation, session_close
 
 SAME = "idealised:same_print_as_decision"
@@ -25,7 +25,7 @@ class Listing:
         for d in tab.raw_dates():
             if cfg.history_start <= d <= cfg.last:
                 self.days.append(d)
-                self.rows.append([(m, [float(x) for x in t[:4]], t[4])
+                self.rows.append([(m, [dbl(x) for x in t[:4]], t[4])
                                   for m, (b, t) in sorted(tab.raw_day(d).items())])
         self.at = {}                        # minute -> list of day numbers, in order
         self.move = {}
@@ -213,7 +213,8 @@ def trade_list(d, rows, signal, shares, fee):
         if want:
             out.append(dict(
                 dict.fromkeys(("stop", "target", "stop_exit_ref", "R_real", "R_budget",
-                               "R_stop", "adv_exit_ref", "adv_exit_price", "adv_net")),
+                               "R_stop", "adv_exit_ref", "adv_exit_price", "adv_net",
+                               "account_risk", "entry_participation", "exit_participation")),
                 date=d, side=want, shares=shares, entry_bar=m2t(m), entry_ref=px[3],
                 entry_price=px[3], entry_class=SAME, flags=[]))
         pos = want

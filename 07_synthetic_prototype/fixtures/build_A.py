@@ -20,7 +20,11 @@ order SPEC 1.3 and IC-04 give (`nb_day`).
 """
 import json
 import os
+import sys
 from decimal import Decimal as D, getcontext
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+from fixture_format import run_entry                                                      # noqa: E402
 
 getcontext().prec = 50
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "A")
@@ -424,12 +428,13 @@ def o_close(live, start, ref, fill_ts, date=D2, d=1, N=166, outcome="filled", ga
             "fill_class": None if ref is None else COND}
 
 
-def X(lvl="E1", delays=None, cost="S1", margin="M-maint-ref", over=None):
+def X(lvl="E1", delays=None, cost="S1", margin="M-maint-ref", over=None, test=None):
     r = {"entry_level": lvl, "delays": delays or DELAYS, "lambda_stop": "1",
-         "cost": {"scenario": cost},
-         "margin": {"scenario": margin} if isinstance(margin, str) else margin}
+         "cost": {"scenario": cost}, "margin": margin and {"scenario": margin}}
     if over:
         r["overrides"] = over
+    if test:
+        r["test"] = test
     return r
 
 
@@ -503,8 +508,8 @@ class Case:
             e["orders"] = orders
         if cell is not None:
             e["cell"] = cell
-        self.c["runs"].append({"specs": specs, "run": run, "expect": e, "why": " | ".join(
-            [why] + [x.why for x in days])})
+        self.c["runs"].append(run_entry(specs, run, e, " | ".join(
+            [why] + [x.why for x in days])))
 
     def refused(self, specs, run, reason, why):
         self.c["runs"].append({"specs": specs, "run": run, "why": why,
@@ -766,7 +771,7 @@ def a7(x, d, tag):
     c.run(P4, {}, [std_paper(**k)], "Both tests hold in bar 10:30: stop first, flagged.")
     n = dict(d=d, xbar="10:30", x="S", xtype="stop", ser="resting_level")
     c.run(N25, {}, [nb_std(None, **n)], "No target is set, so only the stop is reached: no flag.")
-    c.run(N25, {"overrides": {"target_R": "10"}}, [nb_std(10, flags=["ambiguous_bar"], **n)],
+    c.run(N25, {"test": {"target_R": "10"}}, [nb_std(10, flags=["ambiguous_bar"], **n)],
           "With the target set by the fixture (IC-06): tie to the stop, flagged.")
     c.run(N26, {}, [nb_std(10, flags=["ambiguous_bar"], **n)], "Tie to the stop, flagged.")
     for lv in ("E0", "E1"):
@@ -800,7 +805,7 @@ def a8(x, d, tag):
     p_s = lambda: paper_day(*kp, "15:59", C, "scheduled")
     n_s = lambda mu: nb_day(D2, d, 100.0, ext, 249, mu, "15:59", float(C))
     n_t = lambda mu: nb_day(D2, d, 100.0, ext, 249, mu, "10:30", "T", "target")
-    set10 = {"overrides": {"target_R": "10"}}
+    set10 = {"test": {"target_R": "10"}}
     # A2-exec, short: 1.11*25000/100.10 = 277.22 is just below the risk term 277.78.
     sizes = ([(XX, ("4.00", "1.33"), "risk", ())] if d == 1 else
              [(X1, ("3.33",), "risk", ()), (X2, ("1.11",), "cap", ("cap_bound",))])
@@ -855,7 +860,7 @@ def a9(x, d, tag):
           "The bar opens beyond T: exit at its open (F-A7).")
     c.run(N25, {}, [nb_std(None, d=d)], "No target is set: scheduled exit.")
     n = dict(d=d, xbar="10:30", x=float(px), xtype="target")
-    c.run(N25, {"overrides": {"target_R": "10"}}, [nb_std(10, **n)], "Exit at the bar's open.")
+    c.run(N25, {"test": {"target_R": "10"}}, [nb_std(10, **n)], "Exit at the bar's open.")
     c.run(N26, {}, [nb_std(10, **n)], "Exit at the bar's open.")
     for lv in ("E0", "E1"):
         c.run(XX, X(lv), [std_exec(lv, d=d, xbar="10:30", xref=STD[lv, d][1], xtype="target",
@@ -1199,7 +1204,7 @@ for d, use, cap in ((1, "tight_long", "2.00"), (-1, "tight_short", "1.50")):
     nm = "long" if d == 1 else "short"
     c = x.case(nm, "One-cent planned risk, so the cap sets the size. " + PRIOR, inp([F, day(use)]))
     a4_runs(c, d)
-    c.run(XX, X(margin={"scenario": "fixture", "long": "2.00", "short": "1.50"}),
+    c.run(XX, X(margin=None, test={"cap": {"long": "2.00", "short": "1.50"}}),
           [tight_exec(D2, d, 499 if d == 1 else 375, cap)],
           "cap_d set by the fixture: 2.00 long, 1.50 short. The %s cap applies." % nm)
 
@@ -2256,13 +2261,13 @@ x = Fx("A-52", "Share count of zero or less, equity known")
 NZ = "no_order_zero_size"
 c = x.case("(a) both terms below one share", "Standard long day with a starting capital of 20. "
            + PRIOR, inp([F, L]))
-SM = {"overrides": {"A_0": "20"}}
+SM = {"test": {"A_0": "20"}}
 c.run(P4, SM, [zero_day(D2, [NZ], 1, "99.00", "100.60", "1.60", "risk", A="20",
                         why="risk term 0.2/1.60 = 0.125, cap term 80/100.60 = 0.795: N = 0")],
       "No order; a zero, recorded; the equity stays known.")
 c.run(NB, SM, [nb_flat(D2, 1, "floor(min(0.125, 0.795)) = 0 shares: the day is flat", A=20.0,
                        ratio=abs(99.00 / 100.60 - 1))], "SPEC 1.3 and 0.3: a zero count is a flat day.")
-c.run(XX, X(over={"A_0": "20"}),
+c.run(XX, X(test={"A_0": "20"}),
       [zero_day(D2, [NZ], 1, "99.00", "100.50", "1.50", "risk", A="20",
                 why="risk term 0.2/1.50 = 0.133, cap term 80/100.50 = 0.796 (26.6/100.50 = 0.265 for "
                     "TQQQ): N = 0")], "No order; a zero, recorded.", orders=[])
@@ -2287,9 +2292,9 @@ def no_size(date, d, A, paper, why):
 c = x.case("(b) equity of zero", "Standard long day with a starting capital of 0. " + PRIOR,
            inp([F, L]))
 Z0 = {"A_0": "0"}
-c.run(P4, {"overrides": Z0}, [no_size(D2, 1, "0", True, "both terms are 0: N = 0")],
+c.run(P4, {"test": Z0}, [no_size(D2, 1, "0", True, "both terms are 0: N = 0")],
       "No order; a zero, recorded; `known`.")
-c.run(XX, X(over=Z0), [no_size(D2, 1, "0", False, "both terms are 0: N = 0")],
+c.run(XX, X(test=Z0), [no_size(D2, 1, "0", False, "both terms are 0: N = 0")],
       "No order; a zero, recorded; `known`.", orders=[])
 c = x.case("(b) negative equity", "Session 1: a short with a one-cent planned risk, so the cap sets "
            "the size; bar 09:50 opens at 200.00 and the loss exceeds the equity. Sessions 2 and 3: a "

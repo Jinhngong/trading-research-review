@@ -3,7 +3,7 @@
 import unittest
 
 from independent import run
-from independent.tests.synth import Data, spec, weekdays
+from independent.tests.synth import Data, run_tested, spec, weekdays
 
 D = weekdays(3)
 D0, D1, D2 = D
@@ -253,9 +253,8 @@ class ThroughStop(unittest.TestCase):
         return data.bar(D0, "09:37", "99.1", "99.5", "99", "99.4")
 
     def go(self, data):
-        return run(data.build(), spec("A1-exec", [D0], cost={
-            "scenario": "fixture", "s_in": "0.01", "s_out": "0.02", "s_stop": "0.03",
-            "c": "0.005"}))
+        return run_tested(data.build(), spec("A1-exec", [D0]), {"cost": {
+            "s_in": "0.01", "s_out": "0.02", "s_stop": "0.03", "c": "0.005"}})
 
     def test_next_open_and_adverse(self):
         out = self.go(self.data())
@@ -400,14 +399,13 @@ class BeforeTheOrder(unittest.TestCase):
 
     def test_zero_size_and_caps(self):
         data = long_day(Data([D0]), D0)
-        out = run(data.build(), spec("A1-exec", [D0], overrides={"A_0": "50"}))
+        out = run_tested(data.build(), spec("A1-exec", [D0]), {"A_0": "50"})
         self.assertEqual((out["sessions"][0]["flags"], out["sessions"][0]["size_rule"]),
                          (["no_order_zero_size"], "risk"))
         out = run(data.build(), spec("A2-exec", [D0], margin={"scenario": "M-maint-ref"}))
         self.assertEqual(out["trades"][0]["shares"], 250)  # 332.5 against 250
-        out = run(data.build(), spec("A2-exec", [D0], overrides={"A_0": "25000"},
-                                     margin={"scenario": "fixture", "long": "0.5",
-                                             "short": "1"}))
+        out = run_tested(data.build(), spec("A2-exec", [D0]),
+                         {"A_0": "25000", "cap": {"long": "0.5", "short": "1"}})
         self.assertEqual((out["trades"][0]["shares"], out["trades"][0]["flags"]),
                          (125, ["cap_bound", "scheduled_exit_approx"]))
 
@@ -515,12 +513,12 @@ class Notebooks(unittest.TestCase):
         self.assertEqual([s["row"] for s in out["sessions"]], ["first", "processed"])
         self.assertIsNone(out["cell"])
 
-    def test_2025_has_no_target_unless_a_fixture_sets_it(self):
+    def test_2025_has_no_target_unless_a_test_input_sets_it(self):
         out = run(self.data("150").build(), spec("A-nb2025", D[:2]))
         self.assertEqual((out["trades"][0]["target"], out["trades"][0]["exit_type"]),
                          (None, "scheduled"))
-        out = run(self.data("150").build(),
-                  spec("A-nb2025", D[:2], overrides={"target_R": "10"}))
+        out = run_tested(self.data("150").build(), spec("A-nb2025", D[:2]),
+                         {"target_R": "10"})
         self.assertEqual(out["trades"][0]["exit_type"], "target")
 
     def test_rows_are_counted_and_days_can_be_absent(self):

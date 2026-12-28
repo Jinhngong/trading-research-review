@@ -81,8 +81,8 @@ def closing_order(tab, d, ref, ordinary_class):
     def nothing(k):
         return Fill("data_quality_unresolved", flag="data_quality_unresolved",
                     context="fill_reference", unpriced=True, gap=k)
-    if ref > tab.last(d):
-        return nothing(None)
+    if ref > tab.last(d):                               # no such bar, and no class
+        return nothing("none")
     b = tab.bar(d, ref)
     if b is not None:
         return Fill("filled", ref, b.o, ordinary_class)

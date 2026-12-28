@@ -123,6 +123,15 @@ def expand(c):
     return out
 
 
+def run_entry(specs, run, expect, why):
+    """One entry of `runs` in a fixture file. A builder writes test inputs (IC-89) under
+    the key "test" of its run; they are stored beside the run and never inside it."""
+    run = dict(run)
+    test = run.pop("test", None)
+    e = {"specs": specs, "run": run, "expect": expect, "why": why}
+    return e if test is None else dict(e, test_inputs=test)
+
+
 def full_run(case, run):
     """Fill the parts of a run that a fixture may leave out."""
     cal = case["input"]["calendar"]

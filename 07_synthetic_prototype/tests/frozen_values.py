@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Does a program trade what the frozen file says? Prototype, provisional configuration.
+
+    python3 tests/frozen_values.py [--impl engine] [--path DIR] [--workers N] [--out FILE]
+
+IC-94: a program takes each value of the `fixed` block from the file, or stops when the
+file says something it does not implement. This test writes copies of each specification
+file with ONE value of that block changed, and runs the program on synthetic bars. The
+altered copies live in a temporary folder and are nobody's specification.
+
+A change passes when the program stops with an error, refuses the run, or gives another
+result than with the file as it is. The same figures under a changed file are a failure.
+A setting that is not built, and a key that is missing or unknown, must stop the program:
+another result is not enough, because the output would carry the name of an unbuilt rule.
+One value has two uses, the size of a trade and `R_budget`. There each use is asked for
+apart, because a changed `R_budget` would hide a size that did not move.
+"""
+import argparse
+import importlib
+import json
+import multiprocessing as mp
+import os
+import re
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path[:0] = [ROOT, os.path.join(ROOT, "tools")]
+import runs                                         # noqa: E402
+import synthetic                                    # noqa: E402
+
+# Another number for each number of the block, far enough away to move a result.
+NUMBERS = {"A_0": "61000", "risk_fraction": "0.001", "target_R": "2", "tick": "3.00",
+           "cap": "0.5", "commission_per_share": "0.9", "slippage_per_share": "0.4",
+           "slippage": "0.4", "min_commission_per_order": "900", "max_leverage": "0.3",
+           "target_vol": "0.001", "vol_target": "0.001", "window": 9, "vol_returns": 9,
+           "vol_divisor": 14, "entry_levels": ["E0"]}
+BLOCK = re.compile(r"(```json\n)(.*?)(\n```)", re.S)
+
+
+def changes():
+    """(spec, key, new value): one other number, or for a text value every other value the
+    nineteen files use under that key, and one that no file uses."""
+    seen = {}
+    for sid in runs.ids():
+        for k, v in runs.spec(sid)["fixed"].items():
+            seen.setdefault(k, []).append(v)
+    out = []
+    for sid in runs.ids():
+        for k, v in runs.spec(sid)["fixed"].items():
+            if k in NUMBERS:
+                out.append((sid, k, NUMBERS[k]))
+                continue
+            other = [x for i, x in enumerate(seen[k]) if x != v and x not in seen[k][:i]]
+            out += [(sid, k, x) for x in other + ["no file says this"]]
+    return out
+
+
+def edits(spec):
+    """(what, key, value) for each edit that must STOP the program. `spec` is changed by
+    calling the last item."""
+    out = []
+    for block in ("fixed", "settings"):
+        for k in spec[block]:
+            out.append(("missing key", block + "." + k, None, lambda x, b=block, k=k: x[b].pop(k)))
+        out.append(("unknown key", block, None, lambda x, b=block: x[b].update(
+            no_such_key=dict(value="x", defined_alternatives=[]) if b == "settings" else "x")))
+    for k, v in spec["settings"].items():
+        for new in v.get("not_built", []) + ["no file says this"]:
+            out.append(("value not built", "settings." + k, new,
+                        lambda x, k=k, n=new: x["settings"][k].update(value=n)))
+            out.append(("alternative not built", "settings." + k, new, lambda x, k=k, n=new:
+                        x["settings"][k]["defined_alternatives"].append(n)))
+    for k, v in (spec["manifest_fields"] or {}).items() if spec["family"] == "exec" else ():
+        field = "values" if k == "margin_scenarios" else "scenarios"
+        out.append(("missing key", "manifest_fields." + k, None,
+                    lambda x, k=k: x["manifest_fields"].pop(k)))
+        for new in v["not_built"] + ["no file says this"]:
+            out.append(("scenario not built", "manifest_fields." + k, new,
+                        lambda x, k=k, f=field, n=new: x["manifest_fields"][k][f].append(n)))
+            if "cap_table" in v:
+                def add(x, k=k, n=new):
+                    x["manifest_fields"][k]["values"].append(n)
+                    x["manifest_fields"][k]["cap_table"][n] = ["1.00", "1.00"]
+                out.append(("scenario not built", "manifest_fields." + k + " and its caps", new,
+                            add))
+            else:
+                out.append(("value not built", "manifest_fields." + k, new, lambda x, k=k, n=new:
+                            x["manifest_fields"][k].update(value=n)))
+    return out
+
+
+def figures(impl, folder, sid, jobs):
+    """Results under the specification files of `folder`, or the error that stopped it."""
+    os.environ["SPECS_DIR"] = folder
+    for m in [m for m in sys.modules if m == impl or m.startswith(impl + ".")]:
+        del sys.modules[m]                              # no file read earlier is kept
+    run = importlib.import_module(impl).run
+    out = []
+    for data, r, t in jobs:
+        try:
+            o = run(data, r, test_inputs=t)
+        except Exception as e:
+            return "stopped: %s" % type(e).__name__
+        if o["status"] == "refused":
+            return "refused: %s" % o["refusal"]
+        out.append(json.dumps([o[k] for k in ("sessions", "trades", "decisions", "orders",
+                                              "cell")], sort_keys=True))
+    return out
+
+
+def unused(key, new, base, got):
+    """For the value with two uses: the use that did not follow the file, or None."""
+    if key != "risk_fraction":
+        return None
+    old, now = [json.loads(x) for x in base], [json.loads(x) for x in got]
+    if [t["shares"] for x in old for t in x[1]] == [t["shares"] for x in now for t in x[1]]:
+        return "SAME SIZES"
+    for sessions, trades in (x[:2] for x in now):
+        A = {s["date"]: s["A"] for s in sessions}
+        for t in trades:
+            if t.get("R_budget") is not None:
+                unit = float(A[t["date"]]) * float(new)
+                if abs(float(t["R_budget"]) * unit - float(t["net"])) > 1e-6 * max(
+                        1, abs(float(t["net"]))):
+                    return "R_budget NOT FROM THE FILE"
+    return None
+
+
+def target_days():
+    """Entry 100.00, stop 99.00, so a target at 10R is 110.00. The day's high is that
+    level, half a cent beyond it or one cent beyond it: the target tests part here."""
+    days, bars = synthetic.calendar("2099-01-05", 22), []
+    highs = ("100.00", "110.00", "110.005", "110.01", "111.00") * 5
+    for (d, close), high in zip(days, highs):
+        for m in range(570, 960):
+            o, h, l, c = ("100.00",) * 4
+            if m < 575:
+                l, c = "99.00" if m == 570 else o, "99.90" if m == 570 else o
+                o = "99.80" if m == 570 else o
+            elif m == 600:
+                h = high
+            bars.append([d, "%02d:%02d" % divmod(m, 60), o, h, l, c, 1000])
+    return {"calendar": days, "primary": bars, "second": None, "gaps": [], "halts": [],
+            "dividends": [], "ssr": []}
+
+
+def jobs_for(sid):
+    """A few default runs. A strict target test needs a target, so A-nb2025 gets one."""
+    import random
+    out = []
+    sets = [synthetic.dataset(3), synthetic.dataset(5), synthetic.rare_dataset(201)]
+    if sid[0] == "A":
+        sets.append(target_days())
+    for data in sets:
+        for r, t in runs.run_list(data, random.Random(3), every_setting=False):
+            if r["spec_id"] == sid:
+                if r["margin"]:
+                    r = dict(r, margin={"scenario": "M-maint-ref"}, cost={"scenario": "S1"})
+                out.append((data, r, t))
+                if sid == "A-nb2025":
+                    out.append((data, r, {"target_R": "2"}))
+    return out
+
+
+def one(a):
+    impl, path, sid = a
+    if path and path not in sys.path:
+        sys.path.insert(0, path)
+    specs, jobs, res = os.path.join(ROOT, "specs"), jobs_for(sid), []
+    base = figures(impl, specs, sid, jobs)
+    if isinstance(base, str):
+        return [(sid, "(the file as it is)", None, base, False)]
+    with open(os.path.join(specs, sid + ".md"), encoding="utf-8") as f:
+        text = f.read()
+    todo = [(key, new, False, lambda x, k=key, n=new: x["fixed"].update({k: n}))
+            for s, key, new in changes() if s == sid]
+    todo += [(what + ": " + key, new, True, change)
+             for what, key, new, change in edits(json.loads(BLOCK.search(text).group(2)))]
+    for key, new, must_stop, change in todo:
+        with tempfile.TemporaryDirectory() as tmp:
+            for n in os.listdir(specs):                 # the other files are unchanged
+                if n != sid + ".md":
+                    os.symlink(os.path.join(specs, n), os.path.join(tmp, n))
+            spec = json.loads(BLOCK.search(text).group(2))
+            change(spec)
+            with open(os.path.join(tmp, sid + ".md"), "w", encoding="utf-8") as f:
+                f.write(BLOCK.sub(lambda m: m.group(1) + json.dumps(
+                    spec, ensure_ascii=False, indent=1) + m.group(3), text, count=1))
+            got = figures(impl, tmp, sid, jobs[:1] if must_stop else jobs)
+        bad = None if isinstance(got, str) else "SAME RESULT" if got == base else \
+            unused(key, new, base, got)
+        if must_stop and not (isinstance(got, str) and got.startswith("stopped")):
+            bad = "DID NOT STOP"
+        how = bad or (got if isinstance(got, str) else "another result")
+        res.append((sid, key, new, how, bad is None))
+    return res
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument("--impl", default="engine")
+    a.add_argument("--path")
+    a.add_argument("--out")
+    a.add_argument("--workers", type=int, default=6)
+    a.add_argument("--show", type=int, default=40)
+    a = a.parse_args()
+    with mp.get_context("spawn").Pool(a.workers) as pool:
+        res = [x for r in pool.imap_unordered(one, [(a.impl, a.path, s) for s in runs.ids()],
+                                              chunksize=1) for x in r]
+    res.sort(key=lambda x: (x[0], x[1], str(x[2])))
+    bad = [x for x in res if not x[4]]
+    kinds = {}
+    for x in res:
+        k = x[3].split(":")[0]
+        kinds[k] = kinds.get(k, 0) + 1
+    print("%s: %d changed values in %d files, %d ignored" % (
+        a.impl, len(res), len({x[0] for x in res}), len(bad)))
+    for k, n in sorted(kinds.items()):
+        print("  %-20s %d" % (k, n))
+    if bad:
+        print("  FAIL %d %s" % (len(bad), " ".join(sorted({x[0] + ":" + x[1] for x in bad}))))
+    for x in bad[:a.show]:
+        print("    %s: %s -> %r (%s)" % x[:4])
+    if a.out:
+        with open(a.out, "w", encoding="utf-8") as f:
+            json.dump({"label": "prototype, provisional configuration; synthetic",
+                       "implementation": a.impl, "changed_values": len(res),
+                       "ignored": len(bad), "how": kinds,
+                       "rows": [dict(zip(("spec", "key", "value", "outcome"), x[:4]))
+                                for x in res]}, f, indent=1, ensure_ascii=False)
+            f.write("\n")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

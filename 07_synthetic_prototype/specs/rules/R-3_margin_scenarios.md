@@ -1,5 +1,5 @@
 <!-- Rule module R-3. Prototype, provisional configuration.
-     Verbatim extract of the register, revision 10, lines 535 to 558.
+     Verbatim extract of the register, revision 10.1, lines 545 to 570.
      Do not edit: change the source and rebuild. -->
 
 ## 3. Margin scenarios
@@ -8,7 +8,7 @@ A named parameter of every `-exec` file. None of these is a statement of what an
 
 | Scenario | Long cap | Short cap | What it is |
 |---|---|---|---|
-| `M-paper` | 4.00 | 4.00 | The papers' assumption. Paper files only |
+| `M-paper` | 4.00 | 4.00 | The papers' assumption. Paper files only. A fixed source figure, not a scenario that an `-exec` run can select `[AB2]` |
 | `M-1x` | 1.00 | 1.00 | No leverage. Shorting still needs a margin account |
 | `M-maint-ref` QQQ, SPY | 4.00 | 3.33 | **Maintenance-only reference ratio**: equity ÷ FINRA minimum maintenance rate (25% long, 30% short) |
 | `M-maint-ref` TQQQ | 1.33 | 1.11 | Same, with 75% long and 90% short for a 3× fund |
@@ -25,3 +25,5 @@ Further limits on these ratios:
 Detail and sources are in `FINAL_RECONCILIATION_REPORT.md`, issue 1.
 
 Provisional planning assumption, not an approval: executable results are shown under `M-1x` and `M-maint-ref` side by side. Nothing is labelled broker-feasible without `M-broker-written`.
+
+**What `M-paper` is `[AB2]`.** It is listed in the table above for comparison. It is a figure the papers state, and it is written as a fixed cap of 4 in the files that reproduce a leveraged paper rule: the four Strategy A paper files and `B2-paper`. `B0-paper` and `B1-paper` trade the full notional and have no cap. It is not an answer to H-05, not an alternative within H-05, and not a level of the margin dimension in VAL §5. Until revision 10.1 the configuration register listed it as a defined alternative.

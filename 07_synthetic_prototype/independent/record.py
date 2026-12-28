@@ -6,6 +6,9 @@ from fractions import Fraction
 
 from .timeutil import bar_name
 
+# The two states of F-B4 that a cell counts (SPEC §4.2, IC-90).
+BAND_VWAP = ("above_band_below_vwap", "below_band_above_vwap")
+
 
 def number(value):
     """Any exact or double figure -> an ordinary JSON number, or None."""
@@ -46,15 +49,27 @@ class Trade(object):
         self.stop_exit_ref = None
         self.adv_exit_ref = None
         self.adv_exit_price = None
+        # -exec files only (IC-90): the volumes of the two bars whose prices are
+        # used, and Strategy A's modelled loss per share at the stop.
+        self.entry_volume = None
+        self.exit_volume = None
+        self.risk_at_stop = None
         self.flags = set()
 
-    def close(self, minute, ref, price, fill_class, exit_type, stop_exit_ref=None):
+    def close(self, minute, ref, price, fill_class, exit_type, stop_exit_ref=None,
+              volume=None):
         self.exit_minute = minute
         self.exit_ref = ref
         self.exit_price = price
         self.exit_class = fill_class
         self.exit_type = exit_type
         self.stop_exit_ref = stop_exit_ref
+        self.exit_volume = volume
+
+    def _participation(self, volume):
+        """§2.3, IC-90: reported afterwards; nothing reads it."""
+        return None if volume is None or self.shares is None else (
+            Fraction(self.shares, volume))
 
     def result_at(self, exit_price, commission):
         """§5.2: d·(P_out − P_in) less the commission of both orders."""
@@ -66,8 +81,10 @@ class Trade(object):
         result = self.result_at(self.exit_price, commission)
         return None if result is None or self.shares is None else self.shares * result
 
-    def as_dict(self, commission, equity, priced, with_r):
-        """`with_r`: a Strategy A paper or -exec trade, which has R fields."""
+    def as_dict(self, commission, equity, priced, risk_fraction=None):
+        """`risk_fraction`: given for a Strategy A paper or -exec trade, which
+        has R fields."""
+        with_r = risk_fraction is not None
         result = self.result_at(self.exit_price, commission)
         net = self.net(commission) if priced else None
         r_real = self.side * (self.entry_ref - self.stop) if with_r else None
@@ -75,7 +92,12 @@ class Trade(object):
         if with_r and result is not None and r_real > 0:
             r_stop = result / r_real           # §1.5
         if with_r and net is not None:
-            r_budget = net / (equity / 100)    # §1.5: net / (0.01·A)
+            # §1.5: net / (0.01·A); the 1% is `risk_fraction` (IC-94).
+            r_budget = net / (risk_fraction * equity)
+        account_risk = None
+        if None not in (self.risk_at_stop, self.shares, equity):
+            # §2.3, IC-90: formed at the entry, so also without a priced exit.
+            account_risk = self.shares * self.risk_at_stop / equity
         adv = self.result_at(self.adv_exit_price, commission)
         return {
             "date": self.date, "side": self.side, "shares": self.shares,
@@ -96,6 +118,9 @@ class Trade(object):
             "adv_exit_price": number(self.adv_exit_price),
             "adv_net": number(self.shares * adv if net is not None and adv is not None
                               else None),
+            "account_risk": number(account_risk),
+            "entry_participation": number(self._participation(self.entry_volume)),
+            "exit_participation": number(self._participation(self.exit_volume)),
             "flags": sorted(self.flags),
         }
 
@@ -112,6 +137,7 @@ class Outcome(object):
         self.decisions = []
         self.orders = []
         self.extra = {}           # the strategy's own session fields
+        self.band_vwap = []       # one name of BAND_VWAP for each such decision
 
     def read(self, bar):
         """A rule of this session read `bar` (IC-10)."""

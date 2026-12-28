@@ -8,7 +8,7 @@ from fractions import Fraction
 from math import isqrt
 
 from .orders import price_closing, price_opening, scheduled_exit
-from .record import Outcome, Trade, number
+from .record import BAND_VWAP, Outcome, Trade, number
 from .timeutil import OPEN_MIN, bar_name, stamp
 from .windows import INSUFFICIENT, Windows, square_root
 
@@ -75,7 +75,7 @@ def action_name(before, wanted):
 
 
 class StrategyB(object):
-    with_r = False
+    r_unit = None  # no R fields
 
     def __init__(self, config, market):
         fixed = config.fixed
@@ -83,9 +83,13 @@ class StrategyB(object):
         self.market = market
         self.costs = config.costs
         self.settings = config.settings
-        self.windows = Windows(market, config.history_start, config.settings, fixed)
+        self.windows = Windows(
+            market, config.history_start, config.settings["pc_rule"],
+            config.settings["window_rule"], fixed["window"],
+            fixed.get("vol_returns"), fixed.get("vol_divisor"))  # B2 files only
         self.rule = RULES[fixed["position_rule"]]
         self.reads_vwap = fixed["position_rule"] != "B0"
+        self.counts_band_vwap = fixed["position_rule"] == "B1-paper"  # F-B4, IC-90
         self.adjusts = fixed["previous_close"] != "raw"
         self.vol_target = (Fraction(fixed["vol_target"]) if "vol_target" in fixed
                            else None)
@@ -295,6 +299,8 @@ class _Day(object):
             lower = self.lower_base * (1 - band.sigma)
         record.update(p=number(price), sigma=number(band.sigma), UB=number(upper),
                       LB=number(lower), vwap=number(vwap))
+        if self.strategy.counts_band_vwap and upper is not None:
+            self._count_band_vwap(price, upper, lower, vwap)
         wanted = self._wanted(price, upper, lower, vwap, flags)
         if wanted is None:
             record["action"] = "working"
@@ -303,6 +309,13 @@ class _Day(object):
             if wanted != self.position:
                 self._send(tau, price, at == last, wanted, flags)
         record["flags"] = sorted(flags)
+
+    def _count_band_vwap(self, price, upper, lower, vwap):
+        """§4.2, IC-90: whatever the position, also while an order is working."""
+        if upper < price < vwap:
+            self.out.band_vwap.append(BAND_VWAP[0])
+        elif vwap < price < lower:
+            self.out.band_vwap.append(BAND_VWAP[1])
 
     def _wanted(self, price, upper, lower, vwap, flags):
         """The position the rule wants; None while an order is still working."""
@@ -356,6 +369,7 @@ class _Day(object):
         ref_minute = self._reference_minute(tau)
         if self.config.is_paper and bar_exists:
             minute, ref, fill_class = ref_minute, price, SAME_PRINT
+            volume = None  # a paper file reports no participation (IC-90)
         else:
             # IC-77: when the search fails, modelling stops at this decision.
             fill = price_closing(self.session, ref_minute)
@@ -367,8 +381,9 @@ class _Day(object):
             self.out.read(fill.bar)
             if fill.flag:
                 trade.flags.add(fill.flag)
-            minute, ref = fill.minute, fill.ref
-        trade.close(minute, ref, ref - side * self.costs.s_out, fill_class, "signal")
+            minute, ref, volume = fill.minute, fill.ref, self._volume(fill.bar)
+        trade.close(minute, ref, ref - side * self.costs.s_out, fill_class, "signal",
+                    volume=volume)
         self.trade = None
         self.pending.append((minute, 0))
 
@@ -383,6 +398,7 @@ class _Day(object):
         ref_minute = self._reference_minute(tau)
         if self.config.is_paper and bar_exists:
             minute, ref, fill_class = ref_minute, price, SAME_PRINT
+            volume = None
         else:
             settings = self.config.settings
             fill = price_opening(self.session, ref_minute, settings["lifetime_rule"],
@@ -398,13 +414,18 @@ class _Day(object):
                     self.working_to_close = True  # IC-54
                 return
             self.out.read(fill.bar)
-            minute, ref = fill.minute, fill.ref
+            minute, ref, volume = fill.minute, fill.ref, self._volume(fill.bar)
         if self.out.unpriced:
             return  # the closing half of the reversal found no price
         self.trade = Trade(self.session.date, side, shares, minute, ref,
                            ref + side * self.costs.s_in, fill_class)
+        self.trade.entry_volume = volume
         self.out.trades.append(self.trade)
         self.pending.append((minute, side))
+
+    def _volume(self, bar):
+        """IC-90: participation is reported by an -exec file only."""
+        return bar.v if self.config.is_exec else None
 
     def _halt_blocks(self, tau, bar_exists):
         """No opening order in a halt the strategy knows of (§2.5, IC-17)."""
@@ -463,4 +484,4 @@ class _Day(object):
             fill_class = "scheduled_close"
             trade.flags.add("scheduled_exit_approx")
         trade.close(exit_.minute, exit_.ref, exit_.ref - trade.side * self.costs.s_out,
-                    fill_class, "scheduled")
+                    fill_class, "scheduled", volume=self._volume(exit_.bar))

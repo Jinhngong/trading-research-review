@@ -43,7 +43,7 @@ def one(job):
                 spec = ff.full_run(case, dict(r["run"], spec_id=sid))
                 before = copy.deepcopy(data)
                 try:
-                    out = run(data, spec)
+                    out = run(data, spec, test_inputs=copy.deepcopy(r.get("test_inputs")))
                     diff = subset(r["expect"], out)
                 except Exception as e:
                     diff = ["%s: %s" % (type(e).__name__, e)]

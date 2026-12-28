@@ -46,13 +46,17 @@ def session_inputs(day):
     cfg, tab, s, d = day.cfg, day.tab, day.s, day.d
     before = earlier(tab, d, cfg.history_start)
     pc_rule, w_rule = cfg.settings["pc_rule"], cfg.settings["window_rule"]
-    day.bands = {tau: band_window(tab, d, tau - 1, before, w_rule)
-                 for tau in range(FIRST_TAU, tab.close[d], 30)}
-    vol = vol_window(tab, before, pc_rule) if day.b2 else None
+    with day.led.where("band_window"):
+        day.bands = {tau: band_window(tab, d, tau - 1, before, w_rule)
+                     for tau in range(FIRST_TAU, tab.close[d], 30)}
+    with day.led.where("vol_window"):
+        vol = vol_window(tab, before, pc_rule) if day.b2 else None
 
-    b = s.see(tab.bar(d, OPEN))
+    with day.led.where("opening_input"):
+        b = s.see(tab.bar(d, OPEN))
     day.O = b.o if b is not None and tab.open_ok(b) else None
-    pc = session_close(tab, before[0], pc_rule) if before else None
+    with day.led.where("previous_close"):
+        pc = session_close(tab, before[0], pc_rule) if before else None
     kind, raw, day.PC = None, None, None
     if pc is not None:
         kind, raw, day.PC = pc.kind, pc.price, pc.price
@@ -65,15 +69,22 @@ def session_inputs(day):
         s.fields.update(pc_status=status, PC_raw=raw, PC=day.PC)
         if status == "carried":                         # SPEC 4.8, case 2
             s.flag("pc_carried")
-        if pc.bar is not None:
-            s.see(tab.bar(before[0], pc.bar))
+        used = None if pc.bar is None else s.see(tab.bar(before[0], pc.bar))
+        if day.led.on:                                  # ARCH 6: pc_status and its source
+            day.led.window(
+                session=d, decision="session_inputs", what="pc", status=status, rule=pc_rule,
+                price=num(raw), sources=None if used is None else [
+                    [before[0], m2t(pc.bar), "second" if used.recovered else "primary"]],
+                dividend=tab.dividends.get(d) if cfg.fixed["previous_close"] != "raw"
+                else None)
     s.fields["Oday"] = day.O
     if vol:
         s.fields.update(vol_window_status=vol.status, sigma_d=vol.sigma,
                         vol_dates=vol.dates)
         sources = []
         for x in vol.dates or ():
-            c = session_close(tab, x, pc_rule)
+            with day.led.where("vol_window"):
+                c = session_close(tab, x, pc_rule)
             s.see(tab.bar(x, c.bar))
             sources.append([x, c.status, m2t(c.bar)])
         if day.led.on:                                  # ARCH 6: vol_window_source_dates
@@ -133,8 +144,10 @@ def decide(day, tau):
     s.decisions.append(rec)
     flags = set()
     with day.led.decision(d, m2t(tau), clock.decision):
-        p, carried = decision_price(day, tau)
-        vwap = None if day.rule == "B0" else read_vwap(day, tau)
+        with day.led.where("decision_bar"):
+            p, carried = decision_price(day, tau)
+        with day.led.where("vwap_input"):
+            vwap = None if day.rule == "B0" else read_vwap(day, tau)
         for x in band.dates or ():                      # IC-10
             s.see(day.tab.bar(x, OPEN))
             s.see(day.tab.bar(x, tau - 1))
@@ -161,6 +174,9 @@ def decide(day, tau):
         UB = max(day.O, day.PC) * (1 + band.sigma)
         LB = min(day.O, day.PC) * (1 - band.sigma)
         rec.update(sigma=num(band.sigma), UB=num(UB), LB=num(LB))
+        if vwap is not None:                            # IC-90, F-B4
+            s.band_vwap[0] += UB < p < vwap
+            s.band_vwap[1] += vwap < p < LB
     go = True
     if UB is None:                                      # W-strict, SPEC 4.5 [U2]
         flags.add("band_undefined_market_fact")

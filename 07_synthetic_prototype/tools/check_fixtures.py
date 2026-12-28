@@ -27,7 +27,7 @@ prev_close_adjusted labels""".split())
 TRADE_KEYS = set("""date side shares entry_bar entry_ref entry_price entry_class stop
 target exit_bar exit_ref exit_price exit_class exit_type stop_exit_ref
 result_per_share net R_real R_budget R_stop adv_exit_ref adv_exit_price adv_net
-flags""".split())
+account_risk entry_participation exit_participation flags""".split())
 DECISION_KEYS = set("""p sigma UB LB vwap band_window_status window_dates passed_over
 position_before action flags signal""".split())
 ORDER_KEYS = set("""date kind side shares decision_bar_end_ts data_available_ts
@@ -35,7 +35,7 @@ decision_ts order_submit_ts order_live_ts fill_ref_bar_start_ts lifetime_rule
 entry_expiry_ts outcome gap_class fill_ts ref_price fill_class equity_status""".split())
 CELL_KEYS = set("""class n_sessions n_priced n_unpriced n_warmup unpriced_own
 unpriced_equity_only equity_unknown_from recovered headline descriptive or_low
-or_high withheld""".split())
+or_high withheld band_vwap flag_sessions""".split())
 
 
 def listed():

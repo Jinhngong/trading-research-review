@@ -2,6 +2,8 @@
 
 import datetime
 
+from independent import run
+
 
 def hhmm(m):
     return "%02d:%02d" % (m // 60, m % 60)
@@ -78,8 +80,19 @@ def spec(spec_id, dates, first=None, last=None, **changes):
         run.update(entry_level="E1",
                    delays={"feed": "1", "wait": "0.5", "proc": "0.25", "tx": "0.25"},
                    cost={"scenario": "Gross"},
-                   margin={"scenario": "fixture", "long": "4", "short": "4"})
+                   margin={"scenario": "M-maint-ref"})
         if spec_id.startswith("A"):
             run["lambda_stop"] = "0.5"
     run.update(changes)
     return run
+
+
+def run_tested(built, the_spec, test_inputs=None):
+    """run() with test inputs beside the run (IC-89).  The field of the run that
+    a cap or a cost replaces is emptied."""
+    the_spec = dict(the_spec)
+    if "cap" in (test_inputs or {}):
+        the_spec["margin"] = None
+    if "cost" in (test_inputs or {}):
+        the_spec["cost"] = None
+    return run(built, the_spec, test_inputs=test_inputs)

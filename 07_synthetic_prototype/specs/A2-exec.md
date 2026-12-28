@@ -1,6 +1,6 @@
 # A2-exec
 
-**Prototype, provisional configuration.** Specification draft, version 0.5, 28 December 2026. Not frozen. Run class `execution_evaluation`; TQQQ, synthetic bars only.
+**Prototype, provisional configuration.** Specification draft, version 0.6, 29 December 2026. Not frozen. Run class `execution_evaluation`; TQQQ, synthetic bars only.
 
 The rules of this file are the configuration block, the reading below it, and the rule modules it lists. The modules are verbatim extracts of the register and the validation protocol. The hash of this file covers all three.
 
@@ -9,7 +9,7 @@ The rules of this file are the configuration block, the reading below it, and th
 ```json
 {
  "spec_id": "A2-exec",
- "spec_version": "0.5",
+ "spec_version": "0.6",
  "label": "prototype, provisional configuration",
  "gate": "S1 draft; not a freeze",
  "run_class": "execution_evaluation",
@@ -18,8 +18,8 @@ The rules of this file are the configuration block, the reading below it, and th
  "instrument": "TQQQ",
  "register": {
   "file": "06_final_reconciliation/supporting/FINAL_STRATEGY_SPEC_REGISTER.md",
-  "revision": 10,
-  "sha256": "80600653078fcacfdfd05f55197a170284a626465cb4d22944ba977443e95b75"
+  "revision": "10.1",
+  "sha256": "e06c7ec704ecd687326a6df545cc989dd2f01e54f799fd8cfccfd11f3d6a1fd5"
  },
  "fixed": {
   "A_0": "25000",
@@ -33,18 +33,10 @@ The rules of this file are the configuration block, the reading below it, and th
    "E2"
   ],
   "level_of_record": "E1",
-  "stop_exit_of_record": "SX-next",
-  "cap_table": {
-   "M-1x": [
-    "1.00",
-    "1.00"
-   ],
-   "M-maint-ref": [
-    "1.33",
-    "1.11"
-   ]
-  }
+  "stop_exit_of_record": "SX-next"
  },
+ "fixed_state": "SETTLED",
+ "fixed_follows_setting": {},
  "settings": {
   "equity_rule": {
    "value": "compound",
@@ -107,10 +99,21 @@ The rules of this file are the configuration block, the reading below it, and th
    ],
    "state": "PROVISIONAL DEFAULT",
    "decision": "H-05",
-   "fixture_only": "cap_d set directly",
+   "defined_alternatives": [],
+   "alternatives_state": null,
    "not_built": [
     "M-broker-written"
-   ]
+   ],
+   "cap_table": {
+    "M-1x": [
+     "1.00",
+     "1.00"
+    ],
+    "M-maint-ref": [
+     "1.33",
+     "1.11"
+    ]
+   }
   },
   "cost_model": {
    "value": "CM-bar",
@@ -137,92 +140,92 @@ The rules of this file are the configuration block, the reading below it, and th
   {
    "id": "R-0.0",
    "file": "rules/R-0.0_conventions.md",
-   "sha256": "40c9bf4e16d6c289a765376638ed0c1715ff4a569f736f0f165071349e1ca652"
+   "sha256": "1d0a297642e922077401c8510215ff0314799a0264fcb62df1d01fe0916f528c"
   },
   {
    "id": "R-0.3",
    "file": "rules/R-0.3_account_equity.md",
-   "sha256": "5bcda1d21c13302f9a5089b847011590194526d1a37e7dfcc58b1fe49affab85"
+   "sha256": "49fa83062fcaa66a00263099d18d48975523f35a5690680bebf409c9122a9580"
   },
   {
    "id": "R-1.1",
    "file": "rules/R-1.1_A_paper.md",
-   "sha256": "7efb4db45d5bde043b50c35b2915b3cca70432e6c8a8a9b849582ede5fd95d91"
+   "sha256": "3739b00cd77f4cb81c9d7d492e0fbc58b7656536b282362cd81228eb743c23d7"
   },
   {
    "id": "R-1.5",
    "file": "rules/R-1.5_two_R_units.md",
-   "sha256": "548ed340aeff3b5e753d893a8f400cdffdcd656aa694f26141996dc1f50b89fd"
+   "sha256": "edc0fb6aa52f39802faea448fef5a47b0fde29b4ca0097a1697fc9a9df2a7d0c"
   },
   {
    "id": "R-2.1",
    "file": "rules/R-2.1_A_event_sequence.md",
-   "sha256": "16273d0281eada8d3dcb6b287284e6e78ddaece8f9d790020279b15c2bd8746d"
+   "sha256": "5566808cf52c8b8dcf3ae3c9b5fb009aef6eef129c3ad991dbf04d5439955f6a"
   },
   {
    "id": "R-2.2",
    "file": "rules/R-2.2_A_entry_levels.md",
-   "sha256": "1f7a61be35763e251ff174774084caf01e33ecf1a867cd32697a56f4570dcf46"
+   "sha256": "175ab06216987a3bc93b7676a05e8d4ab209104ce8ab6285f6466d804a4850d3"
   },
   {
    "id": "R-2.3",
    "file": "rules/R-2.3_A_sizing_and_orders.md",
-   "sha256": "43eca6cb2f780a2e82aa330ee690d864f4fc156d505737390b9f1c7b4b1fe02b"
+   "sha256": "44b7e9ca4cd3bcfb8d8bbbfa4f794df769a2b7821d9d9f9fc861d9fe21488ca7"
   },
   {
    "id": "R-2.4",
    "file": "rules/R-2.4_A2_exec.md",
-   "sha256": "849a5904acf57bb9e82f64a3cbf33183f0dae11e82de3a97eb4da4d9fda08b17"
+   "sha256": "876061ed435899cf252e7cffba8372f3642de05ecedb7c171fabba2af0312876"
   },
   {
    "id": "R-2.5",
    "file": "rules/R-2.5_missing_fill_reference.md",
-   "sha256": "53f4d991b2ec47e9685b0bcfac49ae6cc2546618fc9f04d18cf82abd630f32aa"
+   "sha256": "1bf1de9feed7487b37a0c420e22c39a7fc54c5366e2d3ed3b3479b90ccebe294"
   },
   {
    "id": "R-2.6",
    "file": "rules/R-2.6_missing_bar_in_session.md",
-   "sha256": "04617e66a64a49e97b0e495884423ab828355315a7b8f005fb9aa076dbde857a"
+   "sha256": "6d5dcf36c7ff7d828ece7abea926a91a0bf34a70edb7fd7a224d784d4f01f73b"
   },
   {
    "id": "R-2.7",
    "file": "rules/R-2.7_missing_opening_bar.md",
-   "sha256": "d369e9ba60268db5baf8560e769576351ea714a1632aa59c40d5e50da837be8b"
+   "sha256": "a9f0816c50e67c2324b25301346c99ec4865698d60a548db235a91c4874f8d25"
   },
   {
    "id": "R-3",
    "file": "rules/R-3_margin_scenarios.md",
-   "sha256": "7bcb7d8d9a99e522db2f12202143a9be0f9e82e938619785d883a05e26ad73ec"
+   "sha256": "371d53f9863b0a0a3579356086f52fc55a99109de891c1577a35bad8f536fdff"
   },
   {
    "id": "R-5.1",
    "file": "rules/R-5.1_cost_parameters.md",
-   "sha256": "94e32506483287d3017da865596173c546724fb2a3f85f3bd27813dc80478a99"
+   "sha256": "4d1ed45bdef3b5a184e57fcddc43df705aa9912968af9499ef1d5598093bd197"
   },
   {
    "id": "R-5.2",
    "file": "rules/R-5.2_cost_CM-bar.md",
-   "sha256": "6c930bcdbabb28cdd755442d83c040a84396568a6d611f11478b789b7ef8ce2b"
+   "sha256": "c160ec38d91c35ec4204be2b19ff0514ddc648c78faeb3e523639ef99fe57212"
   },
   {
    "id": "R-5.4",
    "file": "rules/R-5.4_cost_scenarios.md",
-   "sha256": "c31bb19c6c0cc40a14fcba9aac05fff89ef31b2bfe61cd3d8c80ccf1c4ee8fa5"
+   "sha256": "ed703404725e607e32897c972a9ce55bd0445256176dc325bf2b5e7e19aae186"
   },
   {
    "id": "V-8.1",
    "file": "rules/V-8.1_estimators.md",
-   "sha256": "294fcd2eb0d03d01598219da6af41b4942e85b132996c51d5bc76685e84610fd"
+   "sha256": "1c8f90869190acac767e70ba461e22d704bb561b0455e4e407ae6bcddee25fbd"
   },
   {
    "id": "V-8.5",
    "file": "rules/V-8.5_sessions_with_no_return.md",
-   "sha256": "391c410d9d1fa1f3e7799db06772e2f9ef1fdf565991c9fb28f5298a9adde340"
+   "sha256": "0dbaa68e4f4ca142b72fe0a004e5ca2cfac129212428dc8be802f3364065d582"
   },
   {
    "id": "IC",
    "file": "rules/IC_IMPLEMENTATION_CONVENTIONS.md",
-   "sha256": "23bdc4c0a27481aa0c0c02983a21755161af92322a17df062bd56fc4d01b6302"
+   "sha256": "9a8414b416c4544cce0070b4439d82f28c5d31e7e55d164112e11a17681b4249"
   }
  ]
 }
@@ -248,27 +251,29 @@ None of these is approved. The value is the one this file uses until you decide.
 | `lifetime_rule` | `F-AX3` | PROVISIONAL DEFAULT | H-11 | `SG-reopen`, `SG-nextbar` | a lifetime in minutes |
 | `notrade_record` | `zero_no_fill` | PROVISIONAL DEFAULT | H-12 | `nextbar_fill`, `unpriced` | — |
 
+Every entry of `fixed` is SETTLED: a source fact, or a rule an earlier review accepted. An entry named in `fixed_follows_setting` is the consequence of that open setting and is as open as it is. The conventions `IC-01` onward are not settings and have no state: each is provisional, and your review of this file is where you accept or change it.
+
 Set in the run and not in this file, and open as well: the margin scenario (H-05) and the cost scenario (H-08). `M-1x` and `M-maint-ref` run side by side and no broker is named.
 
 ## Rule modules
 
 | Module | File | SHA-256 |
 |---|---|---|
-| R-0.0 | `rules/R-0.0_conventions.md` | `40c9bf4e16d6c289a765376638ed0c1715ff4a569f736f0f165071349e1ca652` |
-| R-0.3 | `rules/R-0.3_account_equity.md` | `5bcda1d21c13302f9a5089b847011590194526d1a37e7dfcc58b1fe49affab85` |
-| R-1.1 | `rules/R-1.1_A_paper.md` | `7efb4db45d5bde043b50c35b2915b3cca70432e6c8a8a9b849582ede5fd95d91` |
-| R-1.5 | `rules/R-1.5_two_R_units.md` | `548ed340aeff3b5e753d893a8f400cdffdcd656aa694f26141996dc1f50b89fd` |
-| R-2.1 | `rules/R-2.1_A_event_sequence.md` | `16273d0281eada8d3dcb6b287284e6e78ddaece8f9d790020279b15c2bd8746d` |
-| R-2.2 | `rules/R-2.2_A_entry_levels.md` | `1f7a61be35763e251ff174774084caf01e33ecf1a867cd32697a56f4570dcf46` |
-| R-2.3 | `rules/R-2.3_A_sizing_and_orders.md` | `43eca6cb2f780a2e82aa330ee690d864f4fc156d505737390b9f1c7b4b1fe02b` |
-| R-2.4 | `rules/R-2.4_A2_exec.md` | `849a5904acf57bb9e82f64a3cbf33183f0dae11e82de3a97eb4da4d9fda08b17` |
-| R-2.5 | `rules/R-2.5_missing_fill_reference.md` | `53f4d991b2ec47e9685b0bcfac49ae6cc2546618fc9f04d18cf82abd630f32aa` |
-| R-2.6 | `rules/R-2.6_missing_bar_in_session.md` | `04617e66a64a49e97b0e495884423ab828355315a7b8f005fb9aa076dbde857a` |
-| R-2.7 | `rules/R-2.7_missing_opening_bar.md` | `d369e9ba60268db5baf8560e769576351ea714a1632aa59c40d5e50da837be8b` |
-| R-3 | `rules/R-3_margin_scenarios.md` | `7bcb7d8d9a99e522db2f12202143a9be0f9e82e938619785d883a05e26ad73ec` |
-| R-5.1 | `rules/R-5.1_cost_parameters.md` | `94e32506483287d3017da865596173c546724fb2a3f85f3bd27813dc80478a99` |
-| R-5.2 | `rules/R-5.2_cost_CM-bar.md` | `6c930bcdbabb28cdd755442d83c040a84396568a6d611f11478b789b7ef8ce2b` |
-| R-5.4 | `rules/R-5.4_cost_scenarios.md` | `c31bb19c6c0cc40a14fcba9aac05fff89ef31b2bfe61cd3d8c80ccf1c4ee8fa5` |
-| V-8.1 | `rules/V-8.1_estimators.md` | `294fcd2eb0d03d01598219da6af41b4942e85b132996c51d5bc76685e84610fd` |
-| V-8.5 | `rules/V-8.5_sessions_with_no_return.md` | `391c410d9d1fa1f3e7799db06772e2f9ef1fdf565991c9fb28f5298a9adde340` |
-| IC | `rules/IC_IMPLEMENTATION_CONVENTIONS.md` | `23bdc4c0a27481aa0c0c02983a21755161af92322a17df062bd56fc4d01b6302` |
+| R-0.0 | `rules/R-0.0_conventions.md` | `1d0a297642e922077401c8510215ff0314799a0264fcb62df1d01fe0916f528c` |
+| R-0.3 | `rules/R-0.3_account_equity.md` | `49fa83062fcaa66a00263099d18d48975523f35a5690680bebf409c9122a9580` |
+| R-1.1 | `rules/R-1.1_A_paper.md` | `3739b00cd77f4cb81c9d7d492e0fbc58b7656536b282362cd81228eb743c23d7` |
+| R-1.5 | `rules/R-1.5_two_R_units.md` | `edc0fb6aa52f39802faea448fef5a47b0fde29b4ca0097a1697fc9a9df2a7d0c` |
+| R-2.1 | `rules/R-2.1_A_event_sequence.md` | `5566808cf52c8b8dcf3ae3c9b5fb009aef6eef129c3ad991dbf04d5439955f6a` |
+| R-2.2 | `rules/R-2.2_A_entry_levels.md` | `175ab06216987a3bc93b7676a05e8d4ab209104ce8ab6285f6466d804a4850d3` |
+| R-2.3 | `rules/R-2.3_A_sizing_and_orders.md` | `44b7e9ca4cd3bcfb8d8bbbfa4f794df769a2b7821d9d9f9fc861d9fe21488ca7` |
+| R-2.4 | `rules/R-2.4_A2_exec.md` | `876061ed435899cf252e7cffba8372f3642de05ecedb7c171fabba2af0312876` |
+| R-2.5 | `rules/R-2.5_missing_fill_reference.md` | `1bf1de9feed7487b37a0c420e22c39a7fc54c5366e2d3ed3b3479b90ccebe294` |
+| R-2.6 | `rules/R-2.6_missing_bar_in_session.md` | `6d5dcf36c7ff7d828ece7abea926a91a0bf34a70edb7fd7a224d784d4f01f73b` |
+| R-2.7 | `rules/R-2.7_missing_opening_bar.md` | `a9f0816c50e67c2324b25301346c99ec4865698d60a548db235a91c4874f8d25` |
+| R-3 | `rules/R-3_margin_scenarios.md` | `371d53f9863b0a0a3579356086f52fc55a99109de891c1577a35bad8f536fdff` |
+| R-5.1 | `rules/R-5.1_cost_parameters.md` | `4d1ed45bdef3b5a184e57fcddc43df705aa9912968af9499ef1d5598093bd197` |
+| R-5.2 | `rules/R-5.2_cost_CM-bar.md` | `c160ec38d91c35ec4204be2b19ff0514ddc648c78faeb3e523639ef99fe57212` |
+| R-5.4 | `rules/R-5.4_cost_scenarios.md` | `ed703404725e607e32897c972a9ce55bd0445256176dc325bf2b5e7e19aae186` |
+| V-8.1 | `rules/V-8.1_estimators.md` | `1c8f90869190acac767e70ba461e22d704bb561b0455e4e407ae6bcddee25fbd` |
+| V-8.5 | `rules/V-8.5_sessions_with_no_return.md` | `0dbaa68e4f4ca142b72fe0a004e5ca2cfac129212428dc8be802f3364065d582` |
+| IC | `rules/IC_IMPLEMENTATION_CONVENTIONS.md` | `9a8414b416c4544cce0070b4439d82f28c5d31e7e55d164112e11a17681b4249` |

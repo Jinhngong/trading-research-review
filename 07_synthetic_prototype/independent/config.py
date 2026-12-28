@@ -1,12 +1,14 @@
-"""The specification file's configuration block, the run, and the refusals
-(INTERFACE §2)."""
+"""The specification file's configuration block, the run, the test inputs handed
+over beside it, and the refusals (INTERFACE §2, IC-89)."""
 
 import copy
 import json
 import os
 import re
-from decimal import Decimal, InvalidOperation
 from fractions import Fraction
+
+from .decimals import exact
+from .frozen import GRID, check_blocks
 
 SPEC_IDS = (
     "A1-paper.touch", "A1-paper.through", "A2-paper.touch", "A2-paper.through",
@@ -25,12 +27,14 @@ LABEL = "prototype, provisional configuration"
 
 
 class Refusal(Exception):
-    """A run the interface refuses.  `reason` is one of INTERFACE §2."""
+    """A run the interface refuses.  `reason` is one of INTERFACE §2.
+    `settings` are the file's own values, before any override, whatever the
+    reason, and None for an unknown spec ID; build_config fills them in."""
 
-    def __init__(self, reason, settings=None):
+    def __init__(self, reason):
         Exception.__init__(self, reason)
         self.reason = reason
-        self.settings = settings
+        self.settings = None
 
 
 class Costs(object):
@@ -46,13 +50,26 @@ class Costs(object):
 class Config(object):
     """Everything one run needs, after the refusals have been tested."""
 
-    def __init__(self, spec, run_spec, settings):
+    def __init__(self, spec, run_spec, settings, test_values):
         self.spec_id = spec["spec_id"]
         self.strategy = spec["strategy"]
         self.family = spec["family"]
         self.fixed = spec["fixed"]
         self.settings = settings
-        self.A_0 = settings["A_0"]
+        # A test input stands beside the settings and never among them (IC-89).
+        self.test_values = test_values
+        self.A_0 = test_values.get("A_0", Fraction(spec["fixed"]["A_0"]))
+        self.target_R = None     # double, notebook files; infinity: no target
+        if spec["family"] == "nb":
+            self.target_R = float(test_values.get("target_R", settings["target_R"]))
+        self.cap_table = None       # {scenario: [long, short]}, -exec files (IC-32)
+        self.cost_scenarios = None  # those the file lists, -exec files (IC-94)
+        if spec["family"] == "exec":
+            fields = spec["manifest_fields"]
+            self.cap_table = fields["margin_scenarios"]["cap_table"]
+            cost = fields["cost_model"]
+            self.cost_scenarios = cost["scenarios"] + [
+                "Grid" for label in cost["defined_alternatives"] if label == GRID]
         self.run_as_given = copy.deepcopy(run_spec)
         self.history_start = run_spec.get("history_start")
         self.first = run_spec.get("first")
@@ -92,30 +109,34 @@ def load_spec(spec_id):
     spec = json.loads(block.group(1))
     if spec["spec_id"] != spec_id:
         raise ValueError("configuration block of another file in " + path)
+    # AMBIGUOUS: (AMB-58) no passage orders this error and the refusals of a run; the file is tested when it is read, so only an unknown spec ID comes first.
+    check_blocks(spec)
     return spec
 
 
-def decimal_or_none(value):
-    """A finite decimal as a Fraction, else None."""
-    if value is None or isinstance(value, bool):
-        return None
-    try:
-        number = Decimal(str(value).strip())
-    except InvalidOperation:
-        return None
-    return Fraction(number) if number.is_finite() else None
-
-
-def build_config(run_spec):
+def build_config(run_spec, test_inputs=None):
     """Test the refusals in the order of INTERFACE §2 and return a Config."""
     spec_id = run_spec.get("spec_id")
     if spec_id not in SPEC_IDS:
         raise Refusal("unknown_spec")
     spec = load_spec(spec_id)
+    try:
+        return _tested_config(spec, run_spec, test_inputs)
+    except Refusal as refusal:
+        refusal.settings = _own_values(spec)
+        raise
+
+
+def _tested_config(spec, run_spec, test_inputs):
     if not set(run_spec) <= RUN_KEYS:
-        raise Refusal("unknown_field", _defaults(spec))
-    settings = _resolve_settings(spec, run_spec.get("overrides") or {})
-    config = Config(spec, run_spec, settings)
+        raise Refusal("unknown_field")
+    overrides = run_spec.get("overrides")
+    test_values = _read_test_inputs(
+        spec, run_spec, overrides if isinstance(overrides, dict) else {}, test_inputs)
+    if test_values is None:
+        raise Refusal("test_input_not_defined")
+    settings = _resolve_settings(spec, overrides)
+    config = Config(spec, run_spec, settings, test_values)
     _check_entry_level(config)
     _check_delays(config, run_spec)
     _check_margin(config, run_spec.get("margin"))
@@ -123,26 +144,85 @@ def build_config(run_spec):
     return config
 
 
-def _defaults(spec):
-    settings = {name: entry["value"] for name, entry in spec["settings"].items()}
-    settings["A_0"] = spec["fixed"]["A_0"]
-    return settings
+# -- test inputs (IC-89) ---------------------------------------------------
+
+_COST_KEYS = ("s_in", "s_out", "s_stop", "c")
+_CAP_KEYS = ("long", "short")
+
+
+def _read_test_inputs(spec, run_spec, overrides, given):
+    """{name: exact value}, or None when IC-89 does not allow what is given."""
+    if given is None or given == {}:
+        return {}  # an ordinary run; an empty object is the same as none
+    if not isinstance(given, dict):
+        return None
+    is_exec = spec["family"] == "exec"
+    takes = {"A_0": True, "target_R": spec["spec_id"] == "A-nb2025",
+             "cap": is_exec, "cost": is_exec}
+    # The field of the run that each test input replaces: `cost` and `margin` set
+    # to anything but null, or the key of the same name in `overrides`, at any
+    # value, the file's own included.
+    also_set = {"A_0": "A_0" in overrides, "target_R": "target_R" in overrides,
+                "cap": run_spec.get("margin") is not None,
+                "cost": run_spec.get("cost") is not None}
+    values = {}
+    for name, value in given.items():
+        if not takes.get(name) or also_set[name]:
+            return None
+        values[name] = _READERS[name](value)
+        if values[name] is None:
+            return None
+    return values
+
+
+def _above_zero(value):  # `inf` and a JSON number are no decimal strings
+    number = exact(value)
+    return number if number is not None and number > 0 else None
+
+
+def _zero_or_more(value):
+    number = exact(value)
+    return number if number is not None and number >= 0 else None
+
+
+def _object_of(keys, read_one):
+    """A reader for an object with exactly these keys, returned in this order."""
+    def read(value):
+        if not isinstance(value, dict) or set(value) != set(keys):
+            return None
+        parts = [read_one(value[key]) for key in keys]
+        return None if None in parts else parts
+    return read
+
+
+_READERS = {"target_R": _above_zero, "A_0": _zero_or_more,
+            "cap": _object_of(_CAP_KEYS, _above_zero),
+            "cost": _object_of(_COST_KEYS, _zero_or_more)}
+
+
+# -- the run -----------------------------------------------------------------
+
+def _own_values(spec):
+    """The file's own value of each setting."""
+    return {name: entry["value"] for name, entry in spec["settings"].items()}
 
 
 def _resolve_settings(spec, overrides):
     """Defaults, then overrides.  Only the default or a defined alternative is
-    accepted, so a NOT BUILT value is refused like any unknown one."""
-    settings = _defaults(spec)
+    accepted, so a NOT BUILT value is refused like any unknown one.  IC-89 makes
+    no exception: `A_0` is no setting of any file, and `target_R` is one of the
+    two notebook files, at the file's own value only."""
+    settings = _own_values(spec)
+    if overrides is None:
+        return settings
+    if not isinstance(overrides, dict):
+        raise Refusal("setting_not_defined")  # IC-87: not an object
     for name, value in overrides.items():
-        if name == "A_0":
-            if not isinstance(value, str) or decimal_or_none(value) is None:
-                raise Refusal("setting_not_defined", _defaults(spec))
-        else:
-            entry = spec["settings"].get(name)
-            allowed = [] if entry is None else (
-                [entry["value"]] + entry["defined_alternatives"])
-            if value not in allowed:
-                raise Refusal("setting_not_defined", _defaults(spec))
+        entry = spec["settings"].get(name)
+        allowed = [] if entry is None else (
+            [entry["value"]] + entry["defined_alternatives"])
+        if value not in allowed:
+            raise Refusal("setting_not_defined")
         settings[name] = value
     return settings
 
@@ -152,47 +232,49 @@ def _check_entry_level(config):
     # scenario and a cost, below.  Delays and lambda_stop are ignored there.
     levels = config.fixed["entry_levels"] if config.is_exec else [None]
     if config.entry_level not in levels:
-        raise Refusal("entry_level_not_defined", config.settings)
+        raise Refusal("entry_level_not_defined")
 
 
 def _check_delays(config, run_spec):
     """SPEC §2.1 timing condition: 0 < Δ < 60 s, each part zero or more."""
     if not config.is_exec:
-        return
+        return  # IC-87: a field that a run does not use is not looked at
     names = ("feed", "wait", "proc", "tx")
     if config.entry_level == "E0":
-        # §2.1: E0 sets Δ = 0 whatever is declared.
+        # §2.1: E0 sets Δ = 0 whatever is declared, and does not look (IC-87).
         config.delays = {name: Fraction(0) for name in names}
     else:
-        declared = run_spec.get("delays") or {}
-        delays = {name: decimal_or_none(declared.get(name)) for name in names}
+        declared = run_spec.get("delays")
+        if not isinstance(declared, dict):  # IC-87; `null` has no four delays
+            raise Refusal("delay_condition")
+        # AMBIGUOUS: (AMB-61) IC-87 refuses an extra key inside `cost` and `margin` and says nothing of `delays`; it is ignored.
+        delays = {name: exact(declared.get(name)) for name in names}
         if (any(part is None or part < 0 for part in delays.values())
                 or not 0 < sum(delays.values()) < 60):
-            raise Refusal("delay_condition", config.settings)
+            raise Refusal("delay_condition")
         config.delays = delays
     if config.strategy == "A":
         # IC-79: tested at every entry level, E0 included.
-        config.lambda_stop = decimal_or_none(run_spec.get("lambda_stop"))
+        config.lambda_stop = exact(run_spec.get("lambda_stop"))
         if config.lambda_stop is None or config.lambda_stop <= 0:
-            raise Refusal("delay_condition", config.settings)
+            raise Refusal("delay_condition")
 
 
 def _check_margin(config, margin):
     """SPEC §3 and IC-32: the caps are the printed figures of the file.  An
     extra key is refused (IC-87)."""
-    if not config.is_exec:
+    if "cap" in config.test_values:  # IC-89: used as cap_d; `margin` is null
+        pair = config.test_values["cap"]
+    elif not config.is_exec:
         if margin is not None:
-            raise Refusal("margin_not_defined", config.settings)
+            raise Refusal("margin_not_defined")
         return
-    scenario = margin.get("scenario") if isinstance(margin, dict) else None
-    if scenario == "fixture" and set(margin) == {"scenario", "long", "short"}:
-        pair = [decimal_or_none(margin["long"]), decimal_or_none(margin["short"])]
-        if any(cap is None or cap <= 0 for cap in pair):  # IC-87
-            raise Refusal("margin_not_defined", config.settings)
-    elif scenario in config.fixed["cap_table"] and set(margin) == {"scenario"}:
-        pair = [Fraction(cap) for cap in config.fixed["cap_table"][scenario]]
     else:
-        raise Refusal("margin_not_defined", config.settings)
+        scenario = margin.get("scenario") if isinstance(margin, dict) else None
+        if not isinstance(scenario, str) or scenario not in config.cap_table or (
+                set(margin) != {"scenario"}):
+            raise Refusal("margin_not_defined")
+        pair = [Fraction(cap) for cap in config.cap_table[scenario]]
     config.caps = {1: pair[0], -1: pair[1]}
 
 
@@ -207,7 +289,6 @@ _SCENARIOS = {
     },
 }
 
-_COST_KEYS = ("s_in", "s_out", "s_stop", "c")
 # The levels of the grid (SPEC §5.4, IC-86).  The paper's own commission is a
 # third level of c.
 _GRID_SLIPPAGE = frozenset(Fraction(level) for level in (
@@ -216,15 +297,18 @@ _GRID_COMMISSION = ("0.0035", "0.005")
 
 
 def _check_cost(config, cost):
+    if "cost" in config.test_values:  # IC-89: `cost` of the run is null
+        config.costs = Costs(*config.test_values["cost"])
+        return
     if not config.is_exec:
         if cost is not None:
-            raise Refusal("cost_not_defined", config.settings)
+            raise Refusal("cost_not_defined")
         if config.is_paper:
             config.costs = _paper_costs(config)
         return
     parts = _cost_values(cost, config.strategy) if isinstance(cost, dict) else None
-    if parts is None:
-        raise Refusal("cost_not_defined", config.settings)
+    if parts is None or cost["scenario"] not in config.cost_scenarios:
+        raise Refusal("cost_not_defined")
     config.costs = Costs(*parts)
 
 
@@ -233,25 +317,27 @@ def _cost_values(cost, strategy):
     extra key is refused (IC-87)."""
     named = dict(_SCENARIOS["both"], **_SCENARIOS[strategy])
     scenario, given = cost.get("scenario"), set(cost) - {"scenario"}
+    if not isinstance(scenario, str):
+        return None
     if scenario in named:
         return None if given else [Fraction(part) for part in named[scenario]]
-    if scenario not in ("Grid", "fixture") or given != set(_COST_KEYS):
+    if scenario != "Grid" or given != set(_COST_KEYS):
         return None
-    parts = [decimal_or_none(cost[name]) for name in _COST_KEYS]
-    if any(part is None or part < 0 for part in parts):
+    parts = [exact(cost[name]) for name in _COST_KEYS]
+    if None in parts:
         return None
-    if scenario == "Grid":  # IC-86; "fixture" takes any four such values
-        s_in, s_out, s_stop, c = parts
-        commissions = _GRID_COMMISSION + (named["Paper cost"][3],)
-        if (s_in != s_out or not {s_in, s_stop} <= _GRID_SLIPPAGE
-                or c not in [Fraction(level) for level in commissions]):
-            return None
+    s_in, s_out, s_stop, c = parts  # IC-86: the levels of VAL §5 and no others
+    commissions = _GRID_COMMISSION + (named["Paper cost"][3],)
+    if (s_in != s_out or not {s_in, s_stop} <= _GRID_SLIPPAGE
+            or c not in [Fraction(level) for level in commissions]):
+        return None
     return parts
 
 
 def _paper_costs(config):
     """The paper's own costs, from the configuration block.  Strategy A has no
-    slippage (§1.1); Strategy B pays it on every order (§4.4)."""
-    slip = Fraction(config.fixed.get("slippage_per_share",
-                                     config.fixed.get("slippage", "0")))
+    slippage (§1.1; frozen.py stops at any other value than zero); Strategy B
+    pays it on every order (§4.4)."""
+    slip = Fraction(config.fixed["slippage" if config.strategy == "A"
+                                 else "slippage_per_share"])
     return Costs(slip, slip, slip, Fraction(config.fixed["commission_per_share"]))

@@ -1,6 +1,6 @@
 {
  "fixture": "S-12",
- "title": "Refused costs and margins, and one Grid set that is allowed",
+ "title": "What an ordinary run may not ask for, and one Grid set that is allowed",
  "label": "prototype, provisional configuration; synthetic",
  "cases": [
   {
@@ -253,7 +253,7 @@
       "cost": {
        "scenario": "fixture",
        "s_in": "0.01",
-       "s_out": "-0.005",
+       "s_out": "0.01",
        "s_stop": "0.01",
        "c": "0.0035"
       },
@@ -266,7 +266,7 @@
       "status": "refused",
       "refusal": "cost_not_defined"
      },
-     "why": "fixture: s_out is below zero."
+     "why": "A cost scenario called fixture is not defined (IC-86, IC-89), here with the figures of S1."
     },
     {
      "specs": [
@@ -284,10 +284,10 @@
       },
       "cost": {
        "scenario": "fixture",
-       "s_in": "0.01",
-       "s_out": "0.01",
-       "s_stop": "0.01",
-       "c": "-0.001"
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
       },
       "margin": {
        "scenario": "M-1x"
@@ -298,127 +298,7 @@
       "status": "refused",
       "refusal": "cost_not_defined"
      },
-     "why": "fixture: c is below zero."
-    },
-    {
-     "specs": [
-      "A1-exec",
-      "A2-exec"
-     ],
-     "run": {
-      "first": "2099-01-06",
-      "entry_level": "E1",
-      "delays": {
-       "feed": "1",
-       "wait": "0",
-       "proc": "1",
-       "tx": "1"
-      },
-      "cost": {
-       "scenario": "S1"
-      },
-      "margin": {
-       "scenario": "fixture",
-       "long": "four",
-       "short": "2"
-      },
-      "lambda_stop": "2"
-     },
-     "expect": {
-      "status": "refused",
-      "refusal": "margin_not_defined"
-     },
-     "why": "fixture margin: the long cap is not a number."
-    },
-    {
-     "specs": [
-      "A1-exec",
-      "A2-exec"
-     ],
-     "run": {
-      "first": "2099-01-06",
-      "entry_level": "E1",
-      "delays": {
-       "feed": "1",
-       "wait": "0",
-       "proc": "1",
-       "tx": "1"
-      },
-      "cost": {
-       "scenario": "S1"
-      },
-      "margin": {
-       "scenario": "fixture",
-       "long": "2",
-       "short": "NaN"
-      },
-      "lambda_stop": "2"
-     },
-     "expect": {
-      "status": "refused",
-      "refusal": "margin_not_defined"
-     },
-     "why": "fixture margin: the short cap is not a number."
-    },
-    {
-     "specs": [
-      "A1-exec",
-      "A2-exec"
-     ],
-     "run": {
-      "first": "2099-01-06",
-      "entry_level": "E1",
-      "delays": {
-       "feed": "1",
-       "wait": "0",
-       "proc": "1",
-       "tx": "1"
-      },
-      "cost": {
-       "scenario": "S1"
-      },
-      "margin": {
-       "scenario": "fixture",
-       "long": "0",
-       "short": "2"
-      },
-      "lambda_stop": "2"
-     },
-     "expect": {
-      "status": "refused",
-      "refusal": "margin_not_defined"
-     },
-     "why": "fixture margin: a cap of zero; both must be above zero."
-    },
-    {
-     "specs": [
-      "A1-exec",
-      "A2-exec"
-     ],
-     "run": {
-      "first": "2099-01-06",
-      "entry_level": "E1",
-      "delays": {
-       "feed": "1",
-       "wait": "0",
-       "proc": "1",
-       "tx": "1"
-      },
-      "cost": {
-       "scenario": "S1"
-      },
-      "margin": {
-       "scenario": "fixture",
-       "long": "2",
-       "short": "0"
-      },
-      "lambda_stop": "2"
-     },
-     "expect": {
-      "status": "refused",
-      "refusal": "margin_not_defined"
-     },
-     "why": "fixture margin: a cap of zero on the short side."
+     "why": "The same with the four figures of S-2, which a run now hands over beside itself."
     },
     {
      "specs": [
@@ -447,7 +327,7 @@
       "status": "refused",
       "refusal": "cost_not_defined"
      },
-     "why": "An extra key in cost beside S1."
+     "why": "An extra key in cost beside S1 (IC-87)."
     },
     {
      "specs": [
@@ -480,7 +360,123 @@
       "status": "refused",
       "refusal": "cost_not_defined"
      },
-     "why": "An extra key in cost beside the four of Grid."
+     "why": "An extra key in cost beside the four of Grid (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "fixture",
+       "long": "2.00",
+       "short": "1.50"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "margin_not_defined"
+     },
+     "why": "A margin scenario called fixture is not defined (IC-89)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "fixture",
+       "long": "1.00",
+       "short": "1.00"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "margin_not_defined"
+     },
+     "why": "The same with the caps of M-1x: the name is not defined."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-paper"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "margin_not_defined"
+     },
+     "why": "M-paper is a fixed figure of the paper files, not a scenario an -exec run can select (SPEC 3, IC-89)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-broker-written"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "margin_not_defined"
+     },
+     "why": "M-broker-written is unset and not built (SPEC 3)."
     },
     {
      "specs": [
@@ -510,6 +506,103 @@
       "refusal": "margin_not_defined"
      },
      "why": "An extra key in margin (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2",
+      "overrides": {
+       "target_R": "10"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "target_R is a fixed figure of the file and not a setting, also at its own value."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "fixture",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "0.01",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2",
+      "overrides": {
+       "A_0": "50000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "An A_0 override and a fixture cost: the override is tested first (INTERFACE 2)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2",
+      "overrides": {
+       "A_0": "25000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "A_0 is a fixed figure and not a setting, also at the file's own value."
     },
     {
      "specs": [
@@ -660,6 +753,480 @@
       ]
      },
      "why": "Allowed: 0.0025 for s_in and s_out, 0.03 for s_stop, c = 0.0005, the file's own paper commission. The entry pays 0.0025, the stop 0.03. long: in 100.6025, out 98.97, -1.6335 a share, x 200 = -326.7."
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "overrides": {
+       "target_R": "10"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "target_R is a fixed figure of the file and not a setting, also at its own value."
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through",
+      "A-nb2025",
+      "A-nb2026"
+     ],
+     "run": {
+      "overrides": {
+       "A_0": "25000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "A_0 is a fixed figure and not a setting, also at the file's own value."
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through",
+      "A-nb2025",
+      "A-nb2026"
+     ],
+     "run": {
+      "overrides": {
+       "A_0": "50000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "A_0 is a fixed figure and not a setting."
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "margin": {
+       "scenario": "M-paper"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "margin_not_defined"
+     },
+     "why": "A paper file has no margin field. Its cap of 4 is fixed, so naming M-paper is refused with that field's reason (IC-79)."
+    }
+   ]
+  },
+  {
+   "case": "target_R in the notebook files",
+   "note": "Entry 100.50, stop 99.00. Bar 11:00 opens at 102.00 and trades to 118.50, beyond 10 times the stop distance (115.50); the last close is 111.00.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "100.60",
+        1000
+       ],
+       [
+        "09:37",
+        "10:59",
+        "100.70",
+        1000
+       ],
+       [
+        "11:01",
+        "15:58",
+        "110.50",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "111.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ],
+       "11:00": [
+        "102.00",
+        "118.50",
+        "102.00",
+        "110.00",
+        1000
+       ]
+      }
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 1742.834,
+        "ret": 0.06971336,
+        "aum": 26742.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "15:59",
+        "exit_ref": 111.0,
+        "exit_price": 111.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 10.499,
+        "net": 1742.834,
+        "flags": []
+       }
+      ]
+     },
+     "why": "No override. No target: held to the last close. long: in 100.50, out 111.0, x 166 less commission = 1742.834."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {
+      "overrides": {
+       "target_R": "inf"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 1742.834,
+        "ret": 0.06971336,
+        "aum": 26742.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "15:59",
+        "exit_ref": 111.0,
+        "exit_price": 111.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 10.499,
+        "net": 1742.834,
+        "flags": []
+       }
+      ]
+     },
+     "why": "target_R is a setting of this file and inf is its own value: the run is ordinary and nothing changes (IC-89). No target: held to the last close. long: in 100.50, out 111.0, x 166 less commission = 1742.834."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {
+      "overrides": {
+       "target_R": "5"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "target_R is inf in this file, settled and with no alternative: 5 is refused (IC-06)."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {
+      "overrides": {
+       "target_R": "10"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "target_R is inf in this file, settled and with no alternative: 10 is refused (IC-06)."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 2489.834000000007,
+        "ret": 0.09959336000000028,
+        "aum": 27489.834000000006,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 115.50000000000004,
+        "exit_bar": "11:00",
+        "exit_ref": 115.50000000000004,
+        "exit_price": 115.50000000000004,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 14.999000000000043,
+        "net": 2489.834000000007,
+        "flags": []
+       }
+      ]
+     },
+     "why": "No override. Out at the target. long: in 100.50, out 115.50000000000004, x 166 less commission = 2489.834."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {
+      "overrides": {
+       "target_R": "10"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 2489.834000000007,
+        "ret": 0.09959336000000028,
+        "aum": 27489.834000000006,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 115.50000000000004,
+        "exit_bar": "11:00",
+        "exit_ref": 115.50000000000004,
+        "exit_price": 115.50000000000004,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 14.999000000000043,
+        "net": 2489.834000000007,
+        "flags": []
+       }
+      ]
+     },
+     "why": "target_R is a setting of this file and 10 is its own value: the run is ordinary and nothing changes (IC-89). Out at the target. long: in 100.50, out 115.50000000000004, x 166 less commission = 2489.834."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {
+      "overrides": {
+       "target_R": "5"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "target_R is 10 in this file, settled and with no alternative: 5 is refused."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {
+      "overrides": {
+       "target_R": "inf"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "target_R is 10 in this file, settled and with no alternative: inf is refused."
     }
    ]
   },
@@ -1408,7 +1975,7 @@
       "cost": {
        "scenario": "fixture",
        "s_in": "0.01",
-       "s_out": "-0.005",
+       "s_out": "0.01",
        "s_stop": "0.01",
        "c": "0.0035"
       },
@@ -1420,7 +1987,7 @@
       "status": "refused",
       "refusal": "cost_not_defined"
      },
-     "why": "fixture: s_out is below zero."
+     "why": "A cost scenario called fixture is not defined (IC-86, IC-89), here with the figures of S1."
     },
     {
      "specs": [
@@ -1440,10 +2007,10 @@
       },
       "cost": {
        "scenario": "fixture",
-       "s_in": "0.01",
-       "s_out": "0.01",
-       "s_stop": "0.01",
-       "c": "-0.001"
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
       },
       "margin": {
        "scenario": "M-1x"
@@ -1453,131 +2020,7 @@
       "status": "refused",
       "refusal": "cost_not_defined"
      },
-     "why": "fixture: c is below zero."
-    },
-    {
-     "specs": [
-      "B1-exec.text",
-      "B1-exec.code",
-      "B2-exec.text",
-      "B2-exec.code"
-     ],
-     "run": {
-      "first": "2099-01-27",
-      "entry_level": "E1",
-      "delays": {
-       "feed": "1",
-       "wait": "0",
-       "proc": "1",
-       "tx": "1"
-      },
-      "cost": {
-       "scenario": "S1"
-      },
-      "margin": {
-       "scenario": "fixture",
-       "long": "four",
-       "short": "2"
-      }
-     },
-     "expect": {
-      "status": "refused",
-      "refusal": "margin_not_defined"
-     },
-     "why": "fixture margin: the long cap is not a number."
-    },
-    {
-     "specs": [
-      "B1-exec.text",
-      "B1-exec.code",
-      "B2-exec.text",
-      "B2-exec.code"
-     ],
-     "run": {
-      "first": "2099-01-27",
-      "entry_level": "E1",
-      "delays": {
-       "feed": "1",
-       "wait": "0",
-       "proc": "1",
-       "tx": "1"
-      },
-      "cost": {
-       "scenario": "S1"
-      },
-      "margin": {
-       "scenario": "fixture",
-       "long": "2",
-       "short": "NaN"
-      }
-     },
-     "expect": {
-      "status": "refused",
-      "refusal": "margin_not_defined"
-     },
-     "why": "fixture margin: the short cap is not a number."
-    },
-    {
-     "specs": [
-      "B1-exec.text",
-      "B1-exec.code",
-      "B2-exec.text",
-      "B2-exec.code"
-     ],
-     "run": {
-      "first": "2099-01-27",
-      "entry_level": "E1",
-      "delays": {
-       "feed": "1",
-       "wait": "0",
-       "proc": "1",
-       "tx": "1"
-      },
-      "cost": {
-       "scenario": "S1"
-      },
-      "margin": {
-       "scenario": "fixture",
-       "long": "0",
-       "short": "2"
-      }
-     },
-     "expect": {
-      "status": "refused",
-      "refusal": "margin_not_defined"
-     },
-     "why": "fixture margin: a cap of zero; both must be above zero."
-    },
-    {
-     "specs": [
-      "B1-exec.text",
-      "B1-exec.code",
-      "B2-exec.text",
-      "B2-exec.code"
-     ],
-     "run": {
-      "first": "2099-01-27",
-      "entry_level": "E1",
-      "delays": {
-       "feed": "1",
-       "wait": "0",
-       "proc": "1",
-       "tx": "1"
-      },
-      "cost": {
-       "scenario": "S1"
-      },
-      "margin": {
-       "scenario": "fixture",
-       "long": "2",
-       "short": "0"
-      }
-     },
-     "expect": {
-      "status": "refused",
-      "refusal": "margin_not_defined"
-     },
-     "why": "fixture margin: a cap of zero on the short side."
+     "why": "The same with the four figures of S-2, which a run now hands over beside itself."
     },
     {
      "specs": [
@@ -1607,7 +2050,7 @@
       "status": "refused",
       "refusal": "cost_not_defined"
      },
-     "why": "An extra key in cost beside S1."
+     "why": "An extra key in cost beside S1 (IC-87)."
     },
     {
      "specs": [
@@ -1641,7 +2084,127 @@
       "status": "refused",
       "refusal": "cost_not_defined"
      },
-     "why": "An extra key in cost beside the four of Grid."
+     "why": "An extra key in cost beside the four of Grid (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "fixture",
+       "long": "2.00",
+       "short": "1.50"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "margin_not_defined"
+     },
+     "why": "A margin scenario called fixture is not defined (IC-89)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "fixture",
+       "long": "1.00",
+       "short": "1.00"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "margin_not_defined"
+     },
+     "why": "The same with the caps of M-1x: the name is not defined."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-paper"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "margin_not_defined"
+     },
+     "why": "M-paper is a fixed figure of the paper files, not a scenario an -exec run can select (SPEC 3, IC-89)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-broker-written"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "margin_not_defined"
+     },
+     "why": "M-broker-written is unset and not built (SPEC 3)."
     },
     {
      "specs": [
@@ -1690,6 +2253,74 @@
        "tx": "1"
       },
       "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "target_R": "10"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "target_R is not a setting of a Strategy B file."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "fixture",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "0.01",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "A_0": "50000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "An A_0 override and a fixture cost: the override is tested first (INTERFACE 2)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
        "scenario": "Grid",
        "s_in": "0.01",
        "s_out": "0.01",
@@ -1705,6 +2336,38 @@
       "refusal": "cost_not_defined"
      },
      "why": "Grid: 0.0005 is the paper commission of Strategy A. This file's own is 0.0035."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "A_0": "100000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "A_0 is a fixed figure and not a setting, also at the file's own value."
     },
     {
      "specs": [
@@ -1771,30 +2434,2726 @@
       ]
      },
      "why": "Allowed. Entry and scheduled exit pay 0.0025; s_stop = 0.03 is not paid. long: in 135.2025, out 135.9975, 0.785 a share, x 757 = 594.245."
+    },
+    {
+     "specs": [
+      "B0-paper",
+      "B1-paper",
+      "B2-paper",
+      "B1-code-py",
+      "B1-code-matlab",
+      "B2-code-py",
+      "B2-code-matlab"
+     ],
+     "run": {
+      "overrides": {
+       "A_0": "100000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "A_0 is a fixed figure and not a setting, also at the file's own value."
+    },
+    {
+     "specs": [
+      "B0-paper",
+      "B1-paper",
+      "B2-paper",
+      "B1-code-py",
+      "B1-code-matlab",
+      "B2-code-py",
+      "B2-code-matlab"
+     ],
+     "run": {
+      "overrides": {
+       "A_0": "200000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "A_0 is a fixed figure and not a setting."
+    },
+    {
+     "specs": [
+      "B0-paper",
+      "B1-paper",
+      "B2-paper",
+      "B1-code-py",
+      "B1-code-matlab",
+      "B2-code-py",
+      "B2-code-matlab"
+     ],
+     "run": {
+      "overrides": {
+       "target_R": "10"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "Strategy B has no target and no such setting."
+    },
+    {
+     "specs": [
+      "B0-paper",
+      "B1-paper",
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "margin": {
+       "scenario": "M-paper"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "margin_not_defined"
+     },
+     "why": "A paper file has no margin field (IC-79)."
+    }
+   ]
+  },
+  {
+   "case": "Strategy A: strings that are not decimal strings",
+   "note": "The day of the first case. In a refused run one string is changed at a time.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "100.60",
+        1000
+       ],
+       [
+        "09:37",
+        "15:58",
+        "100.70",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ],
+       "11:00": [
+        "100.70",
+        "100.70",
+        "98.80",
+        "99.40",
+        1000
+       ]
+      }
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1/3",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "The delay feed is \"1/3\" (a fraction). It stands for a third of a second, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "1e1",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "The delay wait is \"1e1\" (an exponent). It stands for 10 seconds, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": ".5",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "The delay proc is \".5\" (no digit before the point). It stands for half a second, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1 "
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "The delay tx is \"1 \" (a space after it). It stands for 1 second, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": " 1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "The delay feed is \" 1\" (a space before it). It stands for 1 second, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "+1",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "The delay wait is \"+1\" (a plus sign). It stands for 1 second, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "1/3"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "lambda_stop is \"1/3\" (a fraction). It stands for a third of a second, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "1e3"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "lambda_stop is \"1e3\" (an exponent). It stands for 1000 seconds, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": ".5"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "lambda_stop is \".5\" (no digit before the point). It stands for half a second, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2 "
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "lambda_stop is \"2 \" (a space after it). It stands for 2 seconds, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "1/100",
+       "s_out": "1/100",
+       "s_stop": "0.01",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_in and s_out are \"1/100\" (a fraction). It stands for 0.01, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "1e-2",
+       "s_out": "1e-2",
+       "s_stop": "0.01",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_in and s_out are \"1e-2\" (an exponent). It stands for 0.01, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": ".01",
+       "s_out": ".01",
+       "s_stop": "0.01",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_in and s_out are \".01\" (no digit before the point). It stands for 0.01, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01 ",
+       "s_out": "0.01 ",
+       "s_stop": "0.01",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_in and s_out are \"0.01 \" (a space after it). It stands for 0.01, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "3/100",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_stop is \"3/100\" (a fraction). It stands for 0.03, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "3e-2",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_stop is \"3e-2\" (an exponent). It stands for 0.03, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": ".03",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_stop is \".03\" (no digit before the point). It stands for 0.03, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "0.03 ",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_stop is \"0.03 \" (a space after it). It stands for 0.03, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "0.01",
+       "c": "1/200"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: c is \"1/200\" (a fraction). It stands for 0.005, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "0.01",
+       "c": "5e-3"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: c is \"5e-3\" (an exponent). It stands for 0.005, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "0.01",
+       "c": ".005"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: c is \".005\" (no digit before the point). It stands for 0.005, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "0.01",
+       "c": "0.005 "
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: c is \"0.005 \" (a space after it). It stands for 0.005, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E0",
+      "delays": {
+       "feed": "1/3",
+       "wait": "1e1",
+       "proc": ".5",
+       "tx": "1 "
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -305.4,
+        "ret": -0.012216,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.51,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "11:00",
+        "exit_ref": 99,
+        "exit_price": 98.99,
+        "exit_class": "resting_order_level",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.527,
+        "net": -305.4,
+        "R_real": 1.5,
+        "R_budget": -1.2216,
+        "R_stop": -1.018,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-06",
+        "kind": "open",
+        "side": 1,
+        "shares": 200,
+        "equity_status": "known",
+        "decision_bar_end_ts": "09:35:00",
+        "data_available_ts": "09:35:00",
+        "decision_ts": "09:35:00",
+        "order_submit_ts": "09:35:00",
+        "order_live_ts": "09:35:00",
+        "fill_ref_bar_start_ts": "09:35:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "09:36:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "09:35:00",
+        "ref_price": 100.5,
+        "fill_class": "idealised:zero_latency_next_print"
+       }
+      ]
+     },
+     "why": "Allowed. E0, S1. IC-87: a field that a run does not use is not looked at, whatever it holds. At E0 all four delays count as zero (INTERFACE 2), so the four strings that are not decimal strings change nothing. lambda_stop is tested at every entry level and is valid. 200 = 250/1.25. long: in 100.51, out 98.99, -1.527 a share, x 200 = -305.4."
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "delays": {
+       "feed": "1/3",
+       "wait": "1e1",
+       "proc": ".5",
+       "tx": "1 "
+      },
+      "lambda_stop": "1/3"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": -249.166,
+        "ret": -0.00996664,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "11:00",
+        "exit_ref": 99,
+        "exit_price": 99,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.501,
+        "net": -249.166,
+        "R_real": 1.5,
+        "R_budget": -0.996664,
+        "R_stop": -1.0006666666666666,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Allowed. IC-87: a field that a run does not use is not looked at, whatever it holds. This file has neither delays nor lambda_stop (IC-79), so strings that are not decimal strings change nothing there. 166 = floor(250/1.50). long: in 100.50, out 99.00, -1.501 a share, x 166 = -249.166."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {
+      "delays": {
+       "feed": "1/3",
+       "wait": "1e1",
+       "proc": ".5",
+       "tx": "1 "
+      },
+      "lambda_stop": "1/3"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": -249.166,
+        "ret": -0.00996664,
+        "aum": 24750.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "11:00",
+        "exit_ref": 99.0,
+        "exit_price": 99.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.501,
+        "net": -249.166,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Allowed. IC-87: a field that a run does not use is not looked at, whatever it holds. This file has neither delays nor lambda_stop (IC-79), so strings that are not decimal strings change nothing there. 166 = floor(250/1.50). long: in 100.50, out 99.0, x 166 less commission = -249.166."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {
+      "delays": {
+       "feed": "1/3",
+       "wait": "1e1",
+       "proc": ".5",
+       "tx": "1 "
+      },
+      "lambda_stop": "1/3"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": -249.166,
+        "ret": -0.00996664,
+        "aum": 24750.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 115.50000000000004,
+        "exit_bar": "11:00",
+        "exit_ref": 99.0,
+        "exit_price": 99.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "stop",
+        "stop_exit_ref": "resting_level",
+        "result_per_share": -1.501,
+        "net": -249.166,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Allowed. IC-87: a field that a run does not use is not looked at, whatever it holds. This file has neither delays nor lambda_stop (IC-79), so strings that are not decimal strings change nothing there. 166 = floor(250/1.50). long: in 100.50, out 99.0, x 166 less commission = -249.166."
+    }
+   ]
+  },
+  {
+   "case": "Strategy B: strings that are not decimal strings",
+   "note": "The day of the case \"Strategy B\". In a refused run one string is changed at a time.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "10:28",
+        "132.00",
+        1000
+       ],
+       [
+        "10:29",
+        "10:29",
+        "135.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "135.10",
+        1
+       ],
+       [
+        "10:31",
+        "15:58",
+        "135.20",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "136.00",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1/3",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "The delay feed is \"1/3\" (a fraction). It stands for a third of a second, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "1e1",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "The delay wait is \"1e1\" (an exponent). It stands for 10 seconds, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": ".5",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "The delay proc is \".5\" (no digit before the point). It stands for half a second, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1 "
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "The delay tx is \"1 \" (a space after it). It stands for 1 second, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": " 1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "The delay feed is \" 1\" (a space before it). It stands for 1 second, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "+1",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "delay_condition"
+     },
+     "why": "The delay wait is \"+1\" (a plus sign). It stands for 1 second, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "1/100",
+       "s_out": "1/100",
+       "s_stop": "0.01",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_in and s_out are \"1/100\" (a fraction). It stands for 0.01, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "1e-2",
+       "s_out": "1e-2",
+       "s_stop": "0.01",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_in and s_out are \"1e-2\" (an exponent). It stands for 0.01, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": ".01",
+       "s_out": ".01",
+       "s_stop": "0.01",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_in and s_out are \".01\" (no digit before the point). It stands for 0.01, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01 ",
+       "s_out": "0.01 ",
+       "s_stop": "0.01",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_in and s_out are \"0.01 \" (a space after it). It stands for 0.01, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "3/100",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_stop is \"3/100\" (a fraction). It stands for 0.03, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "3e-2",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_stop is \"3e-2\" (an exponent). It stands for 0.03, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": ".03",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_stop is \".03\" (no digit before the point). It stands for 0.03, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "0.03 ",
+       "c": "0.0035"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: s_stop is \"0.03 \" (a space after it). It stands for 0.03, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "0.01",
+       "c": "1/200"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: c is \"1/200\" (a fraction). It stands for 0.005, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "0.01",
+       "c": "5e-3"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: c is \"5e-3\" (an exponent). It stands for 0.005, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "0.01",
+       "c": ".005"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: c is \".005\" (no digit before the point). It stands for 0.005, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Grid",
+       "s_in": "0.01",
+       "s_out": "0.01",
+       "s_stop": "0.01",
+       "c": "0.005 "
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "Grid: c is \"0.005 \" (a space after it). It stands for 0.005, which would be allowed, but it is not a decimal string (IC-87)."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E0",
+      "delays": {
+       "feed": "1/3",
+       "wait": "1e1",
+       "proc": ".5",
+       "tx": "1 "
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 660.861,
+        "ret": 0.00660861,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:30",
+        "entry_ref": 135.1,
+        "entry_price": 135.11,
+        "entry_class": "idealised:zero_latency_next_print",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.873,
+        "net": 660.861,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ],
+      "orders": [
+       {
+        "date": "2099-01-27",
+        "kind": "open",
+        "side": 1,
+        "shares": 757,
+        "equity_status": "known",
+        "decision_bar_end_ts": "10:30:00",
+        "data_available_ts": "10:30:00",
+        "decision_ts": "10:30:00",
+        "order_submit_ts": "10:30:00",
+        "order_live_ts": "10:30:00",
+        "fill_ref_bar_start_ts": "10:30:00",
+        "lifetime_rule": "F-AX3",
+        "entry_expiry_ts": "10:31:00",
+        "outcome": "filled",
+        "gap_class": null,
+        "fill_ts": "10:30:00",
+        "ref_price": 135.1,
+        "fill_class": "idealised:zero_latency_next_print"
+       }
+      ]
+     },
+     "why": "Allowed. E0, S1. IC-87: a field that a run does not use is not looked at, whatever it holds. At E0 all four delays count as zero (INTERFACE 2), so the four strings that are not decimal strings change nothing. 757 = floor(100000/132.00 = 757.58); in B2-exec cap_d = 1.00 binds. long: in 135.11, out 135.99, 0.873 a share, x 757 = 660.861."
+    },
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "delays": {
+       "feed": "1/3",
+       "wait": "1e1",
+       "proc": ".5",
+       "tx": "1 "
+      },
+      "lambda_stop": "1/3"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Allowed. IC-87: a field that a run does not use is not looked at, whatever it holds. This file has neither delays nor lambda_stop (IC-79), so strings that are not decimal strings change nothing there. 757 = floor(100000/132.00 = 757.58). long: in 135.001, out 135.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "delays": {
+       "feed": "1/3",
+       "wait": "1e1",
+       "proc": ".5",
+       "tx": "1 "
+      },
+      "lambda_stop": "1/3"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Allowed. IC-87: a field that a run does not use is not looked at, whatever it holds. This file has neither delays nor lambda_stop (IC-79), so strings that are not decimal strings change nothing there. 757 = floor(100000/132.00 = 757.58). long: in 135.001, out 135.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "delays": {
+       "feed": "1/3",
+       "wait": "1e1",
+       "proc": ".5",
+       "tx": "1 "
+      },
+      "lambda_stop": "1/3"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1448.842,
+        "ret": 0.01448842,
+        "flags": [],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1462,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 1448.842,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Allowed. IC-87: a field that a run does not use is not looked at, whatever it holds. This file has neither delays nor lambda_stop (IC-79), so strings that are not decimal strings change nothing there. sd of 14 returns = 0.01035920, 0.02/sd = 1.93065, 1462 = floor(100000 x 1.93065 / 132.00). long: in 135.001, out 135.999, 0.991 a share, x 1462 = 1448.842."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {
+      "delays": {
+       "feed": "1/3",
+       "wait": "1e1",
+       "proc": ".5",
+       "tx": "1 "
+      },
+      "lambda_stop": "1/3"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 2,
+        "gross": 758.0,
+        "commission": 5.306,
+        "net": 752.694,
+        "ret": 0.007526939999999999,
+        "aum": 100752.694,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 758,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 752.694,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "Allowed. IC-87: a field that a run does not use is not looked at, whatever it holds. This file has neither delays nor lambda_stop (IC-79), so strings that are not decimal strings change nothing there. 758 = round(100000/132.00 = 757.58). long: in 135.00, out 136.00, 1.0 a share, x 758 = 752.694."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {
+      "delays": {
+       "feed": "1/3",
+       "wait": "1e1",
+       "proc": ".5",
+       "tx": "1 "
+      },
+      "lambda_stop": "1/3"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 2,
+        "gross": 1292.0,
+        "commission": 9.044,
+        "net": 1282.956,
+        "ret": 0.012829559999999999,
+        "aum": 101282.956,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1292,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1282.956,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "Allowed. IC-87: a field that a run does not use is not looked at, whatever it holds. This file has neither delays nor lambda_stop (IC-79), so strings that are not decimal strings change nothing there. sd of 14 returns ending at t-2 = 0.01172739, 1292 = round(100000 x 1.70541 / 132.00). long: in 135.00, out 136.00, 1.0 a share, x 1292 = 1282.956."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {
+      "delays": {
+       "feed": "1/3",
+       "wait": "1e1",
+       "proc": ".5",
+       "tx": "1 "
+      },
+      "lambda_stop": "1/3"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1307,
+        "orders": 2,
+        "gross": 1307.0,
+        "commission": 9.149000000000001,
+        "net": 1297.851,
+        "ret": 0.01297851,
+        "aum": 101297.851,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011594774356647545
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1307,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1297.851,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "Allowed. IC-87: a field that a run does not use is not looked at, whatever it holds. This file has neither delays nor lambda_stop (IC-79), so strings that are not decimal strings change nothing there. sd of 15 returns ending at t-1 = 0.01159477, 1307 = round(100000 x 1.72491 / 132.00). long: in 135.00, out 136.00, 1.0 a share, x 1307 = 1297.851."
     }
    ]
   }
  ],
- "not_applicable": [
-  {
-   "specs": [
-    "A1-paper.touch",
-    "A1-paper.through",
-    "A2-paper.touch",
-    "A2-paper.through",
-    "A-nb2025",
-    "A-nb2026",
-    "B0-paper",
-    "B1-paper",
-    "B2-paper",
-    "B1-code-py",
-    "B1-code-matlab",
-    "B2-code-py",
-    "B2-code-matlab"
-   ],
-   "reason": "The file has neither a cost scenario nor a margin scenario; a run that gives it one is refused under IC-79."
-  }
- ],
+ "not_applicable": [],
  "withheld": [],
  "spec_questions": []
 }

@@ -1,4 +1,6 @@
 """What a session accumulates while it is modelled, and how it is written out."""
+from fractions import Fraction
+
 from .common import num
 
 
@@ -9,6 +11,7 @@ class Session:
         self.unpriced = False
         self.trades, self.decisions, self.orders = [], [], []
         self.recovered = self.warmup = self.own = False
+        self.band_vwap = [0, 0]                         # IC-90
         self.fields = {}
 
     def flag(self, *names):
@@ -63,9 +66,13 @@ class Session:
         net = t["shares"] * rps if status == "priced" else None
         t["net"] = num(net)
         if self.cfg.strategy == "A":
-            r = t.pop("_R_real")
+            r, cfg = t.pop("_R_real"), self.cfg
             t["R_real"] = num(r)
-            t["R_budget"] = None if net is None else num(net / (eq.A / 100))
+            if cfg.family == "exec" and t["shares"] is not None and eq.known:   # IC-90
+                t["account_risk"] = num(t["shares"] * (
+                    r + cfg.s_in + cfg.s_stop + 2 * cfg.c) / eq.A)
+            t["R_budget"] = None if net is None else num(
+                net / (eq.A * Fraction(cfg.fixed["risk_fraction"])))
             t["R_stop"] = num(rps / r) if rps is not None and r > 0 else None
             t["adv_net"] = num(t["shares"] * adv) if (
                 adv is not None and status == "priced") else None
@@ -82,4 +89,5 @@ def new_trade(date, side, shares, minute_name, ref, price, fill_class):
             "exit_price": None, "exit_class": None, "exit_type": None,
             "stop_exit_ref": None, "adv_exit_ref": None, "adv_exit_price": None,
             "R_real": None, "R_budget": None, "R_stop": None, "adv_net": None,
+            "account_risk": None, "entry_participation": None, "exit_participation": None,
             "flags": set(), "rps": None}

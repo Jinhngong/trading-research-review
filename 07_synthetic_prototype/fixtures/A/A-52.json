@@ -106,11 +106,7 @@
       "A2-paper.touch",
       "A2-paper.through"
      ],
-     "run": {
-      "overrides": {
-       "A_0": "20"
-      }
-     },
+     "run": {},
      "expect": {
       "status": "completed",
       "sessions": {
@@ -133,18 +129,17 @@
       },
       "trades": []
      },
-     "why": "No order; a zero, recorded; the equity stays known. | 2099-01-06: risk term 0.2/1.60 = 0.125, cap term 80/100.60 = 0.795: N = 0"
+     "why": "No order; a zero, recorded; the equity stays known. | 2099-01-06: risk term 0.2/1.60 = 0.125, cap term 80/100.60 = 0.795: N = 0",
+     "test_inputs": {
+      "A_0": "20"
+     }
     },
     {
      "specs": [
       "A-nb2025",
       "A-nb2026"
      ],
-     "run": {
-      "overrides": {
-       "A_0": "20"
-      }
-     },
+     "run": {},
      "expect": {
       "status": "completed",
       "sessions": {
@@ -161,7 +156,10 @@
       },
       "trades": []
      },
-     "why": "SPEC 1.3 and 0.3: a zero count is a flat day. | 2099-01-06: floor(min(0.125, 0.795)) = 0 shares: the day is flat"
+     "why": "SPEC 1.3 and 0.3: a zero count is a flat day. | 2099-01-06: floor(min(0.125, 0.795)) = 0 shares: the day is flat",
+     "test_inputs": {
+      "A_0": "20"
+     }
     },
     {
      "specs": [
@@ -182,9 +180,6 @@
       },
       "margin": {
        "scenario": "M-maint-ref"
-      },
-      "overrides": {
-       "A_0": "20"
       }
      },
      "expect": {
@@ -210,7 +205,10 @@
       "trades": [],
       "orders": []
      },
-     "why": "No order; a zero, recorded. | 2099-01-06: risk term 0.2/1.50 = 0.133, cap term 80/100.50 = 0.796 (26.6/100.50 = 0.265 for TQQQ): N = 0"
+     "why": "No order; a zero, recorded. | 2099-01-06: risk term 0.2/1.50 = 0.133, cap term 80/100.50 = 0.796 (26.6/100.50 = 0.265 for TQQQ): N = 0",
+     "test_inputs": {
+      "A_0": "20"
+     }
     }
    ]
   },
@@ -575,11 +573,7 @@
       "A2-paper.touch",
       "A2-paper.through"
      ],
-     "run": {
-      "overrides": {
-       "A_0": "0"
-      }
-     },
+     "run": {},
      "expect": {
       "status": "completed",
       "sessions": {
@@ -601,7 +595,10 @@
       },
       "trades": []
      },
-     "why": "No order; a zero, recorded; `known`. | 2099-01-06: both terms are 0: N = 0"
+     "why": "No order; a zero, recorded; `known`. | 2099-01-06: both terms are 0: N = 0",
+     "test_inputs": {
+      "A_0": "0"
+     }
     },
     {
      "specs": [
@@ -622,9 +619,6 @@
       },
       "margin": {
        "scenario": "M-maint-ref"
-      },
-      "overrides": {
-       "A_0": "0"
       }
      },
      "expect": {
@@ -649,7 +643,10 @@
       "trades": [],
       "orders": []
      },
-     "why": "No order; a zero, recorded; `known`. | 2099-01-06: both terms are 0: N = 0"
+     "why": "No order; a zero, recorded; `known`. | 2099-01-06: both terms are 0: N = 0",
+     "test_inputs": {
+      "A_0": "0"
+     }
     }
    ]
   },

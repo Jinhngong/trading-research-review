@@ -7,7 +7,7 @@ from independent import run
 from independent.config import load_spec
 from independent.market import Market
 from independent.windows import Windows
-from independent.tests.synth import Data, mins, spec, weekdays
+from independent.tests.synth import Data, mins, run_tested, spec, weekdays
 
 N = 18
 DATES = weekdays(N)
@@ -34,8 +34,9 @@ def at(out, date, tau=None):
     return next(d for d in out["decisions"] if (d["date"], d["tau"]) == (date, tau))
 
 
-def go(data, spec_id, dates=DATES, first=T, last=T, **changes):
-    return run(data.build(), spec(spec_id, dates, first=first, last=last, **changes))
+def go(data, spec_id, dates=DATES, first=T, last=T, test_inputs=None, **changes):
+    return run_tested(data.build(), spec(spec_id, dates, first=first, last=last, **changes),
+                      test_inputs)
 
 
 class Signals(unittest.TestCase):
@@ -194,9 +195,9 @@ class BandWindow(unittest.TestCase):
     """SPEC §4.5."""
 
     def windows(self, data, rule):
-        market = Market(data.build(), "B")
-        return Windows(market, DATES[0], {"window_rule": rule, "pc_rule": "carry_verified"},
-                       load_spec("B2-paper")["fixed"])
+        fixed = load_spec("B2-paper")["fixed"]
+        return Windows(Market(data.build(), "B"), DATES[0], "carry_verified", rule,
+                       fixed["window"], fixed["vol_returns"], fixed["vol_divisor"])
 
     def both(self, data, index, time="09:59"):
         return [self.windows(data, rule).band(index, mins(time))
@@ -526,7 +527,7 @@ class InsideTheSession(unittest.TestCase):
 
     def test_zero_size_and_unknown_equity(self):
         data = history().flat(T, "10:29", "10:29", "102")
-        out = go(data, "B1-exec.text", overrides={"A_0": "99"})
+        out = go(data, "B1-exec.text", test_inputs={"A_0": "99"})
         self.assertEqual((at(out, T)["flags"], out["orders"], at(out, T)["ret"]),
                          (["no_order_zero_size"], [], 0.0))
         data.drop(T, "10:31").flat(DATES[16], "10:29", "10:29", "102")

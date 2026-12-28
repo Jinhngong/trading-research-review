@@ -1,5 +1,5 @@
-"""run(data, run_spec): refusals, the session loop with account equity
-(SPEC §0.3), and the output of INTERFACE §3."""
+"""run(data, run_spec, test_inputs): refusals, the session loop with account
+equity (SPEC §0.3), and the output of INTERFACE §3."""
 
 import copy
 from collections import namedtuple
@@ -10,21 +10,24 @@ from .codefiles import run_code_file
 from .config import LABEL, Refusal, build_config
 from .market import InputError, Market
 from .notebooks import run_notebook
-from .record import number
+from .record import BAND_VWAP, number
 from .strategy_a import StrategyA
 from .strategy_b import StrategyB
 
-SessionResult = namedtuple("SessionResult", "date status ret own known recovered")
+SessionResult = namedtuple("SessionResult", "date status ret own known flags")
 
 
-def run(data, run_spec):
-    """The one entry point.  Neither argument is modified."""
+def run(data, run_spec, test_inputs=None):
+    """The one entry point.  No argument is modified.  `test_inputs` stands
+    beside the run and never inside it; an ordinary run has none (IC-89)."""
+    # Shown as given, and as null for an empty object too (INTERFACE §3).
+    test_inputs = None if test_inputs == {} else copy.deepcopy(test_inputs)
     try:
-        config = build_config(run_spec)
+        config = build_config(run_spec, test_inputs)
     except Refusal as refusal:
-        # AMBIGUOUS: (AMB-42) no passage says whether a refusal or a fault of the input (IC-80, IC-87) comes first; the refusals are tested before the data is loaded.
+        # IC-87: refused before the data and the dates are looked at.
         return {"label": LABEL, "status": "refused", "refusal": refusal.reason,
-                "settings": refusal.settings}
+                "settings": refusal.settings, "test_inputs": test_inputs}
     market = Market(data, config.strategy)
     _check_dates(config, market)
     if config.family == "nb":
@@ -34,7 +37,8 @@ def run(data, run_spec):
     else:
         parts = _run_sessions(config, market)
     out = {"label": LABEL, "status": "completed", "spec_id": config.spec_id,
-           "settings": dict(config.settings), "run": copy.deepcopy(config.run_as_given)}
+           "settings": dict(config.settings), "run": copy.deepcopy(config.run_as_given),
+           "test_inputs": test_inputs}
     out.update(parts)
     return out
 
@@ -43,8 +47,7 @@ def _check_dates(config, market):
     """IC-87: history_start, first and last are calendar sessions in that order."""
     names = ["history_start", "first", "last"]
     if config.family in ("nb", "code"):
-        # AMBIGUOUS: (AMB-41) IC-87 makes no exception, and INTERFACE §2 says notebook and code files ignore `first`; an ignored field is not tested, as in IC-79.
-        names.remove("first")
+        names.remove("first")  # they have no use for it: not checked (IC-87)
     dates = [getattr(config, name) for name in names]
     if any(date not in market.close_of for date in dates) or dates != sorted(dates):
         raise InputError("%s: not calendar sessions in that order: %r" % (names, dates))
@@ -56,9 +59,10 @@ def _run_sessions(config, market):
     strategy = (StrategyA if config.strategy == "A" else StrategyB)(config, market)
     fixed_equity = config.settings["equity_rule"] == "fre"
     commission = config.costs.c
-    equity = Fraction(config.A_0)
+    equity = config.A_0
     parts = {"sessions": [], "trades": [], "decisions": [], "orders": []}
     results = []
+    band_vwap = dict.fromkeys(BAND_VWAP, 0) if strategy.counts_band_vwap else None
     for index, date in enumerate(market.dates):
         if not config.first <= date <= config.last:
             continue
@@ -77,17 +81,19 @@ def _run_sessions(config, market):
         session.update(outcome.extra)
         parts["sessions"].append(session)
         parts["trades"].extend(
-            trade.as_dict(commission, equity, status == "priced", strategy.with_r)
+            trade.as_dict(commission, equity, status == "priced", strategy.r_unit)
             for trade in outcome.trades)
         parts["decisions"].extend(outcome.decisions)
+        for name in outcome.band_vwap:
+            band_vwap[name] += 1  # IC-90: priced or not
         parts["orders"].extend(dict(order, equity_status=equity_status)  # IC-85
                                for order in outcome.orders)
         results.append(SessionResult(
             date, status, ret, outcome.unpriced, equity is not None,
-            "recovered_second_source" in flags))
+            session["flags"]))
         if not fixed_equity:
             equity = _next_equity(equity, status, net)
-    parts["cell"] = build_cell(results, additive=fixed_equity)
+    parts["cell"] = build_cell(results, band_vwap, additive=fixed_equity)
     return parts
 
 

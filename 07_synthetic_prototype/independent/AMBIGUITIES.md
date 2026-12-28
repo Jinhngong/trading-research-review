@@ -1,24 +1,104 @@
 # Points where the text leaves a choice
 
-Prototype, provisional configuration. Blind independent implementation (gate S4). Written from `specs/` and `schemas/` only. In line with version 0.4 of the conventions (IC-01 to IC-88) and of the interface.
+Prototype, provisional configuration. Blind independent implementation (gate S4). Written from `specs/` and `schemas/` only. In line with version 0.6 of the conventions as they stood on 29 December 2026 at 02:46 (IC-01 to IC-94) and of the interface.
 
 Point numbers do not change. An open point carries the same number in the code, on a line marked `# AMBIGUOUS:`. A settled point has no such line; the code cites the convention instead. None of these readings is approved, and none was chosen by a result.
 
 ## 1. Open
 
-Both points are new in version 0.4 and concern faulty runs only. No figure of a valid run depends on them.
+None of these changes a figure of an ordinary run on well-formed data with the delivered files.
 
-| No. | Passages | Readings | Built |
+| No. | Point | Passages | Readings | Built |
+|---|---|---|---|---|
+| AMB-58 | A specification file that does not fit, and a run that is refused | IC-94 and INTERFACE §2 give no order | Error first; refusal first | Error first. Only `unknown_spec` comes before it, because then there is no file |
+| AMB-59 | An invalid volume in a second source that cannot be used | IC-80 (stops); IC-63 (such a source is not used at all) | Tested; not tested | Not tested |
+| AMB-61 | An extra key inside `delays` | IC-87 names `cost` and `margin` only; `run.schema.json` allows no other key and gives no consequence | Refused; ignored | Ignored |
+| AMB-63 | The keys of a file beside its three blocks, such as `family`, `instrument` and `fixed_follows_setting` | IC-94 names `fixed`, `settings`, the margin scenarios and the cost model | Compared; not compared | Not compared. `strategy` and `family` choose the program part, and the blocks must then fit it |
+| AMB-64 | How deep "a key that is missing or unknown" goes | IC-94, second item | Names of the settings and fields only; every level | Every level: each setting and field must have the keys of `spec_config.schema.json`. Only `note` may be absent |
+| AMB-65 | A file whose blocks contradict each other | IC-94; `fixed_follows_setting`; SPEC §4.6, §4.9 | Run what `fixed` holds; stop | Stops when `position_rule` or `previous_close` is not that of `signal_reading`, or the volatility window is not that of `V-consecutive`: the output would carry the name of another rule. A `not_built` list that holds the file's own value is not noticed, because IC-94 says the lists are not read by a program |
+
+### Recorded conflicts, built as before
+
+IC-17 (the end of a halt counts from the recorded time), both halves of IC-91 and IC-93 (`SX-adv` can be the entry's own print) were checked against SPEC §2.3, §2.5 and §2.6 with their new paragraphs. The program already did what the text calls "built". No rule was changed. Tests: `OpenPointsOfSection15`.
+
+IC-83 with its additions (Strategy A in 7a and 7b, "reached" by the file's own test, and a fill at or beyond the stop with no later bar): the program already did this. Tests: `LevelsBeforeAnExitInTheEntrysBar`.
+
+### Provenance
+
+Correction by the coordinator: when the `gap_class` passage of INTERFACE §3.4 was changed, the coordinator had already seen a difference between the two programs, and the statement that it came from "a question about the text" and from no program's result was false; no figure and no value beyond the text was given to me.
+
+Some of the changes in section 3 also follow from differences between the two programs, found by a reviewer. I was not told which.
+
+One remark on IC-83, with no effect on what is built: the three cases are complete for sessions that end at 16:00 or 13:00. A calendar with a close one minute after an ordinary fill reference would give an ordinary scheduled exit in the entry's bar. No such early close exists.
+
+Not checked, because the texts are not in this folder: VAL §3 (assertion 7 and its case 7a), VAL §5, VAL §7 and DEC. IC-83, IC-86, IC-90 and IC-91 are the only source used for what they say.
+
+### Does the program do what IC-83 says?
+
+Yes, and no rule was changed for version 0.6. The sentences that decide:
+
+| Case | Decided by | Where |
+|---|---|---|
+| 7a | SPEC §2.6, scheduled exit, row `G-notrade`; IC-28; IC-91 for a halt that begins inside the last minute | `orders.scheduled_exit` |
+| 7b | SPEC §2.5, "Proxy price"; IC-21; SPEC §2.6 for a last bar that exists | `orders.price_opening`, then `scheduled_exit` |
+| 7c | SPEC §4.2 at `p[τ]`; IC-26 (a fill bar before `τ` is no longer working) | `strategy_b._Day` |
+| Stop or target in the entry's bar | SPEC §1.1 and §2.3, the scan starts at the fill bar | `strategy_a._hold` |
+| Fill at or beyond the stop | SPEC §2.3 and §2.5: bar `b + 1` or later, else `G-data` | `strategy_a._exit_through_stop` |
+
+## 2. The last text of version 0.6 (29 December 2026, 02:46)
+
+| No. | Point | Settled by | Effect on the code |
 |---|---|---|---|
-| AMB-41 | IC-87; INTERFACE §2 ("Notebook and code files start at `history_start` and ignore `first`") | A notebook or code file run whose `first` is not a calendar session, or is out of order: the loader stops, or `first` is ignored | Ignored. IC-79 treats the other ignored fields the same way |
-| AMB-42 | IC-80; IC-87; INTERFACE §2 ("Refusals") | A run that would be refused, on data or dates that stop the loader: a refusal, or an error | The refusal. It is decided from the run and the specification file, before the data is loaded |
+| none | A second-source bar that fails its test, in a `G-notrade` minute | IC-92, as reworded | **Changed**: the minute is now `G-data` and stays missing. It kept its class before. Not inside a halt record (IC-64), and not from a source that cannot be used (IC-63) |
+| AMB-57 | A value in `settings` or in the manifest fields that the program does not know | IC-94, first item | **Changed**: `frozen.py` now tests the three blocks. Each value and each alternative or scenario must be one that is built. The caps and `target_R` are taken from the file |
+| none | A cost scenario that the file does not list | IC-94, first item | **Changed**: refused with `cost_not_defined`. The program had its own list. A margin scenario or an alternative that the file does not list was refused already |
+| none | Missing and unknown keys | IC-94, second item | **Changed** for `settings` and the manifest fields; same for `fixed` |
+| none | `vol_returns`, `vol_divisor`, and `position_rule` and `previous_close` in `-exec` files | IC-94 with SPEC §4.6 and §4.9 | **Changed**: compared with what the setting's name stands for. They were taken from the file, whatever the setting said. See AMB-65 |
+| AMB-53 | A price that is no string | IC-87, second item: a fault of the input, and what a program does is not defined. Agreed | Same: an error |
+| AMB-54 | A dividend `amount` that is neither `null` nor a decimal string | The same item. Agreed | Same: an error |
+| AMB-56 | Two rows for one minute, or two calendar entries for one date | The same item: for the audit at R2 to find. Agreed | Same: the last one counts |
+| AMB-60 | The 1% in `R_budget` | IC-94: it is `risk_fraction`. Agreed | Same |
+| AMB-62 | A second-source bar for a minute after an early close | IC-92: "any minute of a regular session". Agreed | Same: not used |
 
-Two passages that pull apart, where a later convention decides and is built:
+## 3. The texts before it, 29 December 2026, 01:17 to 01:31: IC-92, IC-94 and four items of IC-87
 
-- IC-42 writes `literal_input_unresolved` on a skipped day because of rule 4 of SPEC §4.10. The same rule says that the flag makes the cell `incomplete`. IC-88 leaves the class `null` when only skipped days carry it. An output can therefore show the flag and no class.
-- IC-10 and IC-76 would flag a recovered 09:30 bar in a warm-up session of Strategy B. IC-14 says a warm-up session carries no flag.
+The item numbers of IC-87 in this table are those of that text. The item on the form of the data came later and stands second now.
 
-## 2. Settled by version 0.4
+| No. | Point | Settled by | Effect on the code |
+|---|---|---|---|
+| none | What a second-source bar must pass | IC-92 | **Changed**: one test for every file and minute. Before, a bar with valid prices filled a missing minute also when its open or close lay outside its range; for an invalid delivered bar only the IC-07 test of the strategy was made |
+| none | A passing bar and the class `G-notrade` | IC-92, last sentences | Same: every minute, every file, and no recovery inside a halt record |
+| none | A decimal string | IC-87, first item | **Changed**: `1e3`, `.5`, `+1`, `5.` and strings with a space were read as numbers, in prices, delays, `lambda_stop`, `Grid` and test inputs |
+| AMB-51 | A JSON number in the run | IC-87: not defined | **Changed**: refused with the field's reason, as a test input is. It was read as the decimal it shows |
+| none | Two dividend records for one date | IC-87, second item | **Changed**: an error. They were added up |
+| none | A field that should hold an object | IC-87, third item | **Changed** for `overrides` and `delays`, where an empty list, `""`, `0` and `false` counted as nothing. Same for `margin`, `cost` and `test_inputs` |
+| AMB-55 | `delays` that is no object, at `E0` or in a file without delays | IC-87, fourth item, added while this was being built | Not looked at. Same as before this round; a stricter reading was built for a short time and removed |
+| none | The `fixed` block | IC-94 | **Changed**: `frozen.py` lists every key of every file. A key that is missing or unknown, a text the program was not written for, or a number of the wrong form stops it with `SpecError`. Passed over before: `entry_bar`, `exit_scan_from`, `level_of_record`, `stop_exit_of_record`, `fill`, `sizing`, `arithmetic`, `skip_test`, `rounding`, `volatility`, `target_test` in `-exec` files, `position_rule` in code files, and `target_vol` and `max_leverage` in `B1` code files. An unknown text in `target_test`, `previous_close`, `listing`, `sizing_type` or `bars_after_early_close` ran as the other branch. Lengths of the windows had a default in the code |
+
+How each key of `fixed` is treated now. *Taken from the file*: `A_0`, `risk_fraction`, `cap`, `target_R`, `tick`, `commission_per_share`, `slippage_per_share`, `min_commission_per_order`, `window`, `vol_target`, and `target_vol` and `max_leverage` in `B2` code files. *Taken, among the texts the program knows*: `target_test` (paper and notebook), `bars_after_early_close`, `position_rule` and `previous_close` (paper files), `listing`, `sizing_type`. *Compared*: everything else. `sizing` must repeat the cap and the volatility target of the same file, and `skip_test`, `rounding` and `volatility` must be those of its `listing`.
+
+## 4. Settled by version 0.6, first text
+
+| No. | Point | Settled by | Effect on the code |
+|---|---|---|---|
+| AMB-41 | `first` of a notebook or code file run | IC-87 | Same |
+| AMB-42 | A refusal, or an error of the data or dates | IC-87 | Same: the refusal comes first |
+| none | A skipped day with a flag and no class | IC-42, last sentence | Same |
+| AMB-45 | `target_R` inside `overrides` at the file's own value, first read as refused | IC-89, last bullet, as reworded on 29 December 2026 | **Changed**: accepted, and it changes nothing |
+| AMB-43 | `test_inputs = {}` | IC-89: the same as none | Same, except that the output now shows `null` (AMB-52) |
+| AMB-44 | A test input given as a JSON number | IC-89: refused | **Changed**: accepted before |
+| AMB-46 | `ann_return` too large for a double | IC-90: `null` | Same |
+| AMB-47 | A last minute listed `G-notrade` with a halt in force at the close | IC-91 and IC-83: the class of the minute decides. IC-91 is a recorded conflict and waits for a decision | Same |
+| AMB-48 | Strategy B, a `G-data` minute after the last decision | IC-28: no effect while the last regular bar exists, or when a later bar exists; unpriced when it lies after the latest bar | Same |
+| AMB-49 | A notebook day of exactly six rows | IC-83, scope sentence | Same |
+| AMB-50 | The `settings` of a refused run | INTERFACE §2: the file's own values, before any override | **Changed** for a run refused after its overrides were accepted, which showed the changed settings |
+| none | A recovered bar read by a warm-up session | IC-76, last item: no flag | Same |
+| AMB-51 | A JSON number in the run's own `delays`, `lambda_stop` or `Grid` cost | IC-87, last two sentences: it breaks the form of a run, and what a program does with it is not defined | Same at that time: read as the decimal it shows. See section 3 |
+| AMB-52 | What the output shows for `test_inputs = {}` | INTERFACE §3: `null` | Same |
+
+**Changed** in version 0.6: a target multiple and `A_0` in `overrides`, and the scenarios called `fixture`, are refused and have become test inputs (IC-89). A starting capital below zero is refused. `A_0` is no longer listed among the `settings` of an output, because it is in `fixed` and not a setting. The figures of IC-90 are new. A fill-reference minute at or after the close has the `gap_class` `none`, also when the data set lists a class for it (INTERFACE §3.4); the class listed there was shown before.
+
+## 5. Settled by version 0.4
 
 "Same" means that the reading already built is the one the text now states.
 
@@ -28,11 +108,11 @@ Two passages that pull apart, where a later convention decides and is built:
 | AMB-22 | A notebook share count that is not a finite number | IC-69 | Same |
 | AMB-25 | A price of zero or less that a listing does not use | IC-41 | Same inside the regular session. **Changed** after an early close: such a price, or a close outside its range, now makes the day `unresolved` too |
 | AMB-40 | Flags at an undefined band while an order is working | IC-78 | Same |
-| AMB-01 | `Grid` values off the listed levels, settled in version 0.2 as accepted | IC-86 | **Changed**: refused. The new scenario `fixture` takes any four values |
+| AMB-01 | `Grid` values off the listed levels, settled in version 0.2 as accepted | IC-86 | **Changed**: refused. The scenario `fixture`, which took any four values, became a test input in version 0.6 |
 
 Other changes of version 0.4 that were on no list: `equity_status` on every order row (IC-85); an extra key in `cost` or `margin` is refused, and dates that are not calendar sessions in order are an error (IC-87); a code file is `incomplete` through its processed days only (IC-88). IC-83 and IC-84 were already built that way.
 
-## 3. Settled by version 0.3
+## 6. Settled by version 0.3
 
 | No. | Point | Settled by | Effect on the code |
 |---|---|---|---|
@@ -63,7 +143,7 @@ Other changes of version 0.4 that were on no list: `equity_status` on every orde
 
 Not a point of this list before: IC-76 says a notebook reads its first six rows together. **Changed** on a day without a direction: a recovered sixth row now sets the flag.
 
-## 4. Settled by version 0.2
+## 7. Settled by version 0.2
 
 | No. | Point | Settled by | Effect on the code |
 |---|---|---|---|

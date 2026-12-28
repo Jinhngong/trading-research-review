@@ -13,6 +13,8 @@
   "instrument",
   "register",
   "fixed",
+  "fixed_state",
+  "fixed_follows_setting",
   "settings",
   "manifest_fields",
   "rule_modules"
@@ -92,7 +94,7 @@
      "type": "string"
     },
     "revision": {
-     "type": "integer"
+     "type": "string"
     },
     "sha256": {
      "type": "string",
@@ -143,7 +145,6 @@
      "alternatives_state": {
       "enum": [
        "DEFINED ALTERNATIVE — UNREGISTERED",
-       "fixture only (IC-06)",
        null
       ]
      },
@@ -166,7 +167,31 @@
    "type": [
     "object",
     "null"
-   ]
+   ],
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "state",
+     "decision",
+     "defined_alternatives",
+     "alternatives_state",
+     "not_built"
+    ],
+    "properties": {
+     "state": {
+      "enum": [
+       "PROVISIONAL DEFAULT",
+       "SETTLED"
+      ]
+     },
+     "alternatives_state": {
+      "enum": [
+       "DEFINED ALTERNATIVE — UNREGISTERED",
+       null
+      ]
+     }
+    }
+   }
   },
   "rule_modules": {
    "type": "array",
@@ -190,6 +215,15 @@
      }
     },
     "additionalProperties": false
+   }
+  },
+  "fixed_state": {
+   "const": "SETTLED"
+  },
+  "fixed_follows_setting": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
    }
   }
  }

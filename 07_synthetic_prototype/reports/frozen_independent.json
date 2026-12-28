@@ -1,0 +1,6276 @@
+{
+ "label": "prototype, provisional configuration; synthetic",
+ "implementation": "independent",
+ "changed_values": 1042,
+ "ignored": 0,
+ "how": {
+  "another result": 89,
+  "stopped": 953
+ },
+ "rows": [
+  {
+   "spec": "A-nb2025",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "alternative not built: settings.target_R",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "arithmetic",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "bars_after_early_close",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "bars_after_early_close",
+   "value": "removed",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "cap",
+   "value": "0.5",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "commission_per_share",
+   "value": "0.9",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "missing key: fixed.arithmetic",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "missing key: fixed.bars_after_early_close",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "missing key: fixed.cap",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "missing key: fixed.commission_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "missing key: fixed.risk_fraction",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "missing key: fixed.target_test",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "missing key: settings.target_R",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "risk_fraction",
+   "value": "0.001",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "target_test",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "target_test",
+   "value": "through",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "target_test",
+   "value": "through by one tick",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "target_test",
+   "value": "touch",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2025",
+   "key": "value not built: settings.target_R",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "alternative not built: settings.target_R",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "arithmetic",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "bars_after_early_close",
+   "value": "kept",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "bars_after_early_close",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "cap",
+   "value": "0.5",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "commission_per_share",
+   "value": "0.9",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "missing key: fixed.arithmetic",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "missing key: fixed.bars_after_early_close",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "missing key: fixed.cap",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "missing key: fixed.commission_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "missing key: fixed.risk_fraction",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "missing key: fixed.target_test",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "missing key: settings.target_R",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "risk_fraction",
+   "value": "0.001",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "target_test",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "target_test",
+   "value": "strictly through",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "target_test",
+   "value": "through",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "target_test",
+   "value": "through by one tick",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A-nb2026",
+   "key": "value not built: settings.target_R",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "alternative not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "alternative not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "entry_levels",
+   "value": [
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "level_of_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "missing key: fixed.entry_levels",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "missing key: fixed.level_of_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "missing key: fixed.risk_fraction",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "missing key: fixed.stop_exit_of_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "missing key: fixed.target_R",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "missing key: fixed.target_test",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "missing key: fixed.tick",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "missing key: manifest_fields.cost_model",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "missing key: manifest_fields.margin_scenarios",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "missing key: settings.equity_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "missing key: settings.lifetime_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "missing key: settings.notrade_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "missing key: settings.opening_gap_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "risk_fraction",
+   "value": "0.001",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "CM-quote",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "EQ",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "scenario not built: manifest_fields.margin_scenarios",
+   "value": "M-broker-written",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "scenario not built: manifest_fields.margin_scenarios",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "scenario not built: manifest_fields.margin_scenarios and its caps",
+   "value": "M-broker-written",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "scenario not built: manifest_fields.margin_scenarios and its caps",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "stop_exit_of_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "target_R",
+   "value": "2",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "target_test",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "target_test",
+   "value": "strictly through",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "target_test",
+   "value": "through",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "target_test",
+   "value": "touch",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "tick",
+   "value": "3.00",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "CM-quote",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "EQ",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "value not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "value not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "value not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "value not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "value not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "value not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "alternative not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "alternative not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "any missing bar unpriced",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "rows present",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "cap",
+   "value": "0.5",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "commission_per_share",
+   "value": "0.9",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "entry_bar",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "exit_scan_from",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "missing key: fixed.cap",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "missing key: fixed.commission_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "missing key: fixed.entry_bar",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "missing key: fixed.exit_scan_from",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "missing key: fixed.risk_fraction",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "missing key: fixed.slippage",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "missing key: fixed.target_R",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "missing key: fixed.target_test",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "missing key: settings.equity_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "missing key: settings.lifetime_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "missing key: settings.notrade_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "missing key: settings.opening_gap_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "missing key: settings.paper_gap_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "risk_fraction",
+   "value": "0.001",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "slippage",
+   "value": "0.4",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "target_R",
+   "value": "2",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "target_test",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "target_test",
+   "value": "strictly through",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "target_test",
+   "value": "through by one tick",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "target_test",
+   "value": "touch",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "value not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "value not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "value not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "value not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "value not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "value not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "any missing bar unpriced",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.through",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "rows present",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "alternative not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "alternative not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "any missing bar unpriced",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "rows present",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "cap",
+   "value": "0.5",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "commission_per_share",
+   "value": "0.9",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "entry_bar",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "exit_scan_from",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "missing key: fixed.cap",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "missing key: fixed.commission_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "missing key: fixed.entry_bar",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "missing key: fixed.exit_scan_from",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "missing key: fixed.risk_fraction",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "missing key: fixed.slippage",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "missing key: fixed.target_R",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "missing key: fixed.target_test",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "missing key: settings.equity_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "missing key: settings.lifetime_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "missing key: settings.notrade_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "missing key: settings.opening_gap_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "missing key: settings.paper_gap_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "risk_fraction",
+   "value": "0.001",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "slippage",
+   "value": "0.4",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "target_R",
+   "value": "2",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "target_test",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "target_test",
+   "value": "strictly through",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "target_test",
+   "value": "through",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "target_test",
+   "value": "through by one tick",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "value not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "value not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "value not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "value not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "value not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "value not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "any missing bar unpriced",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-paper.touch",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "rows present",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "alternative not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "alternative not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "entry_levels",
+   "value": [
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "level_of_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "missing key: fixed.entry_levels",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "missing key: fixed.level_of_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "missing key: fixed.risk_fraction",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "missing key: fixed.stop_exit_of_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "missing key: fixed.target_R",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "missing key: fixed.target_test",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "missing key: fixed.tick",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "missing key: manifest_fields.cost_model",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "missing key: manifest_fields.margin_scenarios",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "missing key: settings.equity_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "missing key: settings.lifetime_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "missing key: settings.notrade_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "missing key: settings.opening_gap_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "risk_fraction",
+   "value": "0.001",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "CM-quote",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "EQ",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "scenario not built: manifest_fields.margin_scenarios",
+   "value": "M-broker-written",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "scenario not built: manifest_fields.margin_scenarios",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "scenario not built: manifest_fields.margin_scenarios and its caps",
+   "value": "M-broker-written",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "scenario not built: manifest_fields.margin_scenarios and its caps",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "stop_exit_of_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "target_R",
+   "value": "2",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "target_test",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "target_test",
+   "value": "strictly through",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "target_test",
+   "value": "through",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "target_test",
+   "value": "touch",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "tick",
+   "value": "3.00",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "CM-quote",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "EQ",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "value not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "value not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "value not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "value not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "value not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "value not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "alternative not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "alternative not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "any missing bar unpriced",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "rows present",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "cap",
+   "value": "0.5",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "commission_per_share",
+   "value": "0.9",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "entry_bar",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "exit_scan_from",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "missing key: fixed.cap",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "missing key: fixed.commission_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "missing key: fixed.entry_bar",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "missing key: fixed.exit_scan_from",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "missing key: fixed.risk_fraction",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "missing key: fixed.slippage",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "missing key: fixed.target_R",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "missing key: fixed.target_test",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "missing key: settings.equity_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "missing key: settings.lifetime_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "missing key: settings.notrade_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "missing key: settings.opening_gap_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "missing key: settings.paper_gap_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "risk_fraction",
+   "value": "0.001",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "slippage",
+   "value": "0.4",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "target_R",
+   "value": "2",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "target_test",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "target_test",
+   "value": "strictly through",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "target_test",
+   "value": "through by one tick",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "target_test",
+   "value": "touch",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "value not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "value not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "value not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "value not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "value not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "value not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "any missing bar unpriced",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.through",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "rows present",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "alternative not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "alternative not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "any missing bar unpriced",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "rows present",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "cap",
+   "value": "0.5",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "commission_per_share",
+   "value": "0.9",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "entry_bar",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "exit_scan_from",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "missing key: fixed.cap",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "missing key: fixed.commission_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "missing key: fixed.entry_bar",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "missing key: fixed.exit_scan_from",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "missing key: fixed.risk_fraction",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "missing key: fixed.slippage",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "missing key: fixed.target_R",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "missing key: fixed.target_test",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "missing key: settings.equity_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "missing key: settings.lifetime_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "missing key: settings.notrade_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "missing key: settings.opening_gap_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "missing key: settings.paper_gap_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "risk_fraction",
+   "value": "0.001",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "slippage",
+   "value": "0.4",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "target_R",
+   "value": "2",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "target_test",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "target_test",
+   "value": "strictly through",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "target_test",
+   "value": "through",
+   "outcome": "another result"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "target_test",
+   "value": "through by one tick",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "value not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "value not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "value not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "value not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "value not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "value not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "any missing bar unpriced",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-paper.touch",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "rows present",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "any missing bar unpriced",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "rows present",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.pc_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.pc_rule",
+   "value": "the official daily close",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.strict_undefined_action",
+   "value": "close only when beyond VWAP",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.strict_undefined_action",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.window_rule",
+   "value": "a carried price in the window",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "alternative not built: settings.window_rule",
+   "value": "passing over data gaps",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "commission_per_share",
+   "value": "0.9",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "fill",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: fixed.commission_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: fixed.fill",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: fixed.position_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: fixed.previous_close",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: fixed.sizing",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: fixed.slippage_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: fixed.window",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: settings.equity_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: settings.lifetime_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: settings.notrade_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: settings.opening_gap_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: settings.paper_gap_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: settings.pc_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: settings.strict_undefined_action",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "missing key: settings.window_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "position_rule",
+   "value": "B1-code",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "position_rule",
+   "value": "B1-paper",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "position_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "previous_close",
+   "value": "less the cash dividend on the ex-dividend date",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "previous_close",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "sizing",
+   "value": "floor(A*min(4, 0.02/sd)/Oday)",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "sizing",
+   "value": "floor(A*min(cap_d, 0.02/sd)/Oday), by side",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "sizing",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "slippage_per_share",
+   "value": "0.4",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "any missing bar unpriced",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "rows present",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.pc_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.pc_rule",
+   "value": "the official daily close",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.strict_undefined_action",
+   "value": "close only when beyond VWAP",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.strict_undefined_action",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.window_rule",
+   "value": "a carried price in the window",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "value not built: settings.window_rule",
+   "value": "passing over data gaps",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B0-paper",
+   "key": "window",
+   "value": 9,
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "alternative not built: settings.code_file_other_output",
+   "value": "SPEC §4.10 rule 7 outside the reconciliation table",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "alternative not built: settings.code_file_other_output",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "arithmetic",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "commission_per_share",
+   "value": "0.9",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "listing",
+   "value": "Python",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "listing",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "max_leverage",
+   "value": "0.3",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "min_commission_per_order",
+   "value": "900",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "missing key: fixed.arithmetic",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "missing key: fixed.commission_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "missing key: fixed.listing",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "missing key: fixed.max_leverage",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "missing key: fixed.min_commission_per_order",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "missing key: fixed.position_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "missing key: fixed.rounding",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "missing key: fixed.sizing_type",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "missing key: fixed.skip_test",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "missing key: fixed.target_vol",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "missing key: fixed.volatility",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "missing key: settings.code_file_other_output",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "position_rule",
+   "value": "B0",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "position_rule",
+   "value": "B1-paper",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "position_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "rounding",
+   "value": "half to even",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "rounding",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "sizing_type",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "sizing_type",
+   "value": "vol_target",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "skip_test",
+   "value": "every sigma_open of the day is missing",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "skip_test",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "target_vol",
+   "value": "0.001",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "value not built: settings.code_file_other_output",
+   "value": "SPEC §4.10 rule 7 outside the reconciliation table",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "value not built: settings.code_file_other_output",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "volatility",
+   "value": "14 returns, days k-15 to k-2 of the file, divisor 13",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "volatility",
+   "value": "15 returns, days k-15 to k-1 of the file, divisor 14",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-matlab",
+   "key": "volatility",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "alternative not built: settings.code_file_other_output",
+   "value": "SPEC §4.10 rule 7 outside the reconciliation table",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "alternative not built: settings.code_file_other_output",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "arithmetic",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "commission_per_share",
+   "value": "0.9",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "listing",
+   "value": "MATLAB",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "listing",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "max_leverage",
+   "value": "0.3",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "min_commission_per_order",
+   "value": "900",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "missing key: fixed.arithmetic",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "missing key: fixed.commission_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "missing key: fixed.listing",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "missing key: fixed.max_leverage",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "missing key: fixed.min_commission_per_order",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "missing key: fixed.position_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "missing key: fixed.rounding",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "missing key: fixed.sizing_type",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "missing key: fixed.skip_test",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "missing key: fixed.target_vol",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "missing key: fixed.volatility",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "missing key: settings.code_file_other_output",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "position_rule",
+   "value": "B0",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "position_rule",
+   "value": "B1-paper",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "position_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "rounding",
+   "value": "half away from zero",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "rounding",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "sizing_type",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "sizing_type",
+   "value": "vol_target",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "skip_test",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "skip_test",
+   "value": "the first sigma_open of the day is missing",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "target_vol",
+   "value": "0.001",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "value not built: settings.code_file_other_output",
+   "value": "SPEC §4.10 rule 7 outside the reconciliation table",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "value not built: settings.code_file_other_output",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "volatility",
+   "value": "14 returns, days k-15 to k-2 of the file, divisor 13",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "volatility",
+   "value": "15 returns, days k-15 to k-1 of the file, divisor 14",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-code-py",
+   "key": "volatility",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.pc_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.pc_rule",
+   "value": "the official daily close",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.signal_reading",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.strict_undefined_action",
+   "value": "close only when beyond VWAP",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.strict_undefined_action",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.window_rule",
+   "value": "a carried price in the window",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "alternative not built: settings.window_rule",
+   "value": "passing over data gaps",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "entry_levels",
+   "value": [
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "level_of_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: fixed.entry_levels",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: fixed.level_of_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: fixed.position_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: fixed.previous_close",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: fixed.sizing",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: fixed.window",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: manifest_fields.cost_model",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: manifest_fields.margin_scenarios",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: settings.equity_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: settings.lifetime_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: settings.notrade_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: settings.opening_gap_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: settings.pc_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: settings.signal_reading",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: settings.strict_undefined_action",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "missing key: settings.window_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "position_rule",
+   "value": "B0",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "position_rule",
+   "value": "B1-paper",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "position_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "previous_close",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "previous_close",
+   "value": "raw",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "CM-quote",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "EQ",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "scenario not built: manifest_fields.margin_scenarios",
+   "value": "M-broker-written",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "scenario not built: manifest_fields.margin_scenarios",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "scenario not built: manifest_fields.margin_scenarios and its caps",
+   "value": "M-broker-written",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "scenario not built: manifest_fields.margin_scenarios and its caps",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "sizing",
+   "value": "floor(A*min(4, 0.02/sd)/Oday)",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "sizing",
+   "value": "floor(A*min(cap_d, 0.02/sd)/Oday), by side",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "sizing",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "CM-quote",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "EQ",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.pc_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.pc_rule",
+   "value": "the official daily close",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.signal_reading",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.strict_undefined_action",
+   "value": "close only when beyond VWAP",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.strict_undefined_action",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.window_rule",
+   "value": "a carried price in the window",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "value not built: settings.window_rule",
+   "value": "passing over data gaps",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "window",
+   "value": 9,
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.pc_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.pc_rule",
+   "value": "the official daily close",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.signal_reading",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.strict_undefined_action",
+   "value": "close only when beyond VWAP",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.strict_undefined_action",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.window_rule",
+   "value": "a carried price in the window",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "alternative not built: settings.window_rule",
+   "value": "passing over data gaps",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "entry_levels",
+   "value": [
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "level_of_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: fixed.entry_levels",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: fixed.level_of_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: fixed.position_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: fixed.previous_close",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: fixed.sizing",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: fixed.window",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: manifest_fields.cost_model",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: manifest_fields.margin_scenarios",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: settings.equity_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: settings.lifetime_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: settings.notrade_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: settings.opening_gap_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: settings.pc_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: settings.signal_reading",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: settings.strict_undefined_action",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "missing key: settings.window_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "position_rule",
+   "value": "B0",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "position_rule",
+   "value": "B1-code",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "position_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "previous_close",
+   "value": "less the cash dividend on the ex-dividend date",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "previous_close",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "CM-quote",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "EQ",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "scenario not built: manifest_fields.margin_scenarios",
+   "value": "M-broker-written",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "scenario not built: manifest_fields.margin_scenarios",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "scenario not built: manifest_fields.margin_scenarios and its caps",
+   "value": "M-broker-written",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "scenario not built: manifest_fields.margin_scenarios and its caps",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "sizing",
+   "value": "floor(A*min(4, 0.02/sd)/Oday)",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "sizing",
+   "value": "floor(A*min(cap_d, 0.02/sd)/Oday), by side",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "sizing",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "CM-quote",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "EQ",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.pc_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.pc_rule",
+   "value": "the official daily close",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.signal_reading",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.strict_undefined_action",
+   "value": "close only when beyond VWAP",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.strict_undefined_action",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.window_rule",
+   "value": "a carried price in the window",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "value not built: settings.window_rule",
+   "value": "passing over data gaps",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "window",
+   "value": 9,
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "any missing bar unpriced",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "rows present",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.pc_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.pc_rule",
+   "value": "the official daily close",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.strict_undefined_action",
+   "value": "close only when beyond VWAP",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.strict_undefined_action",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.window_rule",
+   "value": "a carried price in the window",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "alternative not built: settings.window_rule",
+   "value": "passing over data gaps",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "commission_per_share",
+   "value": "0.9",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "fill",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: fixed.commission_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: fixed.fill",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: fixed.position_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: fixed.previous_close",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: fixed.sizing",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: fixed.slippage_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: fixed.window",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: settings.equity_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: settings.lifetime_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: settings.notrade_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: settings.opening_gap_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: settings.paper_gap_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: settings.pc_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: settings.strict_undefined_action",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "missing key: settings.window_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "position_rule",
+   "value": "B0",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "position_rule",
+   "value": "B1-code",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "position_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "previous_close",
+   "value": "less the cash dividend on the ex-dividend date",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "previous_close",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "sizing",
+   "value": "floor(A*min(4, 0.02/sd)/Oday)",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "sizing",
+   "value": "floor(A*min(cap_d, 0.02/sd)/Oday), by side",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "sizing",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "slippage_per_share",
+   "value": "0.4",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "any missing bar unpriced",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "rows present",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.pc_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.pc_rule",
+   "value": "the official daily close",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.strict_undefined_action",
+   "value": "close only when beyond VWAP",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.strict_undefined_action",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.window_rule",
+   "value": "a carried price in the window",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "value not built: settings.window_rule",
+   "value": "passing over data gaps",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-paper",
+   "key": "window",
+   "value": 9,
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "alternative not built: settings.code_file_other_output",
+   "value": "SPEC §4.10 rule 7 outside the reconciliation table",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "alternative not built: settings.code_file_other_output",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "arithmetic",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "commission_per_share",
+   "value": "0.9",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "listing",
+   "value": "Python",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "listing",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "max_leverage",
+   "value": "0.3",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "min_commission_per_order",
+   "value": "900",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "missing key: fixed.arithmetic",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "missing key: fixed.commission_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "missing key: fixed.listing",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "missing key: fixed.max_leverage",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "missing key: fixed.min_commission_per_order",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "missing key: fixed.position_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "missing key: fixed.rounding",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "missing key: fixed.sizing_type",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "missing key: fixed.skip_test",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "missing key: fixed.target_vol",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "missing key: fixed.volatility",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "missing key: settings.code_file_other_output",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "position_rule",
+   "value": "B0",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "position_rule",
+   "value": "B1-paper",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "position_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "rounding",
+   "value": "half to even",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "rounding",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "sizing_type",
+   "value": "full_notional",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "sizing_type",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "skip_test",
+   "value": "every sigma_open of the day is missing",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "skip_test",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "target_vol",
+   "value": "0.001",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "value not built: settings.code_file_other_output",
+   "value": "SPEC §4.10 rule 7 outside the reconciliation table",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "value not built: settings.code_file_other_output",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "volatility",
+   "value": "14 returns, days k-15 to k-2 of the file, divisor 13",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "volatility",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-matlab",
+   "key": "volatility",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "alternative not built: settings.code_file_other_output",
+   "value": "SPEC §4.10 rule 7 outside the reconciliation table",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "alternative not built: settings.code_file_other_output",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "arithmetic",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "commission_per_share",
+   "value": "0.9",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "listing",
+   "value": "MATLAB",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "listing",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "max_leverage",
+   "value": "0.3",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "min_commission_per_order",
+   "value": "900",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "missing key: fixed.arithmetic",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "missing key: fixed.commission_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "missing key: fixed.listing",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "missing key: fixed.max_leverage",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "missing key: fixed.min_commission_per_order",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "missing key: fixed.position_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "missing key: fixed.rounding",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "missing key: fixed.sizing_type",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "missing key: fixed.skip_test",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "missing key: fixed.target_vol",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "missing key: fixed.volatility",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "missing key: settings.code_file_other_output",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "position_rule",
+   "value": "B0",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "position_rule",
+   "value": "B1-paper",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "position_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "rounding",
+   "value": "half away from zero",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "rounding",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "sizing_type",
+   "value": "full_notional",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "sizing_type",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "skip_test",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "skip_test",
+   "value": "the first sigma_open of the day is missing",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "target_vol",
+   "value": "0.001",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "value not built: settings.code_file_other_output",
+   "value": "SPEC §4.10 rule 7 outside the reconciliation table",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "value not built: settings.code_file_other_output",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "volatility",
+   "value": "15 returns, days k-15 to k-1 of the file, divisor 14",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "volatility",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-code-py",
+   "key": "volatility",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.pc_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.pc_rule",
+   "value": "the official daily close",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.signal_reading",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.strict_undefined_action",
+   "value": "close only when beyond VWAP",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.strict_undefined_action",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.vol_window_rule",
+   "value": "V-scaled",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.vol_window_rule",
+   "value": "V-span",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.vol_window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.window_rule",
+   "value": "a carried price in the window",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "alternative not built: settings.window_rule",
+   "value": "passing over data gaps",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "entry_levels",
+   "value": [
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "level_of_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: fixed.entry_levels",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: fixed.level_of_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: fixed.position_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: fixed.previous_close",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: fixed.sizing",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: fixed.vol_divisor",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: fixed.vol_returns",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: fixed.vol_target",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: fixed.window",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: manifest_fields.cost_model",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: manifest_fields.margin_scenarios",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: settings.equity_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: settings.lifetime_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: settings.notrade_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: settings.opening_gap_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: settings.pc_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: settings.signal_reading",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: settings.strict_undefined_action",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: settings.vol_window_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "missing key: settings.window_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "position_rule",
+   "value": "B0",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "position_rule",
+   "value": "B1-paper",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "position_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "previous_close",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "previous_close",
+   "value": "raw",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "CM-quote",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "EQ",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "scenario not built: manifest_fields.margin_scenarios",
+   "value": "M-broker-written",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "scenario not built: manifest_fields.margin_scenarios",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "scenario not built: manifest_fields.margin_scenarios and its caps",
+   "value": "M-broker-written",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "scenario not built: manifest_fields.margin_scenarios and its caps",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "sizing",
+   "value": "floor(A*min(4, 0.02/sd)/Oday)",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "sizing",
+   "value": "floor(A/Oday)",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "sizing",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "CM-quote",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "EQ",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.pc_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.pc_rule",
+   "value": "the official daily close",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.signal_reading",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.strict_undefined_action",
+   "value": "close only when beyond VWAP",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.strict_undefined_action",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.vol_window_rule",
+   "value": "V-scaled",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.vol_window_rule",
+   "value": "V-span",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.vol_window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.window_rule",
+   "value": "a carried price in the window",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "value not built: settings.window_rule",
+   "value": "passing over data gaps",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "vol_divisor",
+   "value": 14,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "vol_returns",
+   "value": 9,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "vol_target",
+   "value": "0.001",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "window",
+   "value": 9,
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.pc_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.pc_rule",
+   "value": "the official daily close",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.signal_reading",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.strict_undefined_action",
+   "value": "close only when beyond VWAP",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.strict_undefined_action",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.vol_window_rule",
+   "value": "V-scaled",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.vol_window_rule",
+   "value": "V-span",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.vol_window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.window_rule",
+   "value": "a carried price in the window",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "alternative not built: settings.window_rule",
+   "value": "passing over data gaps",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "entry_levels",
+   "value": [
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "level_of_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: fixed.entry_levels",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: fixed.level_of_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: fixed.position_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: fixed.previous_close",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: fixed.sizing",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: fixed.vol_divisor",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: fixed.vol_returns",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: fixed.vol_target",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: fixed.window",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: manifest_fields.cost_model",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: manifest_fields.margin_scenarios",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: settings.equity_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: settings.lifetime_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: settings.notrade_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: settings.opening_gap_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: settings.pc_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: settings.signal_reading",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: settings.strict_undefined_action",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: settings.vol_window_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "missing key: settings.window_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "position_rule",
+   "value": "B0",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "position_rule",
+   "value": "B1-code",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "position_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "previous_close",
+   "value": "less the cash dividend on the ex-dividend date",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "previous_close",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "CM-quote",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "EQ",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "scenario not built: manifest_fields.cost_model",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "scenario not built: manifest_fields.margin_scenarios",
+   "value": "M-broker-written",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "scenario not built: manifest_fields.margin_scenarios",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "scenario not built: manifest_fields.margin_scenarios and its caps",
+   "value": "M-broker-written",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "scenario not built: manifest_fields.margin_scenarios and its caps",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "sizing",
+   "value": "floor(A*min(4, 0.02/sd)/Oday)",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "sizing",
+   "value": "floor(A/Oday)",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "sizing",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "CM-quote",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "EQ",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: manifest_fields.cost_model",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.pc_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.pc_rule",
+   "value": "the official daily close",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.signal_reading",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.strict_undefined_action",
+   "value": "close only when beyond VWAP",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.strict_undefined_action",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.vol_window_rule",
+   "value": "V-scaled",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.vol_window_rule",
+   "value": "V-span",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.vol_window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.window_rule",
+   "value": "a carried price in the window",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "value not built: settings.window_rule",
+   "value": "passing over data gaps",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "vol_divisor",
+   "value": 14,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "vol_returns",
+   "value": 9,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "vol_target",
+   "value": "0.001",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "window",
+   "value": 9,
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "A_0",
+   "value": "61000",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "any missing bar unpriced",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.paper_gap_rule",
+   "value": "rows present",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.pc_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.pc_rule",
+   "value": "the official daily close",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.strict_undefined_action",
+   "value": "close only when beyond VWAP",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.strict_undefined_action",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.vol_window_rule",
+   "value": "V-scaled",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.vol_window_rule",
+   "value": "V-span",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.vol_window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.window_rule",
+   "value": "a carried price in the window",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "alternative not built: settings.window_rule",
+   "value": "passing over data gaps",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "cap",
+   "value": "0.5",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "commission_per_share",
+   "value": "0.9",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "fill",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: fixed.A_0",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: fixed.cap",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: fixed.commission_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: fixed.fill",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: fixed.position_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: fixed.previous_close",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: fixed.sizing",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: fixed.slippage_per_share",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: fixed.vol_divisor",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: fixed.vol_returns",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: fixed.vol_target",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: fixed.window",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: settings.equity_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: settings.lifetime_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: settings.notrade_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: settings.opening_gap_record",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: settings.paper_gap_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: settings.pc_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: settings.strict_undefined_action",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: settings.vol_window_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "missing key: settings.window_rule",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "position_rule",
+   "value": "B0",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "position_rule",
+   "value": "B1-code",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "position_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "previous_close",
+   "value": "less the cash dividend on the ex-dividend date",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "previous_close",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "sizing",
+   "value": "floor(A*min(cap_d, 0.02/sd)/Oday), by side",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "sizing",
+   "value": "floor(A/Oday)",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "sizing",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "slippage_per_share",
+   "value": "0.4",
+   "outcome": "another result"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "unknown key: fixed",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "unknown key: settings",
+   "value": null,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.equity_rule",
+   "value": "carry the last equity",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.equity_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.equity_rule",
+   "value": "restart from the starting capital",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.equity_rule",
+   "value": "stop at the first unpriced session",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "a lifetime in minutes",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.lifetime_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.notrade_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.opening_gap_record",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "any missing bar unpriced",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.paper_gap_rule",
+   "value": "rows present",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.pc_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.pc_rule",
+   "value": "the official daily close",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.strict_undefined_action",
+   "value": "close only when beyond VWAP",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.strict_undefined_action",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.vol_window_rule",
+   "value": "V-scaled",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.vol_window_rule",
+   "value": "V-span",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.vol_window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.window_rule",
+   "value": "a carried price in the window",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.window_rule",
+   "value": "no file says this",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "value not built: settings.window_rule",
+   "value": "passing over data gaps",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "vol_divisor",
+   "value": 14,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "vol_returns",
+   "value": 9,
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "vol_target",
+   "value": "0.001",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-paper",
+   "key": "window",
+   "value": 9,
+   "outcome": "another result"
+  }
+ ]
+}

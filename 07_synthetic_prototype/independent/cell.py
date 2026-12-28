@@ -1,18 +1,24 @@
-"""Completeness class and figures of a run (VAL §8.1, §8.5, IC-11, IC-39)."""
+"""Completeness class and figures of a run (VAL §8.1, §8.5, IC-11, IC-39,
+IC-90)."""
 
+from collections import Counter
 from decimal import Decimal, localcontext
 
-FIGURES = ("total_return", "mean_ret", "ann_vol", "sharpe", "max_drawdown")
+from .record import number
+
+FIGURES = ("total_return", "ann_return", "mean_ret", "mean_ret_252", "ann_vol",
+           "sharpe", "max_drawdown")
 SESSIONS_PER_YEAR = 252
 
 
-def build_cell(records, additive):
+def build_cell(records, band_vwap, additive):
     """`records` are the session results in order: objects with `date`,
     `status`, `ret` (exact), `own` (unpriced for a reason of its own),
-    `known` and `recovered`.  `additive` is true in a `fre` run."""
+    `known` and `flags`.  `band_vwap` is the count of F-B4, or None in a file
+    with another position rule.  `additive` is true in a `fre` run."""
     sample = [r for r in records if r.status != "warmup"]
     unpriced = [r for r in sample if r.status == "unpriced"]
-    recovered = [r.date for r in records if r.recovered]
+    recovered = [r.date for r in records if "recovered_second_source" in r.flags]
     if not sample:
         name = None  # IC-67: no evaluated session, so no class and no headline
     elif unpriced:
@@ -30,6 +36,10 @@ def build_cell(records, additive):
         "equity_unknown_from": next((r.date for r in records if not r.known), None),
         "recovered": recovered,
         "headline": None, "descriptive": None, "or_low": None, "or_high": None,
+        "band_vwap": band_vwap,
+        # IC-90: sessions, not trades or decisions; warm-up sessions left out.
+        "flag_sessions": dict(sorted(Counter(
+            flag for r in sample for flag in set(r.flags)).items())),
     }
     if not sample:
         return cell
@@ -60,7 +70,7 @@ def _described(sample, additive):
 
 
 def figures(rets, additive):
-    """The five figures.  Sample deviation with divisor n − 1 (VAL §8.1)."""
+    """The seven figures.  Sample deviation with divisor n − 1 (VAL §8.1)."""
     if not rets:
         return dict.fromkeys(FIGURES)  # IC-67
     with localcontext() as context:
@@ -81,6 +91,13 @@ def figures(rets, additive):
             scale = Decimal(SESSIONS_PER_YEAR).sqrt()
             volatility = float(deviation * scale)
             sharpe = float(mean / deviation * scale)
-        return {"total_return": float(level - 1), "mean_ret": float(mean),
+        growth = None  # IC-90: equity does not compound in a `fre` run
+        if not additive and level > 0:
+            # Too large for a double is null as well (IC-90): number() below.
+            growth = level ** (Decimal(SESSIONS_PER_YEAR) / len(series)) - 1
+        return {"total_return": float(level - 1),
+                "ann_return": None if growth is None else number(float(growth)),
+                "mean_ret": float(mean),
+                "mean_ret_252": float(mean * SESSIONS_PER_YEAR),
                 "ann_vol": volatility, "sharpe": sharpe,
                 "max_drawdown": float(drawdown)}

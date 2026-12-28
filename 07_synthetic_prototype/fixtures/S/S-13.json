@@ -1,0 +1,8727 @@
+{
+ "fixture": "S-13",
+ "title": "Test inputs: each one at work, and each refusal",
+ "label": "prototype, provisional configuration; synthetic",
+ "cases": [
+  {
+   "case": "A: long, through the target",
+   "note": "Entry 100.50 (paper, notebook) or 100.60 (E1), stop 99.00. Bar 11:00 opens at 102.00 and trades to 118.50, beyond every target; the last close is 111.00.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "100.60",
+        1000
+       ],
+       [
+        "09:37",
+        "10:59",
+        "100.70",
+        1000
+       ],
+       [
+        "11:01",
+        "15:58",
+        "110.50",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "111.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ],
+       "11:00": [
+        "102.00",
+        "118.50",
+        "102.00",
+        "110.00",
+        1000
+       ]
+      }
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 1742.834,
+        "ret": 0.06971336,
+        "aum": 26742.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "15:59",
+        "exit_ref": 111.0,
+        "exit_price": 111.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 10.499,
+        "net": 1742.834,
+        "flags": []
+       }
+      ]
+     },
+     "why": "99/100.5 in doubles gives the stop 99.0; 166 = floor(250/1.5). No target: held to the last close, 111.00. long: in 100.50, out 111.0, x 166 less commission = 1742.834."
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 1742.834,
+        "ret": 0.06971336,
+        "aum": 26742.834,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "15:59",
+        "exit_ref": 111.0,
+        "exit_price": 111.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 10.499,
+        "net": 1742.834,
+        "flags": []
+       }
+      ]
+     },
+     "why": "99/100.5 in doubles gives the stop 99.0; 166 = floor(250/1.5). An empty object of test inputs is the same as none (IC-89): the result of the run without one. No target: held to the last close, 111.00. long: in 100.50, out 111.0, x 166 less commission = 1742.834.",
+     "test_inputs": {}
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 2489.834000000007,
+        "ret": 0.09959336000000028,
+        "aum": 27489.834000000006,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 115.50000000000004,
+        "exit_bar": "11:00",
+        "exit_ref": 115.50000000000004,
+        "exit_price": 115.50000000000004,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 14.999000000000043,
+        "net": 2489.834000000007,
+        "flags": []
+       }
+      ]
+     },
+     "why": "99/100.5 in doubles gives the stop 99.0; 166 = floor(250/1.5). Target 100.5 x (1 + 10 x stop) = 115.50000000000004; 118.5 is strictly above it. long: in 100.50, out 115.50000000000004, x 166 less commission = 2489.834.",
+     "test_inputs": {
+      "target_R": "10"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 622.3340000000047,
+        "ret": 0.024893360000000187,
+        "aum": 25622.334000000006,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 104.25000000000003,
+        "exit_bar": "11:00",
+        "exit_ref": 104.25000000000003,
+        "exit_price": 104.25000000000003,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 3.7490000000000285,
+        "net": 622.3340000000047,
+        "flags": []
+       }
+      ]
+     },
+     "why": "99/100.5 in doubles gives the stop 99.0; 166 = floor(250/1.5). Target 100.5 x (1 + 2.5 x stop) = 104.25000000000003: the multiple handed over is the one used. long: in 100.50, out 104.25000000000003, x 166 less commission = 622.334.",
+     "test_inputs": {
+      "target_R": "2.5"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 2489.834000000007,
+        "ret": 0.09959336000000028,
+        "aum": 27489.834000000006,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 115.50000000000004,
+        "exit_bar": "11:00",
+        "exit_ref": 115.50000000000004,
+        "exit_price": 115.50000000000004,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 14.999000000000043,
+        "net": 2489.834000000007,
+        "flags": []
+       }
+      ]
+     },
+     "why": "A_0 = 25000: 166 = floor(250/1.5). Target 10 x the stop distance. long: in 100.50, out 115.50000000000004, x 166 less commission = 2489.834."
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 25000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 25000.0,
+        "net": 2489.834000000007,
+        "ret": 0.09959336000000028,
+        "aum": 27489.834000000006,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 115.50000000000004,
+        "exit_bar": "11:00",
+        "exit_ref": 115.50000000000004,
+        "exit_price": 115.50000000000004,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 14.999000000000043,
+        "net": 2489.834000000007,
+        "flags": []
+       }
+      ]
+     },
+     "why": "An empty object of test inputs is the same as none (IC-89): the result of the run without one. A_0 = 25000: 166 = floor(250/1.5). Target 10 x the stop distance. long: in 100.50, out 115.50000000000004, x 166 less commission = 2489.834.",
+     "test_inputs": {}
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 2489.834,
+        "ret": 0.09959336,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "11:00",
+        "exit_ref": 115.5,
+        "exit_price": 115.5,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 14.999,
+        "net": 2489.834,
+        "R_real": 1.5,
+        "R_budget": 9.959336,
+        "R_stop": 9.999333333333333,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "A_0 = 25000: 166 = floor(250/1.5). long: in 100.50, out 115.50, 14.999 a share, x 166 = 2489.834."
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 2489.834,
+        "ret": 0.09959336,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 166,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "11:00",
+        "exit_ref": 115.5,
+        "exit_price": 115.5,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 14.999,
+        "net": 2489.834,
+        "R_real": 1.5,
+        "R_budget": 9.959336,
+        "R_stop": 9.999333333333333,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "An empty object of test inputs is the same as none (IC-89): the result of the run without one. A_0 = 25000: 166 = floor(250/1.5). long: in 100.50, out 115.50, 14.999 a share, x 166 = 2489.834.",
+     "test_inputs": {}
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 40000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 40000.0,
+        "net": 2792.734,
+        "ret": 0.06981835,
+        "aum": 42792.734,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 266,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "15:59",
+        "exit_ref": 111.0,
+        "exit_price": 111.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 10.499,
+        "net": 2792.734,
+        "flags": []
+       }
+      ]
+     },
+     "why": "A_0 = 40000 as a test input: 266 = floor(400/1.5). The first row holds 40000. long: in 100.50, out 111.0, x 266 less commission = 2792.734.",
+     "test_inputs": {
+      "A_0": "40000"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {
+      "overrides": {
+       "target_R": "inf"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 40000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 40000.0,
+        "net": 2792.734,
+        "ret": 0.06981835,
+        "aum": 42792.734,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 266,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": null,
+        "exit_bar": "15:59",
+        "exit_ref": 111.0,
+        "exit_price": 111.0,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 10.499,
+        "net": 2792.734,
+        "flags": []
+       }
+      ]
+     },
+     "why": "A_0 = 40000 as a test input: 266 = floor(400/1.5). The override is the file's own value of another field than the test input: allowed, and without effect (IC-89). long: in 100.50, out 111.0, x 266 less commission = 2792.734.",
+     "test_inputs": {
+      "A_0": "40000"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2026"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "row": "first",
+        "A": null,
+        "net": null,
+        "ret": null,
+        "aum": 40000,
+        "direction": null,
+        "stop_ratio": null,
+        "flags": []
+       },
+       "2099-01-06": {
+        "row": "processed",
+        "A": 40000.0,
+        "net": 3989.7340000000113,
+        "ret": 0.09974335000000029,
+        "aum": 43989.73400000001,
+        "direction": 1,
+        "flags": [],
+        "stop_ratio": 0.014925373134328401
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 266,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99.0,
+        "target": 115.50000000000004,
+        "exit_bar": "11:00",
+        "exit_ref": 115.50000000000004,
+        "exit_price": 115.50000000000004,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 14.999000000000043,
+        "net": 3989.7340000000113,
+        "flags": []
+       }
+      ]
+     },
+     "why": "A_0 = 40000 as a test input: 266 = floor(400/1.5). Target 10 x the stop distance. long: in 100.50, out 115.50000000000004, x 266 less commission = 3989.734.",
+     "test_inputs": {
+      "A_0": "40000"
+     }
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 40000,
+        "net": 3989.734,
+        "ret": 0.09974335,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 266,
+        "entry_bar": "09:35",
+        "entry_ref": 100.5,
+        "entry_price": 100.5,
+        "entry_class": "idealised:zero_latency_next_print",
+        "stop": 99,
+        "target": 115.5,
+        "exit_bar": "11:00",
+        "exit_ref": 115.5,
+        "exit_price": 115.5,
+        "exit_class": "idealised:zero_latency_next_print",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 14.999,
+        "net": 3989.734,
+        "R_real": 1.5,
+        "R_budget": 9.974335,
+        "R_stop": 9.999333333333333,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "A_0 = 40000 as a test input: 266 = floor(400/1.5). long: in 100.50, out 115.50, 14.999 a share, x 266 = 3989.734.",
+     "test_inputs": {
+      "A_0": "40000"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 3196.6,
+        "ret": 0.127864,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "11:00",
+        "exit_ref": 116.6,
+        "exit_price": 116.6,
+        "exit_class": "resting_order_level",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 15.983,
+        "net": 3196.6,
+        "R_real": 1.6,
+        "R_budget": 12.7864,
+        "R_stop": 9.989375,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "S1, M-1x: 200 = 250/1.25; the cap term is 249.4. long: in 100.61, out 116.60, 15.983 a share, x 200 = 3196.6."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 3196.6,
+        "ret": 0.127864,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "11:00",
+        "exit_ref": 116.6,
+        "exit_price": 116.6,
+        "exit_class": "resting_order_level",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 15.983,
+        "net": 3196.6,
+        "R_real": 1.6,
+        "R_budget": 12.7864,
+        "R_stop": 9.989375,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "An empty object of test inputs is the same as none (IC-89): the result of the run without one. The run keeps its own cost and margin. long: in 100.61, out 116.60, 15.983 a share, x 200 = 3196.6.",
+     "test_inputs": {}
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 40000,
+        "net": 5114.56,
+        "ret": 0.127864,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 320,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "11:00",
+        "exit_ref": 116.6,
+        "exit_price": 116.6,
+        "exit_class": "resting_order_level",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 15.983,
+        "net": 5114.56,
+        "R_real": 1.6,
+        "R_budget": 12.7864,
+        "R_stop": 9.989375,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "A_0 = 40000 as a test input: 320 = 400/1.25; the cap term is 399.0. long: in 100.61, out 116.60, 15.983 a share, x 320 = 5114.56.",
+     "test_inputs": {
+      "A_0": "40000"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 1981.892,
+        "ret": 0.07927568,
+        "flags": [
+         "cap_bound"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "cap"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 124,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.61,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "11:00",
+        "exit_ref": 116.6,
+        "exit_price": 116.6,
+        "exit_class": "resting_order_level",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 15.983,
+        "net": 1981.892,
+        "R_real": 1.6,
+        "R_budget": 7.927568,
+        "R_stop": 9.989375,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "cap_bound"
+        ]
+       }
+      ]
+     },
+     "why": "cap = 0.50 long, 0.40 short as a test input, margin null: 124 = floor(0.50 x 25000/100.25 = 124.69), below 200. The caps of the file are not read, so A1 and A2 agree. long: in 100.61, out 116.60, 15.983 a share, x 124 = 1981.892.",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": "0.40"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 3193.6,
+        "ret": 0.127744,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.63,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "11:00",
+        "exit_ref": 116.6,
+        "exit_price": 116.6,
+        "exit_class": "resting_order_level",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 15.968,
+        "net": 3193.6,
+        "R_real": 1.6,
+        "R_budget": 12.7744,
+        "R_stop": 9.98,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Four costs as a test input, cost null: the entry pays 0.03, the target fill nothing, 0.001 a side. long: in 100.63, out 116.60, 15.968 a share, x 200 = 3193.6.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 3200,
+        "ret": 0.128,
+        "flags": [],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": 1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 100.6,
+        "entry_price": 100.6,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 99,
+        "target": 116.6,
+        "exit_bar": "11:00",
+        "exit_ref": 116.6,
+        "exit_price": 116.6,
+        "exit_class": "resting_order_level",
+        "exit_type": "target",
+        "stop_exit_ref": null,
+        "result_per_share": 16,
+        "net": 3200,
+        "R_real": 1.6,
+        "R_budget": 12.8,
+        "R_stop": 10,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": []
+       }
+      ]
+     },
+     "why": "Four costs of zero are inside the bounds. long: in 100.60, out 116.60, 16 a share, x 200 = 3200.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0",
+       "s_out": "0",
+       "s_stop": "0",
+       "c": "0"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 0,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.5,
+        "R_plan": 1.5,
+        "size_rule": "risk"
+       }
+      },
+      "trades": []
+     },
+     "why": "A_0 = 0 is inside the bounds. The count is zero: no order, zero return, equity known (SPEC 0.3).",
+     "test_inputs": {
+      "A_0": "0"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 0,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": [],
+        "direction": 1,
+        "stop": 99,
+        "P_ref": 100.25,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [],
+      "orders": []
+     },
+     "why": "A_0 = 0 is inside the bounds. The count is zero: no order, zero return, equity known (SPEC 0.3).",
+     "test_inputs": {
+      "A_0": "0"
+     }
+    }
+   ]
+  },
+  {
+   "case": "A: short, held to the close",
+   "note": "Entry 99.40 (E1), stop 101.00, last close 98.80.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "99.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "99.40",
+        1000
+       ],
+       [
+        "09:37",
+        "15:58",
+        "99.30",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "98.80",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.20",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "101.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.00",
+        "99.75",
+        "99.75",
+        1000
+       ]
+      }
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 114.6,
+        "ret": 0.004584,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.75,
+        "R_plan": 1.25,
+        "size_rule": "risk"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": -1,
+        "shares": 200,
+        "entry_bar": "09:36",
+        "entry_ref": 99.4,
+        "entry_price": 99.39,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 101,
+        "target": 83.4,
+        "exit_bar": "15:59",
+        "exit_ref": 98.8,
+        "exit_price": 98.81,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.573,
+        "net": 114.6,
+        "R_real": 1.6,
+        "R_budget": 0.4584,
+        "R_stop": 0.358125,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ]
+     },
+     "why": "S1, M-1x: 200 = 250/1.25; the cap term is 250.6. short: in 99.39, out 98.81, 0.573 a share, x 200 = 114.6."
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-06": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 25000,
+        "net": 57.3,
+        "ret": 0.002292,
+        "flags": [
+         "cap_bound",
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": [],
+        "direction": -1,
+        "stop": 101,
+        "P_ref": 99.75,
+        "R_plan": 1.25,
+        "size_rule": "cap"
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-06",
+        "side": -1,
+        "shares": 100,
+        "entry_bar": "09:36",
+        "entry_ref": 99.4,
+        "entry_price": 99.39,
+        "entry_class": "next_bar_open_proxy",
+        "stop": 101,
+        "target": 83.4,
+        "exit_bar": "15:59",
+        "exit_ref": 98.8,
+        "exit_price": 98.81,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "stop_exit_ref": null,
+        "result_per_share": 0.573,
+        "net": 57.3,
+        "R_real": 1.6,
+        "R_budget": 0.2292,
+        "R_stop": 0.358125,
+        "adv_exit_ref": null,
+        "adv_exit_price": null,
+        "adv_net": null,
+        "flags": [
+         "cap_bound",
+         "scheduled_exit_approx"
+        ]
+       }
+      ]
+     },
+     "why": "The short cap of the same test input: 100 = floor(0.40 x 25000/99.75 = 100.25). With the long cap it would be 125. short: in 99.39, out 98.81, 0.573 a share, x 100 = 57.3.",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": "0.40"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "case": "B: long, held to the close",
+   "note": "Long at 10:30: 135.00 (paper, code), 135.20 (E1). Last close 136.00.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "10:28",
+        "132.00",
+        1000
+       ],
+       [
+        "10:29",
+        "10:29",
+        "135.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "135.10",
+        1
+       ],
+       [
+        "10:31",
+        "15:58",
+        "135.20",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "136.00",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ]
+     },
+     "why": "A_0 = 100000. 757 = floor(100000/132). long: in 135.001, out 135.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ]
+     },
+     "why": "An empty object of test inputs is the same as none (IC-89): the result of the run without one. 757 shares. long: in 135.001, out 135.999, 0.991 a share, x 757 = 750.187.",
+     "test_inputs": {}
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ]
+     },
+     "why": "A_0 = 100000. 757 = floor(100000/132). long: in 135.001, out 135.999, 0.991 a share, x 757 = 750.187."
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 750.187,
+        "ret": 0.00750187,
+        "flags": [],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 750.187,
+        "flags": []
+       }
+      ]
+     },
+     "why": "An empty object of test inputs is the same as none (IC-89): the result of the run without one. 757 shares. long: in 135.001, out 135.999, 0.991 a share, x 757 = 750.187.",
+     "test_inputs": {}
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1448.842,
+        "ret": 0.01448842,
+        "flags": [],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1462,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 1448.842,
+        "flags": []
+       }
+      ]
+     },
+     "why": "A_0 = 100000. 1462 = floor(100000 x 1.93065/132). long: in 135.001, out 135.999, 0.991 a share, x 1462 = 1448.842."
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 1448.842,
+        "ret": 0.01448842,
+        "flags": [],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1462,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 1448.842,
+        "flags": []
+       }
+      ]
+     },
+     "why": "An empty object of test inputs is the same as none (IC-89): the result of the run without one. 1462 shares. long: in 135.001, out 135.999, 0.991 a share, x 1462 = 1448.842.",
+     "test_inputs": {}
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 585.161,
+        "ret": 0.00585161,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ]
+     },
+     "why": "A_0 = 100000. S1, M-1x: 757 = floor(100000/132); in B2-exec the cap of 1.00 binds. long: in 135.21, out 135.99, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 585.161,
+        "ret": 0.00585161,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ]
+     },
+     "why": "An empty object of test inputs is the same as none (IC-89): the result of the run without one. The run keeps its own cost and margin: 757 shares. long: in 135.21, out 135.99, 0.773 a share, x 757 = 585.161.",
+     "test_inputs": {}
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "literal_row": "not_in_loop",
+        "aum": 100000
+       },
+       "2099-01-22": {
+        "literal_row": "skipped",
+        "aum": 100000
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 2,
+        "gross": 758.0,
+        "commission": 5.306,
+        "net": 752.694,
+        "ret": 0.007526939999999999,
+        "aum": 100752.694,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 758,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 752.694,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "A_0 = 100000. 758 = round(100000 x 1.00000/132). The rows never written hold the starting capital. long: in 135.00, out 136.00, 1.0 a share, x 758 = 752.694."
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "literal_row": "not_in_loop",
+        "aum": 100000
+       },
+       "2099-01-22": {
+        "literal_row": "skipped",
+        "aum": 100000
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 758,
+        "orders": 2,
+        "gross": 758.0,
+        "commission": 5.306,
+        "net": 752.694,
+        "ret": 0.007526939999999999,
+        "aum": 100752.694,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 758,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 752.694,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "An empty object of test inputs is the same as none (IC-89): the result of the run without one. A_0 = 100000. 758 = round(100000 x 1.00000/132). The rows never written hold the starting capital. long: in 135.00, out 136.00, 1.0 a share, x 758 = 752.694.",
+     "test_inputs": {}
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "literal_row": "not_in_loop",
+        "aum": 100000
+       },
+       "2099-01-22": {
+        "literal_row": "skipped",
+        "aum": 100000
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 2,
+        "gross": 1292.0,
+        "commission": 9.044,
+        "net": 1282.956,
+        "ret": 0.012829559999999999,
+        "aum": 101282.956,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1292,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1282.956,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "A_0 = 100000. 1292 = round(100000 x 1.70541/132). The rows never written hold the starting capital. long: in 135.00, out 136.00, 1.0 a share, x 1292 = 1282.956."
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "literal_row": "not_in_loop",
+        "aum": 100000
+       },
+       "2099-01-22": {
+        "literal_row": "skipped",
+        "aum": 100000
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1292,
+        "orders": 2,
+        "gross": 1292.0,
+        "commission": 9.044,
+        "net": 1282.956,
+        "ret": 0.012829559999999999,
+        "aum": 101282.956,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1292,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1282.956,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "An empty object of test inputs is the same as none (IC-89): the result of the run without one. A_0 = 100000. 1292 = round(100000 x 1.70541/132). The rows never written hold the starting capital. long: in 135.00, out 136.00, 1.0 a share, x 1292 = 1282.956.",
+     "test_inputs": {}
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "literal_row": "not_in_loop",
+        "aum": 100000
+       },
+       "2099-01-22": {
+        "literal_row": "skipped",
+        "aum": 100000
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1307,
+        "orders": 2,
+        "gross": 1307.0,
+        "commission": 9.149000000000001,
+        "net": 1297.851,
+        "ret": 0.01297851,
+        "aum": 101297.851,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011594774356647545
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1307,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1297.851,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "A_0 = 100000. 1307 = round(100000 x 1.72491/132). The rows never written hold the starting capital. long: in 135.00, out 136.00, 1.0 a share, x 1307 = 1297.851."
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "literal_row": "not_in_loop",
+        "aum": 100000
+       },
+       "2099-01-22": {
+        "literal_row": "skipped",
+        "aum": 100000
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 100000.0,
+        "shares": 1307,
+        "orders": 2,
+        "gross": 1307.0,
+        "commission": 9.149000000000001,
+        "net": 1297.851,
+        "ret": 0.01297851,
+        "aum": 101297.851,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011594774356647545
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1307,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1297.851,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "An empty object of test inputs is the same as none (IC-89): the result of the run without one. A_0 = 100000. 1307 = round(100000 x 1.72491/132). The rows never written hold the starting capital. long: in 135.00, out 136.00, 1.0 a share, x 1307 = 1297.851.",
+     "test_inputs": {}
+    },
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 150000,
+        "net": 1125.776,
+        "ret": 0.0075051733333333336,
+        "flags": [],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1136,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 1125.776,
+        "flags": []
+       }
+      ]
+     },
+     "why": "A_0 = 150000 as a test input. 1136 = floor(150000/132). long: in 135.001, out 135.999, 0.991 a share, x 1136 = 1125.776.",
+     "test_inputs": {
+      "A_0": "150000"
+     }
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 150000,
+        "net": 1125.776,
+        "ret": 0.0075051733333333336,
+        "flags": [],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1136,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 1125.776,
+        "flags": []
+       }
+      ]
+     },
+     "why": "A_0 = 150000 as a test input. 1136 = floor(150000/132). long: in 135.001, out 135.999, 0.991 a share, x 1136 = 1125.776.",
+     "test_inputs": {
+      "A_0": "150000"
+     }
+    },
+    {
+     "specs": [
+      "B2-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 150000,
+        "net": 2173.263,
+        "ret": 0.01448842,
+        "flags": [],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 2193,
+        "entry_bar": "10:29",
+        "entry_ref": 135,
+        "entry_price": 135.001,
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.999,
+        "exit_class": "idealised:same_print_as_decision",
+        "exit_type": "scheduled",
+        "result_per_share": 0.991,
+        "net": 2173.263,
+        "flags": []
+       }
+      ]
+     },
+     "why": "A_0 = 150000 as a test input. 2193 = floor(150000 x 1.93065/132). long: in 135.001, out 135.999, 0.991 a share, x 2193 = 2173.263.",
+     "test_inputs": {
+      "A_0": "150000"
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 150000,
+        "net": 878.128,
+        "ret": 0.005854186666666666,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1136,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 878.128,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ]
+     },
+     "why": "A_0 = 150000 as a test input. S1, M-1x: 1136 = floor(150000/132); in B2-exec the cap of 1.00 binds. long: in 135.21, out 135.99, 0.773 a share, x 1136 = 878.128.",
+     "test_inputs": {
+      "A_0": "150000"
+     }
+    },
+    {
+     "specs": [
+      "B1-code-py",
+      "B1-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "literal_row": "not_in_loop",
+        "aum": 150000
+       },
+       "2099-01-22": {
+        "literal_row": "skipped",
+        "aum": 150000
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 150000.0,
+        "shares": 1136,
+        "orders": 2,
+        "gross": 1136.0,
+        "commission": 7.952,
+        "net": 1128.048,
+        "ret": 0.00752032,
+        "aum": 151128.048,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1136,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1128.048,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "A_0 = 150000 as a test input. 1136 = round(150000 x 1.00000/132). The rows never written hold the starting capital. long: in 135.00, out 136.00, 1.0 a share, x 1136 = 1128.048.",
+     "test_inputs": {
+      "A_0": "150000"
+     }
+    },
+    {
+     "specs": [
+      "B2-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "literal_row": "not_in_loop",
+        "aum": 150000
+       },
+       "2099-01-22": {
+        "literal_row": "skipped",
+        "aum": 150000
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 150000.0,
+        "shares": 1938,
+        "orders": 2,
+        "gross": 1938.0,
+        "commission": 13.566,
+        "net": 1924.434,
+        "ret": 0.01282956,
+        "aum": 151924.434,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011727387270638668
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1938,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1924.434,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "A_0 = 150000 as a test input. 1938 = round(150000 x 1.70541/132). The rows never written hold the starting capital. long: in 135.00, out 136.00, 1.0 a share, x 1938 = 1924.434.",
+     "test_inputs": {
+      "A_0": "150000"
+     }
+    },
+    {
+     "specs": [
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-05": {
+        "literal_row": "not_in_loop",
+        "aum": 150000
+       },
+       "2099-01-22": {
+        "literal_row": "skipped",
+        "aum": 150000
+       },
+       "2099-01-27": {
+        "literal_row": "processed",
+        "literal_input_status": "resolved",
+        "literal_aum_source": "written",
+        "aum_read": 150000.0,
+        "shares": 1960,
+        "orders": 2,
+        "gross": 1960.0,
+        "commission": 13.72,
+        "net": 1946.28,
+        "ret": 0.0129752,
+        "aum": 151946.28,
+        "prev_close_adjusted": 132.0,
+        "Oday": 132.0,
+        "labels": [],
+        "flags": [],
+        "spy_dvol": 0.011594774356647545
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1960,
+        "entry_bar": "10:29",
+        "entry_ref": 135.0,
+        "entry_price": 135.0,
+        "exit_bar": "15:59",
+        "exit_ref": 136.0,
+        "exit_price": 136.0,
+        "exit_type": "scheduled",
+        "result_per_share": 1.0,
+        "net": 1946.28,
+        "flags": [],
+        "entry_class": "idealised:same_print_as_decision",
+        "exit_class": "idealised:same_print_as_decision"
+       }
+      ],
+      "cell": {
+       "withheld": "F-B12",
+       "class": null
+      }
+     },
+     "why": "A_0 = 150000 as a test input. 1960 = round(150000 x 1.72491/132). The rows never written hold the starting capital. long: in 135.00, out 136.00, 1.0 a share, x 1960 = 1946.28.",
+     "test_inputs": {
+      "A_0": "150000"
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 585.161,
+        "ret": 0.00585161,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ]
+     },
+     "why": "A cap may be handed to any -exec file. B1-exec has no leverage cap (IC-31), so nothing changes: 757. long: in 135.21, out 135.99, 0.773 a share, x 757 = 585.161.",
+     "test_inputs": {
+      "cap": {
+       "long": "1.50",
+       "short": "0.40"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 878.128,
+        "ret": 0.00878128,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 1136,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.21,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.99,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 878.128,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ]
+     },
+     "why": "cap = 1.50 long, below 0.02/sd = 1.93065: 1136 = floor(150000/132). long: in 135.21, out 135.99, 0.773 a share, x 1136 = 878.128.",
+     "test_inputs": {
+      "cap": {
+       "long": "1.50",
+       "short": "0.40"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 577.591,
+        "ret": 0.00577591,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": 1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 135.2,
+        "entry_price": 135.23,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 136,
+        "exit_price": 135.995,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.763,
+        "net": 577.591,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ]
+     },
+     "why": "The four costs of S-2: the entry pays 0.03, the scheduled exit 0.005, 0.001 a side. long: in 135.23, out 135.995, 0.763 a share, x 757 = 577.591.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B0-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 0,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": null,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": [
+          "no_order_zero_size"
+         ]
+        }
+       }
+      }
+     },
+     "why": "A_0 = 0 is inside the bounds. The count is zero: no order, zero return, equity known (SPEC 0.3).",
+     "test_inputs": {
+      "A_0": "0"
+     }
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-27"
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 0,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00005084659583,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": [
+          "no_order_zero_size"
+         ]
+        }
+       }
+      }
+     },
+     "why": "A_0 = 0 is inside the bounds. The count is zero: no order, zero return, equity known (SPEC 0.3).",
+     "test_inputs": {
+      "A_0": "0"
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 0,
+        "net": 0,
+        "ret": 0,
+        "flags": [
+         "no_order_zero_size"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [],
+      "decisions": {
+       "2099-01-27": {
+        "10:30": {
+         "p": 135,
+         "sigma": 0.015625,
+         "UB": 134.0625,
+         "LB": 129.9375,
+         "vwap": 132.00005084659583,
+         "band_window_status": "complete",
+         "position_before": 0,
+         "action": "open_long",
+         "flags": [
+          "no_order_zero_size"
+         ]
+        }
+       }
+      },
+      "orders": []
+     },
+     "why": "A_0 = 0 is inside the bounds. The count is zero: no order, zero return, equity known (SPEC 0.3).",
+     "test_inputs": {
+      "A_0": "0"
+     }
+    }
+   ]
+  },
+  {
+   "case": "B: short, held to the close",
+   "note": "Short at 10:30, E1 at 128.80. Last close 128.00.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ],
+     [
+      "2099-01-07",
+      "16:00"
+     ],
+     [
+      "2099-01-08",
+      "16:00"
+     ],
+     [
+      "2099-01-09",
+      "16:00"
+     ],
+     [
+      "2099-01-12",
+      "16:00"
+     ],
+     [
+      "2099-01-13",
+      "16:00"
+     ],
+     [
+      "2099-01-14",
+      "16:00"
+     ],
+     [
+      "2099-01-15",
+      "16:00"
+     ],
+     [
+      "2099-01-16",
+      "16:00"
+     ],
+     [
+      "2099-01-19",
+      "16:00"
+     ],
+     [
+      "2099-01-20",
+      "16:00"
+     ],
+     [
+      "2099-01-21",
+      "16:00"
+     ],
+     [
+      "2099-01-22",
+      "16:00"
+     ],
+     [
+      "2099-01-23",
+      "16:00"
+     ],
+     [
+      "2099-01-26",
+      "16:00"
+     ],
+     [
+      "2099-01-27",
+      "16:00"
+     ]
+    ],
+    "templates": {
+     "up": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "130.00",
+        "128.00",
+        "130.00",
+        1000
+       ]
+      }
+     },
+     "down": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "128.00",
+        "126.00",
+        "126.00",
+        1000
+       ]
+      }
+     },
+     "loud": {
+      "segments": [
+       [
+        "09:30",
+        "15:58",
+        "128.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "10:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "11:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "12:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "13:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "14:59": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ],
+       "15:29": [
+        "128.00",
+        "132.00",
+        "128.00",
+        "132.00",
+        1000
+       ]
+      }
+     }
+    },
+    "days": {
+     "2099-01-05": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "128.00",
+        "128.00",
+        "128.00",
+        "128.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-06": {
+      "use": "loud",
+      "bars": {
+       "15:59": [
+        "131.00",
+        "131.00",
+        "131.00",
+        "131.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-07": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "129.80",
+        "129.80",
+        "129.80",
+        "129.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-08": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.20",
+        "131.20",
+        "131.20",
+        "131.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-09": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.10",
+        "130.10",
+        "130.10",
+        "130.10",
+        1000
+       ]
+      }
+     },
+     "2099-01-12": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.60",
+        "131.60",
+        "131.60",
+        "131.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-13": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.40",
+        "130.40",
+        "130.40",
+        "130.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-14": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.90",
+        "131.90",
+        "131.90",
+        "131.90",
+        1000
+       ]
+      }
+     },
+     "2099-01-15": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.20",
+        "130.20",
+        "130.20",
+        "130.20",
+        1000
+       ]
+      }
+     },
+     "2099-01-16": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.50",
+        "131.50",
+        "131.50",
+        "131.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-19": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.30",
+        "130.30",
+        "130.30",
+        "130.30",
+        1000
+       ]
+      }
+     },
+     "2099-01-20": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.80",
+        "131.80",
+        "131.80",
+        "131.80",
+        1000
+       ]
+      }
+     },
+     "2099-01-21": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.60",
+        "130.60",
+        "130.60",
+        "130.60",
+        1000
+       ]
+      }
+     },
+     "2099-01-22": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "131.40",
+        "131.40",
+        "131.40",
+        "131.40",
+        1000
+       ]
+      }
+     },
+     "2099-01-23": {
+      "use": "up",
+      "bars": {
+       "15:59": [
+        "130.50",
+        "130.50",
+        "130.50",
+        "130.50",
+        1000
+       ]
+      }
+     },
+     "2099-01-26": {
+      "use": "down",
+      "bars": {
+       "15:59": [
+        "132.00",
+        "132.00",
+        "132.00",
+        "132.00",
+        1000
+       ]
+      }
+     },
+     "2099-01-27": {
+      "segments": [
+       [
+        "09:30",
+        "10:28",
+        "132.00",
+        1000
+       ],
+       [
+        "10:29",
+        "10:29",
+        "129.00",
+        1
+       ],
+       [
+        "10:30",
+        "10:30",
+        "128.90",
+        1
+       ],
+       [
+        "10:31",
+        "15:58",
+        "128.80",
+        1
+       ],
+       [
+        "15:59",
+        "15:59",
+        "128.00",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 585.161,
+        "ret": 0.00585161,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 128.8,
+        "entry_price": 128.79,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ]
+     },
+     "why": "S1, M-1x: 757 = floor(100000/132). short: in 128.79, out 128.01, 0.773 a share, x 757 = 585.161."
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 585.161,
+        "ret": 0.00585161,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 757,
+        "entry_bar": "10:31",
+        "entry_ref": 128.8,
+        "entry_price": 128.79,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 585.161,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ]
+     },
+     "why": "No leverage cap in B1-exec: 757. short: in 128.79, out 128.01, 0.773 a share, x 757 = 585.161.",
+     "test_inputs": {
+      "cap": {
+       "long": "1.50",
+       "short": "0.40"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-27",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "completed",
+      "sessions": {
+       "2099-01-27": {
+        "status": "priced",
+        "equity_status": "known",
+        "A": 100000,
+        "net": 234.219,
+        "ret": 0.00234219,
+        "flags": [
+         "scheduled_exit_approx"
+        ],
+        "unpriced_context": []
+       }
+      },
+      "trades": [
+       {
+        "date": "2099-01-27",
+        "side": -1,
+        "shares": 303,
+        "entry_bar": "10:31",
+        "entry_ref": 128.8,
+        "entry_price": 128.79,
+        "entry_class": "next_bar_open_proxy",
+        "exit_bar": "15:59",
+        "exit_ref": 128,
+        "exit_price": 128.01,
+        "exit_class": "scheduled_close",
+        "exit_type": "scheduled",
+        "result_per_share": 0.773,
+        "net": 234.219,
+        "flags": [
+         "scheduled_exit_approx"
+        ]
+       }
+      ]
+     },
+     "why": "The short cap of the same test input: 303 = floor(0.40 x 100000/132 = 303.03). short: in 128.79, out 128.01, 0.773 a share, x 303 = 234.219.",
+     "test_inputs": {
+      "cap": {
+       "long": "1.50",
+       "short": "0.40"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "case": "refusals",
+   "note": "The runs of this case are refused before any bar is read. The bars are those of the first case.",
+   "input": {
+    "calendar": [
+     [
+      "2099-01-05",
+      "16:00"
+     ],
+     [
+      "2099-01-06",
+      "16:00"
+     ]
+    ],
+    "days": {
+     "2099-01-05": {
+      "use": "flat"
+     },
+     "2099-01-06": {
+      "segments": [
+       [
+        "09:35",
+        "09:35",
+        "100.50",
+        1000
+       ],
+       [
+        "09:36",
+        "09:36",
+        "100.60",
+        1000
+       ],
+       [
+        "09:37",
+        "15:58",
+        "100.70",
+        1000
+       ],
+       [
+        "15:59",
+        "15:59",
+        "101.00",
+        1000
+       ]
+      ],
+      "bars": {
+       "09:30": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:31": [
+        "100.00",
+        "100.00",
+        "99.00",
+        "100.00",
+        1000
+       ],
+       "09:32": [
+        "100.00",
+        "100.80",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:33": [
+        "100.00",
+        "100.00",
+        "100.00",
+        "100.00",
+        1000
+       ],
+       "09:34": [
+        "100.00",
+        "100.25",
+        "100.00",
+        "100.25",
+        1000
+       ]
+      }
+     }
+    },
+    "templates": {
+     "flat": {
+      "segments": [
+       [
+        "09:30",
+        "15:59",
+        "100.00",
+        1000
+       ]
+      ]
+     }
+    }
+   },
+   "runs": [
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "target_R must be a decimal above zero; 0 is zero.",
+     "test_inputs": {
+      "target_R": "0"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "target_R must be a decimal above zero; -10 is below zero.",
+     "test_inputs": {
+      "target_R": "-10"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "target_R must be a decimal above zero; NaN is not a number.",
+     "test_inputs": {
+      "target_R": "NaN"
+     }
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through",
+      "A-nb2026",
+      "B0-paper",
+      "B1-paper",
+      "B2-paper",
+      "B1-code-py",
+      "B1-code-matlab",
+      "B2-code-py",
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "Only A-nb2025 takes target_R.",
+     "test_inputs": {
+      "target_R": "10"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "Only A-nb2025 takes target_R.",
+     "test_inputs": {
+      "target_R": "10"
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "Only A-nb2025 takes target_R.",
+     "test_inputs": {
+      "target_R": "10"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025",
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through",
+      "A-nb2026",
+      "B0-paper",
+      "B1-paper",
+      "B2-paper",
+      "B1-code-py",
+      "B1-code-matlab",
+      "B2-code-py",
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 must be a decimal of zero or more; -1 is below zero.",
+     "test_inputs": {
+      "A_0": "-1"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "The same, in an -exec file.",
+     "test_inputs": {
+      "A_0": "-1"
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "The same, in an -exec file.",
+     "test_inputs": {
+      "A_0": "-1"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025",
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through",
+      "A-nb2026",
+      "B0-paper",
+      "B1-paper",
+      "B2-paper",
+      "B1-code-py",
+      "B1-code-matlab",
+      "B2-code-py",
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 must be a decimal of zero or more; NaN is not a number.",
+     "test_inputs": {
+      "A_0": "NaN"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "The same, in an -exec file.",
+     "test_inputs": {
+      "A_0": "NaN"
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "The same, in an -exec file.",
+     "test_inputs": {
+      "A_0": "NaN"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025",
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through",
+      "A-nb2026",
+      "B0-paper",
+      "B1-paper",
+      "B2-paper",
+      "B1-code-py",
+      "B1-code-matlab",
+      "B2-code-py",
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "Only an -exec file takes cap.",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": "1.50"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025",
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through",
+      "A-nb2026",
+      "B0-paper",
+      "B1-paper",
+      "B2-paper",
+      "B1-code-py",
+      "B1-code-matlab",
+      "B2-code-py",
+      "B2-code-matlab"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "Only an -exec file takes cost.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: the long cap is zero; both must be above zero.",
+     "test_inputs": {
+      "cap": {
+       "long": "0",
+       "short": "1.50"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: the short cap is zero.",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": "0"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: the short cap is below zero.",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": "-1.50"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: the long cap is not a number.",
+     "test_inputs": {
+      "cap": {
+       "long": "four",
+       "short": "1.50"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: the short cap is not given.",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: another key inside cap.",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": "1.50",
+       "scenario": "fixture"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: s_out is below zero.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "-0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: c is below zero.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "-0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: s_in is not a number.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "NaN",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: s_stop is not given.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: another key inside cost.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001",
+       "scenario": "fixture"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: the long cap, 2, is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": 2,
+       "short": "1.50"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: the short cap, 1.5, is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": 1.5
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: s_in, 0.03, is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "cost": {
+       "s_in": 0.03,
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: c, 0, is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": 0
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap, and the run also sets margin.",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": "1.50"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost, and the run also sets cost.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Gross"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap is allowed; cost is not, because the run also sets cost.",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": "0.40"
+      },
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "The cap is handed over and the cost is not: a null cost is none of the scenarios.",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": "0.40"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "margin_not_defined"
+     },
+     "why": "The cost is handed over and the cap is not: a null margin is none of the scenarios.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-paper"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "margin_not_defined"
+     },
+     "why": "A valid test input does not excuse the margin scenario.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2",
+      "overrides": {
+       "window_rule": "W-other",
+       "target_R": "10"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "An invalid test input and two invalid overrides: the test input is tested first (INTERFACE 2).",
+     "test_inputs": {
+      "A_0": "-1"
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: the long cap is zero; both must be above zero.",
+     "test_inputs": {
+      "cap": {
+       "long": "0",
+       "short": "1.50"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: the short cap is zero.",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": "0"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: the short cap is below zero.",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": "-1.50"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: the long cap is not a number.",
+     "test_inputs": {
+      "cap": {
+       "long": "four",
+       "short": "1.50"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: the short cap is not given.",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: another key inside cap.",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": "1.50",
+       "scenario": "fixture"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: s_out is below zero.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "-0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: c is below zero.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "-0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: s_in is not a number.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "NaN",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: s_stop is not given.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: another key inside cost.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001",
+       "scenario": "fixture"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: the long cap, 2, is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": 2,
+       "short": "1.50"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: the short cap, 1.5, is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": 1.5
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: s_in, 0.03, is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "cost": {
+       "s_in": 0.03,
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: c, 0, is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": 0
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap, and the run also sets margin.",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": "1.50"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost, and the run also sets cost.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "Gross"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap is allowed; cost is not, because the run also sets cost.",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": "0.40"
+      },
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "cost_not_defined"
+     },
+     "why": "The cap is handed over and the cost is not: a null cost is none of the scenarios.",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": "0.40"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "margin_not_defined"
+     },
+     "why": "The cost is handed over and the cap is not: a null margin is none of the scenarios.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-paper"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "margin_not_defined"
+     },
+     "why": "A valid test input does not excuse the margin scenario.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "window_rule": "W-other",
+       "target_R": "10"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "An invalid test input and two invalid overrides: the test input is tested first (INTERFACE 2).",
+     "test_inputs": {
+      "A_0": "-1"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "inf is the file's own value and not a decimal: it is not handed over (IC-89).",
+     "test_inputs": {
+      "target_R": "inf"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {
+      "overrides": {
+       "target_R": "10"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "The same key in the overrides and as a test input: the override is the field the test input replaces, at any value, here the same multiple. Tested before the override itself. ",
+     "test_inputs": {
+      "target_R": "10"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {
+      "overrides": {
+       "target_R": "inf"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "The same key in the overrides and as a test input: the override is the field the test input replaces, at any value, here the file's own, which alone would be allowed. Tested before the override itself. ",
+     "test_inputs": {
+      "target_R": "10"
+     }
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through",
+      "A-nb2025",
+      "A-nb2026"
+     ],
+     "run": {
+      "overrides": {
+       "A_0": "25000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "The same key in the overrides and as a test input: the override is the field the test input replaces, at any value, here the file's own. Tested before the override itself. ",
+     "test_inputs": {
+      "A_0": "40000"
+     }
+    },
+    {
+     "specs": [
+      "A1-paper.touch",
+      "A1-paper.through",
+      "A2-paper.touch",
+      "A2-paper.through",
+      "A-nb2025",
+      "A-nb2026"
+     ],
+     "run": {
+      "overrides": {
+       "A_0": "40000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "The same key in the overrides and as a test input: the override is the field the test input replaces, at any value, here the same amount. Tested before the override itself. ",
+     "test_inputs": {
+      "A_0": "40000"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2",
+      "overrides": {
+       "A_0": "25000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "The same key in the overrides and as a test input: the override is the field the test input replaces, at any value, here the file's own. Tested before the override itself. ",
+     "test_inputs": {
+      "A_0": "40000"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2",
+      "overrides": {
+       "A_0": "40000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "The same key in the overrides and as a test input: the override is the field the test input replaces, at any value, here the same amount. Tested before the override itself. ",
+     "test_inputs": {
+      "A_0": "40000"
+     }
+    },
+    {
+     "specs": [
+      "B0-paper",
+      "B1-paper",
+      "B2-paper",
+      "B1-code-py",
+      "B1-code-matlab",
+      "B2-code-py",
+      "B2-code-matlab"
+     ],
+     "run": {
+      "overrides": {
+       "A_0": "100000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "The same key in the overrides and as a test input: the override is the field the test input replaces, at any value, here the file's own. Tested before the override itself. ",
+     "test_inputs": {
+      "A_0": "40000"
+     }
+    },
+    {
+     "specs": [
+      "B0-paper",
+      "B1-paper",
+      "B2-paper",
+      "B1-code-py",
+      "B1-code-matlab",
+      "B2-code-py",
+      "B2-code-matlab"
+     ],
+     "run": {
+      "overrides": {
+       "A_0": "40000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "The same key in the overrides and as a test input: the override is the field the test input replaces, at any value, here the same amount. Tested before the override itself. ",
+     "test_inputs": {
+      "A_0": "40000"
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "A_0": "100000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "The same key in the overrides and as a test input: the override is the field the test input replaces, at any value, here the file's own. Tested before the override itself. ",
+     "test_inputs": {
+      "A_0": "40000"
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "overrides": {
+       "A_0": "40000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "The same key in the overrides and as a test input: the override is the field the test input replaces, at any value, here the same amount. Tested before the override itself. ",
+     "test_inputs": {
+      "A_0": "40000"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {
+      "overrides": {
+       "A_0": "25000"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "The override has another name than the test input, which is allowed. A_0 is in no file's settings, so the override is refused for itself.",
+     "test_inputs": {
+      "target_R": "10"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {
+      "overrides": {
+       "target_R": "10"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "setting_not_defined"
+     },
+     "why": "The test input is allowed. The override asks for a multiple the file does not have.",
+     "test_inputs": {
+      "A_0": "40000"
+     }
+    },
+    {
+     "specs": [
+      "A2-paper.touch"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "risk_fraction is no test input (IC-89): it is a fixed figure of the file. The run itself, and everything else in it, is allowed. Alone.",
+     "test_inputs": {
+      "risk_fraction": "0.02"
+     }
+    },
+    {
+     "specs": [
+      "A2-paper.touch"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "risk_fraction is no test input (IC-89): it is a fixed figure of the file. The run itself, and everything else in it, is allowed. Beside A_0, which this file takes.",
+     "test_inputs": {
+      "A_0": "40000",
+      "risk_fraction": "0.02"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "risk_fraction is no test input (IC-89): it is a fixed figure of the file. The run itself, and everything else in it, is allowed. Alone.",
+     "test_inputs": {
+      "risk_fraction": "0.02"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "risk_fraction is no test input (IC-89): it is a fixed figure of the file. The run itself, and everything else in it, is allowed. Beside cap, which this file takes.",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": "0.40"
+      },
+      "risk_fraction": "0.02"
+     }
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "window_rule is no test input (IC-89): it is a setting, and belongs in the overrides. The run itself, and everything else in it, is allowed. Alone.",
+     "test_inputs": {
+      "window_rule": "W-strict"
+     }
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "window_rule is no test input (IC-89): it is a setting, and belongs in the overrides. The run itself, and everything else in it, is allowed. Beside A_0, which this file takes.",
+     "test_inputs": {
+      "A_0": "150000",
+      "window_rule": "W-strict"
+     }
+    },
+    {
+     "specs": [
+      "B2-exec.text"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "window is no test input (IC-89): it is a fixed figure of the file. The run itself, and everything else in it, is allowed. Alone.",
+     "test_inputs": {
+      "window": "20"
+     }
+    },
+    {
+     "specs": [
+      "B2-exec.text"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "window is no test input (IC-89): it is a fixed figure of the file. The run itself, and everything else in it, is allowed. Beside cost, which this file takes.",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      },
+      "window": "20"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "commission_per_share is no test input (IC-89): it is a fixed figure of the file. The run itself, and everything else in it, is allowed. Alone.",
+     "test_inputs": {
+      "commission_per_share": "0.001"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "commission_per_share is no test input (IC-89): it is a fixed figure of the file. The run itself, and everything else in it, is allowed. Beside target_R, which this file takes.",
+     "test_inputs": {
+      "target_R": "10",
+      "commission_per_share": "0.001"
+     }
+    },
+    {
+     "specs": [
+      "B1-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "min_commission_per_order is no test input (IC-89): it is a fixed figure of the file. The run itself, and everything else in it, is allowed. Alone.",
+     "test_inputs": {
+      "min_commission_per_order": "0"
+     }
+    },
+    {
+     "specs": [
+      "B1-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "min_commission_per_order is no test input (IC-89): it is a fixed figure of the file. The run itself, and everything else in it, is allowed. Beside A_0, which this file takes.",
+     "test_inputs": {
+      "A_0": "150000",
+      "min_commission_per_order": "0"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "target_R: 10 is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "target_R": 10
+     }
+    },
+    {
+     "specs": [
+      "A2-paper.touch"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0: 40000 is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "A_0": 40000
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0: 40000 is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "A_0": 40000
+     }
+    },
+    {
+     "specs": [
+      "A1-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0: 40000 is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "A_0": 40000
+     }
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0: 150000 is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "A_0": 150000
+     }
+    },
+    {
+     "specs": [
+      "B2-exec.text"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0: 150000 is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "A_0": 150000
+     }
+    },
+    {
+     "specs": [
+      "B1-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0: 150000 is a JSON number. Its value is inside the bounds, but every number is a decimal string (IC-89).",
+     "test_inputs": {
+      "A_0": 150000
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "target_R is \"10/1\" (a fraction). It stands for 10, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "target_R": "10/1"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "target_R is \"1e1\" (an exponent). It stands for 10, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "target_R": "1e1"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "target_R is \".5\" (no digit before the point). It stands for 0.5, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "target_R": ".5"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "target_R is \"10 \" (a space after it). It stands for 10, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "target_R": "10 "
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "target_R is \" 10\" (a space before it). It stands for 10, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "target_R": " 10"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "target_R is \"+10\" (a plus sign). It stands for 10, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "target_R": "+10"
+     }
+    },
+    {
+     "specs": [
+      "A2-paper.touch"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"40000/1\" (a fraction). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "40000/1"
+     }
+    },
+    {
+     "specs": [
+      "A2-paper.touch"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"4e4\" (an exponent). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "4e4"
+     }
+    },
+    {
+     "specs": [
+      "A2-paper.touch"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \".5\" (no digit before the point). It stands for 0.5, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": ".5"
+     }
+    },
+    {
+     "specs": [
+      "A2-paper.touch"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"40000 \" (a space after it). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "40000 "
+     }
+    },
+    {
+     "specs": [
+      "A2-paper.touch"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \" 40000\" (a space before it). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": " 40000"
+     }
+    },
+    {
+     "specs": [
+      "A2-paper.touch"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"+40000\" (a plus sign). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "+40000"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"40000/1\" (a fraction). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "40000/1"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"4e4\" (an exponent). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "4e4"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \".5\" (no digit before the point). It stands for 0.5, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": ".5"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"40000 \" (a space after it). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "40000 "
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \" 40000\" (a space before it). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": " 40000"
+     }
+    },
+    {
+     "specs": [
+      "A-nb2025"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"+40000\" (a plus sign). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "+40000"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"40000/1\" (a fraction). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "40000/1"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"4e4\" (an exponent). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "4e4"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \".5\" (no digit before the point). It stands for 0.5, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": ".5"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"40000 \" (a space after it). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "40000 "
+     }
+    },
+    {
+     "specs": [
+      "A1-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \" 40000\" (a space before it). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": " 40000"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"+40000\" (a plus sign). It stands for 40000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "+40000"
+     }
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"150000/1\" (a fraction). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "150000/1"
+     }
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"15e4\" (an exponent). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "15e4"
+     }
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \".5\" (no digit before the point). It stands for 0.5, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": ".5"
+     }
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"150000 \" (a space after it). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "150000 "
+     }
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \" 150000\" (a space before it). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": " 150000"
+     }
+    },
+    {
+     "specs": [
+      "B1-paper"
+     ],
+     "run": {
+      "first": "2099-01-06"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"+150000\" (a plus sign). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "+150000"
+     }
+    },
+    {
+     "specs": [
+      "B2-exec.text"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"150000/1\" (a fraction). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "150000/1"
+     }
+    },
+    {
+     "specs": [
+      "B2-exec.text"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"15e4\" (an exponent). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "15e4"
+     }
+    },
+    {
+     "specs": [
+      "B2-exec.text"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \".5\" (no digit before the point). It stands for 0.5, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": ".5"
+     }
+    },
+    {
+     "specs": [
+      "B2-exec.text"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"150000 \" (a space after it). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "150000 "
+     }
+    },
+    {
+     "specs": [
+      "B2-exec.text"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \" 150000\" (a space before it). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": " 150000"
+     }
+    },
+    {
+     "specs": [
+      "B2-exec.text"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"+150000\" (a plus sign). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "+150000"
+     }
+    },
+    {
+     "specs": [
+      "B1-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"150000/1\" (a fraction). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "150000/1"
+     }
+    },
+    {
+     "specs": [
+      "B1-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"15e4\" (an exponent). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "15e4"
+     }
+    },
+    {
+     "specs": [
+      "B1-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \".5\" (no digit before the point). It stands for 0.5, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": ".5"
+     }
+    },
+    {
+     "specs": [
+      "B1-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"150000 \" (a space after it). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "150000 "
+     }
+    },
+    {
+     "specs": [
+      "B1-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \" 150000\" (a space before it). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": " 150000"
+     }
+    },
+    {
+     "specs": [
+      "B1-code-py"
+     ],
+     "run": {},
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "A_0 is \"+150000\" (a plus sign). It stands for 150000, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "A_0": "+150000"
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: long is \"1/2\" (a fraction). It stands for 0.50, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "1/2",
+       "short": "0.40"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: short is \"0.3e0\" (an exponent). It stands for 0.30, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": "0.3e0"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: long is \"5e-1\" (an exponent). It stands for 0.50, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "5e-1",
+       "short": "0.40"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: short is \"3/10\" (a fraction). It stands for 0.30, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": "3/10"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: long is \".50\" (no digit before the point). It stands for 0.50, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": ".50",
+       "short": "0.40"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: short is \".30\" (no digit before the point). It stands for 0.30, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": ".30"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: long is \"0.50 \" (a space after it). It stands for 0.50, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50 ",
+       "short": "0.40"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null,
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: short is \"0.30 \" (a space after it). It stands for 0.30, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": "0.30 "
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: s_in is \"3/100\" (a fraction). It stands for 0.03, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cost": {
+       "s_in": "3/100",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: s_out is \"5e-3\" (an exponent). It stands for 0.005, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "5e-3",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: s_stop is \".05\" (no digit before the point). It stands for 0.05, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": ".05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "A1-exec",
+      "A2-exec"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      },
+      "lambda_stop": "2"
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: c is \"0.001 \" (a space after it). It stands for 0.001, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001 "
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: long is \"1/2\" (a fraction). It stands for 0.50, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "1/2",
+       "short": "0.40"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: short is \"0.3e0\" (an exponent). It stands for 0.30, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": "0.3e0"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: long is \"5e-1\" (an exponent). It stands for 0.50, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "5e-1",
+       "short": "0.40"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: short is \"3/10\" (a fraction). It stands for 0.30, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": "3/10"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: long is \".50\" (no digit before the point). It stands for 0.50, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": ".50",
+       "short": "0.40"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: short is \".30\" (no digit before the point). It stands for 0.30, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": ".30"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: long is \"0.50 \" (a space after it). It stands for 0.50, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50 ",
+       "short": "0.40"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": {
+       "scenario": "S1"
+      },
+      "margin": null
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cap: short is \"0.30 \" (a space after it). It stands for 0.30, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cap": {
+       "long": "0.50",
+       "short": "0.30 "
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: s_in is \"3/100\" (a fraction). It stands for 0.03, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cost": {
+       "s_in": "3/100",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: s_out is \"5e-3\" (an exponent). It stands for 0.005, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "5e-3",
+       "s_stop": "0.05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: s_stop is \".05\" (no digit before the point). It stands for 0.05, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": ".05",
+       "c": "0.001"
+      }
+     }
+    },
+    {
+     "specs": [
+      "B1-exec.text",
+      "B1-exec.code",
+      "B2-exec.text",
+      "B2-exec.code"
+     ],
+     "run": {
+      "first": "2099-01-06",
+      "entry_level": "E1",
+      "delays": {
+       "feed": "1",
+       "wait": "0",
+       "proc": "1",
+       "tx": "1"
+      },
+      "cost": null,
+      "margin": {
+       "scenario": "M-1x"
+      }
+     },
+     "expect": {
+      "status": "refused",
+      "refusal": "test_input_not_defined"
+     },
+     "why": "cost: c is \"0.001 \" (a space after it). It stands for 0.001, which is inside the bounds, but it is not a decimal string (IC-87, IC-89).",
+     "test_inputs": {
+      "cost": {
+       "s_in": "0.03",
+       "s_out": "0.005",
+       "s_stop": "0.05",
+       "c": "0.001 "
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "not_applicable": [],
+ "withheld": [],
+ "spec_questions": []
+}

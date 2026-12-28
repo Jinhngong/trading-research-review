@@ -124,9 +124,11 @@ def _damage(rnd, data, d, bars, end, trouble):
 def rare_dataset(seed, n=45):
     """Sessions built to hit what a random walk almost never does: ties, flat sessions,
     gaps that run to the close, gaps on neighbouring days, minutes inside a halt record
-    under another class, a second source that contradicts the gap table, price jumps,
+    under another class, a second source that contradicts the gap table, bars of that
+    source that are themselves invalid (IC-92), price jumps,
     invalid opens, and rows on a day the calendar does not have."""
     rnd = random.Random("rare%d" % seed)
+    spoil = random.Random("second%d" % seed)            # its own stream: the rest is as before
     cal = calendar("2099-01-05", n)
     for i in rnd.sample(range(3, n), rnd.choice([0, 1, 4])):
         cal[i][1] = "13:00"
@@ -147,9 +149,11 @@ def rare_dataset(seed, n=45):
             for _ in range(rnd.choice([1, 1, 2])):
                 if rnd.random() < damage:
                     _rare_damage(rnd, data, d, bars, end)
+        spare = {m: ([x + 1 for x in b[:4]] + [b[4]] if rnd.random() < 0.02
+                     else b) for m, b in full.items()}
+        _spoil(spoil, spare, bars, end)
         _write(data["primary"], d, bars)
-        _write(second, d, {m: ([x + 1 for x in b[:4]] + [b[4]] if rnd.random() < 0.02
-                               else b) for m, b in full.items()})
+        _write(second, d, spare)
         if rnd.random() < 0.08:
             data["dividends"].append({"ex_date": d,
                                       "amount": rnd.choice(["0.35", "2.00", None])})
@@ -193,6 +197,26 @@ def _rare_session(rnd, start, end):
     return bars, px
 
 
+def _spoil(rnd, spare, bars, end):
+    """Bars of the second source that are themselves invalid, most of them at minutes where
+    the primary source has no bar or another one, where the second source would be used."""
+    if rnd.random() < 0.3:
+        return
+    for m in (OPEN, end - 1):                           # sometimes both sources are invalid
+        if m in bars and rnd.random() < 0.04:
+            o, h, l, c, v = bars[m]
+            bars[m] = rnd.choice([[o, h, l, h + 300, v], [h + 300, h, l, c, v]])
+    needed = [m for m in spare if m not in bars or bars[m][:4] != spare[m][:4]]
+    some = rnd.sample(needed, min(len(needed), rnd.choice([1, 3, 40])))
+    lost = {m for m in spare if m not in bars and rnd.random() < 0.5}   # evidence, no repair
+    for m in sorted({OPEN, end - 1} | set(some) | lost):
+        if m in spare and rnd.random() < 0.6:
+            o, h, l, c, v = spare[m]
+            spare[m] = rnd.choice([[o, h, l, h + 300, v], [o, h, l, l - 100, v],
+                                   [h + 300, h, l, c, v], [l - 100, h, l, c, v],
+                                   [o, h, 0, c, v]])
+
+
 def _rare_damage(rnd, data, d, bars, end):
     r = rnd.random()
     spot = rnd.choice([s for s in SPOTS if s < end] + [end - 31, end - 30, end - 1])
@@ -219,3 +243,41 @@ def _rare_damage(rnd, data, d, bars, end):
         o, h, l, c, v = bars[spot]
         bars[spot] = rnd.choice([[o, h, l, h + 300, v], [h + 300, h, l, c, v],
                                  [o, h, l, l - 100, v]])
+
+
+# ---- gaps that end a bar or two before a boundary -----------------------------------
+def boundary_dataset(seed, n=30):
+    """Sound sessions with one long gap a day, from a minute in which an order looks for its
+    bar to a minute next to a boundary: the last bar, the one before it, the bar the next
+    decision reads, or the close. Neither other generator reaches a fill in the last bar."""
+    rnd = random.Random("boundary%d" % seed)
+    data = dataset(20000 + seed, n=n, trouble="none")
+    out = dict(data, gaps=list(data["gaps"]), halts=list(data["halts"]))
+    gone = set()
+    for d, close in data["calendar"][rnd.choice([6, 15, 15]):]:
+        if rnd.random() < 0.3:
+            continue
+        end, tau = t2m(close), 600 + 30 * rnd.randrange(0, 7)
+        start = rnd.choice([575, 576, 577, tau - 1, tau, tau + 1, tau + 2])
+        after = 600 + 30 * ((start - 600) // 30 + 1)        # the next decision
+        upto = rnd.choice([end - 1, end - 1, end - 2, after - 1, after - 2, end])
+        if upto <= start:
+            continue
+        kinds = dict.fromkeys(range(start, upto), rnd.choice(["G-notrade", "G-notrade",
+                                                              "G-halt"]))
+        r = rnd.random()
+        if r < 0.15 and upto - start > 3:                   # a halt, then no trade
+            mid = rnd.randrange(start + 1, upto)
+            kinds.update(dict.fromkeys(range(start, mid), "G-halt"))
+            kinds.update(dict.fromkeys(range(mid, upto), "G-notrade"))
+        elif r < 0.25:                                      # one minute that is not verified
+            kinds[rnd.randrange(start, upto)] = rnd.choice(["G-data", None])
+        halted = [m for m, k in kinds.items() if k == "G-halt"]
+        if halted:
+            out["halts"].append({"date": d, "start": m2t(min(halted)) + ":00",
+                                 "end": None if upto == end and rnd.random() < 0.5
+                                 else m2t(max(halted) + 1) + ":00"})
+        gone |= {(d, m2t(m)) for m in kinds}
+        out["gaps"] += [[d, m2t(m), k] for m, k in sorted(kinds.items()) if k]
+    out["primary"] = [r for r in data["primary"] if (r[0], r[1]) not in gone]
+    return out

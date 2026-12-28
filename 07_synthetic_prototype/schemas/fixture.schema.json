@@ -131,6 +131,30 @@
            "type": "object"
           }
          }
+        },
+        "test_inputs": {
+         "$comment": "IC-89. Beside the run, never inside it. Another key is allowed here so that a fixture can show that a program refuses it.",
+         "type": "object",
+         "properties": {
+          "target_R": {
+           "type": [
+            "string",
+            "number"
+           ]
+          },
+          "A_0": {
+           "type": [
+            "string",
+            "number"
+           ]
+          },
+          "cap": {
+           "type": "object"
+          },
+          "cost": {
+           "type": "object"
+          }
+         }
         }
        }
       }

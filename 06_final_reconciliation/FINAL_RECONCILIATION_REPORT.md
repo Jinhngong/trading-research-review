@@ -24,6 +24,8 @@ Research and design only. In this pass no project code was written, no backtest 
 
 **Revision 10, 28 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10.md`, which records your approvals G-1 and G-2 and puts into force the gate structure they accept; tags `[AA1]` and `[AA2]`. No trading rule, fixture output or decision status changed. Revision 9 is kept in `revision_9_2026-12-28/`.
 
+**Revision 10.1, 29 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10_1.md`, after a review of what the synthetic prototype showed; tags `[AB1]`, `[AB2]` and `[AB3]`. No trading rule and no decision status changed, and nothing is approved. Revision 10 is kept in `revision_10_2026-12-28/`.
+
 ---
 
 ## 1. Verdict
@@ -62,6 +64,7 @@ The companion files:
 | `FINAL_CORRECTION_ADDENDUM_R8.md` | Revision 8, 27 December 2026: equity in the code files for processed, skipped and absent sessions, with the Python and MATLAB skip tests set apart; and the variance statement for simple returns, with fixtures, a consistency check, and the remaining decisions |
 | `FINAL_CORRECTION_ADDENDUM_R9.md` | Revision 9, 28 December 2026: an audit of the whole package; the corrections it justified, with before and after; one decision sheet; a proposed division of gate S0; and a recommendation on implementation readiness |
 | `FINAL_CORRECTION_ADDENDUM_R10.md` | Revision 10, 28 December 2026: your approvals G-1 and G-2, word for word; the gate structure they put into force, with before and after; and what gate S0 still needs |
+| `FINAL_CORRECTION_ADDENDUM_R10_1.md` | Revision 10.1, 29 December 2026: what the prototype showed. The conflict between SPEC §2.6 and assertion 7, stated and left open; the state of `M-paper`; five reported figures that have no definition; with before and after |
 | `FINAL_CHANGELOG.md` | Every substantive change from the High package |
 
 ---

@@ -546,11 +546,7 @@
       "cost": {
        "scenario": "S1"
       },
-      "margin": {
-       "scenario": "fixture",
-       "long": "2.00",
-       "short": "1.50"
-      }
+      "margin": null
      },
      "expect": {
       "status": "completed",
@@ -603,7 +599,13 @@
        }
       ]
      },
-     "why": "cap_d set by the fixture: 2.00 long, 1.50 short. The long cap applies. | 2099-01-06, E1: N: risk term 0.01*25000/0.01 = 25000, cap term 2.00*25000/100.1 = 499.5; N = 499 (cap); result per share = +1*(100.31 - 100.12) - 2*0.0035 = 0.183; net = 499*0.183 = 91.317"
+     "why": "cap_d set by the fixture: 2.00 long, 1.50 short. The long cap applies. | 2099-01-06, E1: N: risk term 0.01*25000/0.01 = 25000, cap term 2.00*25000/100.1 = 499.5; N = 499 (cap); result per share = +1*(100.31 - 100.12) - 2*0.0035 = 0.183; net = 499*0.183 = 91.317",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": "1.50"
+      }
+     }
     }
    ]
   },
@@ -1150,11 +1152,7 @@
       "cost": {
        "scenario": "S1"
       },
-      "margin": {
-       "scenario": "fixture",
-       "long": "2.00",
-       "short": "1.50"
-      }
+      "margin": null
      },
      "expect": {
       "status": "completed",
@@ -1207,7 +1205,13 @@
        }
       ]
      },
-     "why": "cap_d set by the fixture: 2.00 long, 1.50 short. The short cap applies. | 2099-01-06, E1: N: risk term 0.01*25000/0.01 = 25000, cap term 1.50*25000/99.9 = 375.38; N = 375 (cap); result per share = -1*(99.69 - 99.88) - 2*0.0035 = 0.183; net = 375*0.183 = 68.625"
+     "why": "cap_d set by the fixture: 2.00 long, 1.50 short. The short cap applies. | 2099-01-06, E1: N: risk term 0.01*25000/0.01 = 25000, cap term 1.50*25000/99.9 = 375.38; N = 375 (cap); result per share = -1*(99.69 - 99.88) - 2*0.0035 = 0.183; net = 375*0.183 = 68.625",
+     "test_inputs": {
+      "cap": {
+       "long": "2.00",
+       "short": "1.50"
+      }
+     }
     }
    ]
   }

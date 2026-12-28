@@ -1,27 +1,30 @@
 """One run: configuration, sessions in order, output (schemas/INTERFACE.md)."""
 import copy
+from fractions import Fraction
 
 from . import cell as cells
 from . import codefiles, notebooks, strategy_a, strategy_b
-from .common import LABEL
-from .config import Refused, configure
+from .common import LABEL, num, t2m
+from .config import Refused, configure, own_settings
 from .equity import Equity
 from .ledger import Ledger
 from .table import Table
 
 
-def run(data, run_spec, ledger=False):
-    run_spec = copy.deepcopy(run_spec)
+def run(data, run_spec, ledger=False, test_inputs=None):
+    run_spec, test_inputs = copy.deepcopy((run_spec, None if test_inputs == {} else test_inputs))
     try:
-        cfg = configure(run_spec)
+        cfg = configure(run_spec, test_inputs)
     except Refused as r:
-        return {"label": LABEL, "settings": None, "status": "refused",
-                "refusal": str(r)}
+        return {"label": LABEL, "settings": own_settings(run_spec.get("spec_id")),
+                "status": "refused",
+                "refusal": str(r), "test_inputs": test_inputs}
     led = Ledger(ledger, cfg.feed)
     check_dates(cfg, data)
     tab = Table(data, cfg.strategy, led)
     out = {"label": LABEL, "status": "completed", "spec_id": cfg.spec_id,
            "spec_hash": cfg.spec_hash, "settings": cfg.settings_out, "run": run_spec,
+           "test_inputs": test_inputs,
            "sessions": [], "trades": [], "decisions": [], "orders": [], "cell": None}
     if cfg.family == "nb":
         out["sessions"], out["trades"] = notebooks.run_file(cfg, tab)
@@ -48,7 +51,10 @@ def simulate(cfg, tab, led, out):
         rec, status, net, ret = s.finish()
         led.session(session=d, A=rec["A"], equity_status=rec["equity_status"],
                     status=status, net=rec["net"], equity_rule=cfg.settings["equity_rule"])
-        done.append((d, s, status, ret))
+        done.append((d, s, status, ret, rec["flags"]))
+        if cfg.family == "exec":
+            for t in s.trades:
+                participation(tab, d, t)
         if ledger_on:
             for t in s.trades:
                 fills(cfg, led, d, t)
@@ -58,6 +64,18 @@ def simulate(cfg, tab, led, out):
         out["orders"] += s.orders
         eq.close_session(status, net)
     out["cell"] = cells.cell(done, eq.fre)
+    if cfg.fixed.get("position_rule") == "B1-paper":    # IC-90
+        out["cell"]["band_vwap"] = {k: sum(x[1].band_vwap[i] for x in done) for i, k in
+                                    enumerate(("above_band_below_vwap",
+                                               "below_band_above_vwap"))}
+
+
+def participation(tab, d, t):
+    """IC-90: shares over the volume of the bar each price comes from."""
+    for leg in ("entry", "exit"):
+        if t["shares"] is not None and t[leg + "_bar"] is not None:
+            t[leg + "_participation"] = num(
+                Fraction(t["shares"], tab.bar(d, t2m(t[leg + "_bar"])).v))
 
 
 def check_dates(cfg, data):

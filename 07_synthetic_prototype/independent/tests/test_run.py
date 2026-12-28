@@ -39,7 +39,8 @@ class Refusals(unittest.TestCase):
         out = run(DATA, spec(spec_id, D, **changes))
         if out["status"] == "completed":
             return None
-        self.assertEqual(set(out), {"label", "status", "refusal", "settings"})
+        self.assertEqual(set(out), {"label", "status", "refusal", "settings", "test_inputs"})
+        self.assertIsNone(out["test_inputs"])
         return out["refusal"]
 
     def test_reasons(self):
@@ -53,7 +54,7 @@ class Refusals(unittest.TestCase):
             ("A1-paper.touch", {"overrides": {"paper_gap_rule": "rows present"}},
              "setting_not_defined"),
             ("A1-paper.touch", {"overrides": {"target_R": "10"}}, "setting_not_defined"),
-            ("A1-paper.touch", {"overrides": {"A_0": "much"}}, "setting_not_defined"),
+            ("A1-paper.touch", {"overrides": {"A_0": "25000"}}, "setting_not_defined"),
             ("B1-exec.text", {"overrides": {"signal_reading": "code"}}, "setting_not_defined"),
             ("B1-exec.text", {"entry_level": "E2"}, "entry_level_not_defined"),
             ("A1-exec", {"entry_level": "EQ"}, "entry_level_not_defined"),
@@ -78,7 +79,6 @@ class Refusals(unittest.TestCase):
         self.assertIsNone(self.reason("A1-exec", entry_level="E0", delays=zero))
         self.assertIsNone(self.reason("A1-exec", delays=dict(zero, tx="59.999")))
         self.assertIsNone(self.reason("A1-exec", overrides={"lifetime_rule": "F-AX3"}))
-        self.assertIsNone(self.reason("A-nb2025", overrides={"target_R": "10"}))
         self.assertIsNone(self.reason("A1-exec", cost=GRID))
 
     def test_order_of_tests(self):

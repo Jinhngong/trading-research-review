@@ -1,0 +1,24 @@
+{
+ "part": "states",
+ "shows": "Every setting has one of the four states; six wrong labels are planted",
+ "command": "python3 tools/check_states.py",
+ "exit_code": 0,
+ "started": "2026-12-29 03:22:32",
+ "seconds": 0,
+ "python": "3.9.6",
+ "inputs": {
+  "specs/": "50aa5cfe57c5480a7afea016cf6b7dbbfb122fdd2b53f821e2d8e914f0b3be7f",
+  "schemas/": "60e5206c358f3b245132c2bcaf51691a9c1c60243382723f3f5046e845b36e96",
+  "engine/": "3526609b916fdb0a30e36f793849904da94225b723cf7d186d55a49461c55cba",
+  "independent/": "2f7c4afbea9aa610b43a8ebfbb4c5f7dae1bb67c126dfde160f22b404add491d",
+  "independent/tests/": "470b88faf262205b6edd572e9d92ebf2f371f605150fc9092ca5a371e23bf9a2",
+  "fixtures/": "02d363090d44b7372ec2f986c38f79eb86a464d9bccac43d1773277b94a8c581",
+  "tools/ and tests/": "ff8d660f22953595fcdb6f2ad053c9ce95eb9840495911625be072007aa8c545"
+ },
+ "inputs_changed_while_running": false,
+ "output_sha256": "b674708ccf5baff5b0368214e6b143db92c0b2e5da809586e54321c721a35f77",
+ "output": [
+  "19 specification files, 203 state labels: 79 DEFINED ALTERNATIVE — UNREGISTERED; 103 PROVISIONAL DEFAULT; 21 SETTLED",
+  "6 wrong labels planted, 6 caught; 0 problems"
+ ]
+}

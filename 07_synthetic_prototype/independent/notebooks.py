@@ -1,10 +1,12 @@
-"""A-nb2025 and A-nb2026 as coded (SPEC §1.3, IC-04 to IC-06, IC-43 to IC-46).
+"""A-nb2025 and A-nb2026 as coded (SPEC §1.3, IC-04 to IC-06, IC-43 to IC-46,
+IC-89 for the target multiple of a test).
 
 IEEE doubles, in the coded order.  Rows are counted, never clock minutes.  The
 notebook knows no calendar gap: a day without rows is simply not there."""
 
 import math
 
+from .decimals import double
 from .record import Trade, divide, number
 
 FILL = "idealised:zero_latency_next_print"  # IC-36
@@ -63,7 +65,7 @@ class _Notebook(object):
         self.risk = float(fixed["risk_fraction"])
         self.cap = float(fixed["cap"])
         self.commission = float(fixed["commission_per_share"])
-        self.target_R = float(config.settings["target_R"])  # 'inf': no target
+        self.target_R = config.target_R  # infinity: no target (IC-06)
         self.strict_target = fixed["target_test"] == "strictly through"
 
     def day(self, date, rows, previous):
@@ -79,7 +81,7 @@ class _Notebook(object):
         if side == 0:
             return self._finish(record, read), None
         entry_minute, entry_row = rows[RANGE_ROWS]
-        entry = float(entry_row.o)
+        entry = double(entry_row.o)
         level = min(p[2] for p in first) if side == 1 else max(p[1] for p in first)
         stop = abs(divide(level, entry) - 1)
         record["stop_ratio"] = number(stop)
@@ -99,7 +101,7 @@ class _Notebook(object):
         change = trade.exit_ref - entry if side == 1 else entry - trade.exit_ref
         net = shares * change - shares * self.commission * 2   # IC-05
         record.update(net=net, ret=divide(net, previous), aum=previous + net)
-        written = trade.as_dict(self.commission, None, True, with_r=False)
+        written = trade.as_dict(self.commission, None, True)
         written["net"] = number(net)  # the notebook's own figure
         return self._finish(record, read, trade.flags), written
 
@@ -134,8 +136,9 @@ class _Notebook(object):
                 ref = o if gapped else target
                 trade.close(minute, ref, ref, FILL, "target")
                 return i + 1
+        # On a day of exactly six rows this is the entry's own row, as coded (IC-83).
         minute, row = rows[-1]
-        close = float(row.c)
+        close = double(row.c)
         trade.close(minute, close, close, FILL, "scheduled")
         return len(rows)
 
@@ -156,4 +159,4 @@ class _Notebook(object):
 
 
 def _prices(row):
-    return float(row.o), float(row.h), float(row.l), float(row.c)
+    return double(row.o), double(row.h), double(row.l), double(row.c)

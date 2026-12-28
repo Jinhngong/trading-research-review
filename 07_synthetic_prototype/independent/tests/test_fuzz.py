@@ -13,6 +13,39 @@ from independent.tests.synth import mins, spec
 from independent.tests.test_run import random_market
 
 
+COSTS = {"Gross": ("0", "0", "0", "0"), "S1": ("0.01", "0.01", "0.01", "0.0035")}
+
+
+def same_bar_case(out, trade, built):
+    """Which exit of IC-83 is this trade, whose exit lies in its entry's bar?
+    Worked from the output and the data set only.  None: not allowed."""
+    if trade["exit_type"] in ("stop", "target"):  # at its own level only
+        at_level = trade["exit_ref"] == trade[trade["exit_type"]]
+        return "level" if at_level and trade["stop_exit_ref"] != "gap_open" else None
+    day, entry = trade["date"], trade["entry_bar"]
+    close = dict(map(tuple, built["calendar"]))[day]
+    extended = trade["entry_class"] == "next_bar_open_proxy" and (
+        out["settings"]["lifetime_rule"] != "F-AX3"
+        or out["settings"]["notrade_record"] == "nextbar_fill")
+    paper_b = out["spec_id"] in ("B0-paper", "B1-paper", "B2-paper")
+    if trade["exit_type"] == "scheduled":
+        last = "%02d:%02d" % divmod(mins(close) - 1, 60)
+        if entry == last:
+            return "7b" if extended else None
+        later = [r for r in built["primary"] if r[0] == day and entry < r[1] < close]
+        names = {g[1]: g[2] for g in built["gaps"] if g[0] == day}
+        minutes = ["%02d:%02d" % divmod(m, 60) for m in range(mins(entry) + 1, mins(close))]
+        if (not later and names.get(last) == "G-notrade"
+                and all(names.get(m) in ("G-notrade", "G-halt") for m in minutes)
+                and "scheduled_exit_carried" in trade["flags"]
+                and trade["exit_class"] == "conditional_bar_scenario"):
+            return "7a"
+        return None
+    if trade["exit_type"] == "signal" and paper_b and extended:
+        return "7c" if mins(entry) % 30 == 29 else None
+    return None
+
+
 def spoil(dates, data, rng):
     """A few changes near the minutes that matter, of every kind."""
     hot = ["09:30", "09:34", "09:35", "09:36", "09:37", "09:59", "10:00", "10:01",
@@ -42,7 +75,61 @@ def spoil(dates, data, rng):
 
 
 class Fuzz(unittest.TestCase):
-    def check(self, out, paper_or_exec):
+    def check_reported(self, out, built):
+        """IC-90, recomputed from the rest of the output and the volumes."""
+        cell, is_exec = out["cell"], "-exec" in out["spec_id"]
+        sessions = {s["date"]: s for s in out["sessions"]}
+        volume = {(r[0], r[1]): r[6] for r in built["primary"]}
+        second = {(r[0], r[1]): r[6] for r in (built["second"] or {"rows": []})["rows"]}
+        for t in out["trades"]:
+            if t["entry_bar"] == t["exit_bar"]:
+                self.assertIsNotNone(same_bar_case(out, t, built), t)
+            risk = None
+            if out["spec_id"] in ("A1-exec", "A2-exec") and t["shares"] is not None:
+                s_in, _, s_stop, c = map(float, COSTS[out["run"]["cost"]["scenario"]])
+                risk = t["shares"] * (t["R_real"] + s_in + s_stop + 2 * c) / (
+                    sessions[t["date"]]["A"])
+            self.same(t["account_risk"], risk)
+            for name in ("entry", "exit"):
+                expected = None
+                if is_exec and t["shares"] is not None and t[name + "_bar"]:
+                    place = (t["date"], t[name + "_bar"])
+                    if "recovered_second_source" in sessions[t["date"]]["flags"] and (
+                            place in second):
+                        continue
+                    expected = t["shares"] / volume[place]
+                self.same(t[name + "_participation"], expected)
+        counts = {}
+        for s in out["sessions"]:
+            if s["status"] != "warmup":
+                for flag in s["flags"]:
+                    counts[flag] = counts.get(flag, 0) + 1
+        self.assertEqual(cell["flag_sessions"], counts)
+        if load_spec(out["spec_id"])["fixed"].get("position_rule") == "B1-paper":
+            seen = [d for d in out["decisions"] if d["UB"] is not None]
+            self.assertEqual(cell["band_vwap"], {
+                "above_band_below_vwap": sum(d["UB"] < d["p"] < d["vwap"] for d in seen),
+                "below_band_above_vwap": sum(d["vwap"] < d["p"] < d["LB"] for d in seen)})
+        else:
+            self.assertIsNone(cell["band_vwap"])
+        for key in ("headline", "descriptive", "or_low", "or_high"):
+            series = cell[key]
+            if series is None or series["mean_ret"] is None:
+                continue
+            n = series.get("n", cell["n_sessions"])
+            self.same(series["mean_ret_252"], series["mean_ret"] * 252)
+            compound = out["settings"]["equity_rule"] == "compound"
+            level = 1 + series["total_return"]
+            self.same(series["ann_return"],  # IC-90: null at zero or less
+                      level ** (252 / n) - 1 if compound and level > 0 else None)
+
+    def same(self, got, expected):
+        if expected is None:
+            self.assertIsNone(got)
+        else:
+            self.assertAlmostEqual(got, expected, delta=1e-9 * max(1, abs(expected)))
+
+    def check(self, out, paper_or_exec, built):
         json.dumps(out, allow_nan=False)
         for s in out["sessions"]:  # IC-46, and INTERFACE §3.1 for the others
             if "literal_row" not in s:
@@ -60,6 +147,7 @@ class Fuzz(unittest.TestCase):
                                                               "vwap")}), ([], {None}))
         cell = out["cell"]
         self.assertEqual(cell["class"] is None, cell["n_sessions"] == 0)  # IC-67
+        self.check_reported(out, built)
         status = {s["date"]: s["equity_status"] for s in out["sessions"]}
         for o in out["orders"]:
             self.assertEqual(o["equity_status"], status[o["date"]])  # IC-85
@@ -111,9 +199,9 @@ class Fuzz(unittest.TestCase):
                 changes = {}
                 if block["family"] == "exec":
                     changes = {"entry_level": rng.choice(block["fixed"]["entry_levels"]),
-                               "cost": {"scenario": rng.choice(["Gross", "Paper cost", "S1"])}}
+                               "cost": {"scenario": rng.choice(["Gross", "S1"])}}
                 out = run(built, spec(spec_id, dates, overrides=overrides, **changes))
-                self.check(out, block["family"] in ("paper", "exec"))
+                self.check(out, block["family"] in ("paper", "exec"), built)
                 for row in out["sessions"] + out["trades"] + out["decisions"]:
                     seen.update(row.get("flags", []))
         # The pass is only worth something if it reached the unusual branches.
@@ -125,6 +213,58 @@ class Fuzz(unittest.TestCase):
             wanted += ["exit_ref_delayed", "execution_unobservable"]
         for flag in wanted:
             self.assertIn(flag, seen)
+
+    def test_exits_in_the_entry_bar(self):
+        """IC-83: a long gap after, or around, an entry, up to the close.  Each
+        exit in the entry's bar is one of the three cases or a level."""
+        rng, seen = random.Random(83), {}
+        dates, clean = random_market(17, 8)
+        files = [("A1-paper.touch", None, ("09:36",)), ("A2-exec", "E1", ("09:36", "09:37")),
+                 ("A1-exec", "E2", ("09:37", "09:38")), ("B1-paper", None, ()),
+                 ("B0-paper", None, ()), ("B1-exec.code", "E1", ()), ("B1-exec.text", "E0", ())]
+        for trial in range(20 * int(os.environ.get("FUZZ_SEEDS", "12"))):
+            data = copy.deepcopy(clean)
+            spec_id, level, starts = files[trial % len(files)]
+            for d in dates[15:]:
+                start = mins(rng.choice(starts)) if starts else (
+                    600 + 30 * rng.randrange(12) + rng.choice([-1, 0, 1, 2]))
+                # To the close, to the last bar, or to a decision bar.
+                end = rng.choice([959, 959, 958, 958, 957, min(959, 30 * (start // 30) + 58)])
+                name = rng.choice(["G-notrade", "G-notrade", "G-notrade", "G-halt"])
+                data.drop(d, "%02d:%02d" % divmod(start, 60), "%02d:%02d" % divmod(end, 60), name)
+                if name == "G-halt":
+                    data.halt(d, "%02d:%02d:00" % divmod(start, 60),
+                              "%02d:%02d:00" % divmod(end + 1, 60))
+                    if rng.random() < 0.5 and end == 959:
+                        data.gaps[-1][2] = "G-notrade"
+                if end < 959 and rng.random() < 0.6:  # the bar after it moves by 3%
+                    o = clean.bars[d][end + 1][0]
+                    c = "%.2f" % (float(o) * rng.choice([0.97, 1.03]))
+                    data.bars[d][end + 1] = [o, max(o, c), min(o, c), c, 700]
+                    if spec_id in ("B0-paper", "B1-paper") and rng.random() < 0.7:
+                        # The last bar before the gap moves too: an order at once.
+                        b = "%.2f" % (float(o) * rng.choice([0.97, 1.03]))
+                        data.bars[d][start - 1] = [b, b, b, b, 700]
+                if rng.random() < 0.15:  # one unknown minute, or one bar, inside
+                    m = rng.randint(start, end)
+                    data.gaps = [g for g in data.gaps if g[:2] != [d, "%02d:%02d" % divmod(m, 60)]]
+                    if rng.random() < 0.5:
+                        data.bars[d][m] = list(clean.bars[d][m])
+            built = data.build()
+            overrides = {"lifetime_rule": rng.choice(["F-AX3", "SG-reopen", "SG-nextbar"]),
+                         "notrade_record": rng.choice(["zero_no_fill", "nextbar_fill",
+                                                       "unpriced"])}
+            out = run(built, spec(spec_id, dates, first=dates[15], overrides=overrides,
+                                  entry_level=level))
+            self.check(out, True, built)
+            for t in out["trades"]:
+                if t["entry_bar"] == t["exit_bar"]:
+                    case = same_bar_case(out, t, built)
+                    seen.setdefault(case, set()).add(spec_id.split("-")[0][0] + (
+                        "-exec" if "exec" in spec_id else "-paper"))
+        self.assertEqual(set(seen) - {"level"}, {"7a", "7b", "7c"})
+        self.assertEqual(seen["7c"], {"B-paper"})
+        self.assertGreaterEqual(seen["7a"], {"A-paper", "A-exec", "B-paper", "B-exec"})
 
     def test_every_closing_order_with_its_fill_minute_removed(self):
         """§2.5, closing orders: each class, on the orders a clean run sent."""

@@ -1,5 +1,5 @@
-"""IC-43 to IC-88, added to the specification in versions 0.2 to 0.4: one test
-for each that shows in an output.  Expected figures are worked by hand.
+"""IC-43 to IC-88, added to the specification in versions 0.2 to 0.4 and kept or
+reworded in 0.6 (IC-83, IC-89 and IC-90 are in test_version06): one test for each that shows in an output.  Expected figures are worked by hand.
 
 CHANGED marks a test that the build before that version of the text failed."""
 
@@ -7,7 +7,7 @@ import unittest
 
 from independent import InputError, run
 from independent.tests import test_code_files as code
-from independent.tests.synth import Data, spec, weekdays
+from independent.tests.synth import Data, run_tested, spec, weekdays
 from independent.tests.test_a import D, D0, D1, D2, long_day, short_day
 from independent.tests.test_b import DATES, T, at, go, history
 
@@ -16,8 +16,8 @@ IDEAL_B = "idealised:same_print_as_decision"
 PROXY = "next_bar_open_proxy"
 
 
-def run_a(data, spec_id="A1-exec", dates=(D0,), **changes):
-    return run(data.build(), spec(spec_id, list(dates), **changes))
+def run_a(data, spec_id="A1-exec", dates=(D0,), test_inputs=None, **changes):
+    return run_tested(data.build(), spec(spec_id, list(dates), **changes), test_inputs)
 
 
 class NotebookFiles(unittest.TestCase):
@@ -28,8 +28,8 @@ class NotebookFiles(unittest.TestCase):
         for spec_id, exact_touch in (("A-nb2026", True), ("A-nb2025", False)):
             target = 100.0 * (1 - 10.0 * stop)
             data.bar(D1, "10:00", "95", "95", repr(target), "95")
-            changes = {} if exact_touch else {"overrides": {"target_R": "10"}}
-            out = run_a(data, spec_id, D[:2], **changes)
+            tested = None if exact_touch else {"target_R": "10"}
+            out = run_a(data, spec_id, D[:2], test_inputs=tested)
             trade = out["trades"][0]
             self.assertEqual((trade["side"], trade["entry_bar"], trade["entry_ref"]),
                              (-1, "09:35", 100.0))
@@ -40,10 +40,17 @@ class NotebookFiles(unittest.TestCase):
         self.assertEqual(run_a(data, "A-nb2026", D[:2])["trades"][0]["exit_type"], "stop")
 
     def test_ic_45_a_negative_count_is_not_tested(self):  # CHANGED
-        data = long_day(long_day(Data(D[:2]), D0), D1)
-        out = run_a(data, "A-nb2026", D[:2], overrides={"A_0": "-25000"})
-        self.assertEqual([t["shares"] for t in out["trades"]], [-1000])  # floor(4A/entry)
-        out = run_a(data, "A-nb2026", D[:2], overrides={"A_0": "0"})
+        # D1: 1000 shares (the cap) and a stop filled at 50, so 25000 - 50001 is
+        # left; D2: floor(4 * -25001 / 100) shares.  The capital itself cannot be
+        # negative (IC-89).
+        data = long_day(long_day(long_day(Data(D), D0), D1, low="99.9"), D2)
+        for t in ("09:31", "09:32", "09:33", "09:34"):
+            data.bar(D1, t, "99.95", "100", "99.9", "100")
+        data.bar(D1, "09:30", "99.95", "100", "99.9", "99.95").bar(D1, "10:00", 50, 50, 50, 50)
+        out = run_a(data, "A-nb2026", D)
+        self.assertEqual([t["shares"] for t in out["trades"]], [1000, -1001])
+        self.assertAlmostEqual(out["sessions"][2]["A"], -25001)
+        out = run_a(data, "A-nb2026", D[:2], test_inputs={"A_0": "0"})
         self.assertEqual((out["trades"], out["sessions"][1]["net"]), ([], 0.0))
 
     def test_ic_46_session_carries_the_flags_of_its_trade(self):  # CHANGED
@@ -173,7 +180,7 @@ class Orders(unittest.TestCase):
     def test_ic_56_known_halt_before_the_share_count(self):
         data = history().flat(T, "09:59", "15:59", "102").drop(T, "10:00", "10:04", "G-halt")
         data.halt(T, "10:00:00", "10:05:00")
-        out = go(data, "B1-exec.code", overrides={"A_0": "50"})
+        out = go(data, "B1-exec.code", test_inputs={"A_0": "50"})
         self.assertEqual([d["flags"] for d in out["decisions"]][:2],
                          [["no_order_halt"], ["no_order_zero_size"]])
 
@@ -252,9 +259,15 @@ class DecisionsAndSessions(unittest.TestCase):
         out = run_a(data, dates=D[:2])
         self.assertEqual([(s["equity_status"], s["size_rule"]) for s in out["sessions"]],
                          [("known", "risk"), ("unknown", "risk")])
-        for capital in ("0", "-5"):
-            s = run_a(long_day(Data([D0]), D0), overrides={"A_0": capital})["sessions"][0]
-            self.assertEqual((s["size_rule"], s["flags"]), ("risk", ["no_order_zero_size"]))
+        s = run_a(long_day(Data([D0]), D0), test_inputs={"A_0": "0"})["sessions"][0]
+        self.assertEqual((s["size_rule"], s["flags"]), ("risk", ["no_order_zero_size"]))
+        # Below zero after a loss: 250 shares, a stop at 99 filled at 1 (A = 250).
+        data = long_day(Data(D[:2]), D0).bar(D0, "10:00", 1, 1, 1, 1)
+        long_day(data, D1)
+        out = run_a(data, dates=D[:2], test_inputs={
+            "A_0": "250", "cap": {"long": "4", "short": "4"}})
+        self.assertEqual([(s["A"], s["size_rule"], s["flags"]) for s in out["sessions"]],
+                         [(250.0, "risk", []), (52.0, "risk", ["no_order_zero_size"])])
 
 
 class SecondSource(unittest.TestCase):
@@ -509,7 +522,7 @@ class Version04(unittest.TestCase):
         out = run_a(data, "A-nb2026", D[:2])
         self.assertEqual((out["trades"], out["sessions"][1]["net"]), ([], 0.0))
 
-    def test_ic_83_entry_and_scheduled_exit_at_one_print(self):
+    def test_ic_83_entry_and_scheduled_exit_at_one_print(self):  # more in test_version06
         # Strategy B, paper: the entry's own close is the last print of the day.
         data = history().flat(T, "09:59", "09:59", "102").drop(T, "10:00", "15:59", "G-notrade")
         trade, = go(data, "B1-paper")["trades"]
@@ -555,7 +568,7 @@ class Version04(unittest.TestCase):
     def refusal(self, spec_id, **changes):
         return run(Data([D0]).build(), spec(spec_id, [D0], **changes)).get("refusal")
 
-    def test_ic_86_grid_levels_and_the_fixture_scenario(self):  # CHANGED
+    def test_ic_86_grid_levels(self):  # CHANGED
         def cost(scenario, s_in="0.01", s_out="0.01", s_stop="0.01", c="0.0035"):
             return {"scenario": scenario, "s_in": s_in, "s_out": s_out, "s_stop": s_stop, "c": c}
         refused = "cost_not_defined"
@@ -565,31 +578,25 @@ class Version04(unittest.TestCase):
         for changes in ({"s_in": "0.02"}, {"s_in": "0.001", "s_out": "0.001"},
                         {"s_stop": "0.04"}, {"c": "0"}, {"c": "0.001"}):
             self.assertEqual(self.refusal("A1-exec", cost=cost("Grid", **changes)), refused)
-            self.assertIsNone(self.refusal("A1-exec", cost=cost("fixture", **changes)))
+            # Version 0.6: the scenario `fixture` is gone from the run (IC-89).
+            self.assertEqual(self.refusal("A1-exec", cost=cost("fixture", **changes)), refused)
         # The paper's own commission is a level: 0.0005 in A, 0.0035 in B.
         self.assertIsNone(self.refusal("A2-exec", cost=cost("Grid", c="0.0005")))
         self.assertEqual(self.refusal("B2-exec.text", cost=cost("Grid", c="0.0005")), refused)
         self.assertIsNone(self.refusal("B2-exec.text", cost=cost("Grid", c="0.005")))
         for bad in ("-0.01", "NaN", None):
-            self.assertEqual(self.refusal("A1-exec", cost=cost("fixture", s_stop=bad)), refused)
-        self.assertEqual(self.refusal("A1-paper.touch", cost=cost("fixture")), refused)
-        # The four values reach the four places: in, out, stop, commission.
-        data = long_day(Data(D[:2]), D0)
-        long_day(data, D1).bar(D1, "10:00", 99, 99, 99, 99)
-        out = run_a(data, dates=D[:2], cost=cost("fixture", "0.1", "0.02", "0.003", "0.0004"))
-        self.assertEqual([(t["entry_price"], t["exit_price"]) for t in out["trades"]],
-                         [(100.1, 99.98), (100.1, 98.997)])
-        self.assertAlmostEqual(out["trades"][0]["result_per_share"], -0.12 - 0.0008)
+            self.assertEqual(self.refusal("A1-exec", cost=cost("Grid", s_stop=bad)), refused)
+        self.assertEqual(self.refusal("A1-paper.touch", cost=cost("Grid")), refused)
 
     def test_ic_87_extra_keys_and_margins(self):  # CHANGED
-        for margin in ({"scenario": "M-1x", "long": "1"}, {"scenario": "fixture", "long": "1"},
-                       {"scenario": "fixture", "long": "1", "short": "1", "note": "x"},
-                       {"scenario": "fixture", "long": "1", "short": "0"},
-                       {"scenario": "fixture", "long": "NaN", "short": "1"}):
+        for margin in ({"scenario": "M-1x", "long": "1"}, {"scenario": "M-1x", "note": "x"},
+                       {"scenario": ["M-1x"]}, {}, None,
+                       {"scenario": "fixture", "long": "1", "short": "1"}):  # version 0.6
             self.assertEqual(self.refusal("A1-exec", margin=margin), "margin_not_defined")
         four = dict.fromkeys(("s_in", "s_out", "s_stop", "c"), "0")
         for cost in ({"scenario": "Gross", "c": "0"}, dict(four, scenario="S1"),
-                     dict(four, scenario="fixture", note="x")):
+                     dict(four, scenario="Grid", note="x"), {"scenario": ["S1"]}, {},
+                     dict(four, scenario="fixture")):  # version 0.6
             self.assertEqual(self.refusal("B1-exec.text", cost=cost), "cost_not_defined")
 
     def test_ic_87_dates_of_a_run(self):  # CHANGED
@@ -606,7 +613,7 @@ class Version04(unittest.TestCase):
                         {"history_start": D1, "first": D0}):
             with self.assertRaises(InputError):
                 run(built, dict(spec("A1-paper.touch", D), **changes))
-            # AMB-41: a notebook or a code file ignores `first`.
+            # A notebook or a code file has no use for `first`: not checked.
             out = run(built, dict(spec("A-nb2026", D), **changes))
             self.assertEqual(out["status"], "completed")
 
@@ -625,7 +632,8 @@ class Version04(unittest.TestCase):
 
 
 class CellFigures(unittest.TestCase):
-    NONE = dict.fromkeys(("total_return", "mean_ret", "ann_vol", "sharpe", "max_drawdown"))
+    NONE = dict.fromkeys(("total_return", "ann_return", "mean_ret", "mean_ret_252",
+                          "ann_vol", "sharpe", "max_drawdown"))
 
     def test_ic_67_no_evaluated_session(self):  # CHANGED
         cell = go(history(), "B0-paper", first=DATES[0], last=DATES[3])["cell"]
