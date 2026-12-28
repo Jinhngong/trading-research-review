@@ -1,6 +1,6 @@
 # FINAL_SUPPORTING_FILES_COMBINED.md
 
-**Final reconciliation — the seven supporting files in one document.** Compiled 26 December 2026; recompiled 28 December 2026 from revision 9 (see the nine correction addenda, of which `FINAL_CORRECTION_ADDENDUM_R9.md` is the latest).
+**Final reconciliation — the seven supporting files in one document.** Compiled 26 December 2026; recompiled 28 December 2026 from revision 10 (see the ten correction addenda, of which `FINAL_CORRECTION_ADDENDUM_R10.md` is the latest).
 
 Each part below is a word-for-word copy of the file of the same name in `06_final_reconciliation/supporting/`. The main report, `FINAL_RECONCILIATION_REPORT.md`, is separate and is not included here.
 
@@ -42,6 +42,8 @@ This file supersedes `STRATEGY_SPEC_AUDIT.md` (Medium) and `HIGH_STRATEGY_SPEC_C
 **Revision 8, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R8.md`; tags `[Y1]` and `[Y2]`. Revision 7 is kept in `revision_7_2026-12-27/`.
 
 **Revision 9, 28 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R9.md` after an audit of the whole package; tags `[Z1]` to `[Z7]`. Revision 8 is kept in `revision_8_2026-12-27/`.
+
+**Revision 10, 28 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10.md`, which records your approvals G-1 and G-2 and puts into force the gate structure they accept; tags `[AA2]`. No trading rule, fixture output or decision status changed. Revision 9 is kept in `revision_9_2026-12-28/`.
 
 Evidence labels: **DIRECT** (I read the page, code or rule myself), **AGENT** (a research helper read it and returned pinpoints), **AUTHOR** (authors' claim), **INFERENCE** (my reasoning), **FILL-IN** (a rule the source does not state, which the spec must state anyway).
 
@@ -1172,7 +1174,7 @@ Every result table shows Gross, Paper cost, `S1` and `S2` side by side, plus the
 
 ## 6. Unresolved before any spec can be frozen
 
-Which gate each item blocks `[C4]`: items 2 and 3, and the structure of item 4, block the spec drafts and fixtures (gate S0). Item 10 is closed. Items 9 and 11 are needed at gate R2 and do not block Phase S, because fixtures supply their own gap classes and halt records. Item 12 is needed before R4, and its third choice (H-13) before R3, because a paper file can hold an unpriced session since revision 5 `[Z5]`. It does not block Phase S: H-11 and H-12 are declared parameters with a fixture output under each setting, and H-13 is specified at its default `[J4]` `[Z5]`. Item 13 (H-14) is needed before R4 and does not block Phase S; it is specified at its default `[K3]` `[Z5]`. Items 14 and 15 are needed before R3 and do not block Phase S, for the same reason `[P1]` `[P2]`. Item 16 is written in §4.5, §4.9 and §4.10 and waits on item 3 `[Q1]`. Item 17 is needed at gate R2 and does not block Phase S `[Q4]`. Item 18 is written in §0.3 and waits on H-17. It blocks gate S0, and through it S1 to S5. Revision 6 said it blocked only some fixtures at S2, which understated it `[U3]`. Items 19 and 20 wait on H-07 and block S0 with item 3 `[U1]` `[U2]`. Item 21 blocks no gate `[U4]`. The rest block a Phase R gate or the freeze, not Phase S `[D3]`. Item 22 is needed before R3 and is a declared parameter in Phase S. Items 23 to 25 do not block Phase S `[Z2]` `[Z4]`.
+Which gate each item blocks `[C4]`: items 2 and 3, and the structure of item 4, are needed at gate F0, before the research specification is frozen. Until revision 9 they blocked the spec drafts and fixtures at gate S0; from revision 10 Phase S proceeds on the provisional configuration (VAL §1) `[AA2]`. Item 10 is closed. Items 9 and 11 are needed at gate R2 and do not block Phase S, because fixtures supply their own gap classes and halt records. Item 12 is needed before R4, and its third choice (H-13) before R3, because a paper file can hold an unpriced session since revision 5 `[Z5]`. It does not block Phase S: H-11 and H-12 are declared parameters with a fixture output under each setting, and H-13 is specified at its default `[J4]` `[Z5]`. Item 13 (H-14) is needed before R4 and does not block Phase S; it is specified at its default `[K3]` `[Z5]`. Items 14 and 15 are needed before R3 and do not block Phase S, for the same reason `[P1]` `[P2]`. Item 16 is written in §4.5, §4.9 and §4.10 and waits on item 3 `[Q1]`. Item 17 is needed at gate R2 and does not block Phase S `[Q4]`. Item 18 is written in §0.3 and waits on H-17. It is needed at F0; until revision 9 it blocked gate S0, and through it S1 to S5 `[AA2]`. Revision 6 said it blocked only some fixtures at S2, which understated it `[U3]`. Items 19 and 20 wait on H-07 and are needed at F0 with item 3 `[U1]` `[U2]` `[AA2]`. Item 21 blocks no gate `[U4]`. The rest block a Phase R gate or the freeze, not Phase S `[D3]`. Item 22 is needed before R3 and is a declared parameter in Phase S. Items 23 to 25 do not block Phase S `[Z2]` `[Z4]`.
 
 | # | Item | Needs |
 |---|---|---|
@@ -1191,9 +1193,9 @@ Which gate each item blocks `[C4]`: items 2 and 3, and the structure of item 4, 
 | 13 | A missing bar while a position is open, at a decision or at the scheduled exit (F-AX4, F-BX1) `[K3]` | Your decision H-14. Not approved |
 | 14 | The previous-session close `PC` in Strategy B. Rule written in §4.8 (F-B9) `[P1]` | Your decision H-16. Not approved |
 | 15 | How a session with a missing opening bar is recorded (F-AX5, F-BX2), §2.7 `[P2]` | Your decision H-15. Not approved |
-| 16 | The 14-session window and the daily-volatility window when a value is missing. Rule written in §4.5 (F-B2), §4.9 (F-B10) and §4.10 (F-BX3) `[Q1]` `[Q2]` `[Q3]` | Your decision H-07. Not approved. It blocks gate S0 together with item 3 |
+| 16 | The 14-session window and the daily-volatility window when a value is missing. Rule written in §4.5 (F-B2), §4.9 (F-B10) and §4.10 (F-BX3) `[Q1]` `[Q2]` `[Q3]` | Your decision H-07. Not approved. It is needed at gate F0 together with item 3 `[AA2]` |
 | 17 | The first session the SPY paper trades, and the exchange's own record of early closes for each year of the sample `[Q4]` | Not established from the paper; no calendar source has been read. The warm-up dates in DATA §2 take the stricter reading |
-| 18 | Account equity `A` after a session with no recorded return, in A and B. Found in revision 6; the rule is now written in §0.3 (F-X1) `[U3]`. For code files, how skipped and absent sessions count outside the reconciliation table is F-B12, §4.10 rule 7 `[Y1]` | Your decision H-17, questions (a) and (b); and, for F-B12, your separate confirmation under H-17, which a yes to (a) or (b) does not give `[Z1]`. Not approved. Questions (a) and (b) block gate S0: `A` is part of every spec file, and no engine is complete without the rule. The F-B12 confirmation holds up only what VAL §1 lists: the second output of fixture B-63, one clause of B-55, the other-output clause of assertion 21 and two sentences of VAL §8.5 |
+| 18 | Account equity `A` after a session with no recorded return, in A and B. Found in revision 6; the rule is now written in §0.3 (F-X1) `[U3]`. For code files, how skipped and absent sessions count outside the reconciliation table is F-B12, §4.10 rule 7 `[Y1]` | Your decision H-17, questions (a) and (b); and, for F-B12, your separate confirmation under H-17, which a yes to (a) or (b) does not give `[Z1]`. Not approved. Questions (a) and (b) are needed at gate F0 `[AA2]`: `A` is part of every spec file, and no engine is complete without the rule. In Phase S the rule of §0.3 is built as the provisional default. The F-B12 confirmation holds up only what VAL §1 lists: the second output of fixture B-63, one clause of B-55, the other-output clause of assertion 21 and two sentences of VAL §8.5 |
 | 19 | The rule for the daily-volatility window of `B2`: `V-consecutive`, §4.9 `[U1]` | Your decision H-07, part (b). Not approved |
 | 20 | What a `W-strict` file does with an open position at a decision with no band (F-B11), §4.5 `[U2]` | Your decision H-07, part (c). Not approved |
 | 21 | The software releases the public listings were run on `[U4]` | Not stated on either page. The missing-value behaviour in §4.10 was read on MATLAB R2023a pages, the release the paper names for its own tests, and on current pandas pages. Confirmed against the code when the code files are first reconciled (R3) |
@@ -1762,6 +1764,8 @@ This file supersedes `VALIDATION_PROTOCOL.md` (Medium) and Part 2 of `HIGH_ARCHI
 
 **Revision 9, 28 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R9.md` after an audit of the whole package; tags `[Z1]` to `[Z7]`. Revision 8 is kept in `revision_8_2026-12-27/`.
 
+**Revision 10, 28 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10.md`, which records your approvals G-1 and G-2 and puts into force the gate structure they accept; tags `[AA1]` and `[AA2]`. No trading rule, fixture output or decision status changed. Revision 9 is kept in `revision_9_2026-12-28/`.
+
 ---
 
 ## 1. Gates
@@ -1772,7 +1776,7 @@ A gate is passed only when its artefact exists. A later gate never repairs an ea
 
 | # | Gate | Artefact | Pass condition |
 |---|---|---|---|
-| S0 | Specification decisions recorded `[C4]` | Your answers to H-06, H-07 (all three parts), H-17 (questions (a) and (b)) and the H-08 structure, written down `[U3]`. The separate F-B12 confirmation under H-17 is recorded beside them when you give it; it is not a condition of S0 `[Z1]` | Exists |
+| S0 | Prototype configuration recorded `[AA2]` | Your go-ahead to write synthetic-only project code (G-1) and your acceptance of this gate structure (G-2), in a dated record; and the configuration register, written down. Both are in `07_synthetic_prototype/` `[AA1]`. Until revision 9 this gate was "Specification decisions recorded" `[C4]` `[U3]`; that content is now gate F0 | The record and the register exist, and you have reviewed the register |
 | S1 | Spec drafts reviewed | One file per spec ID, hashed | You have reviewed them. Not yet a freeze |
 | S2 | Fixtures written | Synthetic bar files and one expected trade list per spec per fixture | Written from the spec text by someone who has not seen the engine |
 | S3 | Engine matches fixtures | Test report | Exact match |
@@ -1780,20 +1784,38 @@ A gate is passed only when its artefact exists. A later gate never repairs an ea
 | S5 | Causality tests on synthetic data | Perturbation and ledger report | All assertions in §3 hold |
 | S6 | Run-zone prototype `[C4]` | Your answer to H-09, written down. A runner with no vendor connection that refuses out-of-range manifests | H-09 is on record before the zone is created; refusals demonstrated |
 
+Every artefact of S1 to S5 is labelled *prototype, provisional configuration*. A pass at S3, S4 or S5 is a pass on that configuration. It is not reported as a match to a frozen specification `[AA2]`.
+
 Which decisions each gate needs `[C4]`:
-- **S0 to S5 (specifications, fixtures, engines, causality tests)** need H-06, H-07, H-17 and the H-08 structure, and nothing else `[U3]`. The separate F-B12 confirmation is not among them: S2 and S5 can pass without it, with the outputs that rest on it listed as withheld `[Z1]`. The H-08 structure changes no fixture; it is taken here because the cost-scenario labels in every `-exec` file are reviewed at S1.
+- **S0** needs your approvals G-1 and G-2 and the configuration register, and no H-numbered answer `[AA2]`. **S1 to S5 (specifications, fixtures, engines, causality tests)** need no H-numbered answer either. Every open decision is a named setting in the configuration register: it is built at its provisional default and at each defined alternative, and it is labelled. Until revision 9 these gates stood behind H-06, H-07, H-17 and the H-08 structure `[U3]`. Those answers are now needed at F0. The separate F-B12 confirmation is needed at F0 as well and not before: S2 and S5 can pass without it, with the outputs that rest on it listed as withheld `[Z1]`. The H-08 structure changes no fixture; the cost-scenario labels in every `-exec` file are reviewed at S1 as provisional labels.
 - **S6 and R1 (the run zone)** need H-09. H-09 is not needed for S0 to S5.
 - **H-05 is not needed for any Phase S gate.** `cap_d` is a parameter that the fixtures set directly, and `M-1x` and `M-maint-ref` run side by side with no broker named. H-05 is needed when the margin dimension of the grid is fixed, before R4, and before any result is called achievable.
 - H-01 to H-04 and H-10 belong to Phase R.
 - **H-11, H-12, H-13 and H-14 are not needed for any Phase S gate** `[J4]` `[K3]`. H-11 is the declared parameter `lifetime_rule` and H-12 the declared parameter `notrade_record` (SPEC §2.5); the fixtures state the expected output under each setting of both (A-29 to A-34). H-13 and H-14 are specified at their default only: the alternatives in DEC have no named setting and no fixture output, so choosing one of them means new fixtures first `[Z5]`. H-11, H-12 and H-14 are needed before R4, the first `-exec` run on real data. H-13 is needed before R3: since revision 5 a paper file can hold an unpriced session, and R3 reports figures that need the completeness rule of §8.5. Earlier revisions said R4 for all four `[Z5]`. None is approved.
 - **H-15 and H-16 are not needed for any Phase S gate** `[P1]` `[P2]`. Each is a declared parameter with a default, and the fixtures state the expected output under each setting. They are needed before R3, the first run of any file on real data, because paper files use both rules. Neither is approved.
 - **H-18 is not needed for any Phase S gate** `[Z2]` `[Z3]`. It is the declared parameter `paper_gap_rule` (SPEC §2.6), with one defined setting, `as_exec`, and fixtures A-51 and B-64. It is needed before R3, because it governs the paper files. Not approved.
-- **H-07 now covers both Strategy B windows and what a data gap in either does** `[Q1]`. It is needed for S0, as before.
-- **H-07 has three parts** `[U1]` `[U2]`: (a) the band window; (b) the daily-volatility window of `B2`; (c) an open position at a `W-strict` decision with no band. S0 needs all three.
-- **H-17 is needed for S0** `[U3]`. It decides what `A` is after a session with no recorded return (SPEC §0.3). H-11 to H-16 each decide the outcome of one order or one session, and a fixture can state the expected output under each setting. H-17 decides the figure from which every later session of a run is sized, in every file of both strategies. It is therefore taken before the spec files are reviewed. Without it, S1 has no settled meaning for `A`; S2 cannot write the state-transition fixtures (A-44 to A-50, B-52 to B-57, and the clause of B-33 that refers to SPEC §0.3) `[Z1]`; S3 and S4 cannot report an engine as matching; and S5 cannot check assertions 19 and 20. Revision 6 said the open point blocked only the fixtures in which a priced session follows an unpriced one. That understated it: no engine is complete without the rule.
+- **F0 collects every answer needed before R3 `[AA2]`:** H-06, H-07, the H-08 structure, H-13, H-15, H-16, H-17, H-18 and the F-B12 confirmation. Where a bullet above says a decision is needed before R3, it is recorded at F0. H-11, H-12 and H-14 are recorded before the second step of F1, which comes before R4.
+- **H-07 now covers both Strategy B windows and what a data gap in either does** `[Q1]`. It is needed at F0. Until revision 9 it was needed for S0 `[AA2]`.
+- **H-07 has three parts** `[U1]` `[U2]`: (a) the band window; (b) the daily-volatility window of `B2`; (c) an open position at a `W-strict` decision with no band. F0 needs all three `[AA2]`.
+- **H-17 is needed at F0** `[U3]` `[AA2]`. It decides what `A` is after a session with no recorded return (SPEC §0.3). H-11 to H-16 each decide the outcome of one order or one session, and a fixture can state the expected output under each setting. H-17 decides the figure from which every later session of a run is sized, in every file of both strategies. Until revision 9 it was therefore taken at S0, before the spec files were reviewed. Under the gates in force from revision 10, Phase S builds SPEC §0.3 as the provisional rule, with `fre` as a defined alternative, and every artefact that rests on it says so: the meaning of `A` at S1; the state-transition fixtures at S2 (A-44 to A-50, B-52 to B-57, and the clause of B-33 that refers to SPEC §0.3) `[Z1]`; the engine reports at S3 and S4; and assertions 19 and 20 at S5. None of these is settled, and no engine is reported as matching a frozen specification, until the answer is recorded at F0 and F1 has re-run them. A different answer to question (a) is the largest rework a decision can cause: the equity state rule in both implementations and about thirteen fixtures. Revision 6 said the open point blocked only the fixtures in which a priced session follows an unpriced one. That understated it: no engine is complete without the rule.
 - **The code-file fixtures B-58 to B-63 divide in two `[Z1]`.** Their reconciliation-table outputs, which are B-58 to B-62 and the first output of B-63, are the listings' own arithmetic. They are read from the source. They do not wait on H-17 or on F-B12. Four things rest on F-B12, because each says how a code-file session counts outside the reconciliation table: the second output of B-63, which is every other output of a code file; the clause of B-55 that begins "for every other purpose"; the other-output clause of assertion 21, which says that no figure of the reconciliation table appears in another output for a session rule 7 leaves unpriced; and the two sentences of §8.5 about `literal_skipped_row`. They need two things: an answer to H-17 question (a), and your separate confirmation of F-B12 (DEC H-17). A yes to question (a) or (b) is not that confirmation. Neither is a yes to H-13. Until it is given, those outputs are not written, that clause is not checked, and no code file is reported as matching outside its reconciliation table. S2 and S5 can pass without them, with each listed as withheld. Nothing else in S1 to S5 waits for it.
-- S0 is not passed: H-06, H-07, H-17 and the H-08 structure are unanswered.
-- **A proposal to divide S0 is in `FINAL_CORRECTION_ADDENDUM_R9.md` §8 `[Z5]`.** It would let a parameterised synthetic prototype start before these answers, with every open decision carried as a labelled setting and no result citable. It is a proposal for your review. It is not in force, and the table above is unchanged.
+- **Status when revision 10 was issued, 28 December 2026 `[AA1]`.** You gave G-1 and G-2 on that day. They are recorded word for word in DEC ("Approvals on record") and in `07_synthetic_prototype/S0_RECORD_2026-12-28.md`, and the configuration register is written (`07_synthetic_prototype/CONFIGURATION_REGISTER.md`). You reviewed the register the same day, in the words "Reviewed, pass S0", and S0 is passed. F0 is not passed: H-06, H-07, H-13, H-15, H-16, H-17, H-18, the H-08 structure and the F-B12 confirmation are unanswered. No other gate was passed, and no project code had been written. From here on the status of every gate is kept in one place, `07_synthetic_prototype/GATE_STATUS.md`. This file states the gates and does not track them.
+- **The division of S0 proposed in `FINAL_CORRECTION_ADDENDUM_R9.md` §8 is in force from revision 10 `[AA2]`.** You accepted it on 28 December 2026 (G-2). It lets a parameterised synthetic prototype start before the answers that F0 needs, with every open decision carried as a labelled setting and no result citable. At revision 9 it was a proposal `[Z5]`. The tables of this section are now that structure.
+
+**Controls on Phase S `[AA2]`.** These are the controls of `FINAL_CORRECTION_ADDENDUM_R9.md` §8.4, with the conditions you attached to G-1 and G-2.
+1. No market data, no vendor, no key and no broker at any point before R0 to R2. Phase S code reads hand-built synthetic bars only. G-1 and G-2 authorise no real market data, vendor download, broker connection, purchase, paper order or live order.
+2. Every output carries the words *prototype, provisional configuration* and the full list of settings it ran with. A synthetic output is not a research result. None is cited, and none enters the trial ledger (§8.4 of this file).
+3. A setting is in one of four states, and the label travels with every output: **provisional default** (a recommendation, awaiting your answer); **defined alternative** (has a fixture output; built so the fixture can be checked; unregistered); **not built** (no fixture output; built only if you approve it for testing); **settled** (a source fact or an accepted rule). Every unresolved decision stays labelled as unresolved.
+4. No hypothesis and no sensitivity is registered by being built. An unapproved alternative is never described as a registered strategy. Registration happens only at F0, by your recorded answer.
+5. The independent implementer sees specification text only. It does not see the primary engine or its outputs.
+6. A later gate never repairs an earlier one. F1 re-runs S3 to S5 and does not inherit their passes.
+
+**Phase F — freeze of the research specification. Synthetic only; no market data `[AA2]`.**
+
+| # | Gate | Artefact | Pass condition |
+|---|---|---|---|
+| F0 | Decisions recorded | Your answers to H-06; H-07 (all three parts); the H-08 structure; H-13; H-15; H-16; H-17 (questions (a) and (b)); H-18; and the separate F-B12 confirmation, given or withheld; in a dated decisions file. This is what S0 was until revision 9, with H-13, H-15, H-16, H-18 and F-B12 added | Exists |
+| F1 | Research specification frozen | The spec files re-issued with the recorded answers and hashed; every fixture whose expected output changed, rewritten; S3, S4 and S5 re-run on the frozen configuration | Both implementations match the frozen fixtures, and all assertions in §3 hold. The paper, notebook and code files are frozen here, before R3. The `-exec` files are frozen the same way in a second step before R4, once H-11, H-12 and H-14 are recorded |
 
 **Phase R — real data. Blocked until the rights gate and the run zone exist.**
 
@@ -1802,8 +1824,8 @@ Which decisions each gate needs `[C4]`:
 | R0 | Data rights in writing | Vendor answers on use, storage, AI exposure, derived outputs, deletion | Covers the output tier you intend to use |
 | R1 | Run zone built | ARCH §3 checklist | Every reachability test passes |
 | R2 | Data contract and quality audit | Manifest, audit report, bar-convention proof per vendor, halt records and the gap-class table of SPEC §2.5 `[D3]`, and a recovery attempt from a second licensed source for every `G-data` gap in a regular session `[J3]` `[K3]` | No unexplained gaps in the sample; every gap in a regular session has a class. Passing this gate does not mean the series is complete: an explained gap is still missing (SPEC §2.6) `[K3]` |
-| R3 | Source reconciliation and baseline replication (window W1) | Reconciliation report (§4) | Steps 1–2 exact; the rest explained |
-| R4 | Cost and execution stress | Full grid (§5) | Every cell reported |
+| R3 | Source reconciliation and baseline replication (window W1) | Reconciliation report (§4) | Steps 1–2 exact; the rest explained. Requires F1 `[AA2]` |
+| R4 | Cost and execution stress | Full grid (§5) | Every cell reported. Requires the second step of F1, for the `-exec` files `[AA2]` |
 | R5 | Pre-registered neighbourhood | Full response surface (§6) | Every cell reported |
 | R6 | Breakdown, concentration, capacity | Report (§7) | Exists |
 | R7 | Statistics and power statement | Report (§8) | Published before W3 or W4 is opened |
@@ -2272,9 +2294,9 @@ Carried from the Medium protocol; not re-read in this pass.
 
 # FINAL_USER_DECISIONS.md
 
-**Final reconciliation — the eighteen decisions that are yours.** Prepared 26 December 2026. Ten were issued then; H-11 to H-13 were added in revision 3 `[J4]`, H-14 in revision 4 `[K3]`, and H-15 and H-16 in revision 5 `[P1]` `[P2]`. Revision 6 rewrote H-07 and added one row each to H-03 and H-16 `[Q1]` `[Q4]` `[Q5]`. Revision 7 divided H-07 into three parts, added H-17, and added one row each to H-13 and H-16 `[U1]` `[U2]` `[U3]`. Revision 8 corrected one sentence of H-17 and added one row to it `[Y1]`. Revision 9 added H-18, set the F-B12 confirmation under H-17 apart as its own row, and wrote into H-04, H-06 to H-08 and H-10 to H-17 what each one blocks `[Z1]` `[Z2]` `[Z3]` `[Z4]` `[Z5]`.
+**Final reconciliation — the eighteen decisions that are yours.** Prepared 26 December 2026. Ten were issued then; H-11 to H-13 were added in revision 3 `[J4]`, H-14 in revision 4 `[K3]`, and H-15 and H-16 in revision 5 `[P1]` `[P2]`. Revision 6 rewrote H-07 and added one row each to H-03 and H-16 `[Q1]` `[Q4]` `[Q5]`. Revision 7 divided H-07 into three parts, added H-17, and added one row each to H-13 and H-16 `[U1]` `[U2]` `[U3]`. Revision 8 corrected one sentence of H-17 and added one row to it `[Y1]`. Revision 9 added H-18, set the F-B12 confirmation under H-17 apart as its own row, and wrote into H-04, H-06 to H-08 and H-10 to H-17 what each one blocks `[Z1]` `[Z2]` `[Z3]` `[Z4]` `[Z5]`. Revision 10 recorded your two approvals G-1 and G-2, which are not H-numbered, and changed no decision `[AA1]`.
 
-Nothing in this file is approved. Each decision has a recommended default and a **provisional planning assumption** (PA) used only so the architecture and specifications can be drafted. A PA is not your approval and is replaced by your answer.
+No H-numbered decision in this file is approved. The only approvals on record are G-1 and G-2, given on 28 December 2026 and set out under "Approvals on record" below. They answer none of H-01 to H-18 and do not give the F-B12 confirmation `[AA1]`. Each decision has a recommended default and a **provisional planning assumption** (PA) used only so the architecture and specifications can be drafted. A PA is not your approval and is replaced by your answer.
 
 Items marked **USER DECISION** depend on your budget, broker, account, risk tolerance or Claude plan. I have not inferred any of them.
 
@@ -2298,7 +2320,30 @@ Names used here (`E0`, `E1`, `S1`, `S2`, `M-1x`, `M-maint-ref`, `M-broker-writte
 
 **Revision 9, 28 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R9.md` after an audit of the whole package; tags `[Z1]` to `[Z5]` and `[Z7]`. Revision 8 is kept in `revision_8_2026-12-27/`.
 
+**Revision 10, 28 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10.md`, which records your approvals G-1 and G-2 and puts into force the gate structure they accept; tags `[AA1]` and `[AA2]`. No trading rule, fixture output or decision status changed. Revision 9 is kept in `revision_9_2026-12-28/`.
+
 ---
+
+## Approvals on record `[AA1]`
+
+Two approvals were given on 28 December 2026. They are not H-numbered. They were asked as G-1 and G-2 in `FINAL_CORRECTION_ADDENDUM_R9.md` §7.0.
+
+| ID | Question asked | Your answer, word for word | Status |
+|---|---|---|---|
+| G-1 | Do you give the go-ahead to write synthetic-only project code: specification files, fixture files, the engine and the independent implementation? | "G-1: YES. I authorise synthetic-only project development, including versioned specification files, synthetic fixture files, the primary engine, the independent implementation and causality tests." | APPROVED, 28 December 2026 |
+| G-2 | Do you accept the division of gate S0 proposed in section 8, so that the prototype can start before the decisions of group 1 are answered? | "G-2: YES. I accept the proposed division of gate S0 in R9 §8, allowing parameterised synthetic development to begin with provisional configurations." | APPROVED, 28 December 2026 |
+
+Conditions you attached, word for word:
+- "All unresolved decisions must remain explicitly labelled. Unapproved alternatives must not be represented as registered strategies. Synthetic outputs are not research results."
+- "No real market data, vendor downloads, broker connections, purchases, paper orders or live orders are authorised by these approvals."
+
+What the approvals cover, and what they do not:
+- G-1 authorises synthetic-only project development. It names five kinds of artefact, and they are those of gates S1 to S5 (`FINAL_VALIDATION_PROTOCOL.md` §1): versioned specification files, synthetic fixture files, the primary engine, the independent implementation and the causality tests.
+- The run-zone prototype (S6) is not among the five, and it needs H-09, which is unanswered. Nothing is built for it yet.
+- G-2 puts the gate structure of `FINAL_CORRECTION_ADDENDUM_R9.md` §8.3 into force `[AA2]`: S0 becomes "Prototype configuration recorded", and gates F0 and F1 stand before R3.
+- Neither approval answers any of H-01 to H-18, gives the F-B12 confirmation, registers a hypothesis or a sensitivity, or passes a gate by itself. S0 passes when the configuration register has been written and you have reviewed it. You reviewed it on 28 December 2026, in the words "Reviewed, pass S0". That review passes S0 and approves none of the fifteen settings in the register.
+- The dated record is `07_synthetic_prototype/S0_RECORD_2026-12-28.md`. The configuration register is `07_synthetic_prototype/CONFIGURATION_REGISTER.md`.
+- G-1 and G-2 here are the two approvals of `FINAL_CORRECTION_ADDENDUM_R9.md` §7.0. They are not the High package's gates "G-1 to G11" named in row F5 of `FINAL_CHANGELOG.md`.
 
 ## Order of consequence
 
@@ -2320,14 +2365,15 @@ Names used here (`E0`, `E1`, `S1`, `S2`, `M-1x`, `M-maint-ref`, `M-broker-writte
 | 14 | H-14 Missing bar in an open position | Ranks with H-13 in consequence: together they decide how often an evaluation is incomplete. Numbered late because it was added late `[K3]` |
 | 15 | H-15 Missing opening bar | Same consequence as H-14, on the opening bars of every session `[P2]` |
 | 16 | H-16 Previous-session close | Strategy B only. Affects the session after a missing or invalid last bar `[P1]` |
-| 17 | H-17 Account equity after an unpriced session | Decides what every later session of a run is sized from, in both strategies. With H-13 it decides how much of an incomplete evaluation can be described at all. Ranked last only because it was added last; it is needed at S0 `[U3]`. The separate F-B12 confirmation sits under it and is not given by an answer to (a) or (b) `[Z1]` |
+| 17 | H-17 Account equity after an unpriced session | Decides what every later session of a run is sized from, in both strategies. With H-13 it decides how much of an incomplete evaluation can be described at all. Ranked last only because it was added last; it is needed at F0, and was needed at S0 until revision 9 `[U3]` `[AA2]`. The separate F-B12 confirmation sits under it and is not given by an answer to (a) or (b) `[Z1]` |
 | 18 | H-18 A missing bar after the entry in a paper file | The same consequence as H-14, for the paper files. Numbered last because it was found last; needed before R3 `[Z2]` `[Z3]` |
 
 When each decision is needed `[C4]`:
 
 | Needed before | Decisions |
 |---|---|
-| Specifications are finalised and fixtures written (gate S0) | H-06, H-07 (three parts), H-17 (questions (a) and (b)), the structure of H-08 `[U1]` `[U2]` `[U3]` |
+| The synthetic prototype starts (gate S0) | No H-numbered decision. Your approvals G-1 and G-2, given on 28 December 2026, and the configuration register reviewed by you `[AA1]` `[AA2]` |
+| The research specification is frozen (gates F0 and F1, before R3) | H-06, H-07 (three parts), H-17 (questions (a) and (b)), the structure of H-08 `[U1]` `[U2]` `[U3]`. Until revision 9 these four were needed at S0. F0 also needs H-13, H-15, H-16, H-18 and the F-B12 confirmation, which the rows below name as well `[AA2]` |
 | A code-file output outside the reconciliation table is written or checked: the second output of fixture B-63 and one clause of B-55 (inside S2), the other-output clause of assertion 21 (inside S5) | The separate F-B12 confirmation under H-17, together with an answer to H-17 (a). Nothing else in S1 to S5 waits for it `[Z1]` |
 | The run zone is built (gate S6, then R1) | H-09 |
 | The first run of any file on real data (gate R3) | H-13, H-15, H-16, H-18. In Phase S, H-15, H-16 and H-18 are declared parameters and the fixtures cover every defined setting; H-13 is specified at its default `[P1]` `[P2]` `[Z5]` |
@@ -2408,7 +2454,7 @@ When each decision is needed `[C4]`:
 | Needs you | Only whether to spend one extra trial |
 | Recommended default | Both, as two registered candidates, both reported. Neither is chosen by result |
 | Alternatives | One only: saves a trial and requires choosing without evidence |
-| Depends on / blocks | Needed at gate S0 under the gates in force. Both readings are already written as separate files, so the answer changes which files are run and changes no rule `[Z5]` |
+| Depends on / blocks | Needed at gate F0. Until revision 9 it was needed at S0 `[AA2]`. Both readings are already written as separate files, so the answer changes which files are run and changes no rule `[Z5]` |
 | PA-6 | Both. Not approved `[Z7]` |
 | **Question** | **Evaluate both readings of the Strategy B signal as two registered candidates?** |
 
@@ -2427,7 +2473,7 @@ Three parts, each answered on its own `[U1]` `[U2]`. None is approved.
 | Alternatives, part (b) | (1) `V-span`, the revision 6 text: pass over a session with no close and use the return across it, unadjusted. It keeps the file trading, and it enters a return that covers two sessions among returns that cover one. It is what the code's arithmetic does on a file that lacks a day. (2) `V-scaled`: the same, with that return divided by the square root of the sessions it covers. It needs an assumption the paper does not make and is no longer the paper's formula. (3) Either of these as a registered sensitivity beside the default. Each is one more trial |
 | Alternatives, part (c) | (1) `hold`: no order at that decision, no stop check, and the position stays until the next decision that has a band or until the close. It keeps exposure through decisions at which the paper's stop would have been checked. (2) Run `exit` and `hold` as two `W-strict` sensitivities. One more trial for each B file. (3) Close only when price is beyond VWAP, otherwise hold. Defined for `B1-paper` only; not registered |
 | Consequence of the defaults | One unrecovered gap at a decision bar leaves 14 sessions unpriced. One in a session's last regular bar leaves up to 15 `B2` sessions unpriced: those in which a position is opened. With H-13, any of these makes the evaluation incomplete, and with H-17 the sessions after the first of them have no recorded return either. On a history held from one vendor only, such as 2007 to 2015 under H-03, no gap can be recovered. Under part (b), a session in which SPY did not print at all would leave a `B2` file without a trade for 15 sessions, each a zero. Under part (c), the `W-strict` sensitivity ends positions at 13:30 on the 14 sessions after every early close |
-| Depends on / blocks | Needed at gate S0 under the gates in force. Fixture outputs exist for both settings of `window_rule`, for `V-consecutive`, and for `exit` and `hold`. `V-span` has a read table only (B-47). `V-scaled`, alternatives (2) and (3) of part (a) and alternative (3) of part (c) have none, so choosing one of them means new fixtures first `[Z5]` |
+| Depends on / blocks | Needed at gate F0. Until revision 9 it was needed at S0 `[AA2]`. Fixture outputs exist for both settings of `window_rule`, for `V-consecutive`, and for `exit` and `hold`. `V-span` has a read table only (B-47). `V-scaled`, alternatives (2) and (3) of part (a) and alternative (3) of part (c) have none, so choosing one of them means new fixtures first `[Z5]` |
 | PA-7 | (a) `W-substitute` for verified market facts, flagged; `W-strict` as sensitivity; no recorded return for a data gap in either window; code files literal with an input status. (b) `V-consecutive`. (c) `exit`. Not approved |
 | **Question (a)** | **Do you accept `W-substitute` limited to verified market facts as the default for the band window, with `W-strict` reported beside it; no recorded return when an unrecovered data gap sits in a window that a decision depends on; and a code file's literal figure not counting toward a complete evaluation in that case?** |
 | **Question (b)** | **Should every return in the `B2` volatility window cover exactly one session, so that a session with no close on verified evidence means no `B2` trade for the next 15 sessions; or do you want returns that span the missing session, unadjusted or scaled?** |
@@ -2442,7 +2488,7 @@ Three parts, each answered on its own `[U1]` `[U2]`. None is approved.
 | Recommended default | Decide the **structure** now: one hurdle per candidate, stated in one unit, recorded before any confirmatory run, and used as the bar a candidate must meet to be proposed for prospective tracking (`FINAL_VALIDATION_PROTOCOL.md` §10) `[D4]`. Decide the **numbers** after the cost feasibility review, not before. Provisional prospective looks at 1, 2 and 3 years, descriptive only |
 | Alternatives | Fix numbers now (earlier drafts suggested net Sharpe 0.5 at 1¢): simpler, and risks anchoring on a cost that later proves wrong |
 | Consequence to accept | A three-year prospective window will most likely end inconclusive unless the true effect is close to the published one |
-| Depends on / blocks | The structure is needed at gate S0 under the gates in force, and changes no fixture. The numbers are needed before R7 `[Z5]` |
+| Depends on / blocks | The structure is needed at gate F0, and changes no fixture. Until revision 9 it was needed at S0 `[AA2]`. The numbers are needed before R7 `[Z5]` |
 | Added in revision 9 | The later record of the numbers must also name what they apply to, where no file fixes it. The window (W1) and the entry level (`E1`) are fixed already (`FINAL_VALIDATION_PROTOCOL.md` §10), and the cost scenario comes with the hurdle. Still to be named: the margin scenario, the `window_rule` setting and the account size of the cell of record; what counts as one candidate; the test for the prospective window (statistic, null value, one- or two-sided, level); how the scheduled looks share that level; and how many candidates are tested together. A hurdle stated as a Sharpe ratio uses the estimator of `FINAL_VALIDATION_PROTOCOL.md` §8.1 unless you name another. None of this is needed before R7, and none is decided here `[Z4]` |
 | PA-8 | No hurdle fixed; `S1` and `S2` are stress points only; looks at 1, 2, 3 years. Not approved `[Z7]` |
 | **Question** | **Do you agree to set the hurdle and cost range after the cost feasibility review, in the structure described? And what is the longest prospective horizon you are prepared to commit to?** |
@@ -2565,7 +2611,7 @@ Three parts, each answered on its own `[U1]` `[U2]`. None is approved.
 | Recommended default | (a) `FINAL_STRATEGY_SPEC_REGISTER.md` §0.3 as written. After the first session with no recorded return, `equity_status` is `unknown` for the rest of that run. Later sessions record everything that does not depend on equity and form no share count. A later session is a zero only if no position would be opened whatever the equity; otherwise it has no recorded return, flagged `equity_unknown`. Nothing is carried, reset or estimated. (b) Register the companion `fre` as a pre-declared sensitivity for each paper and executable file: every session sized from the starting capital, no compounding, reported under its own name and never as the original strategy |
 | Alternatives | (1) Carry the last known equity forward. It sizes the later sessions as if the unpriced one had returned zero, which contradicts H-13. Not recommended. (2) Restart from the starting capital after the gap and compound again. A different simulation with an arbitrary restart date, and what the public code does after a day it skips. Not registered. (3) Stop the file at the first unpriced session and record nothing after it. Simpler, and it discards the signals, prices and per-share results that are known. (4) Part (a) without the companion: nothing after the first unrecovered gap can then be described in return terms |
 | Consequence of the default | One unrecovered gap leaves the compounding file with no recorded return from that session to the end of the run, apart from days on which it would not have traded. On a 17-year history held from one vendor, a gap in the first year would leave the remaining years without a headline and without a priced-session description. The companion analysis would then be the only return series that covers them, and it is not the papers' strategy. By the sizing formulas, a session's return under the companion differs from the compounding file's only through share rounding (INFERENCE; nothing was run): it describes the daily returns closely and follows a different dollar path |
-| Depends on / blocks | Needed at gate S0. It fixes what `A` means in every spec file, so it stands before S1 to S5 as well: no engine is complete without it. Related to H-13, which decides how an incomplete evaluation is reported. The separate F-B12 confirmation is not a condition of S0. With an answer to (a), it is needed before any code-file output outside the reconciliation table is written or checked: the second output of fixture B-63, one clause of B-55 and the other-output clause of assertion 21 (`FINAL_VALIDATION_PROTOCOL.md` §1). Until then no code file is reported as matching outside its reconciliation table `[Z1]` |
+| Depends on / blocks | Needed at gate F0. Until revision 9 it was needed at S0 `[AA2]`. It fixes what `A` means in every spec file, and no engine is complete without it. In Phase S the rule of §0.3 is built as the provisional default and labelled as such; no engine is reported as matching a frozen specification until the answer is recorded and F1 has re-run it. Related to H-13, which decides how an incomplete evaluation is reported. The separate F-B12 confirmation is recorded at F0 beside it and is not given by it. With an answer to (a), it is needed before any code-file output outside the reconciliation table is written or checked: the second output of fixture B-63, one clause of B-55 and the other-output clause of assertion 21 (`FINAL_VALIDATION_PROTOCOL.md` §1). Until then no code file is reported as matching outside its reconciliation table `[Z1]` |
 | Added in revision 8 | Code files keep the listings' equity arithmetic in the reconciliation table in every case: a processed day writes its row, a skipped day leaves the starting capital in its row, and a session absent from the file has no row (`FINAL_STRATEGY_SPEC_REGISTER.md` §4.10, rule 7). That is a reading of the code and needs no decision. How those sessions count outside that table is a fill-in, F-B12: a session with unresolved inputs, a day the listing skips after its first processed day, and a session absent other than by a verified market fact have no recorded return, and every later session of that code file is a zero under rule 3 of §0.3 or unpriced under rule 4. F-B12 is not part of question (a), and a yes to (a) does not approve it. It needs your own confirmation: **do the code files count this way outside the reconciliation table?** Not approved `[Y1]` |
 | PA-17 | §0.3 as written; `fre` listed and not registered until you answer; F-B12 as written in §4.10 rule 7, used for drafting only and not confirmed `[Z1]`. Not approved |
 | **Question (a)** | **After a session with no recorded return, should account equity be treated as unknown for the rest of that run, with no later share count, dollar result or return formed from a carried or reset figure?** |
@@ -2622,11 +2668,11 @@ Added in revision 9 `[Z2]` `[Z3]`.
 
 **Final reconciliation — prerequisites in dependency order.** Prepared 26 December 2026.
 
-Nothing on this list has been started. Completing this list is not approval to implement; each stage needs your go-ahead.
+Until 28 December 2026 nothing on this list had been started. On that day you gave G-1 and G-2 (`FINAL_USER_DECISIONS.md`, "Approvals on record"). They authorise synthetic-only development, which is items 3.1 to 3.6, and nothing that touches real data, a vendor or a broker `[AA1]`. Items 1.10 to 1.12 were done the same day, so gate S0 is passed. When revision 10 was issued no project code had been written; the status of each later item is kept in `07_synthetic_prototype/GATE_STATUS.md`. Completing this list is not approval to implement; every other stage needs your go-ahead.
 
 Legend for the "Blocked by" column: **—** nothing; **You** a decision in `FINAL_USER_DECISIONS.md`; **Vendor** a written vendor answer; **Broker** a written broker answer.
 
-Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
+Gate names (S0–S6, F0, F1, R0–R11 `[AA2]`) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 
 **Revision 1, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM.md`. Changed passages carry a tag from `[C1]` to `[C5]`. The text as issued on 26 December is kept in `as_issued_2026-12-26/`.
 
@@ -2646,6 +2692,8 @@ Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 
 **Revision 9, 28 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R9.md` after an audit of the whole package; tags `[Z1]`, `[Z4]`, `[Z5]` and `[Z7]`. Revision 8 is kept in `revision_8_2026-12-27/`.
 
+**Revision 10, 28 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10.md`, which records your approvals G-1 and G-2 and puts into force the gate structure they accept; tags `[AA1]` and `[AA2]`. No trading rule, fixture output or decision status changed. Revision 9 is kept in `revision_9_2026-12-28/`.
+
 ---
 
 ## Stage 0 — Review of this package
@@ -2657,7 +2705,15 @@ Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 
 ## Stage 1 — Decisions that unblock synthetic work `[C4]`
 
-**1A. Needed to finalise the specifications and write fixtures (gate S0).**
+**1.0. Needed to start the synthetic prototype (gate S0) `[AA1]` `[AA2]`.**
+
+| # | Item | Who | Blocked by |
+|---|---|---|---|
+| 1.10 | Give G-1 (go-ahead for synthetic-only project code) and G-2 (the gate structure of `FINAL_CORRECTION_ADDENDUM_R9.md` §8.3). Given on 28 December 2026 | You | — |
+| 1.11 | Record G-1 and G-2 word for word in a dated record, and write the configuration register (`07_synthetic_prototype/`). Done on 28 December 2026 | Assistant | 1.10 |
+| 1.12 | Review the configuration register. Gate S0 passes when you have. Done on 28 December 2026, in the words "Reviewed, pass S0" | You | 1.11 |
+
+**1A. Needed to freeze the research specification (gate F0). Until revision 9 these stood at gate S0 and held up items 3.1–3.6. They no longer do `[AA2]`.**
 
 | # | Item | Who | Blocked by |
 |---|---|---|---|
@@ -2665,8 +2721,8 @@ Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 | 1.2 | Answer H-07, all three parts: the band window and what a data gap in either window does; the `B2` volatility window; an open position at a `W-strict` decision with no band `[Q1]` `[U1]` `[U2]` | You | — |
 | 1.3 | Agree the structure of H-08 (numbers come later) | You | — |
 | 1.7 | Answer H-17, questions (a) and (b): account equity after a session with no recorded return; whether the fixed-reference companion is registered `[U3]`. An answer here does not give the F-B12 confirmation, which is item 1.8 `[Z1]` | You | — |
-| 1.5 | Record the answers to 1.1–1.3 and 1.7 in a dated decisions file (gate S0) | Assistant | 1.1–1.3, 1.7 |
-| 1.8 | Give or withhold the separate F-B12 confirmation under H-17: how a code file's sessions count outside the reconciliation table. A yes to H-17 (a) or (b) does not give it. It is not a condition of S0. It is needed for item 3.3 to write the second output of fixture B-63 and one clause of B-55, and for item 3.6 to check the other-output clause of assertion 21 (VAL §1) `[Z1]` | You | — |
+| 1.5 | Record the answers to 1.1–1.3 and 1.7, and to item 4.10, in a dated decisions file (gate F0, with item 1.9; until revision 9 this was gate S0, without 4.10) `[AA2]` | Assistant | 1.1–1.3, 1.7, 4.10 |
+| 1.8 | Give or withhold the separate F-B12 confirmation under H-17: how a code file's sessions count outside the reconciliation table. A yes to H-17 (a) or (b) does not give it. It is not a condition of S0; your answer is recorded at F0 `[AA2]`. It is needed for item 3.3 to write the second output of fixture B-63 and one clause of B-55, and for item 3.6 to check the other-output clause of assertion 21 (VAL §1) `[Z1]` | You | — |
 | 1.9 | Record the F-B12 answer in the same decisions file `[Z1]` | Assistant | 1.8 |
 
 **1B. Needed only before the run zone is built (gate S6, then R1). Does not hold up 1A or items 3.1–3.6.**
@@ -2699,23 +2755,24 @@ Drafts are in `FINAL_DATA_AND_LICENCE_DECISION.md` §6 and `FINAL_RECONCILIATION
 
 | # | Item | Gate | Who | Blocked by |
 |---|---|---|---|---|
-| 3.1 | Split the spec register into one versioned file per spec ID; hash each | S1 | Assistant drafts, you review | 1.5 |
+| 3.1 | Split the spec register into one versioned file per spec ID, each with its configuration block; hash each | S1 | Assistant drafts, you review | 1.12 `[AA2]` |
 | 3.2 | Write the evidence register and the trial-ledger schema with the five run classes | — | Assistant | — |
 | 3.3 | Author synthetic fixtures and expected outputs from the spec text | S2 | A session that will not write the engine | 3.1; for the second output of B-63 and one clause of B-55 also 1.9 `[Z1]` |
-| 3.4 | Build the engine against the fixtures | S3 | Main session | 3.1, your go-ahead to write code; 3.3 before the gate can pass `[Z5]` |
-| 3.5 | Build the independent implementation from spec text only | S4 | Independent implementer, blind | 3.1, your go-ahead; 3.3 before the gate can pass `[Z5]` |
+| 3.4 | Build the engine against the fixtures | S3 | Main session | 3.1; your go-ahead to write code, given as G-1 `[AA1]`; 3.3 before the gate can pass `[Z5]` |
+| 3.5 | Build the independent implementation from spec text only | S4 | Independent implementer, blind | 3.1; your go-ahead, given as G-1 `[AA1]`; 3.3 before the gate can pass `[Z5]` |
 | 3.6 | Run the causality tests on synthetic data | S5 | Main session | 3.4; for the other-output clause of assertion 21 also 1.9 `[Z1]` |
 | 3.7 | Create the run zone and pass the eight reachability checks | part of R1 | You, with instructions from me | 1.6 `[C4]` |
 | 3.8 | Build the runner with manifest validation and refusals; exercise it on synthetic data only | S6 | Main session writes; you install in the run zone | 3.4, 3.7 |
 | 3.9 | Set up release signing with a key that needs your presence | — | You | 3.7 |
 | 3.10 | Set up the run log, hash chain and an external anchor location | — | You | 3.7 |
 | 3.11 | Read-only audit of specs, engine and fixtures | — | Auditor session | 3.4, 3.5 |
+| 3.12 | Freeze. Re-issue and hash the spec files with the recorded answers; rewrite any fixture whose expected output changed; re-run 3.4 to 3.6 and 3.11 on the frozen configuration. The paper, notebook and code files first; the `-exec` files in a second step once item 4.9 is answered `[AA2]` | F1 | As for 3.1 to 3.6 and 3.11 | 1.5, 1.9, 3.4 to 3.6; for the second step also 4.9 |
 
-Items 3.1 to 3.6 all stand behind item 1.5, and so behind H-17 as well as H-06, H-07 and the H-08 structure. The equity rule is part of every spec file (3.1), of the fixture set (3.3), of both engines (3.4, 3.5) and of the causality assertions (3.6) `[U3]`. H-17 here means questions (a) and (b). The separate F-B12 confirmation (items 1.8 and 1.9) holds up only the code-file outputs outside the reconciliation table: the second output of fixture B-63, one clause of B-55 and the other-output clause of assertion 21 (VAL §1). A yes to (a) or (b) does not release them `[Z1]`.
+Until revision 9, items 3.1 to 3.6 all stood behind item 1.5, and so behind H-17 as well as H-06, H-07 and the H-08 structure. From revision 10 they stand behind item 1.12 only, and are built on the provisional configuration of the register `[AA2]`. The equity rule is still part of every spec file (3.1), of the fixture set (3.3), of both engines (3.4, 3.5) and of the causality assertions (3.6) `[U3]`. Each of those is therefore provisional until H-17 is recorded at F0 and item 3.12 has re-run them. H-17 here means questions (a) and (b). The separate F-B12 confirmation (items 1.8 and 1.9) holds up only the code-file outputs outside the reconciliation table: the second output of fixture B-63, one clause of B-55 and the other-output clause of assertion 21 (VAL §1). A yes to (a) or (b) does not release them `[Z1]`.
 
-Stage 3 writes code. This document does not authorise it.
+Stage 3 writes code. This document does not authorise it. Your approval G-1 of 28 December 2026 does, for synthetic-only work: items 3.1 to 3.6 `[AA1]`. It authorises no real market data, vendor download, broker connection, purchase, paper order or live order. Items 3.7 to 3.10 concern the run zone and wait for H-09.
 
-A proposal to let a parameterised synthetic prototype begin before item 1.5 is in `FINAL_CORRECTION_ADDENDUM_R9.md` §8. It is not in force, and the tables here are unchanged by it `[Z5]`.
+The division of gate S0 proposed in `FINAL_CORRECTION_ADDENDUM_R9.md` §8 is in force from revision 10: you accepted it as G-2 on 28 December 2026 `[AA2]`. A parameterised synthetic prototype may begin once item 1.12 is done, before item 1.5. At revision 9 this was a proposal `[Z5]`.
 
 ## Stage 4 — Blocked by written answers or by your decisions
 
@@ -2738,8 +2795,8 @@ A proposal to let a parameterised synthetic prototype begin before item 1.5 is i
 |---|---|---|---|
 | 5.1 | Finish and re-verify the run zone with the data vendor's network route as the only outbound path | R1 | 3.7, 4.5 |
 | 5.2 | Ingest; data contract; bar-convention proof; halt records and gap classes (SPEC §2.5); quality audit; a recovery attempt from the second source for every `G-data` gap in a regular session, the 16 warm-up sessions of Strategy B included `[D3]` `[J3]` `[K3]` `[Q4]` | R2 | 5.1, 2.8, 2.9, 2.10 `[Z5]` |
-| 5.3 | Source reconciliation and baseline replication on W1 | R3 | 5.2, 4.10 `[P1]` `[P2]` |
-| 5.4 | Cost and execution stress on W1. Bar-level entry prices are proxies, not fills `[J1]` | R4 | 5.3, 4.6, 4.7, 4.9 `[Z5]` |
+| 5.3 | Source reconciliation and baseline replication on W1 | R3 | 5.2, 4.10 `[P1]` `[P2]`, 3.12 `[AA2]` |
+| 5.4 | Cost and execution stress on W1. Bar-level entry prices are proxies, not fills `[J1]` | R4 | 5.3, 4.6, 4.7, 4.9 `[Z5]`, the second step of 3.12 `[AA2]` |
 | 5.5 | **Set the H-08 numbers** (hurdle, cost range, horizon, and the items of VAL §8.2 step 6 `[Z4]`). The hurdle is also the promotion bar in VAL §10 `[D4]` | — | 5.4, You |
 | 5.6 | Neighbourhood, breakdowns, statistics and the power statement | R5–R7 | 5.4 for R5 and R6; 5.5 for R7 `[Z5]` |
 | 5.7 | Read-only audit | R8 | 5.6 |
@@ -2774,6 +2831,7 @@ Broker connection, order code of any kind (paper or live), position sizing for r
 - **Revision 7, 27 December 2026.** Section U gives the corrections after an eighth review of three points in revision 6; the full text is in `FINAL_CORRECTION_ADDENDUM_R7.md`. Row Q2 is qualified by U1, row Q1 by U2, and the open point of revision 6 (SPEC §6 item 18) is closed by U3. The letters R, S and T are not used as tags: R and S already name the gates.
 - **Revision 8, 27 December 2026.** Section Y gives two corrections after a ninth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R8.md`. Row U3 is qualified by Y1 and row U1 by Y2. The letters V, W and X are not used as tags: they already name settings and a fill-in.
 - **Revision 9, 28 December 2026.** Section Z lists the corrections made after an audit of the whole package; the full text, the decision sheet and the gate proposal are in `FINAL_CORRECTION_ADDENDUM_R9.md`. Row Y1 is qualified by Z1. No rule that an earlier review accepted is reversed.
+- **Revision 10, 28 December 2026.** Section AA records your approvals G-1 and G-2 and the gate structure they put into force; the full text is in `FINAL_CORRECTION_ADDENDUM_R10.md`. Row L4 is qualified by AA2. No trading rule, fixture output or decision status changed. The two-letter tag follows Z and names no setting.
 
 ---
 
@@ -3049,3 +3107,14 @@ Revision 9 was not a response to one review point. The whole active package was 
 | Z7 `[Z7]` | Traceability. The ORB paper's data source was called unknown; it names Interactive Brokers and omits only the bar size. Differences between the paper's text and its Table 2 were not recorded. Several figures were labelled as published or as the paper's own when they are derived. CHECK had no revision 8 note and asked for "the eight `FINAL_` files". Nine provisional assumptions lacked the words "Not approved" | Each is corrected or labelled. No rule changes | Refine · Own | SPEC §0, §1.4, §1.5, §2.2, §2.4, §3, §4.4, §4.6, §4.7; VAL A-10, §8.3, §8.5; ARCH header; DEC PA-1 to PA-10; CHECK header, 0.1; REPORT issues 4 and 5; README |
 
 Unchanged by revision 9: every rule an earlier review accepted; the recommendation `V-consecutive`; the rule of SPEC §0.3; the three-case equity text and rules 1 to 7 of §4.10 apart from the two input-list additions in rule 2 under Z3 and the F-B12 sentence in rule 7 under Z1; every fixture output before A-51 and B-64 except the clauses named above; the gate table of VAL §1; every decision's status. Nothing is approved.
+
+## AA. Revision 10 — two approvals recorded, and the gate structure they put into force
+
+Revision 10 is not a correction. On 28 December 2026 you answered the two questions of `FINAL_CORRECTION_ADDENDUM_R9.md` §7.0. The files that described gate S0, or said that nothing was approved or started, were brought into line with those answers. Each tag matches `FINAL_CORRECTION_ADDENDUM_R10.md`.
+
+| # | Revision 9 | Revision 10 | Type · Origin | Where |
+|---|---|---|---|---|
+| AA1 `[AA1]` | No approval of any kind was on record. DEC said nothing in it was approved. CHECK said nothing on its list had been started and that Stage 3 was not authorised | G-1 and G-2 are recorded word for word, with the four conditions you attached. G-1 authorises synthetic-only project development. No H-numbered decision is answered and the F-B12 confirmation is not given. A dated record and the configuration register are written in `07_synthetic_prototype/`. You reviewed the register the same day, and gate S0 is passed. When revision 10 was issued no project code had been written | Decision · You | DEC head and "Approvals on record"; VAL §1 (S0 row, status bullet); CHECK head, items 1.10 to 1.12, 3.4, 3.5; REPORT §1 |
+| AA2 `[AA2]` | S0 was "Specification decisions recorded" and held S1 to S5 behind H-06, H-07, H-17 and the H-08 structure. The division of S0 was a proposal and not in force | S0 is "Prototype configuration recorded": G-1, G-2 and the configuration register, reviewed by you. New gates F0 ("Decisions recorded") and F1 ("Research specification frozen") stand before R3; the `-exec` files are frozen in a second step before R4. The answers S0 used to need are needed at F0, with H-13, H-15, H-16, H-18 and the F-B12 confirmation. Six controls on Phase S are written into VAL §1. S1 to S6 and R0 to R11 are otherwise as they were | Decision · You | VAL §1; DEC rank 17, the needed-before table, H-06, H-07, H-08, H-17; CHECK Stage 1, items 1.5, 3.1, 3.12, 5.3, 5.4; SPEC §6; REPORT §1 |
+
+Unchanged by revision 10: every trading rule; every fixture row and assertion; the status, question and recommended default of H-01 to H-18; the F-B12 confirmation, which is still not given; gates S1 to S6 and R0 to R11 apart from the two "Requires" clauses on R3 and R4; `FINAL_ARCHITECTURE_AND_THREAT_MODEL.md` and `FINAL_DATA_AND_LICENCE_DECISION.md`, which were not edited. G-1 and G-2 are the approvals of `FINAL_CORRECTION_ADDENDUM_R9.md` §7.0; they are not the High package's gates "G-1 to G11" of row F5.

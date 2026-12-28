@@ -22,13 +22,17 @@ Research and design only. In this pass no project code was written, no backtest 
 
 **Revision 9, 28 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R9.md` after an audit of the whole package; tags `[Z1]`, `[Z2]`, `[Z5]` and `[Z7]`. Revision 8 is kept in `revision_8_2026-12-27/`.
 
+**Revision 10, 28 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10.md`, which records your approvals G-1 and G-2 and puts into force the gate structure they accept; tags `[AA1]` and `[AA2]`. No trading rule, fixture output or decision status changed. Revision 9 is kept in `revision_9_2026-12-28/`.
+
 ---
 
 ## 1. Verdict
 
 **The design is not ready for specification freeze. It is ready for synthetic-specification and fixture work only, once you have answered H-06, H-07, H-17 and the structure of H-08. H-09 is needed before the run zone is built, not before specifications or fixtures. Everything that touches real market data remains blocked** by written vendor answers and by your decisions. `[C4]` `[U3]`
 
-**Revision 9 `[Z5]`.** The verdict above stands under the gates in force. An audit of the whole package (`FINAL_CORRECTION_ADDENDUM_R9.md`) found no defect that prevents a parameterised synthetic prototype. It proposes dividing gate S0 so that such a prototype could begin before those answers, with every open decision carried as a labelled setting and no result citable. That proposal is for your review and is not in force. There are now eighteen decisions: H-18 is new, and the F-B12 confirmation under H-17 is separate from its two questions `[Z1]`.
+**Revision 9 `[Z5]`.** The verdict above stands under the gates in force. An audit of the whole package (`FINAL_CORRECTION_ADDENDUM_R9.md`) found no defect that prevents a parameterised synthetic prototype. It proposes dividing gate S0 so that such a prototype could begin before those answers, with every open decision carried as a labelled setting and no result citable. At revision 9 that proposal was for your review and was not in force; the revision 10 paragraph below records what changed `[AA2]`. There are now eighteen decisions: H-18 is new, and the F-B12 confirmation under H-17 is separate from its two questions `[Z1]`.
+
+**Revision 10 `[AA1]` `[AA2]`.** On 28 December 2026 you gave two approvals, G-1 and G-2 (`FINAL_USER_DECISIONS.md`, "Approvals on record"). G-1 authorises synthetic-only project development. G-2 accepts the division of gate S0, which is therefore in force (`FINAL_VALIDATION_PROTOCOL.md` §1). The second sentence of the verdict is superseded to this extent: a parameterised synthetic prototype may begin once you have reviewed the configuration register (gate S0), without waiting for H-06, H-07, H-17 or the structure of H-08. Those answers, with H-13, H-15, H-16, H-18 and the F-B12 confirmation, are now needed at gate F0, before the specification is frozen. The first sentence stands: the design is not ready for specification freeze, and no H-numbered decision is approved. Everything that touches real market data remains blocked. You reviewed the register the same day and S0 is passed. When revision 10 was issued no project code had been written. A synthetic output, when one exists, is not a research result. From here on the status of each gate is kept in `07_synthetic_prototype/GATE_STATUS.md`.
 
 What this pass settled:
 1. The four leverage figures in the High package (4.00×, 3.33×, 1.33×, 1.11×) are arithmetic from maintenance rates. They are not buying power and not legal caps. The scenario is renamed `M-maint-ref` and no result may be called broker-feasible without a broker's written schedule.
@@ -57,6 +61,7 @@ The companion files:
 | `FINAL_CORRECTION_ADDENDUM_R7.md` | Revision 7, 27 December 2026: the `B2` volatility window on consecutive sessions, an open position under `W-strict`, account equity after an unpriced session, and the verified index table for the code's first days, with fixtures, a consistency check, and the remaining decisions |
 | `FINAL_CORRECTION_ADDENDUM_R8.md` | Revision 8, 27 December 2026: equity in the code files for processed, skipped and absent sessions, with the Python and MATLAB skip tests set apart; and the variance statement for simple returns, with fixtures, a consistency check, and the remaining decisions |
 | `FINAL_CORRECTION_ADDENDUM_R9.md` | Revision 9, 28 December 2026: an audit of the whole package; the corrections it justified, with before and after; one decision sheet; a proposed division of gate S0; and a recommendation on implementation readiness |
+| `FINAL_CORRECTION_ADDENDUM_R10.md` | Revision 10, 28 December 2026: your approvals G-1 and G-2, word for word; the gate structure they put into force, with before and after; and what gate S0 still needs |
 | `FINAL_CHANGELOG.md` | Every substantive change from the High package |
 
 ---

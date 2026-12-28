@@ -2,11 +2,11 @@
 
 **Final reconciliation — prerequisites in dependency order.** Prepared 26 December 2026.
 
-Nothing on this list has been started. Completing this list is not approval to implement; each stage needs your go-ahead.
+Until 28 December 2026 nothing on this list had been started. On that day you gave G-1 and G-2 (`FINAL_USER_DECISIONS.md`, "Approvals on record"). They authorise synthetic-only development, which is items 3.1 to 3.6, and nothing that touches real data, a vendor or a broker `[AA1]`. Items 1.10 to 1.12 were done the same day, so gate S0 is passed. When revision 10 was issued no project code had been written; the status of each later item is kept in `07_synthetic_prototype/GATE_STATUS.md`. Completing this list is not approval to implement; every other stage needs your go-ahead.
 
 Legend for the "Blocked by" column: **—** nothing; **You** a decision in `FINAL_USER_DECISIONS.md`; **Vendor** a written vendor answer; **Broker** a written broker answer.
 
-Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
+Gate names (S0–S6, F0, F1, R0–R11 `[AA2]`) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 
 **Revision 1, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM.md`. Changed passages carry a tag from `[C1]` to `[C5]`. The text as issued on 26 December is kept in `as_issued_2026-12-26/`.
 
@@ -26,6 +26,8 @@ Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 
 **Revision 9, 28 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R9.md` after an audit of the whole package; tags `[Z1]`, `[Z4]`, `[Z5]` and `[Z7]`. Revision 8 is kept in `revision_8_2026-12-27/`.
 
+**Revision 10, 28 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10.md`, which records your approvals G-1 and G-2 and puts into force the gate structure they accept; tags `[AA1]` and `[AA2]`. No trading rule, fixture output or decision status changed. Revision 9 is kept in `revision_9_2026-12-28/`.
+
 ---
 
 ## Stage 0 — Review of this package
@@ -37,7 +39,15 @@ Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 
 ## Stage 1 — Decisions that unblock synthetic work `[C4]`
 
-**1A. Needed to finalise the specifications and write fixtures (gate S0).**
+**1.0. Needed to start the synthetic prototype (gate S0) `[AA1]` `[AA2]`.**
+
+| # | Item | Who | Blocked by |
+|---|---|---|---|
+| 1.10 | Give G-1 (go-ahead for synthetic-only project code) and G-2 (the gate structure of `FINAL_CORRECTION_ADDENDUM_R9.md` §8.3). Given on 28 December 2026 | You | — |
+| 1.11 | Record G-1 and G-2 word for word in a dated record, and write the configuration register (`07_synthetic_prototype/`). Done on 28 December 2026 | Assistant | 1.10 |
+| 1.12 | Review the configuration register. Gate S0 passes when you have. Done on 28 December 2026, in the words "Reviewed, pass S0" | You | 1.11 |
+
+**1A. Needed to freeze the research specification (gate F0). Until revision 9 these stood at gate S0 and held up items 3.1–3.6. They no longer do `[AA2]`.**
 
 | # | Item | Who | Blocked by |
 |---|---|---|---|
@@ -45,8 +55,8 @@ Gate names (S0–S6, R0–R11) are those in `FINAL_VALIDATION_PROTOCOL.md` §1.
 | 1.2 | Answer H-07, all three parts: the band window and what a data gap in either window does; the `B2` volatility window; an open position at a `W-strict` decision with no band `[Q1]` `[U1]` `[U2]` | You | — |
 | 1.3 | Agree the structure of H-08 (numbers come later) | You | — |
 | 1.7 | Answer H-17, questions (a) and (b): account equity after a session with no recorded return; whether the fixed-reference companion is registered `[U3]`. An answer here does not give the F-B12 confirmation, which is item 1.8 `[Z1]` | You | — |
-| 1.5 | Record the answers to 1.1–1.3 and 1.7 in a dated decisions file (gate S0) | Assistant | 1.1–1.3, 1.7 |
-| 1.8 | Give or withhold the separate F-B12 confirmation under H-17: how a code file's sessions count outside the reconciliation table. A yes to H-17 (a) or (b) does not give it. It is not a condition of S0. It is needed for item 3.3 to write the second output of fixture B-63 and one clause of B-55, and for item 3.6 to check the other-output clause of assertion 21 (VAL §1) `[Z1]` | You | — |
+| 1.5 | Record the answers to 1.1–1.3 and 1.7, and to item 4.10, in a dated decisions file (gate F0, with item 1.9; until revision 9 this was gate S0, without 4.10) `[AA2]` | Assistant | 1.1–1.3, 1.7, 4.10 |
+| 1.8 | Give or withhold the separate F-B12 confirmation under H-17: how a code file's sessions count outside the reconciliation table. A yes to H-17 (a) or (b) does not give it. It is not a condition of S0; your answer is recorded at F0 `[AA2]`. It is needed for item 3.3 to write the second output of fixture B-63 and one clause of B-55, and for item 3.6 to check the other-output clause of assertion 21 (VAL §1) `[Z1]` | You | — |
 | 1.9 | Record the F-B12 answer in the same decisions file `[Z1]` | Assistant | 1.8 |
 
 **1B. Needed only before the run zone is built (gate S6, then R1). Does not hold up 1A or items 3.1–3.6.**
@@ -79,23 +89,24 @@ Drafts are in `FINAL_DATA_AND_LICENCE_DECISION.md` §6 and `FINAL_RECONCILIATION
 
 | # | Item | Gate | Who | Blocked by |
 |---|---|---|---|---|
-| 3.1 | Split the spec register into one versioned file per spec ID; hash each | S1 | Assistant drafts, you review | 1.5 |
+| 3.1 | Split the spec register into one versioned file per spec ID, each with its configuration block; hash each | S1 | Assistant drafts, you review | 1.12 `[AA2]` |
 | 3.2 | Write the evidence register and the trial-ledger schema with the five run classes | — | Assistant | — |
 | 3.3 | Author synthetic fixtures and expected outputs from the spec text | S2 | A session that will not write the engine | 3.1; for the second output of B-63 and one clause of B-55 also 1.9 `[Z1]` |
-| 3.4 | Build the engine against the fixtures | S3 | Main session | 3.1, your go-ahead to write code; 3.3 before the gate can pass `[Z5]` |
-| 3.5 | Build the independent implementation from spec text only | S4 | Independent implementer, blind | 3.1, your go-ahead; 3.3 before the gate can pass `[Z5]` |
+| 3.4 | Build the engine against the fixtures | S3 | Main session | 3.1; your go-ahead to write code, given as G-1 `[AA1]`; 3.3 before the gate can pass `[Z5]` |
+| 3.5 | Build the independent implementation from spec text only | S4 | Independent implementer, blind | 3.1; your go-ahead, given as G-1 `[AA1]`; 3.3 before the gate can pass `[Z5]` |
 | 3.6 | Run the causality tests on synthetic data | S5 | Main session | 3.4; for the other-output clause of assertion 21 also 1.9 `[Z1]` |
 | 3.7 | Create the run zone and pass the eight reachability checks | part of R1 | You, with instructions from me | 1.6 `[C4]` |
 | 3.8 | Build the runner with manifest validation and refusals; exercise it on synthetic data only | S6 | Main session writes; you install in the run zone | 3.4, 3.7 |
 | 3.9 | Set up release signing with a key that needs your presence | — | You | 3.7 |
 | 3.10 | Set up the run log, hash chain and an external anchor location | — | You | 3.7 |
 | 3.11 | Read-only audit of specs, engine and fixtures | — | Auditor session | 3.4, 3.5 |
+| 3.12 | Freeze. Re-issue and hash the spec files with the recorded answers; rewrite any fixture whose expected output changed; re-run 3.4 to 3.6 and 3.11 on the frozen configuration. The paper, notebook and code files first; the `-exec` files in a second step once item 4.9 is answered `[AA2]` | F1 | As for 3.1 to 3.6 and 3.11 | 1.5, 1.9, 3.4 to 3.6; for the second step also 4.9 |
 
-Items 3.1 to 3.6 all stand behind item 1.5, and so behind H-17 as well as H-06, H-07 and the H-08 structure. The equity rule is part of every spec file (3.1), of the fixture set (3.3), of both engines (3.4, 3.5) and of the causality assertions (3.6) `[U3]`. H-17 here means questions (a) and (b). The separate F-B12 confirmation (items 1.8 and 1.9) holds up only the code-file outputs outside the reconciliation table: the second output of fixture B-63, one clause of B-55 and the other-output clause of assertion 21 (VAL §1). A yes to (a) or (b) does not release them `[Z1]`.
+Until revision 9, items 3.1 to 3.6 all stood behind item 1.5, and so behind H-17 as well as H-06, H-07 and the H-08 structure. From revision 10 they stand behind item 1.12 only, and are built on the provisional configuration of the register `[AA2]`. The equity rule is still part of every spec file (3.1), of the fixture set (3.3), of both engines (3.4, 3.5) and of the causality assertions (3.6) `[U3]`. Each of those is therefore provisional until H-17 is recorded at F0 and item 3.12 has re-run them. H-17 here means questions (a) and (b). The separate F-B12 confirmation (items 1.8 and 1.9) holds up only the code-file outputs outside the reconciliation table: the second output of fixture B-63, one clause of B-55 and the other-output clause of assertion 21 (VAL §1). A yes to (a) or (b) does not release them `[Z1]`.
 
-Stage 3 writes code. This document does not authorise it.
+Stage 3 writes code. This document does not authorise it. Your approval G-1 of 28 December 2026 does, for synthetic-only work: items 3.1 to 3.6 `[AA1]`. It authorises no real market data, vendor download, broker connection, purchase, paper order or live order. Items 3.7 to 3.10 concern the run zone and wait for H-09.
 
-A proposal to let a parameterised synthetic prototype begin before item 1.5 is in `FINAL_CORRECTION_ADDENDUM_R9.md` §8. It is not in force, and the tables here are unchanged by it `[Z5]`.
+The division of gate S0 proposed in `FINAL_CORRECTION_ADDENDUM_R9.md` §8 is in force from revision 10: you accepted it as G-2 on 28 December 2026 `[AA2]`. A parameterised synthetic prototype may begin once item 1.12 is done, before item 1.5. At revision 9 this was a proposal `[Z5]`.
 
 ## Stage 4 — Blocked by written answers or by your decisions
 
@@ -118,8 +129,8 @@ A proposal to let a parameterised synthetic prototype begin before item 1.5 is i
 |---|---|---|---|
 | 5.1 | Finish and re-verify the run zone with the data vendor's network route as the only outbound path | R1 | 3.7, 4.5 |
 | 5.2 | Ingest; data contract; bar-convention proof; halt records and gap classes (SPEC §2.5); quality audit; a recovery attempt from the second source for every `G-data` gap in a regular session, the 16 warm-up sessions of Strategy B included `[D3]` `[J3]` `[K3]` `[Q4]` | R2 | 5.1, 2.8, 2.9, 2.10 `[Z5]` |
-| 5.3 | Source reconciliation and baseline replication on W1 | R3 | 5.2, 4.10 `[P1]` `[P2]` |
-| 5.4 | Cost and execution stress on W1. Bar-level entry prices are proxies, not fills `[J1]` | R4 | 5.3, 4.6, 4.7, 4.9 `[Z5]` |
+| 5.3 | Source reconciliation and baseline replication on W1 | R3 | 5.2, 4.10 `[P1]` `[P2]`, 3.12 `[AA2]` |
+| 5.4 | Cost and execution stress on W1. Bar-level entry prices are proxies, not fills `[J1]` | R4 | 5.3, 4.6, 4.7, 4.9 `[Z5]`, the second step of 3.12 `[AA2]` |
 | 5.5 | **Set the H-08 numbers** (hurdle, cost range, horizon, and the items of VAL §8.2 step 6 `[Z4]`). The hurdle is also the promotion bar in VAL §10 `[D4]` | — | 5.4, You |
 | 5.6 | Neighbourhood, breakdowns, statistics and the power statement | R5–R7 | 5.4 for R5 and R6; 5.5 for R7 `[Z5]` |
 | 5.7 | Read-only audit | R8 | 5.6 |
