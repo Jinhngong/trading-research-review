@@ -1,6 +1,6 @@
 # Evidence register
 
-**Prototype, provisional configuration.** Version 0.6.1, 30 December 2026. Checklist item 3.2.
+**Prototype, provisional configuration.** Version 0.6.2, 30 December 2026. Checklist item 3.2.
 
 What each implemented rule rests on. The rules themselves are in `specs/rules/`; this file only says how good the ground under them is.
 

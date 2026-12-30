@@ -26,7 +26,7 @@ This folder holds the parameterised synthetic prototype that your approvals G-1 
 | `engine/` | The primary engine |
 | `independent/` | The second implementation, written from `specs/` and `schemas/` only |
 | `tools/` | Builds the spec files, checks and runs the fixtures, makes random synthetic sets, compares the two programs |
-| `tests/` | The causality tests, the test that no value of a frozen file is ignored and no contradiction in it is accepted, and planted faults that check the tests themselves |
+| `tests/` | The causality tests, the test that no value of a frozen file is ignored and no contradiction in it is accepted, the test that both validators, the schema and the state checker give one verdict (IC-94), and planted faults that check the tests themselves |
 | `reports/` | The run log with every command and hash, test reports, the triage log, the audit and review memos and what was done about them, and the state of every required report output |
 
 ## Running it
@@ -39,7 +39,7 @@ One program runs every check and keeps a record of each command:
 python3 tools/run_all.py --list
 ```
 ```bash
-python3 tools/run_all.py specs states forms fixtures-engine fixtures-independent
+python3 tools/run_all.py specs states validators forms fixtures-engine fixtures-independent
 ```
 ```bash
 python3 tools/run_all.py --log

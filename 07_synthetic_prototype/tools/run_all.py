@@ -28,8 +28,11 @@ PARTS = {                                               # name: (what it shows, 
     "specs": ("Specification files are the text of folder 06, unchanged",
               "tools/build_specs.py --check", 1),
     "states": ("Every setting has one of the four states and no label has two (IC-94); "
-               "wrong labels and contradictions are planted",
-               "tools/check_states.py", 3),
+               "wrong labels, contradictions and wrong blocks are planted",
+               "tools/check_states.py", 4),
+    "validators": ("Both programs, the schema and the state checker give one verdict on every "
+                   "form of `manifest_fields` and on every spelling of a label (IC-94)",
+                   "tests/validators.py", 5),
     "forms": ("Fixture files have the required form", "tools/check_fixtures.py", -1),
     "fixtures-engine": ("Expected outputs of the fixtures, primary engine",
                         "tools/run_fixtures.py --impl engine --workers 6 "

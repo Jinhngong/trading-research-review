@@ -13,7 +13,9 @@ result than with the file as it is. The same figures under a changed file are a 
 A setting that is not built, and a key that is missing or unknown, must stop the program:
 another result is not enough, because the output would carry the name of an unbuilt rule.
 A label that stands in two places must stop it too: in use, as an alternative, or under
-`not_built`. The file contradicts itself then, also when the program implements the label.
+`not_built`. The file contradicts itself then, also when the program implements the label
+and when the second place writes the same name in another way. A `manifest_fields` that does
+not belong to the file must stop it as well: only null is null.
 The same goes for a `fixed` block that does not hold what a setting stands for, and for a
 run that would be refused. An edit that IC-94 allows must run and change nothing, so that no
 program refuses too much. With the files as they are, a run that asks for an unbuilt label is
@@ -33,6 +35,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path[:0] = [ROOT, os.path.join(ROOT, "tools")]
+import ic94_cases                               # noqa: E402
 import runs                                         # noqa: E402
 import synthetic                                    # noqa: E402
 
@@ -118,12 +121,14 @@ def contradictions(spec):
             for x in v["defined_alternatives"]:
                 add("an alternative and not built", where, x,
                     lambda s, g=get, x=x: g(s)["not_built"].append(x))
-                short = x.split(",")[0].upper()          # the name alone, in capitals
-                add("an alternative and not built, by its name", where, short,
-                    lambda s, g=get, x=short: g(s)["not_built"].append(x))
                 for f in lists:
                     add("an alternative and in use", where + "." + f, x,
                         lambda s, g=get, f=f, x=x: g(s)[f].append(x))
+            for x in use + v["defined_alternatives"]:   # the same name, written otherwise
+                for how, y, same in ic94_cases.names(x):
+                    if same and y != x:
+                        add("in use or an alternative, and not built by its name, " + how,
+                            where, y, lambda s, g=get, y=y: g(s)["not_built"].append(y))
             for key in v:                               # the keys inside the entry
                 if key != "note":
                     add("missing inner key", where, key, lambda s, g=get, y=key: g(s).pop(y))
@@ -134,6 +139,9 @@ def contradictions(spec):
                     lambda s, g=get, f=f: g(s).update({f: "x"}))
                 add("no list of names", where + "." + f, 7,
                     lambda s, g=get, f=f: g(s)[f].append(7))
+    for how, x, ok in ic94_cases.blocks(spec, spec["manifest_fields"] or an_exec_block()):
+        if not ok:
+            add("no block of this file", "manifest_fields", how, form_of_block(how, x))
     if "signal_reading" in spec["settings"]:
         now = spec["settings"]["signal_reading"]["value"]
         other = json.loads(BLOCK.search(open(os.path.join(ROOT, "specs", spec["spec_id"].replace(
@@ -152,6 +160,18 @@ def contradictions(spec):
     return out
 
 
+def an_exec_block():
+    return runs.spec("A1-exec")["manifest_fields"]
+
+
+def form_of_block(how, x):
+    def change(s):
+        s["manifest_fields"] = x
+        if how == ic94_cases.MISSING:
+            del s["manifest_fields"]
+    return change
+
+
 def harmless(spec):
     """(what, key, change) for each edit that IC-94 allows and that changes no figure."""
     for k, v in spec["settings"].items():
@@ -162,6 +182,18 @@ def harmless(spec):
             if v[f]:
                 yield "a label twice in one list", "settings.%s.%s" % (k, f), (
                     lambda s, k=k, f=f, x=v[f][0]: s["settings"][k][f].append(x))
+    for block in ("settings", "manifest_fields"):
+        for k, v in (spec[block] or {}).items():
+            for x in [v[f] for f in ("value",) if f in v] + v.get("values", []) + \
+                    v.get("scenarios", []) + v["defined_alternatives"]:
+                for how, y, same in ic94_cases.names(x):
+                    if not same:
+                        yield "another name under not_built, " + how, "%s.%s, %s" % (
+                            block, k, y), (lambda s, b=block, k=k, y=y:
+                                           s[b][k]["not_built"].append(y))
+    for how, x, ok in ic94_cases.blocks(spec, spec["manifest_fields"] or an_exec_block()):
+        if ok:
+            yield "the block of this file", "manifest_fields, " + how, form_of_block(how, x)
     for k, x in (("spec_id", "B0-paper"), ("strategy", "B"), ("strategy", "A"), ("family", "exec"),
                  ("family", "nb"), ("instrument", "SPY"), ("run_class", "sensitivity"),
                  ("fixed_follows_setting", {}), ("register", {})):
@@ -286,7 +318,7 @@ def one(a):
                                  "s_stop": "0.03", "c": "0.0035"}), None)]
     n = 0
     for what, key, new, change in contradictions(spec):
-        if " and " in what or what.startswith("not what"):
+        if " and " in what or what.startswith(("not what", "no block")):
             todo.append(("under a refused run, " + what + ": " + key, new, "refused", change))
             n += 1
     got = figures(impl, specs, sid, refused)            # the control: no contradiction

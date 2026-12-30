@@ -1,6 +1,6 @@
 # A2-paper.through
 
-**Prototype, provisional configuration.** Specification draft, version 0.6.1, 30 December 2026. Not frozen. Run class `baseline_replication`; TQQQ, synthetic bars only.
+**Prototype, provisional configuration.** Specification draft, version 0.6.2, 30 December 2026. Not frozen. Run class `baseline_replication`; TQQQ, synthetic bars only.
 
 The rules of this file are the configuration block, the reading below it, and the rule modules it lists. The modules are verbatim extracts of the register and the validation protocol. The hash of this file covers all three.
 
@@ -9,7 +9,7 @@ The rules of this file are the configuration block, the reading below it, and th
 ```json
 {
  "spec_id": "A2-paper.through",
- "spec_version": "0.6.1",
+ "spec_version": "0.6.2",
  "label": "prototype, provisional configuration",
  "gate": "S1 draft; not a freeze",
  "run_class": "baseline_replication",
@@ -150,7 +150,7 @@ The rules of this file are the configuration block, the reading below it, and th
   {
    "id": "IC",
    "file": "rules/IC_IMPLEMENTATION_CONVENTIONS.md",
-   "sha256": "25453e107a3366d1a4fe249f941b460f0cf7ae4c6e261034f524c7549a41a716"
+   "sha256": "ca9886cb238cad390501cd08f69c59325a7862956b686411d96e7d064022f777"
   },
   {
    "id": "R-1.2",
@@ -197,5 +197,5 @@ Every entry of `fixed` is SETTLED: a source fact, or a rule an earlier review ac
 | R-2.7 | `rules/R-2.7_missing_opening_bar.md` | `1cde47660eb5952f429d1f3aa99c82018394546028e70fd3c329d47d8a253ff6` |
 | V-8.1 | `rules/V-8.1_estimators.md` | `0359b8548c026e55c0f4f1d8cb246730f3b41c583cb035c98606cadaac07c5c1` |
 | V-8.5 | `rules/V-8.5_sessions_with_no_return.md` | `d9f2017d6eac38f4843af7733792fd132dfa0d1c483c786893a976618c95e8d3` |
-| IC | `rules/IC_IMPLEMENTATION_CONVENTIONS.md` | `25453e107a3366d1a4fe249f941b460f0cf7ae4c6e261034f524c7549a41a716` |
+| IC | `rules/IC_IMPLEMENTATION_CONVENTIONS.md` | `ca9886cb238cad390501cd08f69c59325a7862956b686411d96e7d064022f777` |
 | R-1.2 | `rules/R-1.2_A2_paper.md` | `b40f802944d4d3884dc7044d9f2a506115194dda3a5702669161f8de355a0acb` |

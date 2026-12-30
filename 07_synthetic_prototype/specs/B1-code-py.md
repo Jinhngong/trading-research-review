@@ -1,6 +1,6 @@
 # B1-code-py
 
-**Prototype, provisional configuration.** Specification draft, version 0.6.1, 30 December 2026. Not frozen. Run class `source_reconciliation`; SPY, synthetic bars only.
+**Prototype, provisional configuration.** Specification draft, version 0.6.2, 30 December 2026. Not frozen. Run class `source_reconciliation`; SPY, synthetic bars only.
 
 The rules of this file are the configuration block, the reading below it, and the rule modules it lists. The modules are verbatim extracts of the register and the validation protocol. The hash of this file covers all three.
 
@@ -9,7 +9,7 @@ The rules of this file are the configuration block, the reading below it, and th
 ```json
 {
  "spec_id": "B1-code-py",
- "spec_version": "0.6.1",
+ "spec_version": "0.6.2",
  "label": "prototype, provisional configuration",
  "gate": "S1 draft; not a freeze",
  "run_class": "source_reconciliation",
@@ -120,7 +120,7 @@ The rules of this file are the configuration block, the reading below it, and th
   {
    "id": "IC",
    "file": "rules/IC_IMPLEMENTATION_CONVENTIONS.md",
-   "sha256": "25453e107a3366d1a4fe249f941b460f0cf7ae4c6e261034f524c7549a41a716"
+   "sha256": "ca9886cb238cad390501cd08f69c59325a7862956b686411d96e7d064022f777"
   }
  ]
 }
@@ -162,4 +162,4 @@ Every entry of `fixed` is SETTLED: a source fact, or a rule an earlier review ac
 | R-4.9 | `rules/R-4.9_B_volatility_window.md` | `0bde304655d4fbcfd750f345a3d7f6f60af3faa9365621978a0a5c74354367f1` |
 | R-4.10 | `rules/R-4.10_B_code_files.md` | `a0cf0c9f750fc2da2b9a6e727d5ddf1c0a34d8ba70760281e1c53fdee2e61a2b` |
 | V-8.5 | `rules/V-8.5_sessions_with_no_return.md` | `d9f2017d6eac38f4843af7733792fd132dfa0d1c483c786893a976618c95e8d3` |
-| IC | `rules/IC_IMPLEMENTATION_CONVENTIONS.md` | `25453e107a3366d1a4fe249f941b460f0cf7ae4c6e261034f524c7549a41a716` |
+| IC | `rules/IC_IMPLEMENTATION_CONVENTIONS.md` | `ca9886cb238cad390501cd08f69c59325a7862956b686411d96e7d064022f777` |

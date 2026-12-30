@@ -226,5 +226,39 @@
     "type": "string"
    }
   }
+ },
+ "if": {
+  "properties": {
+   "spec_id": {
+    "pattern": "-exec"
+   }
+  }
+ },
+ "then": {
+  "properties": {
+   "manifest_fields": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "margin_scenarios",
+     "cost_model"
+    ],
+    "properties": {
+     "margin_scenarios": {
+      "type": "object"
+     },
+     "cost_model": {
+      "type": "object"
+     }
+    }
+   }
+  }
+ },
+ "else": {
+  "properties": {
+   "manifest_fields": {
+    "type": "null"
+   }
+  }
  }
 }

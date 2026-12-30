@@ -1,5 +1,5 @@
 """A small JSON Schema checker: type, enum, const, required, properties,
-additionalProperties, items, pattern, minimum, anyOf, $ref into #/$defs.
+additionalProperties, items, pattern, minimum, anyOf, if/then/else, $ref into #/$defs.
 Written because the environment has no third-party packages."""
 import re
 
@@ -29,6 +29,9 @@ def check(v, s, root=None, path="$"):
         ts = s["type"] if isinstance(s["type"], list) else [s["type"]]
         if not any(_is(v, t) for t in ts):
             return ["%s: %r is not %s" % (path, v, "/".join(ts))]
+    if "if" in s:
+        s2 = s.get("else" if check(v, s["if"], root, path) else "then", {})
+        e += check(v, s2, root, path)
     if "const" in s and v != s["const"]:
         e.append("%s: must be %r" % (path, s["const"]))
     if "enum" in s and v not in s["enum"]:

@@ -90,9 +90,15 @@ STANDS_FOR = {("signal_reading", "text"): {"position_rule": "B1-paper", "previou
               ("vol_window_rule", "V-consecutive"): {"vol_returns": 14, "vol_divisor": 13}}
 
 
+def name_of(label):
+    """IC-94: the text before the first comma, without the white space around it; names are
+    compared without regard to case."""
+    return label.split(",")[0].strip().casefold()
+
+
 def one_state(where, entry, keys):
     """IC-94: the entry has its keys, and a label stands in one place only: in use, as an
-    alternative, or under `not_built`. The name of a label ends at its first comma."""
+    alternative, or under `not_built`."""
     if not isinstance(entry, dict) or set(entry) - {"note"} != keys:
         raise NotBuiltFor("%s: missing or unknown keys" % where)
     place = {}
@@ -101,7 +107,7 @@ def one_state(where, entry, keys):
         held = [held] if part == "value" and part in entry else held
         if not isinstance(held, list) or not all(isinstance(x, str) for x in held):
             raise NotBuiltFor("%s: %s = %r" % (where, part, held))
-        for name in {x.split(",")[0].strip().lower() for x in held}:
+        for name in set(map(name_of, held)):
             if place.setdefault(name, part) != part:
                 raise NotBuiltFor("%s: %r stands under %s and under %s" % (
                     where, name, place[name], part))
@@ -111,13 +117,17 @@ def check_keys(spec):
     """IC-94: no key is missing, none is unknown, no label has two states, and no setting
     that is not built."""
     sid, kind = spec["spec_id"], spec["strategy"] + "-" + spec["family"]
+    if not {"fixed", "settings", "manifest_fields"} <= set(spec):
+        raise NotBuiltFor("%s: a block is missing" % sid)
     b2 = sid.startswith("B2") and kind != "B-code"
     more = " vol_target vol_returns vol_divisor" + " cap" * (kind == "B-paper") if b2 else ""
     names = [("fixed", spec["fixed"], KEYS[kind] + more),
              ("settings", spec["settings"], SETTING_KEYS[kind] + " vol_window_rule" * b2)]
-    fields = spec["manifest_fields"] or {}
-    names.append(("manifest_fields", fields,
-                  " ".join(MANIFEST) if spec["family"] == "exec" else ""))
+    fields = spec["manifest_fields"]
+    if not isinstance(fields, dict if spec["family"] == "exec" else type(None)):
+        raise NotBuiltFor("%s: manifest_fields = %r" % (sid, fields))    # {} is not null
+    if spec["family"] == "exec":
+        names.append(("manifest_fields", fields, " ".join(MANIFEST)))
     for block, x, keys in names:
         if set(x) != set(keys.split()):
             raise NotBuiltFor("%s: %s has other keys: %s" % (
@@ -130,7 +140,7 @@ def check_keys(spec):
                     sid, key, spec["fixed"][key], k, v["value"]))
         if not {v["value"], *v["defined_alternatives"]} <= set(SETTINGS[k]):
             raise NotBuiltFor("%s: %s = %r" % (sid, k, [v["value"]] + v["defined_alternatives"]))
-    for k, v in fields.items():
+    for k, v in (fields or {}).items():
         one_state("%s: %s" % (sid, k), v, INSIDE[k])
         listed = v["values"] if k == "margin_scenarios" else v["scenarios"]
         listed = listed + v["defined_alternatives"]

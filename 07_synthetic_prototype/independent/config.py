@@ -112,6 +112,8 @@ def load_spec(spec_id):
     if not isinstance(given, dict):
         raise SpecError("the configuration block is no object in " + path)
     spec = {name: given[name] for name in BLOCKS if name in given}
+    # The ID under which the run names the file decides its kind; the key `spec_id`
+    # inside the file is not read (IC-94, "The block `manifest_fields`").
     # "A1-paper.touch": strategy A, family paper.
     spec.update(spec_id=spec_id, strategy=spec_id[0], family=_family(spec_id))
     # IC-94, "Order": before every refusal but `unknown_spec`.

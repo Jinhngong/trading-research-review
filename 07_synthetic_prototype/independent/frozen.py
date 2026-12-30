@@ -72,9 +72,12 @@ def _check_one_state(in_use, entry, where):
 
 
 def _name(label):
-    """The text before the first comma, without regard to capitals (IC-94). It
-    serves this test only; everywhere else a label counts as it is written."""
-    return label.split(",", 1)[0].casefold()
+    """The text before the first comma, without the white space around it and
+    without regard to case (IC-94). It serves this test only; everywhere else a
+    label counts as it is written."""
+    # White space and case are those of Unicode (IC-94, "One label, one state"): a
+    # no-break space is cut off, and `Groß` has the name of `Gross`.
+    return label.split(",", 1)[0].strip().casefold()
 
 
 # -- settings ----------------------------------------------------------------
@@ -146,7 +149,7 @@ COST_SCENARIOS = ["Gross", "Paper cost", "S1", "S2", GRID]  # SPEC §5.4
 
 def _check_manifest_fields(spec, where):
     fields = spec["manifest_fields"]
-    if spec["family"] != "exec":
+    if spec["family"] != "exec":  # IC-94, "The block `manifest_fields`"
         if fields is not None:
             _stop(where, fields, "null in this file")
         return

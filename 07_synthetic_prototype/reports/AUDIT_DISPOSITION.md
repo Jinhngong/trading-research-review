@@ -1,6 +1,6 @@
 # What was done about the audit findings
 
-**Prototype, provisional configuration.** 28 December 2026, brought up to date on 29 December after your review R10.1 and on 30 December after your review of the published revision 10.1. Part 1 answers `AUDIT_MEMO.md`, the audit of 28 December. Part 2 answers `REVIEW_MEMO_R10_1.md`, the fresh review of 29 December. Part 3 answers `REVIEW_MEMO_R10_1_SECOND_READING.md`, the same reviewer's reading of the corrections of part 2. None found anything blocking. The corrections were made by the engine's author.
+**Prototype, provisional configuration.** 28 December 2026, brought up to date on 29 December after your review R10.1 and on 30 December after your reviews of the published revision 10.1 and of the published version 0.6.1. Part 1 answers `AUDIT_MEMO.md`, the audit of 28 December. Part 2 answers `REVIEW_MEMO_R10_1.md`, the fresh review of 29 December. Part 3 answers `REVIEW_MEMO_R10_1_SECOND_READING.md`, the same reviewer's reading of the corrections of part 2. None found anything blocking. The corrections were made by the engine's author.
 
 ## Part 1. The audit of 28 December
 
@@ -80,8 +80,20 @@ The reviewer read the corrections of part 2 and judged five fixed (RV-02, RV-04,
 
 **What was tested with your findings put back.** The published engine fails 912 of the 2,538 checks of the new second-source test, and 38 of the 266 on invalid volumes in the primary source. In the extended frozen-file test it lets 1,818 cases through that must stop, and the published second program 1,046. The published state checker catches none of the 619 contradictions that the present one plants.
 
+## Part 5. Your review of the published version 0.6.1, 30 December (R10.1.2)
+
+| Your point | Done |
+|---|---|
+| 1. `manifest_fields` in files that are not `-exec` files | True. Your reading is built: only `null` is `null`. It is the reading of the 19 files and of the independent program. IC-94 now says it, and it says what an `-exec` file must hold. The schema and the state checker had a gap of their own here, which is closed. T-58, T-59 |
+| 2. The name of a label | True. Your rule is built in all three validators: the text before the first comma, without the white space around it, without regard to case. T-60 |
+| 3. Verification | `tests/validators.py` puts every case to all validators. `RUN_LOG.md` has the full run. T-61 |
+
+**What did not change.** No trading rule, setting, fixture or figure. Folder 06 was not edited, so the package stays at revision 10.1.1, and only the specification files have a new version, 0.6.2.
+
+**What the published version did with the new cases.** Of 3,366 cases, 1,643 did not get the right verdict from all. The engine accepted 65 forms of `manifest_fields` that it must refuse, and stopped 25 others with an error that was not its own. The schema accepted 38 and the state checker 38. The independent program accepted 1,440 labels that have the name of another one: all those with white space around the name. The engine and the checker accepted 56, all with a letter that only case folding treats as an `s`.
+
 ## Not covered
 
-- No reviewer has read the corrections of parts 3 and 4. The tests, the planted faults, the fixtures and the second program were run on them.
+- No reviewer has read the corrections of part 5. Your review of the published version 0.6.1 came after parts 3 and 4, and raised the two points of part 5. The tests, the planted faults, the fixtures and the second program were run on them.
 - Both reviewers, the fixture authors and both programs come from the same kind of model. The reviews are separate readings, **not a genuinely independent verification**. That needs a person, or a differently built system, reading the papers and the published code.
 - The separation of the second implementer was by instruction and by an own folder. The project folder was not locked. The transcripts show that it opened nothing there. They cannot show more than that.

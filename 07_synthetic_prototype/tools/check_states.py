@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Every state label in every configuration file is one of the four, nothing open is left
-without one (CONFIGURATION_REGISTER section 2), and no label has two states at once (IC-94).
+without one (CONFIGURATION_REGISTER section 2), no label has two states at once, and
+`manifest_fields` is an object in the -exec files and null in the others (IC-94).
 Prototype, provisional configuration.
 
     python3 tools/check_states.py
 
 It reads the configuration blocks, the schema and the register. It runs no program and
 holds no trading rule. The last lines plant wrong labels and contradictory declarations in
-a copy and must catch each.
+a copy and must catch each. What IC-94 allows is planted too and must pass.
 """
 import copy
 import json
@@ -18,6 +19,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import ic94_cases                               # noqa: E402
 import runs                                     # noqa: E402
 from jsonschema_mini import check               # noqa: E402
 
@@ -45,8 +47,9 @@ def labels(x, path=""):
 
 
 def name_of(label):
-    """IC-94: the name of a label ends at its first comma; capitals do not matter."""
-    return str(label).split(",")[0].strip().lower()
+    """IC-94: the text before the first comma, without the white space around it; names are
+    compared without regard to case."""
+    return str(label).split(",")[0].strip().casefold()
 
 
 def contradictions(w, v):
@@ -70,7 +73,9 @@ def problems(sid, c, schema, rows):
     for k, s in c["fixed_follows_setting"].items():
         if k not in c["fixed"] or s not in c["settings"]:
             out.append("%s: fixed_follows_setting names %s, %s" % (sid, k, s))
-    for k, v in list(c["settings"].items()) + list((c["manifest_fields"] or {}).items()):
+    fields = c.get("manifest_fields")                 # its form is tested by the schema
+    fields = fields if isinstance(fields, dict) else {}
+    for k, v in list(c["settings"].items()) + list(fields.items()):
         w = "%s.%s" % (sid, k)
         out += contradictions(w, v)
         if (v["alternatives_state"] is None) != (not v["defined_alternatives"]):
@@ -166,9 +171,28 @@ def main():
                     c["settings"], **{k: dict(v, value=x)})), schema, rows))
                 planted["%s.%s: the value is %s, not built" % (sid, k, x)] = caught
                 kinds["settings"].append(caught)
+    # planted: one name written in other ways, and names that only look alike
+    ways = {True: [], False: []}
+    for sid, c in specs.items():
+        for block in ("settings", "manifest_fields"):
+            for k, v in (c[block] or {}).items():
+                for label in [v[x] for x in ("value",) if x in v] + v.get("values", []) + \
+                        v.get("scenarios", []) + v["defined_alternatives"]:
+                    for how, x, same in ic94_cases.names(label):
+                        right = second_place(sid, block, k, x, "not_built") == same
+                        planted["%s.%s: %r beside %r" % (sid, k, x, label)] = right
+                        ways[same].append(right)
+    # planted: `manifest_fields` of every form
+    forms = {True: [], False: []}
+    for sid, c in specs.items():
+        for what, x, allowed in ic94_cases.blocks(c, specs["A1-exec"]["manifest_fields"]):
+            new = ic94_cases.put(c, what, x)
+            right = (not check(new, schema)) == (not problems(sid, new, schema, rows)) == allowed
+            planted["%s.manifest_fields: %s" % (sid, what)] = right
+            forms[allowed].append(right)
     for k, caught in planted.items():
         if not caught:
-            bad.append("not caught when planted: " + k)
+            bad.append("wrong verdict when planted: " + k)
     for x in bad:
         print("PROBLEM  " + x)
     print("%d specification files, %d state labels: %s" % (len(specs), sum(counts.values()),
@@ -176,6 +200,10 @@ def main():
     print("%d contradictions planted, %d caught: %s" % (
         sum(map(len, kinds.values())), sum(map(sum, kinds.values())), "; ".join(
             "%s %d of %d" % (k, sum(x), len(x)) for k, x in sorted(kinds.items()))))
+    print("%d labels under one name planted, %d caught; %d near names, %d let through; %d wrong "
+          "manifest_fields, %d caught; %d right ones, %d let through" % tuple(
+              f(x) for x in (ways[True], ways[False], forms[False], forms[True])
+              for f in (len, sum)))
     print("%d wrong labels planted, %d caught; %d problems" % (
         wrong, sum(list(planted.values())[:wrong]), len(bad)))
     sys.exit(1 if bad else 0)

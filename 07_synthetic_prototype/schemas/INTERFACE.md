@@ -1,6 +1,6 @@
 # Interface: inputs and outputs
 
-**Prototype, provisional configuration.** Version 0.6.1, 30 December 2026.
+**Prototype, provisional configuration.** Version 0.6.2, 30 December 2026.
 
 This file says what goes into an implementation and what comes out. It holds no trading rule. The rules are in `specs/`. Both implementations and every fixture use this one format, so that their outputs can be compared field by field.
 

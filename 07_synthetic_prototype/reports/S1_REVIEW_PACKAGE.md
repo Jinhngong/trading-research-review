@@ -1,12 +1,23 @@
 # S1 review package
 
-**Prototype, provisional configuration.** Specification version 0.6.1, revision 10.1.1 of the package. 30 December 2026.
+**Prototype, provisional configuration.** Specification version 0.6.2, revision 10.1.1 of the package. 30 December 2026.
 
 **S1 waits for your review. Nothing here passes it.** S2 to S5 are not passed. No H-numbered decision, F-B12 or IC-83 is approved. All data is synthetic, and no figure is a research result.
 
 ## 1. What changed
 
-### 1.1 Since the published version 0.6 (revision 10.1)
+### 1.1 Since the published version 0.6.1 (R10.1.2)
+
+This answers your review of commit `2f32199`. It concerns IC-94 and the programs that check a specification file. No trading rule, setting, fixture or figure changed, and folder 06 was not edited.
+
+| Your point | What was wrong | Now |
+|---|---|---|
+| **1. `manifest_fields` outside the `-exec` files** | The engine took `{}`, `[]`, `""`, 0 and `false` for `null`. The second program refused them | Only `null` is accepted there, and only the full block in an `-exec` file. IC-94 says it. Both programs, the schema and the state checker enforce it. The schema and the checker had a gap of their own |
+| **2. The name of a label** | The engine and the checker ignored white space around a name. The second program did not | One rule in IC-94 and in all three: the text before the first comma, without the white space around it, without regard to case |
+
+**No reviewer has read these two corrections.** A new test puts 3,366 cases to every validator and requires one verdict.
+
+### 1.2 Since the published version 0.6 (revision 10.1)
 
 This answers your review of commit `c998dd4`. No trading rule changed, and no figure of an ordinary run changed.
 
@@ -24,9 +35,9 @@ Found on the way, and corrected:
 - The output tests accepted a price that stands only in a source nobody may read.
 - My first wording of IC-94 contradicted itself about notes. The second implementer saw it.
 
-**The reviewer has not read these corrections.** The tests, the planted faults and the second program were run on them.
+These corrections were published as version 0.6.1. Your review of it raised the two points of 1.1.
 
-### 1.2 Since version 0.5
+### 1.3 Since version 0.5
 
 | Subject | Before | Now |
 |---|---|---|
@@ -55,7 +66,7 @@ Found on the way, and corrected:
 
 **One thing to know about `R_budget`.** SPEC §1.5 prints 1%. The programs now take that figure from `risk_fraction`, as in the sizing rule. No figure changes, because every file has 1%.
 
-**No reviewer has read the last corrections,** those after the second reading and those of 1.1. The tests, the planted faults and the second program were run on them. That is why your review matters most for IC-63, IC-80, IC-92, IC-94 and the wording of cases 7a to 7c.
+**No reviewer has read the last corrections,** those of 1.1. Those after the second reading, and those of 1.2, were in the published versions that your last two reviews answered. The tests, the planted faults and the second program were run on them. That is why your review matters most for IC-63, IC-80, IC-92, IC-94 and the wording of cases 7a to 7c.
 
 ## 2. What the tests show
 
@@ -63,17 +74,19 @@ Found on the way, and corrected:
 |---|---|
 | Specification files are the text of folder 06 | 48 files, 0 differ |
 | State labels | 203 labels in 19 files, 0 problems. 6 of 6 planted wrong labels caught |
-| One label, one state (new) | 619 contradictions planted in copies of the files, one at a time, 619 caught by the state checker (cost model 90 of 90; margin scenarios 36 of 36; settings 493 of 493) |
+| One label, one state | 619 contradictions planted in copies of the files, one at a time, 619 caught by the state checker (cost model 90 of 90; margin scenarios 36 of 36; settings 493 of 493) |
+| The state checker on the points of 1.1 (new) | 2,456 spellings of a name, 2,456 caught. 720 names that only look alike, 720 let through. 171 wrong forms of `manifest_fields`, 171 caught. 19 right ones, 19 let through |
+| One verdict from the engine, the second program, the checker and, for `manifest_fields`, the schema (new) | 3,366 cases in 19 files, 0 without agreement |
 | Fixtures, both programs | 139 fixture files, 5,919 expected outputs. Engine: 0 differ. Second program: 0 differ. A-Q1 has no output that can be written |
-| Second program's own tests | 270 run, all passed |
+| Second program's own tests | 282 run, all passed |
 | Comparison, ordinary data | 2,016 runs on 16 data sets, 0 differ |
 | Comparison, rare events | 2,280 runs on 24 data sets, 0 differ |
 | Comparison, gaps next to the close or a decision | 2,280 runs on 24 data sets, 0 differ |
 | Causality assertions | Engine: 1,645,817 checks, 0 failed. Second program, without ledger: 1,408,113 checks, 0 failed |
 | Same-bar exits, engine | Let through: 1,024 of case 7a (in 135 of them the same close is the entry and the exit), 1,864 of 7b, 30 of 7c. With one condition broken at a time, 20,240 variants, all refused |
-| Frozen files, one edit at a time: another value, a label that is not built, a missing key, a label with two states (new), an allowed edit (new) | 3,891 cases on 19 files. Wrong in the engine: 0. In the second program: 0 |
-| Of the causality checks: an unusable source against a usable one with an invalid bar (new) | Engine 2,766, second program 2,766 |
-| Planted faults | 115 planted, 114 caught, 0 missed, 1 known gap (rounding at an exact half, which VAL B-10 avoids) |
+| Frozen files, one edit at a time: another value, a label that is not built, a missing key, a label with two states, a wrong `manifest_fields`, an allowed edit | 8,724 cases on 19 files. Wrong in the engine: 0. In the second program: 0 |
+| Of the causality checks: an unusable source against a usable one with an invalid bar | Engine 2,766, second program 2,766 |
+| Planted faults | 120 planted, 119 caught, 0 missed, 1 known gap (rounding at an exact half, which VAL B-10 avoids) |
 
 Exit codes: all 0.
 
@@ -89,7 +102,7 @@ A match shows that a program does what the text says. It does not show that the 
 
 | | What the record shows | What weakens it |
 |---|---|---|
-| Second program | A scan of its transcript (306 tool calls): it opened its own folder, which holds the specifications and the interface, and the output of its own commands. No line of the engine or of the fixtures appears in what it read. Two lines of the project's tests do, as lists of the interface's field names in a test file of its own. Once, in the last round, it wrote a log one folder too high for a few seconds, and said so | The separation was an instruction, not a lock. Only its first version was written with no knowledge of a difference: it disagreed with the engine in 80 and 3 of 2,032 runs. Several texts were then changed after differences had been seen, IC-63 and IC-94 of version 0.6.1 among them |
+| Second program | A scan of its transcript (321 tool calls): it opened its own folder, which holds the specifications and the interface, and the output of its own commands. Five short lines that it read stand word for word in the engine, the project's tests or a fixture script as well: two lists of the interface's field names and three lines of common code. It read all five in files of its own. Once it wrote a log one folder too high for a few seconds, and said so | The separation was an instruction, not a lock. Only its first version was written with no knowledge of a difference: it disagreed with the engine in 80 and 3 of 2,032 runs. Several texts were then changed after differences had been seen, IC-63 and IC-94 of version 0.6.1 among them |
 | Fixtures | Their authors saw no engine code and no output of a program | They had some readings from me, for example which day is traded first in the code files. For S-20 and S-21 I named the cases, and the author worked out the figures. That author also read VAL §3 in folder 06, which was not on the list of texts it was given |
 | Fresh reviewer | It changed no file. It ran its own damaged data through both programs | I wrote its brief |
 
@@ -134,7 +147,7 @@ One reading of each is built, so that the programs run. None is approved. The fu
 ## 6. What to review for S1
 
 1. `CONFIGURATION_REGISTER.md`: row 14 and sections 3.1 and 3.2. They are new.
-2. `specs/rules/IC_IMPLEMENTATION_CONVENTIONS.md`: section 15 (the conflicts) first, then IC-63, IC-80, IC-87 and IC-94, then the rest of section 18, then the rest. Version 0.6.1 changed five conventions: these four and IC-83.
+2. `specs/rules/IC_IMPLEMENTATION_CONVENTIONS.md`: section 15 (the conflicts) first, then IC-63, IC-80, IC-87 and IC-94, then the rest of section 18, then the rest. Version 0.6.1 changed five conventions: these four and IC-83. Version 0.6.2 changed IC-94 once more.
 3. The nineteen files in `specs/`. Read one of each kind in full, for example `A1-paper.touch`, `A1-exec`, `B1-paper`, `B1-exec.text`, `A-nb2025` and `B1-code-py`. The others differ from them in the configuration block and in a few modules.
 4. `reports/REPORTING_REQUIREMENTS.md`, section 3: figures the specification asks for and does not define.
 5. `reports/REVIEW_MEMO_R10_1.md` and `REVIEW_MEMO_R10_1_SECOND_READING.md`: what the fresh reviewer found. The answers are in `reports/AUDIT_DISPOSITION.md`.

@@ -1,14 +1,14 @@
 {
  "label": "prototype, provisional configuration",
  "specifications": {
-  "version": "0.6.1",
-  "manifest_sha256": "18b4a8a73ae019a0a75ecba2ce9456b48121a0887d2c313aa8f0a66618a4edd1",
+  "version": "0.6.2",
+  "manifest_sha256": "824eac8661ca5808e177d601be58dab5806f3a1ccffd4c1648d00d64ccf0d834",
   "register_revision": "10.1.1",
   "protocol_revision": "10.1.1"
  },
- "engine_sha256": "d1679a272ab72761bd31fd1206642c6dcb48ee8613d6205741ff08bee15f008f",
+ "engine_sha256": "9f59c1756a814a2405edd3e87065aaa534628888f27693e87b4473083439c3a2",
  "second_program": "independent",
- "second_sha256": "a89ec6aeeb7300ee8a11ec2b022e3d3ca7c932d02c9f325f604134ebc8d68edf",
+ "second_sha256": "7b4b757e40ace6887332e34f9a8eed064c386b4450e304f0fe58a0bf68012e18",
  "seeds": "200:224",
  "sets": "rare",
  "counts": {

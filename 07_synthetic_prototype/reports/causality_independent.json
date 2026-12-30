@@ -105,9 +105,9 @@
   "an unusable second source is not read: unproven, an invalid volume": 266,
   "a usable second source with an invalid price does not stop the program": 72,
   "at G-notrade a usable source with an invalid price contradicts the class, and an unusable one does not": 36,
-  "an unusable second source is not read: adjusted and unproven, rows of another form": 38,
-  "at G-data a usable source with an invalid price recovers nothing": 36,
   "an unusable second source is not read: adjusted, rows of another form": 38,
+  "at G-data a usable source with an invalid price recovers nothing": 36,
+  "an unusable second source is not read: adjusted and unproven, rows of another form": 38,
   "19 nothing sized while equity is unknown": 5795,
   "16 no band, no opening": 18395,
   "16 an unresolved band gives no return": 1668,
@@ -139,11 +139,11 @@
   "ledger assertions on the second implementation": "only the engine writes the event ledger"
  },
  "specifications": {
-  "version": "0.6.1",
-  "manifest_sha256": "18b4a8a73ae019a0a75ecba2ce9456b48121a0887d2c313aa8f0a66618a4edd1",
+  "version": "0.6.2",
+  "manifest_sha256": "824eac8661ca5808e177d601be58dab5806f3a1ccffd4c1648d00d64ccf0d834",
   "register_revision": "10.1.1",
   "protocol_revision": "10.1.1"
  },
- "program_sha256": "a89ec6aeeb7300ee8a11ec2b022e3d3ca7c932d02c9f325f604134ebc8d68edf",
+ "program_sha256": "7b4b757e40ace6887332e34f9a8eed064c386b4450e304f0fe58a0bf68012e18",
  "levels_and_settings": "every file at its default settings; each defined alternative alone; random combinations on the rare sets"
 }

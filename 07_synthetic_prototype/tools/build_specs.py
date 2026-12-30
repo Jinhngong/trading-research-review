@@ -26,7 +26,7 @@ REGISTER = os.path.join(
 PROTOCOL = os.path.join(os.path.dirname(REGISTER),
                         "FINAL_VALIDATION_PROTOCOL.md")
 SPECS = os.path.join(ROOT, "specs")
-VERSION = "0.6.1"
+VERSION = "0.6.2"
 REVISION = "10.1.1"                     # of the register and the protocol
 LABEL = "prototype, provisional configuration"
 

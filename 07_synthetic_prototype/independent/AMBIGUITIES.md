@@ -1,6 +1,6 @@
 # Points where the text leaves a choice
 
-Prototype, provisional configuration. Blind independent implementation (gate S4). Written from `specs/` and `schemas/` only. In line with version 0.6.1 of the conventions (IC-01 to IC-94) and of the interface, 30 December 2026, revision 10.1.1 of the register.
+Prototype, provisional configuration. Blind independent implementation (gate S4). Written from `specs/` and `schemas/` only. In line with version 0.6.2 of the conventions (IC-01 to IC-94) and of the interface, 30 December 2026, revision 10.1.1 of the register.
 
 Point numbers do not change. An open point carries the same number in the code, on a line marked `# AMBIGUOUS:`. A settled point has no such line; the code cites the convention instead. None of these readings is approved, and none was chosen by a result.
 
@@ -26,11 +26,15 @@ The two items that version 0.6.1 added to IC-83 change nothing either. *A level 
 
 Correction by the coordinator: when the `gap_class` passage of INTERFACE §3.4 was changed, the coordinator had already seen a difference between the two programs, and the statement that it came from "a question about the text" and from no program's result was false; no figure and no value beyond the text was given to me.
 
-Some of the changes in section 4 also follow from differences between the two programs, found by a reviewer. I was not told which.
+Some of the changes in section 5 also follow from differences between the two programs, found by a reviewer. I was not told which.
 
-Version 0.6.1 (section 2): the review of the published version used points AMB-59 and AMB-65 of this list. The coordinator told me that the texts of IC-63 and IC-94 were written after the author had seen that the two programs differ on AMB-59 and on some edits of a specification file. I was given the text and no figure, and not which program did what.
+Version 0.6.1 (section 3): the review of the published version used points AMB-59 and AMB-65 of this list. The coordinator told me that the texts of IC-63 and IC-94 were written after the author had seen that the two programs differ on AMB-59 and on some edits of a specification file. I was given the text and no figure, and not which program did what.
 
-AMB-66 to AMB-69 (section 2): the sentences of IC-94 that settle them were written from my report on these points, and all four say what this program already did. That the program agrees with the text on them is therefore agreement with my own reading. It confirms nothing independently, and neither does an agreement between the two programs on these four points.
+AMB-66 to AMB-69 (section 3): the sentences of IC-94 that settle them were written from my report on these points, and all four say what this program already did. That the program agrees with the text on them is therefore agreement with my own reading. It confirms nothing independently, and neither does an agreement between the two programs on these four points.
+
+Version 0.6.2 (section 2): the sentences on the name of a label and on the block `manifest_fields` come from a review that compared programs. Agreement on them, of this program with the text or of the two programs with each other, confirms nothing independently.
+
+AMB-70 and AMB-71 (section 2): the sentences of IC-94 that settle them were written from my report and say what this program already did. Agreement on them is agreement with my own reading and confirms nothing independently.
 
 One remark on IC-83, with no effect on what is built: the three cases are complete for sessions that end at 16:00 or 13:00. A calendar with a close one minute after an ordinary fill reference would give an ordinary scheduled exit in the entry's bar. No such early close exists.
 
@@ -48,7 +52,18 @@ Yes, and no rule was changed for version 0.6. The sentences that decide:
 | Stop or target in the entry's bar | SPEC §1.1 and §2.3, the scan starts at the fill bar | `strategy_a._hold` |
 | Fill at or beyond the stop | SPEC §2.3 and §2.5: bar `b + 1` or later, else `G-data` | `strategy_a._exit_through_stop` |
 
-## 2. Version 0.6.1 (30 December 2026)
+## 2. Version 0.6.2 (30 December 2026)
+
+Only IC-94 changed. No trading rule is concerned. Tests: `tests/test_version062.py`.
+
+| No. | Point | Settled by | Effect on the code |
+|---|---|---|---|
+| none | The name of a label | IC-94, "One label, one state": the text before the first comma, without the white space around it, compared without regard to case | **Changed**: white space around the name is cut off. It counted before, so `" grid "` under `not_built` was let through |
+| none | What `manifest_fields` may be | IC-94, "The block `manifest_fields`": its two fields in an `-exec` file, `null` in every other, and no block may be missing | Same |
+| AMB-70 | Which characters are white space around a name, and what case means beyond A to Z | IC-94, "One label, one state": those of Unicode, as `str.strip` and `str.casefold` apply them | Same |
+| AMB-71 | Whether the ID of the run or the key `spec_id` inside the file decides that a file is an `-exec` file | IC-94, "The block `manifest_fields`": the ID under which the run names the file; the key is not read for this | Same |
+
+## 3. Version 0.6.1 (30 December 2026)
 
 | No. | Point | Settled by | Effect on the code |
 |---|---|---|---|
@@ -66,7 +81,7 @@ Yes, and no rule was changed for version 0.6. The sentences that decide:
 
 A consequence of AMB-63, not a gap in the text: `A1-paper.touch` and `A2-paper.touch` hold the same three blocks, and so do the two `.through` files. When the block of one stands in the file of the other, the program does not notice. The text leaves that to `tools/build_specs.py --check`, which is not in this folder.
 
-## 3. The last text of version 0.6 (29 December 2026, 02:46)
+## 4. The last text of version 0.6 (29 December 2026, 02:46)
 
 | No. | Point | Settled by | Effect on the code |
 |---|---|---|---|
@@ -81,7 +96,7 @@ A consequence of AMB-63, not a gap in the text: `A1-paper.touch` and `A2-paper.t
 | AMB-60 | The 1% in `R_budget` | IC-94: it is `risk_fraction`. Agreed | Same |
 | AMB-62 | A second-source bar for a minute after an early close | IC-92: "any minute of a regular session". Agreed | Same: not used |
 
-## 4. The texts before it, 29 December 2026, 01:17 to 01:31: IC-92, IC-94 and four items of IC-87
+## 5. The texts before it, 29 December 2026, 01:17 to 01:31: IC-92, IC-94 and four items of IC-87
 
 The item numbers of IC-87 in this table are those of that text. The item on the form of the data came later and stands second now.
 
@@ -98,7 +113,7 @@ The item numbers of IC-87 in this table are those of that text. The item on the 
 
 How each key of `fixed` is treated now. *Taken from the file*: `A_0`, `risk_fraction`, `cap`, `target_R`, `tick`, `commission_per_share`, `slippage_per_share`, `min_commission_per_order`, `window`, `vol_target`, and `target_vol` and `max_leverage` in `B2` code files. *Taken, among the texts the program knows*: `target_test` (paper and notebook), `bars_after_early_close`, `position_rule` and `previous_close` (paper files), `listing`, `sizing_type`. *Compared*: everything else. `sizing` must repeat the cap and the volatility target of the same file, and `skip_test`, `rounding` and `volatility` must be those of its `listing`.
 
-## 5. Settled by version 0.6, first text
+## 6. Settled by version 0.6, first text
 
 | No. | Point | Settled by | Effect on the code |
 |---|---|---|---|
@@ -114,12 +129,12 @@ How each key of `fixed` is treated now. *Taken from the file*: `A_0`, `risk_frac
 | AMB-49 | A notebook day of exactly six rows | IC-83, scope sentence | Same |
 | AMB-50 | The `settings` of a refused run | INTERFACE §2: the file's own values, before any override | **Changed** for a run refused after its overrides were accepted, which showed the changed settings |
 | none | A recovered bar read by a warm-up session | IC-76, last item: no flag | Same |
-| AMB-51 | A JSON number in the run's own `delays`, `lambda_stop` or `Grid` cost | IC-87, last two sentences: it breaks the form of a run, and what a program does with it is not defined | Same at that time: read as the decimal it shows. See section 4 |
+| AMB-51 | A JSON number in the run's own `delays`, `lambda_stop` or `Grid` cost | IC-87, last two sentences: it breaks the form of a run, and what a program does with it is not defined | Same at that time: read as the decimal it shows. See section 5 |
 | AMB-52 | What the output shows for `test_inputs = {}` | INTERFACE §3: `null` | Same |
 
 **Changed** in version 0.6: a target multiple and `A_0` in `overrides`, and the scenarios called `fixture`, are refused and have become test inputs (IC-89). A starting capital below zero is refused. `A_0` is no longer listed among the `settings` of an output, because it is in `fixed` and not a setting. The figures of IC-90 are new. A fill-reference minute at or after the close has the `gap_class` `none`, also when the data set lists a class for it (INTERFACE §3.4); the class listed there was shown before.
 
-## 6. Settled by version 0.4
+## 7. Settled by version 0.4
 
 "Same" means that the reading already built is the one the text now states.
 
@@ -133,7 +148,7 @@ How each key of `fixed` is treated now. *Taken from the file*: `A_0`, `risk_frac
 
 Other changes of version 0.4 that were on no list: `equity_status` on every order row (IC-85); an extra key in `cost` or `margin` is refused, and dates that are not calendar sessions in order are an error (IC-87); a code file is `incomplete` through its processed days only (IC-88). IC-83 and IC-84 were already built that way.
 
-## 7. Settled by version 0.3
+## 8. Settled by version 0.3
 
 | No. | Point | Settled by | Effect on the code |
 |---|---|---|---|
@@ -164,7 +179,7 @@ Other changes of version 0.4 that were on no list: `equity_status` on every orde
 
 Not a point of this list before: IC-76 says a notebook reads its first six rows together. **Changed** on a day without a direction: a recovered sixth row now sets the flag.
 
-## 8. Settled by version 0.2
+## 9. Settled by version 0.2
 
 | No. | Point | Settled by | Effect on the code |
 |---|---|---|---|

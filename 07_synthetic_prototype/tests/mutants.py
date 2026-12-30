@@ -261,7 +261,13 @@ FROZEN += [
      "if False:"),
     ("not_built_is_not_read", "config.py", '"defined_alternatives", "not_built"):',
      '"defined_alternatives"):'),
-    ("labels_compared_with_their_tail", "config.py", 'x.split(",")[0].strip().lower()', "x"),
+    ("labels_compared_with_their_tail", "config.py", 'label.split(",")[0].strip()',
+     "label.strip()"),
+    ("white_space_makes_another_name", "config.py", 'label.split(",")[0].strip()',
+     'label.split(",")[0]'),
+    ("capitals_make_another_name", "config.py", ".strip().casefold()", ".strip()"),
+    ("what_is_empty_counts_as_null", "config.py", 'fields = spec["manifest_fields"]\n    if not',
+     'fields = spec["manifest_fields"] or {}\n    if fields and not'),
     ("states_of_a_setting_not_checked", "config.py",
      '        one_state("%s: %s" % (sid, k), v, INSIDE["settings"])\n', ""),
     ("states_of_margin_and_cost_not_checked", "config.py",
@@ -301,7 +307,11 @@ FROZEN += [
      '(in_use, entry["defined_alternatives"], not_built)]',
      '(in_use, entry["defined_alternatives"], ())]', "independent"),
     ("second_program_compares_labels_with_their_tail", "frozen.py",
-     'label.split(",", 1)[0].casefold()', "label", "independent"),
+     'label.split(",", 1)[0].strip().casefold()', "label.strip().casefold()", "independent"),
+    ("second_program_keeps_white_space", "frozen.py", ".strip().casefold()", ".casefold()",
+     "independent"),
+    ("second_program_takes_what_is_empty_for_null", "frozen.py", "if fields is not None:",
+     "if fields:", "independent"),
 ]
 KNOWN_GAP = {"python_rounds_half_up": "not testable: B-10 avoids the exact half"}
 
