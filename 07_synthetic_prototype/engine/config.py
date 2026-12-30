@@ -79,27 +79,62 @@ SETTING_KEYS = {"A-exec": COMMON, "A-paper": COMMON + "paper_gap_rule", "A-nb": 
                 "B-code": "code_file_other_output"}
 
 
+# The keys inside a setting and inside each manifest field; `note` may be left out.
+ENTRY = {"state", "decision", "defined_alternatives", "alternatives_state", "not_built"}
+INSIDE = {"settings": ENTRY | {"value", "defined_in"},
+          "margin_scenarios": ENTRY | {"values", "cap_table"},
+          "cost_model": ENTRY | {"value", "scenarios"}}
+# What the name of a setting stands for in the `fixed` block (SPEC 4.6, 4.9).
+STANDS_FOR = {("signal_reading", "text"): {"position_rule": "B1-paper", "previous_close": "raw"},
+              ("signal_reading", "code"): {"position_rule": "B1-code", "previous_close": CLOSES},
+              ("vol_window_rule", "V-consecutive"): {"vol_returns": 14, "vol_divisor": 13}}
+
+
+def one_state(where, entry, keys):
+    """IC-94: the entry has its keys, and a label stands in one place only: in use, as an
+    alternative, or under `not_built`. The name of a label ends at its first comma."""
+    if not isinstance(entry, dict) or set(entry) - {"note"} != keys:
+        raise NotBuiltFor("%s: missing or unknown keys" % where)
+    place = {}
+    for part in ("value", "values", "scenarios", "defined_alternatives", "not_built"):
+        held = entry.get(part, [])
+        held = [held] if part == "value" and part in entry else held
+        if not isinstance(held, list) or not all(isinstance(x, str) for x in held):
+            raise NotBuiltFor("%s: %s = %r" % (where, part, held))
+        for name in {x.split(",")[0].strip().lower() for x in held}:
+            if place.setdefault(name, part) != part:
+                raise NotBuiltFor("%s: %r stands under %s and under %s" % (
+                    where, name, place[name], part))
+
+
 def check_keys(spec):
-    """IC-94: no key is missing, none is unknown, and no setting that is not built."""
+    """IC-94: no key is missing, none is unknown, no label has two states, and no setting
+    that is not built."""
     sid, kind = spec["spec_id"], spec["strategy"] + "-" + spec["family"]
     b2 = sid.startswith("B2") and kind != "B-code"
     more = " vol_target vol_returns vol_divisor" + " cap" * (kind == "B-paper") if b2 else ""
     names = [("fixed", spec["fixed"], KEYS[kind] + more),
              ("settings", spec["settings"], SETTING_KEYS[kind] + " vol_window_rule" * b2)]
     fields = spec["manifest_fields"] or {}
-    if spec["family"] == "exec":
-        names.append(("manifest_fields", fields, " ".join(MANIFEST)))
+    names.append(("manifest_fields", fields,
+                  " ".join(MANIFEST) if spec["family"] == "exec" else ""))
     for block, x, keys in names:
         if set(x) != set(keys.split()):
             raise NotBuiltFor("%s: %s has other keys: %s" % (
                 sid, block, sorted(set(x) ^ set(keys.split()))))
     for k, v in spec["settings"].items():
+        one_state("%s: %s" % (sid, k), v, INSIDE["settings"])
+        for key, x in STANDS_FOR.get((k, v["value"]), {}).items():
+            if spec["fixed"][key] != x:
+                raise NotBuiltFor("%s: %s = %r under %s = %r" % (
+                    sid, key, spec["fixed"][key], k, v["value"]))
         if not {v["value"], *v["defined_alternatives"]} <= set(SETTINGS[k]):
             raise NotBuiltFor("%s: %s = %r" % (sid, k, [v["value"]] + v["defined_alternatives"]))
     for k, v in fields.items():
+        one_state("%s: %s" % (sid, k), v, INSIDE[k])
         listed = v["values"] if k == "margin_scenarios" else v["scenarios"]
-        if not set(listed + v["defined_alternatives"]) <= MANIFEST[k] or \
-                v.get("value", "CM-bar") != "CM-bar" or \
+        listed = listed + v["defined_alternatives"]
+        if not set(listed) <= MANIFEST[k] or v.get("value", "CM-bar") != "CM-bar" or \
                 k == "margin_scenarios" and set(v["cap_table"]) != set(listed):
             raise NotBuiltFor("%s: %s" % (sid, k))
 
@@ -139,6 +174,9 @@ def load_spec(spec_id):
             raw = f.read()
         block = re.search(r"```json\n(.*?)\n```", raw.decode("utf-8"), re.S).group(1)
         spec = json.loads(block)
+        # IC-94: of the file, only the three blocks count. "B1-exec.text": Strategy B, exec
+        spec.update(spec_id=spec_id, strategy=spec_id[0],
+                    family=re.match(r"[AB]\d?-([a-z]+)", spec_id).group(1))
         check_fixed(spec)
         _cache[spec_id] = (spec, hashlib.sha256(raw).hexdigest())
     return _cache[spec_id]
@@ -156,9 +194,9 @@ def own_settings(spec_id):
 def configure(run, test_inputs=None):
     if run.get("spec_id") not in SPEC_IDS:
         raise Refused("unknown_spec")
+    spec, digest = load_spec(run["spec_id"])            # IC-94: before any other refusal
     if set(run) - RUN_FIELDS:
         raise Refused("unknown_field")
-    spec, digest = load_spec(run["spec_id"])
     c = Config()
     c.spec_id, c.spec_hash = run["spec_id"], digest
     c.family, c.strategy = spec["family"], spec["strategy"]

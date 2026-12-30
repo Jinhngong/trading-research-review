@@ -462,10 +462,28 @@ def same_bar_cases(rep, seed):
                         expect("nothing after, both reached: exit at the stop",
                                reach(near, far), left("stop", S, True))
                         if s in EXEC:
-                            x = with_rows(cut(clean, d, gone), {
-                                (d, m): flat(d, m, "%.4f" % (S - side * 0.5))})
-                            expect("nothing after a fill beyond the stop: no exit price", x,
-                                   nothing("data_quality_unresolved", "fill_reference"))
+                            for p, how in ((S - side * 0.5, "beyond"), (S, "exactly at")):
+                                x = with_rows(cut(clean, d, gone), {
+                                    (d, m): flat(d, m, "%.4f" % p)})
+                                expect("nothing after a fill %s the stop: no exit price" % how,
+                                       x, nothing("data_quality_unresolved", "fill_reference"))
+                        # a level reached in a later bar, long before the scheduled exit: with
+                        # nothing after that bar, and with a quiet bar for every later minute
+                        alone = cut(clean, d, {y: c for y, c in gone.items() if y != mid})
+                        quiet = with_rows(clean, {(d, y): flat(d, y, row[2])
+                                                  for y in range(m + 1, end)})
+                        for x, how in ((alone, "nothing after it"), (quiet, "quiet bars after it")):
+                            for kind, p, more in (("stop", S, (near,)), ("target", T, (far,)),
+                                                  ("stop", S, (near, far))):
+                                bar = [d, m2t(mid), row[2], "%.4f" % max(more + (o,)),
+                                       "%.4f" % min(more + (o,)), row[2], 100]
+                                expect("a level reached in a later bar, %s: exit there" % how,
+                                       with_rows(x, {(d, mid): bar}),
+                                       lambda q, se, kind=kind, p=p, both=len(more) == 2: (
+                                           q["exit_type"] == kind and q["exit_bar"] == m2t(mid)
+                                           and abs(q["exit_ref"] - p) < 1e-9 and
+                                           "scheduled_exit_carried" not in q["flags"] and
+                                           ("ambiguous_bar" in q["flags"]) == both))
                 expect("a halt that ends before the close, then no trade: exit in its bar",
                        cut(clean, d, {**gone, **{x: "G-halt" for x in range(mid, stop)}},
                            [(mid, stop)]), carried(m))
@@ -506,6 +524,46 @@ def same_bar_cases(rep, seed):
                        cut(clean, d, {**gone, mid: "G-halt"}), nothing(
                            "data_quality_unresolved",
                            "open_position" if s[0] == "A" else "scheduled_exit"))
+
+
+def extended_levels(rep, data, s, r, d, last, w, o):
+    """An extended fill in the last bar of the day. The bar is written by hand: four equal
+    prices, then one that reaches the stop, the target, both, or trades at the target and
+    not through it, and one that opens exactly at the stop."""
+    put = lambda *p: with_rows(data, {(d, last): [
+        d, m2t(last), o, "%.4f" % max(p + (float(o),)), "%.4f" % min(p + (float(o),)), o, 100]})
+
+    def one_trade(x):
+        q = RUN(x, r)
+        output_assertions(rep, x, r, q)
+        return next((t for t in q["trades"] if t["entry_bar"] == m2t(last)), None)
+    t = one_trade(put())
+    if t is None:
+        return
+    side, S = t["side"], t["stop"]
+    if s[0] == "A" and side * (float(o) - S) <= 0.11:
+        return
+    plain = lambda t: t["exit_type"] == "scheduled" and t["exit_bar"] == m2t(last)
+    rep.ok("7b: a bar of four equal prices, the trade loses its costs", plain(t) and
+           t["exit_ref"] == t["entry_ref"] and (t["net"] is None or t["net"] < 0), w + (t,))
+    if s[0] != "A" or min(S, t["target"]) <= 1:
+        return
+    T, near, far = t["target"], S - side * 0.1, t["target"] + side * 0.1
+    for what, p, kind, ref, both in (
+            ("the stop reached", (near,), "stop", S, False),
+            ("the target reached", (far,), "target", T, False),
+            ("both reached", (near, far), "stop", S, True)):
+        t = one_trade(put(*p))
+        rep.ok("next to 7b: a level reached in the fill bar takes the trade out", t is not None
+               and t["exit_type"] == kind and t["exit_bar"] == m2t(last) and
+               abs(t["exit_ref"] - ref) < 1e-9 and ("ambiguous_bar" in t["flags"]) == both,
+               w + (what, t))
+    t = one_trade(put(T))
+    rep.ok("7b: a trade at the target and not through it is no exit", t is not None and
+           plain(t), w + (t,))
+    t = one_trade(with_rows(data, {(d, last): [d, m2t(last)] + ["%.4f" % S] * 4 + [100]}))
+    rep.ok("next to 7b: an extended fill exactly at the stop has no exit price",
+           t is not None and t["exit_bar"] is None, w + (t,))
 
 
 def extended_cases(rep, seed):
@@ -564,6 +622,8 @@ def extended_cases(rep, seed):
                             rep.ok("7b, 7c and next to them: no extended lifetime, no fill",
                                    not got, z)
                         elif where == "on the last bar":
+                            extended_levels(rep, p, s, o["run"], d, x, z[:-1],
+                                            data["primary"][rows_of(data)[d, m]][2])
                             rep.ok("7b: the fill and the scheduled exit share the last bar",
                                    len(got) == 1 and (late == got or not late and
                                    got[0]["exit_type"] in ("stop", "target", "through_stop") or
@@ -762,6 +822,95 @@ def adjusted_source(rep, seed):
                       out[0]["sessions"], x["sessions"], (seed, s))
 
 
+# IC-80: a volume is a JSON integer above zero. None of these is one.
+NO_VOLUME = (("zero", 0), ("negative", -100), ("true", True), ("a decimal point", 1000.0),
+             ("a fraction", 1000.5), ("a string", "1000"), ("null", None))
+FLAGS = (("adjusted", True, True), ("unproven", False, False), ("adjusted and unproven", True,
+                                                                False))
+
+
+def steady_days():
+    """Fifteen quiet days, then four on which the price leaves the band after 09:45 and stays
+    there. Strategy A enters at 100.00 with its stop at 99.00 and its target at 110.00 and
+    holds to the close; Strategy B enters at the first decision."""
+    days, bars = synthetic.calendar("2099-01-05", 19), []
+    for i, (d, _) in enumerate(days):
+        top = ("100.00", "102.00", "104.00", "107.00", "109.50")[max(0, i - 14)]
+        for m in range(570, 960):
+            o = h = l = c = "100.00" if m < 585 else top
+            if m == 585:
+                o = l = "100.00"
+            elif m == 570:
+                o, h, l, c = "99.80", "100.00", "99.00", "99.90"
+            elif m < 575:
+                l = c = o = "99.90"
+            bars.append([d, "%02d:%02d" % divmod(m, 60), o, h, l, c, 1000])
+    return {"calendar": days, "primary": bars, "second": None, "gaps": [], "halts": [],
+            "dividends": [], "ssr": []}
+
+
+def second_source(rep, seed):
+    """IC-63, IC-80, IC-92. A second source that cannot be used is not read, whatever its
+    rows hold. A usable one with an invalid price is another case, and one with an invalid
+    volume stops the program. Minute 09:36 is missing on the last four days: under Strategy
+    A a position is open then, under Strategy B it is an input of every VWAP. Its class is
+    G-data on one day and G-notrade on the next, where a usable source contradicts it."""
+    data = steady_days()
+    held, spare, gone = rows_of(data), [], {}
+    for i, (d, _) in enumerate(data["calendar"]):
+        spare.append(list(data["primary"][held[d, 576]]))
+        if i >= 15:
+            gone[d] = ("G-data", "G-notrade")[(i + seed) % 2]
+            data = remove(data, d, 576, gone[d])
+    above = [r[:5] + ["%.2f" % (float(r[3]) + 1)] + r[6:] for r in spare]
+    held = [("a sound bar", "", spare), ("an invalid price", "", above),
+            ("rows of another form", "", [["x"], [], None, 7])]
+    held += [("an invalid volume", what, [r[:6] + [v] for r in spare]) for what, v in NO_VOLUME]
+
+    def go(s, adj=None, proof=None, rows=None):
+        x = data if rows is None else dict(data, second={
+            "adjusted": adj, "convention_proof": proof, "rows": rows})
+        try:
+            return RUN(x, spec_run(s, x))
+        except Exception as e:
+            return "stopped: " + type(e).__name__
+    for s in IDS:
+        none = go(s)
+        for k, (what, form, rows) in enumerate(held):
+            for j, (kind, adj, proof) in enumerate(FLAGS):
+                if k < 2 or (k + j + seed) % 3 == 0:
+                    x = go(s, adj, proof, rows)
+                    rep.ok("an unusable second source is not read: %s, %s" % (kind, what),
+                           x == none and none["status"] == "completed",
+                           (seed, s, form, str(x)[:80]))
+            if form:                                    # one bad row is enough: at the missing
+                d, i = spare[3][0], (k + seed) % 3      # minute, beside a delivered bar, or
+                bad = [rows[-1], rows[3], [d, "08:00"] + rows[3][2:]][i]    # before the open
+                x = go(s, False, True, sorted([r for r in spare if r[:2] != bad[:2]] + [bad],
+                                              key=lambda r: r[:2]))
+                rep.ok("an invalid volume in a usable second source stops the program",
+                       isinstance(x, str), (seed, s, form, i))
+        if s == "B0-paper" or s not in PAPER and s not in EXEC:
+            continue            # B0 has no VWAP: 09:36 is no input. The rest have no recovery
+        sound, price = go(s, False, True, spare), go(s, False, True, above)
+        if isinstance(sound, str) or isinstance(price, str):
+            rep.ok("a usable second source with an invalid price does not stop the program",
+                   False, (seed, s, str(sound)[:60], str(price)[:60]))
+            continue
+        rep.ok("a usable second source with an invalid price does not stop the program", True)
+        first = min(gone)                               # later days follow from this one
+        day = lambda o: [x for x in o["sessions"] if x["date"] == first][0]
+        n, g, p = day(none), day(sound), day(price)
+        if gone[first] == "G-data":
+            rep.ok("at G-data a usable source with an invalid price recovers nothing",
+                   n["status"] == p["status"] == "unpriced" and g["status"] == "priced",
+                   (seed, s, n["status"], g["status"], p["status"]))
+        else:
+            rep.ok("at G-notrade a usable source with an invalid price contradicts the class, "
+                   "and an unusable one does not", n["status"] == g["status"] == "priced" and
+                   p["status"] == "unpriced", (seed, s, n["status"], g["status"], p["status"]))
+
+
 def input_errors(rep, seed):
     """IC-80 and IC-87: an input no rule covers stops the program. It gives no figures."""
     data = synthetic.dataset(7500 + seed, n=20, trouble="none")
@@ -772,13 +921,25 @@ def input_errors(rep, seed):
         "two dividend records for one date": dict(data, dividends=[
             {"ex_date": cal[17], "amount": "0.50"}, {"ex_date": cal[17], "amount": "2.00"}]),
         "a volume of zero": dict(data, primary=volume)}
+    for i, (what, v) in enumerate(NO_VOLUME):           # in the session, or before it opens
+        rows = [list(r) for r in data["primary"]]
+        n = 700 + 390 * i
+        if (i + seed) % 2:
+            rows[n][6] = v
+        else:
+            d = rows[n][0]
+            n = min(k for k, r in enumerate(rows) if r[0] == d)
+            rows.insert(n, [d, "08:00"] + rows[n][2:6] + [v])
+        broken["a volume that is none", what] = dict(data, primary=rows)
     for s in IDS:
         for what, x in broken.items():
             try:
                 out = RUN(x, spec_run(s, x))["status"]
             except Exception:
                 out = "stopped"
-            rep.ok("an input error stops the program: " + what, out == "stopped", (seed, s, out))
+            name, form = what if isinstance(what, tuple) else (what, "")
+            rep.ok("an input error stops the program: " + name, out == "stopped",
+                   (seed, s, form, out))
         r = spec_run(s, data)
         wrong = [("overrides", "setting_not_defined")]
         if s in EXEC:
@@ -1089,11 +1250,13 @@ def output_assertions(rep, data, r, o):
     w = lambda *x: (sid, r["overrides"], level) + x
     supplied = ("conditional_bar_scenario", "next_bar_open_proxy")
     bars = collections.defaultdict(list)
-    for x in data["primary"] + (data["second"] or {"rows": []})["rows"]:
+    spare = data["second"]                              # IC-63: an unusable one is not read
+    spare = spare["rows"] if spare and not spare["adjusted"] and spare["convention_proof"] else []
+    for x in data["primary"] + spare:
         bars[x[0], t2m(x[1])].append(x)
     by_day, views = collections.defaultdict(lambda: ([], [])), {}
     if sid[0] == "A" and (paper or ex):
-        for i, rows in enumerate((data["primary"], (data["second"] or {"rows": []})["rows"])):
+        for i, rows in enumerate((data["primary"], spare)):
             for x in rows:
                 by_day[x[0]][i].append(x)
 
@@ -1313,7 +1476,7 @@ def output_assertions(rep, data, r, o):
 PLAN = [(future_perturbation, 80), (truncation, 18), (bar_perturbation, 14),
         (delay_boundary, 1), (gap_classes, 14), (same_bar_cases, 8),
         (extended_cases, 12), (exception_is_narrow, 24), (windows, 10), (equity_state, 10),
-        (adjusted_source, 6), (input_errors, 2), (assertions, 52)]
+        (adjusted_source, 6), (second_source, 6), (input_errors, 2), (assertions, 52)]
 NOT_RUN = {
     "bar-stamp convention": "it tests a vendor's file; no vendor data is authorised",
     "daylight-saving changes": "the synthetic input is in exchange time; there is no "

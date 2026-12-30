@@ -1,6 +1,6 @@
 # Required report outputs and their state
 
-**Prototype, provisional configuration.** Specification version 0.6. This file answers section 3 of your review R10.1.
+**Prototype, provisional configuration.** Specification version 0.6.1, which changed nothing in this file. This file answers section 3 of your review R10.1.
 
 **The reporting system is not complete.** Nine outputs were added in this pass. Thirty-four that the register, the protocol or the architecture asks for do not exist yet. Seven of those have no definition, so nobody could build them correctly today. No requirement was removed. The fresh reviewer found six of the thirty-four missing from an earlier state of this list, and one placed at a gate that was too late: 2.19, 2.23 to 2.27 and 3.7.
 

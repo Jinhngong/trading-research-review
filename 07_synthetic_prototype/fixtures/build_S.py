@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Supplementary fixtures S-1 to S-19: hand-built bars, hand-worked expected outputs.
+"""Supplementary fixtures S-1 to S-21: hand-built bars, hand-worked expected outputs.
 
 Prototype, provisional configuration. Synthetic data only.
 
-    python3 fixtures/build_S.py         writes fixtures/S/S-1.json ... S-19.json
+    python3 fixtures/build_S.py         writes fixtures/S/S-1.json ... S-21.json
 
 There is no strategy in this file. Every outcome (which bar ends a trade, which order is
 sent, which flag is set, which cost a leg pays) is written below as a literal, read from
@@ -362,8 +362,8 @@ class Sx(b1.Fx):
 
 
 class _Part:
-    """The Strategy B runs of a fixture, for the typing check of build_B1. No fixture here
-    recovers a bar, so the second source is left out of the bars the literals are read from.
+    """The Strategy B runs of a fixture, for the typing check of build_B1. The second source is
+    left out of the bars the literals are read from; as_recovered (S-18) puts a recovered bar in.
     build_B1 takes every paper entry for a close. A paper entry at an extended price is the open of
     its bar, so those trades are checked here."""
 
@@ -3448,11 +3448,35 @@ def long_at_1030(w):
     long_code(w, dz, {"10:00": 0, "10:30": 1}, LP, STDN, STDW)
 
 
-def code_at_11(w):
-    """The code files without a row 10:29. The missing minute is a data gap."""
+def code_at_11(w, status="unresolved"):
+    """The code files without a row 10:29. The missing minute is a data gap unless the status says otherwise."""
     long_code(w, D11, {"10:00": 0, "11:00": 1},
               (1, "10:59", "135.20", "15:59", "136.00", "scheduled"), STDN, ("601.094", "1024.556", "1036.451"),
-              status="unresolved")
+              status=status)
+
+
+def lost_at_10(use):
+    """Strategy A: minute 10:00 is a data gap that nothing recovers."""
+    w = use + "A data gap in an open position: its state is unknown from 10:00, and no return is recorded (SPEC 2.6). "
+    s_ = dict(flags=[DQ], status="unpriced", ctx=["open_position"])
+    f.run(A_PAPER, rp(), w, [a_open((1, 166, "99.00", "100.50"), eb="09:35", lvl="paper")],
+          {A2: asn([], 1, "99.00", "100.50", "risk", **s_)}, cell=dict(GONE, unpriced_own=[A2]))
+    f.run(A_EXEC, ra(), "E1. " + w, [a_open((1, 200, "99.00", "100.60"))], {A2: asn([], 1, "99.00", "100.25", "risk", **s_)},
+          orders=[oa(1, EB, "100.60")], cell=dict(GONE, unpriced_own=[A2]))
+    unseen_at_10(use)
+
+
+def lost_at_1030(use):
+    """Strategy B: the decision bar 10:29 is a data gap that nothing recovers."""
+    w = use + ("The 10:30 decision has no price: 132.00 of bar 10:28 is not carried, and no return is recorded. The bar stands as "
+               "decision_bar alone (IC-57). ")
+    for specs, v_ in ((["B0-paper"], False), (PAPER[1:], True), (EXEC, True)):
+        f.run(specs, xrun(T) if specs == EXEC else r_paper(), w, [],
+              {T: bsn([], [DQ], status="unpriced", ctx=["decision_bar"])},
+              {T: dict(acted(QUIET, {"10:00": (0, "none")}, v_), **{"10:30": undecided(**COMPLETE)})},
+              orders=[] if specs == EXEC else None, cell=dict(GONE, unpriced_own=[T]))
+    code_at_11(use + "No row 10:29, so the listing decides next at row 10:59: 135.20 is above UB, long, and out at 136.00. The "
+               "missing minute is a data gap: unresolved. ")
 
 
 for kind, row in spoil("134.80", "135.20", "134.60", "135.00", "135.40", "135.30"):
@@ -3477,27 +3501,39 @@ HO = [("09:31", "10:28", "132.00", 1000), ("10:29", "10:29", "135.00", 1), ("10:
       ("10:31", "15:58", "135.20", 1), ("15:59", "15:59", "136.00", 1)]
 DSTD = {"10:00": QUIET["10:00"], "10:30": O1030["10:30"]}
 OPENQ = spoil("132.00", "132.50", "131.50", "132.00", "132.70", "132.80")
-for kind, row in OPENQ:
-    f.case("B: bar 09:30 delivered with an invalid open, " + BADN[kind], "The delivered bar 09:30 opens at 131.00, below its own "
-           "low: high 132.50, low 131.50, close 132.00. " + got(kind, row),
-           {T: day(*HO, bars={"09:30": ["131.00", "132.50", "131.50", "132.00", 1000]})},
-           second=from_second(T, "09:30", row, 1000))
-    if kind == "sound":
-        as_recovered(T, "09:30", row, 1000)
-        w = "A delivered bar 09:30 with an invalid open counts as missing, G-data (IC-07). " + USED + "Oday = 132.00. "
-        long_day(w, DSTD, [RS], CRT)
-        long_code(USED + "The listing reads the recovered row: Oday = 132.00, and no price of the day is invalid. ", DSTD,
-                  {"10:00": 0, "10:30": 1}, LP, STDN, STDW)
-        continue
-    w = "The delivered bar counts as missing, G-data, as the opening input (IC-07). " + NOUSE + "No day open: nothing is modelled. "
+BADOPEN = ["131.00", "132.50", "131.50", "132.00", 1000]
+
+
+def opened_right(use):
+    """Strategy B: the sound second bar takes the place of a delivered bar 09:30 with an invalid open."""
+    w = "A delivered bar 09:30 with an invalid open counts as missing, G-data (IC-07). " + use + "Oday = 132.00. "
+    long_day(w, DSTD, [RS], CRT)
+    long_code(use + "The listing reads the recovered row: Oday = 132.00, and no price of the day is invalid. ", DSTD,
+              {"10:00": 0, "10:30": 1}, LP, STDN, STDW)
+
+
+def not_opened(use):
+    """Strategy B: nothing takes the place of that bar."""
+    w = "The delivered bar counts as missing, G-data, as the opening input (IC-07). " + use + "No day open: nothing is modelled. "
     s_ = dict(bsn([], [DQ], status="unpriced", ctx=["opening_input"]), Oday=None)
     f.run(PAPER, r_paper(), w, [], {T: s_}, cell=dict(GONE, unpriced_own=[T]))
     f.run(EXEC, xrun(T), w, [], {T: s_}, orders=[], cell=dict(GONE, unpriced_own=[T]))
     dz = {"10:00": dc("132.00", S64, "132.00", "131.00", F(132)),
           "10:30": dc("135.00", S64, "132.00", "131.00", O1030["10:30"]["vwap"])}
-    long_code(NOUSE + "The listing reads the delivered row as it stands: Oday = 131.00, UB = 132 x 65/64 = 134.0625, long. An "
+    long_code(use + "The listing reads the delivered row as it stands: Oday = 131.00, UB = 132 x 65/64 = 134.0625, long. An "
               "invalid price stands in the day: unresolved (IC-41). ", dz, {"10:00": 0, "10:30": 1}, LP, (763, 1302, 1317),
               ("757.659", "1292.886", "1307.781"), oday="131.00", status="unresolved")
+
+
+for kind, row in OPENQ:
+    f.case("B: bar 09:30 delivered with an invalid open, " + BADN[kind], "The delivered bar 09:30 opens at 131.00, below its own "
+           "low: high 132.50, low 131.50, close 132.00. " + got(kind, row), {T: day(*HO, bars={"09:30": BADOPEN})},
+           second=from_second(T, "09:30", row, 1000))
+    if kind == "sound":
+        as_recovered(T, "09:30", row, 1000)
+        opened_right(USED)
+    else:
+        not_opened(NOUSE)
 for kind, row in OPENQ:
     f.case("B: bar 09:30 delivered with an invalid close, " + BADN[kind], "The delivered bar 09:30 closes at 131.00, below its own "
            "low: open 132.00, high 132.50, low 131.50. " + got(kind, row),
@@ -3575,30 +3611,16 @@ for kind, row in spoil("100.70", "100.70", "98.80", "99.40", "100.80", "98.60")[
     if kind == "sound":
         as_recovered(A2, "10:00", row, 1000)
         stopped_at_10(AGAINST)
-        continue
-    w = LOSES + "A data gap in an open position: its state is unknown from 10:00, and no return is recorded (SPEC 2.6). "
-    s_ = dict(flags=[DQ], status="unpriced", ctx=["open_position"])
-    f.run(A_PAPER, rp(), w, [a_open((1, 166, "99.00", "100.50"), eb="09:35", lvl="paper")],
-          {A2: asn([], 1, "99.00", "100.50", "risk", **s_)}, cell=dict(GONE, unpriced_own=[A2]))
-    f.run(A_EXEC, ra(), "E1. " + w, [a_open((1, 200, "99.00", "100.60"))], {A2: asn([], 1, "99.00", "100.25", "risk", **s_)},
-          orders=[oa(1, EB, "100.60")], cell=dict(GONE, unpriced_own=[A2]))
-    unseen_at_10(LOSES)
+    else:
+        lost_at_10(LOSES)
 for kind, row in spoil("134.80", "135.20", "134.60", "135.00", "135.40", "135.30")[::4]:
     f.case("B: decision bar 10:29 G-notrade, " + BADN[kind], "Bar 10:29 is missing, G-notrade, and no halt record covers it. Bar 10:28 "
            "closes at 132.00. " + got(kind, row), {T: day(*HB)}, gaps=[[T, "10:29", GN]], second=from_second(T, "10:29", row, 1))
     if kind == "sound":
         as_recovered(T, "10:29", row, 1)
         long_at_1030(AGAINST)
-        continue
-    w = LOSES + ("The 10:30 decision has no price: 132.00 of bar 10:28 is not carried, and no return is recorded. The bar stands as "
-                 "decision_bar alone (IC-57). ")
-    for specs, v_ in ((["B0-paper"], False), (PAPER[1:], True), (EXEC, True)):
-        f.run(specs, xrun(T) if specs == EXEC else r_paper(), w, [],
-              {T: bsn([], [DQ], status="unpriced", ctx=["decision_bar"])},
-              {T: dict(acted(QUIET, {"10:00": (0, "none")}, v_), **{"10:30": undecided(**COMPLETE)})},
-              orders=[] if specs == EXEC else None, cell=dict(GONE, unpriced_own=[T]))
-    code_at_11(LOSES + "No row 10:29, so the listing decides next at row 10:59: 135.20 is above UB, long, and out at 136.00. The "
-               "missing minute is a data gap: unresolved. ")
+    else:
+        lost_at_1030(LOSES)
 for kind, row in spoil("133.20", "133.80", "133.00", "133.50", "133.90", "133.90"):
     f.case("B: last bar of the previous session G-notrade, " + BADN[kind], "Bar 15:59 of session 16 is missing, G-notrade, and no halt "
            "record covers it. Bar 15:58 closes at 131.00. " + got(kind, row), {D[16]: D16S, T: T26}, gaps=[[D[16], "15:59", GN]],
@@ -3785,6 +3807,364 @@ for how in ("stop", "target", "neither", "beyond"):
                [t], side, [oa(side, "15:59", px, **XO)])
 f.na(NB, NA7 % ("notebook file", "the rows present"))
 f.na(ALL_B, "The row is about Strategy A. Strategy B has no resting stop or target; its stops are read at decisions (SPEC 4.1, 4.2).")
+
+# ================================================================ S-20
+
+f = fixture("S-20", "A second source that cannot be used, beside a usable one with an invalid bar")
+VOLS = (("zero", 0), ("negative", -1000), ("with a fraction", 1000.5), ("true", True), ("the string \"1000\"", "1000"),
+        ("null", None))
+SOURCES = ((True, True, "adjusted", "is adjusted; it has a convention proof"),
+           (False, False, "without a convention proof", "is unadjusted and has no convention proof"),
+           (True, False, "adjusted and without a convention proof", "is adjusted and has no convention proof"))
+PRICES = "open %s, high %s, low %s, close %s"
+UNREAD = "A second source that cannot be used is not read at all, no price, no volume and no form of a row (IC-63). "
+NOREAD = {"sound": UNREAD + "Its sound bar recovers nothing and contradicts no class: the outcome is that of no second source. ",
+          "bad": UNREAD + "Its invalid bar contradicts no class: the outcome is that of no second source. ",
+          "volume": UNREAD + "Its invalid volumes do not stop the loader (IC-80), and the bar at this minute recovers nothing and "
+                             "contradicts no class: the outcome is that of no second source. "}
+ALONE = "There is no second source. "
+CLEAN = {"class": "complete", "recovered": []}
+
+
+def not_reached_at_10(use):
+    """Strategy A: minute 10:00 stays G-notrade, and the position is carried through it."""
+    w = use + ("The class G-notrade stands: the position is carried through the minute (SPEC 2.6) and held to the close. ")
+    t = ap((1, 166, "99.00", "100.50", "15:59", "101.00", "scheduled", None), "100.50", "101.00", "0.499", "82.834", flags=[CN])
+    f.run(A_PAPER, rp(), w + "166 = floor(250/1.50).", [t], {A2: asn([t], 1, "99.00", "100.50", "risk")}, cell=CLEAN)
+    t = ax((1, 200, "99.00", "100.60", "15:59", "101.00", "scheduled", None), "100.61", "100.99", "0.373", "74.6", "s_out",
+           flags=[CN, APX])
+    f.run(A_EXEC, ra(), "E1, S1. " + w + "200 = 250/1.25.", [t], {A2: asn([t], 1, "99.00", "100.25", "risk")},
+          orders=[oa(1, EB, "100.60")], cell=CLEAN)
+    unseen_at_10(use)
+
+
+def carried_at_1030(use):
+    """Strategy B: decision bar 10:29 stays G-notrade, and the price of bar 10:28 is carried."""
+    w = use + ("The class G-notrade stands: the 10:30 price is carried from bar 10:28, 132.00, inside the band (SPEC 2.6). At 11:00 "
+               "the price is 135.20, above UB = 134.0625: long, held to the close. ")
+    dz = dict(D11, **{"10:30": QUIET["10:30"]})
+    ac = {"10:00": (0, "none"), "10:30": (0, "none", [CAR]), "11:00": (0, "open_long")}
+    for sid, n, net, v_ in (("B0-paper", 757, "598.787", False), ("B1-paper", 757, "598.787", True),
+                            ("B2-paper", 1462, "1156.442", True)):
+        t = bp((1, "10:59", "135.20", "15:59", "136.00", "scheduled"), n, "135.201", "135.999", "0.791", net)
+        f.run([sid], r_paper(), w + N_STD["tP2" if n == 1462 else "tP"] + ".", [t], {T: bsn([t], [CAR])}, {T: acted(dz, ac, v_)},
+              cell=CLEAN)
+    t = bx((1, "11:01", "135.20", "15:59", "136.00", "scheduled"), 757, "135.21", "135.99", "0.773", "585.161")
+    f.run(EXEC, xrun(T), "E1, S1. " + w + N_STD["tP"] + "; in B2-exec cap_d = 1.00 binds.", [t], {T: bsn([t], [CAR])},
+          {T: acted(dz, ac)}, orders=[od("open", 1, 757, "11:00", ("11:01", "135.20"))], cell=CLEAN)
+    code_at_11(use + "No row 10:29, so the listing decides next at row 10:59: 135.20 is above UB, long, and out at 136.00. The "
+               "missing minute is a verified fact: resolved. ", "resolved")
+
+
+def beside(place, note, day_, gap, t_, vol_, rows, bad, turn, none, sound, invalid):
+    """One minute under every second source. day_: the date and its bars. rows: the sound bar and the invalid ones of S-18; bad: which
+    of them. turn: which invalid volume stands at the minute itself. none, sound, invalid: the outcomes with no second source, with a
+    usable sound bar and with a usable invalid one. An unusable source always gets the first."""
+    d, days = day_
+    rows = dict(rows)
+    prev = {A2: A1, T: D[16]}[d]
+
+    def one(name, src, second):
+        name, src = "%s: %s" % (place, name), note + src
+        (f.acase if d == A2 else f.case)(name, src, days, gaps=gap and [[d, t_, gap]], second=second)
+    one("no second source", "There is no second source.", None)
+    none(ALONE)
+    one("a usable source, a sound bar", "The second source, unadjusted and with a convention proof, has the bar: " + PRICES %
+        rows["sound"] + ", volume %d. " % vol_ + BADW["sound"], from_second(d, t_, rows["sound"], vol_))
+    as_recovered(d, t_, rows["sound"], vol_)
+    sound()
+    one("a usable source, " + BADN[bad], "The second source, unadjusted and with a convention proof, has the bar: " + PRICES %
+        rows[bad] + ", volume %d. " % vol_ + BADW[bad], from_second(d, t_, rows[bad], vol_))
+    invalid()
+    for i, (adj, proof, label, says) in enumerate(SOURCES):
+        for kind, row, txt in (("sound", rows["sound"], "a sound bar"), ("bad", rows[bad], BADN[bad])):
+            one("%s, %s" % (label, txt), "The second source %s. It has the bar: " % says + PRICES % row + ", volume %d. " % vol_
+                + BADW["sound" if kind == "sound" else bad],
+                {"adjusted": adj, "convention_proof": proof, "days": {d: {"bars": {t_: [*row, vol_]}}}})
+            none(NOREAD[kind])
+        k = (turn + 2 * i) % 6
+        v = [VOLS[(k + j) % 6] for j in range(6)]
+        px = rows["sound"]
+        one("%s, invalid volumes" % label, "The second source %s. It has the bar, with sound prices: " % says + PRICES % px + ". Its "
+            "volume is %s. Five more rows of the source have the same prices: 12:00, volume %s, 12:01, %s, and 16:05, %s, that day; "
+            "12:00, %s, and 12:01, %s, the session before. " % tuple(q[0] for q in v),
+            {"adjusted": adj, "convention_proof": proof, "days": {
+                prev: {"bars": {"12:00": [*px, v[4][1]], "12:01": [*px, v[5][1]]}},
+                d: {"bars": {t_: [*px, v[0][1]], "12:00": [*px, v[1][1]], "12:01": [*px, v[2][1]], "16:05": [*px, v[3][1]]}}}})
+        none(NOREAD["volume"])
+
+
+R10 = spoil("100.70", "100.70", "98.80", "99.40", "100.80", "98.60")
+R1029 = spoil("134.80", "135.20", "134.60", "135.00", "135.40", "135.30")
+AT10 = "Long, stop 99.00. Bar 10:00 is missing, %s, and no halt record covers it. "
+AT1029 = "Bar 10:29 is missing, %s, and no halt record covers it. Bar 10:28 closes at 132.00. "
+DAY10, DAY1029 = (A2, {A2: aday(AL, OUT3, omit=["10:00"])}), (T, {T: day(*HB)})
+beside("A, minute 10:00 G-data", AT10 % GD, DAY10, GD, "10:00", 1000, R10, "zero", 0, lost_at_10,
+       lambda: stopped_at_10(USED), lambda: lost_at_10(NOUSE))
+beside("A, minute 10:00 G-notrade", AT10 % GN, DAY10, GN, "10:00", 1000, R10, "close", 1, not_reached_at_10,
+       lambda: stopped_at_10(AGAINST), lambda: lost_at_10(LOSES))
+beside("B, decision bar 10:29 G-data", AT1029 % GD, DAY1029, GD, "10:29", 1, R1029, "nan", 0, lost_at_1030,
+       lambda: long_at_1030(USED), lambda: lost_at_1030(NOUSE))
+beside("B, decision bar 10:29 G-notrade", AT1029 % GN, DAY1029, GN, "10:29", 1, R1029, "open", 1, carried_at_1030,
+       lambda: long_at_1030(AGAINST), lambda: lost_at_1030(LOSES))
+beside("B, bar 09:30 delivered with an invalid open", "The delivered bar 09:30 opens at 131.00, below its own low: high 132.50, "
+       "low 131.50, close 132.00. ", (T, {T: day(*HO, bars={"09:30": BADOPEN})}), None, "09:30", 1000, OPENQ, "close", 0, not_opened,
+       lambda: opened_right(USED), lambda: not_opened(NOUSE))
+f.withheld("Code files: how a session with unresolved inputs changes the count of the sessions after it, outside the "
+           "reconciliation table (SPEC 4.10 rule 7, case A; F-B12).")
+
+# ================================================================ S-21
+
+f = fixture("S-21", "More cases next to S-14 and S-19: a later bar, an extended fill, the day of case 7c, four equal prices")
+
+# ---- a level reached in a later bar than the entry's, Strategy A
+STOP_T = {1: "the low, %s, is at or below the stop, %s", -1: "the high, %s, is at or above the stop, %s"}
+TGT_T = {1: "the high, %s, is above T", -1: "the low, %s, is below T"}
+FIRST = {1: [("09:35", "09:35", "100.50"), ("09:36", "09:36", "100.60"), ("09:37", "13:59", "100.70")],
+         -1: [("09:35", "09:35", "99.50"), ("09:36", "09:36", "99.40"), ("09:37", "13:59", "99.30")]}
+B14 = {(1, "stop"): ("100.70", "100.80", "98.90", "100.30"), (-1, "stop"): ("99.30", "101.10", "99.20", "99.70"),
+       (1, "target"): ("100.70", "116.70", "100.60", "115.20"), (-1, "target"): ("99.30", "99.40", "83.30", "84.80"),
+       (1, "both"): ("100.70", "116.70", "98.90", "101.20"), (-1, "both"): ("99.30", "101.10", "83.30", "98.80")}
+REST = {(1, "stop"): ("100.40", "101.00"), (-1, "stop"): ("99.60", "99.00"), (1, "target"): ("115.00", "114.50"),
+        (-1, "target"): ("85.00", "85.50"), (1, "both"): ("101.10", "101.50"), (-1, "both"): ("98.90", "98.50")}
+
+
+def decides(b_, side, how, row, stop, t_text):
+    """Which bar decides and by which test. A stop is a touch; the target bars here trade through T, which is enough in every file."""
+    far, near_ = (row[1], row[2]) if side == 1 else (row[2], row[1])
+    st, tg = STOP_T[side] % (near_, stop), TGT_T[side] % far
+    return "%sBar %s decides: %s. " % (t_text, b_, {
+        "stop": st + ", and that touch is the stop's test",
+        "target": tg + ", a trade through it, which meets the target's test in every file",
+        "both": st + ", and " + tg + "; the stop comes first, flagged ambiguous_bar"}[how])
+
+
+def out_at(how, stop, target):
+    """Exit reference, type, stop reference, flags and leg of the outcome the case states."""
+    return (target, "target", None, [], "none") if how == "target" else \
+        (stop, "stop", LVL, [AMB] if how == "both" else [], "s_stop")
+
+
+for how in ("stop", "target", "both"):
+    for side in (1, -1):
+        row, stop, (mid, last) = B14[side, how], SIDES[side][0], REST[side, how]
+        for alone in (True, False):
+            segs = FIRST[side] + ([] if alone else [("14:01", "15:58", mid), ("15:59", "15:59", last)])
+            f.acase("A: %s, %s in bar 14:00, %s" % (SW[side], {"stop": "the stop", "target": "the target", "both": "both levels"}[how],
+                    "nothing after it" if alone else "ordinary bars after it"), "Next to the cases of IC-83 (provisional, not approved): "
+                    "the level is reached in a later bar than the entry's. Stop %s. Bars 09:35 to 13:59 reach no level. Bar 14:00 " % stop
+                    + bar_says(row) + ("Bars 14:01 to 15:59 are missing, every one G-notrade." if alone else
+                                       "Bars 14:01 to 15:58 are at %s and bar 15:59 at %s." % (mid, last)),
+                    {A2: aday(AL if side == 1 else AS, segs, {"14:00": row})}, gaps=gaps_(A2, ("14:01-15:59", GN)) if alone else None)
+            w = ("The bar is also the latest one, and its close, %s, would be the carried scheduled exit: the level comes first (VAL 3, "
+                 "assertion 7; IC-83). " % row[3]) if alone else \
+                ("The scheduled exit, at the close of bar 15:59, %s, comes too late: the position is closed. " % last)
+            for lvl, bars_ in ((None, P35), ("E0", P35), ("E1", P36)):
+                px, tg, tw = bars_[side]
+                xr, xt, sxr, fl, leg = out_at(how, stop, tg)
+                say_ = decides("14:00", side, how, row, stop, tw)
+                if lvl is None:
+                    a_paper(say_ + "SPEC 1.1. " + w + "166 = floor(250/1.50).",
+                            [ap((side, 166, stop, px, "14:00", xr, xt, sxr), px, xr, *RP[how], flags=fl)], side, px)
+                    continue
+                eb = {"E0": "09:35", "E1": EB}[lvl]
+                a_exec(ra(lvl=lvl), lvl + ", S1. " + say_ + "SPEC 2.3. " + w + "200 = 250/1.25." +
+                       (" The target order pays no slippage." if how == "target" else ""),
+                       [ax((side, 200, stop, px, "14:00", xr, xt, sxr), {"E0": IN0, "E1": IN1}[lvl][side], OUT.get((side, how), xr),
+                           *{"E0": R0, "E1": R1}[lvl][how], leg, flags=fl, eb=eb, lvl=lvl)], side, [oa(side, eb, px, lvl=lvl)])
+
+# ---- an extended fill in the last regular bar, Strategy A
+AT59 = {1: ("100.60", "116.60", "100.30", "115.00"), -1: ("99.40", "99.60", "83.40", "85.00")}
+for name, bars_ in (("both levels", {s: B36[s, "both"] for s in (1, -1)}), ("the target, not through it", AT59),
+                    ("a fill at the stop", {s: ATS[s, "at"] for s in (1, -1)})):
+    for side in (1, -1):
+        row, stop, (px, tg, tw) = bars_[side], SIDES[side][0], P36[side]
+        f.acase("A: %s, an extended fill in bar 15:59, %s" % (SW[side], name), (PV if name.startswith("the target") else NX % "7b")
+                + "Stop %s. Bars 09:36 to 15:58 are missing, every one G-notrade. Bar 15:59 " % stop + bar_says(row) + NOEXT,
+                e1_bars(side, {"15:59": row}), gaps=gaps_(A2, ("09:36-15:58", GN)))
+        if name.startswith("a fill"):
+            a_exec(ra(**SGN), "E1. " + WX + "Bar 15:59 decides by its open, the fill. " + WTS % (RREAL[side, "at"], row[3])
+                   + "The closing order's minute, 16:00, lies at the close: gap_class none.",
+                   [a_open((side, 200, stop, row[0]), eb="15:59", flags=[THRU1])], side,
+                   [oa(side, "15:59", row[0], **XO), od_lost(side, "15:59:02", "16:00:00", gap_class="none")], [DQ], "fill_reference")
+            continue
+        if name == "both levels":
+            t = ax((side, 200, stop, px, "15:59", stop, "stop", LVL), IN1[side], OUT[side, "both"], *R1["both"], "s_stop", flags=[AMB],
+                   eb="15:59")
+            w = decides("15:59", side, "both", row, stop, tw) + "SPEC 2.3. " + NEVER % row[3]
+        else:
+            t = ax((side, 200, stop, px, "15:59", row[3], "scheduled", None), IN1[side], {1: "114.99", -1: "85.01"}[side], "14.373",
+                   "2874.6", "s_out", flags=[APX], eb="15:59")
+            w = tw + ("Bar 15:59 decides: its %s equals T, and the target of an -exec file needs a trade through T by at least one tick "
+                      "(SPEC 2.3), so by the file's own test it reached neither level. " % {1: "high", -1: "low"}[side]) + W7B
+        a_exec(ra(**SGN), "E1, S1. " + WX + w + "200 = 250/1.25.", [t], side, [oa(side, "15:59", px, **XO)])
+
+# ---- the day of case 7c, Strategy B
+PC_ = {1: "135.00", -1: "129.00"}
+WB = {1: "135.00 at 10:28 is above UB = 134.0625", -1: "129.00 at 10:28 is below LB = 129.9375"}
+
+
+def day7c(side, fill, *after):
+    """Inside the band to 10:27, bar 10:28 outside it, nothing to 10:58, the fill bar 10:59, then the bars given."""
+    return [Q58, ("10:28", "10:28", PC_[side], 1), ("10:59", "10:59", fill, 1), *after]
+
+
+def at11(segs, side, close, *rest):
+    """The 10:30 decision opens, at the carried price; the 11:00 decision closes or, in B0-paper, holds."""
+    op = ("10:30", PC_[side], 0, "open_long" if side == 1 else "open_short", [CAR])
+    return (told(segs, op, ("11:00", close, side, "close"), *[(t_, p, 0, "none", fl) for t_, p, fl in rest]),
+            told(segs, op, ("11:00", close, side, "none"), *[(t_, p, side, "none", fl) for t_, p, fl in rest]))
+
+
+def stop7c(side, close, who):
+    """Why the 11:00 decision closes."""
+    return "The 11:00 price is the close of bar 10:59, %s: inside the band and %s. %s. " % (close, {
+        1: "below the long stop, max(UB, VWAP), which is at least 134.0625",
+        -1: "above the short stop, min(LB, VWAP), which is at most 129.9375"}[side], who)
+
+
+BY_X = "A .text file closes on the stop, a .code file because its signal is 0"
+BY_P = "B1-paper and B2-paper close on the stop"
+AT11 = "Bar 10:59 decides, by its close at the 11:00 decision. "
+EXT = "SG-nextbar: %s at 10:30 by the carried price (%s), filled at the open of bar 10:59, the next that exists. "
+NO7C = ("An -exec file prices its closing order after the decision, at the open of bar %s. That bar is not the fill bar, so no exit is "
+        "in the entry's bar: there is no case 7c. ")
+for side, fill, r0, r1, rl, sig, b0, e0, e1 in (
+        (1, ("134.90", "135.00", "133.10", "133.20"), "133.30", "133.50", "133.80",
+         ("134.901", "133.199", "-1.709", "-1293.713", "-2498.558"), ("134.901", "133.799", "-1.109", "-839.513"),
+         ("134.91", "133.29", "-1.627", "-1231.639"), ("134.91", "133.49", "-1.427", "-1080.239")),
+        (-1, ("129.20", "131.10", "129.10", "131.00"), "130.90", "130.80", "130.60",
+         ("129.199", "131.001", "-1.809", "-1369.413", "-2644.758"), ("129.199", "130.601", "-1.409", "-1066.613"),
+         ("129.19", "130.91", "-1.727", "-1307.339"), ("129.19", "130.81", "-1.627", "-1231.639"))):
+    segs = day7c(side, fill, ("11:00", "11:00", r0, 1), ("11:01", "15:58", r1, 1), ("15:59", "15:59", rl, 1))
+    f.case("B: the day of case 7c, %s" % SW[side], PV + "Bar 10:28 closes at %s. Bars 10:29 to 10:58 are missing, every one G-notrade. "
+           "Bar 10:59 " % PC_[side] + bar_says(fill) + "Bar 11:00 opens at %s, bar 11:01 at %s; bar 15:59 closes at %s." % (r0, r1, rl),
+           {T: bday(segs)}, gaps=gaps_(T, ("10:29-10:58", GN)))
+    dc_, dh = at11(segs, side, fill[3], ("11:30", r1, []))
+    w = EXT % (SW[side], WB[side])
+    b_paper(r_paper(**SGN), w + AT11 + stop7c(side, fill[3], BY_P) + W7C + "B0-paper has no stop and holds: bar 15:59 "
+            "decides, by its close.",
+            [((side, "10:59", fill[0], "10:59", fill[3], "signal"),) + sig + (LATE,)], dc_, [CAR],
+            b0=([((side, "10:59", fill[0], "15:59", rl, "scheduled"),) + b0 + (None, LATE)], dh))
+    for lv, xb, xr, lit in (("E0", "11:00", r0, e0), ("E1", "11:01", r1, e1)):
+        b_exec(xrun(T, lvl=lv, **SGN), lv + ", S1. " + w + stop7c(side, fill[3], BY_X) + "Bar %s decides the price, by its open. " % xb
+               + NO7C % xb + "757 = floor(100000/132); cap_d = 1.00 in B2-exec.",
+               [bx((side, "10:59", fill[0], xb, xr, "signal"), 757, *lit, lvl=lv, ec=NBO)],
+               [late(side, 757, "10:59", fill[0], tau="10:30", lvl=lv), od("close", side, 757, "11:00", (xb, xr), lvl=lv)], dc_, [CAR])
+    segs = day7c(side, fill)
+    f.case("B: the day of case 7c, %s, nothing after the fill bar" % SW[side], PV + "Bar 10:28 closes at %s. Bars 10:29 to 10:58 and 11:00 "
+           "to 15:59 are missing, every one G-notrade. Bar 10:59 " % PC_[side] + bar_says(fill), {T: bday(segs)},
+           gaps=gaps_(T, ("10:29-10:58", GN), ("11:00-15:59", GN)))
+    dc_, dh = at11(segs, side, fill[3], *[(t_, fill[3], [CAR]) for t_ in LATER[1:]])
+    b_paper(r_paper(**SGN), w + AT11 + stop7c(side, fill[3], BY_P) + W7C + "B0-paper has no stop and holds. Bar 10:59 "
+            "is then the latest existing bar, and its close is the carried scheduled exit: case 7a. The later "
+            "decisions carry %s." % fill[3],
+            [((side, "10:59", fill[0], "10:59", fill[3], "signal"),) + sig + (LATE,)], dc_, [CAR],
+            b0=([((side, "10:59", fill[0], "10:59", fill[3], "scheduled"),) + sig[:4] + (None, dict(CARR, **LATE))], dh))
+    for lv in ("E0", "E1"):
+        t = bopen(side, 757, "10:59", fill[0])
+        b_exec(xrun(T, lvl=lv, **SGN), lv + ". " + w + stop7c(side, fill[3], BY_X) + "No bar decides the price: the closing "
+               "order looks for a bar from its own minute on and finds none in the session. The case is treated as G-data (SPEC 2.5): no "
+               "recorded return, and the close of the fill bar, %s, is not used. Modelling stops at the 11:00 decision, "
+               "and later ones have no record (IC-77)."
+               % fill[3], [t], [late(side, 757, "10:59", fill[0], tau="10:30", lvl=lv),
+                                od("close", side, 757, "11:00", outcome=DQ, gap=GN, lvl=lv)],
+               told(segs, ("10:30", PC_[side], 0, "open_long" if side == 1 else "open_short", [CAR]), ("11:00", fill[3], side, "close")),
+               [CAR, DQ], ["fill_reference"])
+
+# ---- the entry's bar has four equal prices
+EQ = ("Four equal prices, %s: the bar is treated like any other. The entry's price and the exit's price are equal, and the trade loses its "
+      "costs. The bar does not show how many trades the minute held. ")
+NEITHER = "It lies between the stop, %s, and T, and reaches neither. "
+FOURP = "four equal prices, %s. "
+
+
+def four(px):
+    return (px,) * 4
+
+
+for side in (1, -1):
+    stop, (px, tg, tw), (p1, t1, tw1) = SIDES[side][0], P35[side], P36[side]
+    f.acase("7a, A: %s, bar 09:35 with four equal prices" % SW[side], PV + "Stop %s. Bar 09:35 has " % stop + FOURP % px + ONLY,
+            **only_0935(side, four(px)))
+    w = tw + "Bar 09:35 decides, as the latest existing bar, by its close. " + NEITHER % stop + W7A + EQ % px
+    a_paper(w + "166 = floor(250/1.50).", [ap((side, 166, stop, px, "09:35", px, "scheduled", None), px, px, "-0.001", "-0.166",
+                                              flags=[CN, SC], xc=CBS)], side, px)
+    a_exec(ra(lvl="E0"), "E0, S1. " + w + "200 = 250/1.25.",
+           [ax((side, 200, stop, px, "09:35", px, "scheduled", None), IN0[side], {1: "100.49", -1: "99.51"}[side], "-0.027", "-5.4",
+               "s_out", flags=[CN, SC], eb="09:35", lvl="E0", xc=CBS)], side, [oa(side, "09:35", px, lvl="E0")])
+    f.acase("7a, A: %s at E1, bar 09:36 with four equal prices" % SW[side], PV + "Stop %s. Bar 09:36 has " % stop + FOURP % p1
+            + "Bars 09:37 to 15:59 are missing, every one G-notrade. " + LATER_, e1_bars(side, {EB: four(p1)}),
+            gaps=gaps_(A2, ("09:37-15:59", GN)))
+    x1 = {1: "100.59", -1: "99.41"}[side]
+    a_exec(ra(), "E1, S1. " + tw1 + "Bar 09:36 decides, as the latest existing bar, by its close. " + NEITHER % stop + W7A + EQ % p1
+           + "200 = 250/1.25.", [ax((side, 200, stop, p1, EB, p1, "scheduled", None), IN1[side], x1, "-0.027", "-5.4", "s_out",
+                                    flags=[CN, SC], xc=CBS)], side, [oa(side, EB, p1)])
+    f.acase("7b, A: %s, bar 15:59 with four equal prices" % SW[side], PV + "Stop %s. Bars 09:36 to 15:58 are missing, every one "
+            "G-notrade. Bar 15:59 has " % stop + FOURP % p1 + NOEXT, e1_bars(side, {"15:59": four(p1)}),
+            gaps=gaps_(A2, ("09:36-15:58", GN)))
+    a_exec(ra(**SGN), "E1, S1. " + WX + tw1 + "Bar 15:59 decides, as the last regular bar, by its close. " + NEITHER % stop + W7B + EQ % p1
+           + "200 = 250/1.25.", [ax((side, 200, stop, p1, "15:59", p1, "scheduled", None), IN1[side], x1, "-0.027", "-5.4", "s_out",
+                                    flags=[APX], eb="15:59")], side, [oa(side, "15:59", p1, **XO)])
+
+LOSS, LOSSX = ("-0.009", "-6.813", "-13.158"), ("-0.027", "-20.439")
+for side, px, ins, xs in ((1, "135.20", ("135.201", "135.199"), ("135.21", "135.19")),
+                          (-1, "128.80", ("128.799", "128.801"), ("128.79", "128.81"))):
+    for case_, bar_, gp, cw, kw in (
+            ("7a", "15:45", (("15:29-15:44", GN), ("15:46-15:59", GN)), W7A + "The entry is an open here, in the paper files too. ", CARR),
+            ("7b", "15:59", (("15:29-15:58", GN),), W7B, {})):
+        segs = end_day(PC_[side], (bar_, bar_, four(px), 1))
+        f.case("%s, B: %s, bar %s with four equal prices" % (case_, SW[side], bar_), PV + "Bar 15:28 closes at %s. Bars %s are missing, "
+               "every one G-notrade. Bar %s has " % (PC_[side], " and ".join(g[0].replace("-", " to ") for g in gp), bar_) + FOURP % px,
+               {T: bday(segs)}, gaps=gaps_(T, *gp))
+        ds = at1530(segs, PC_[side], side)
+        w = ("SG-nextbar: %s at 15:30 by the carried price, filled at the open of bar %s, the next that exists. Bar %s decides, by its "
+             "close: it is the %s bar. " % (SW[side], bar_, bar_, "latest existing" if case_ == "7a" else "last regular")) + cw + EQ % px
+        r_ = (side, bar_, px, bar_, px, "scheduled")
+        b_paper(r_paper(**SGN), w, [(r_,) + ins + LOSS + (dict(kw, **LATE),)], ds, [CAR])
+        for lv in ("E1", "E0"):
+            b_exec(xrun(T, lvl=lv, **SGN), lv + ", S1. " + w, [bx(r_, 757, *xs, *LOSSX, lvl=lv, ec=NBO, **(kw or dict(flags=[APX])))],
+                   [late(side, 757, bar_, px, lvl=lv)], ds, [CAR])
+
+segs = [QUIET10, ("10:29", "10:29", four("135.00"), 1)]
+f.case("7a, B paper: long, bar 10:29 with four equal prices", PV + "Bar 10:29 has " + FOURP % "135.00" + "Bars 10:30 to 15:59 are missing, "
+       "every one G-notrade. An -exec file has no bar to fill at: left out here.", {T: bday(segs)}, gaps=gaps_(T, ("10:30-15:59", GN)))
+b_paper(r_paper(), "At the settings of record. Bar 10:29 decides, by its close. It is the entry's bar and the latest existing one. " + W7A
+        + "The entry and the exit are both read from the close of the bar, whatever its other prices (IC-83). They are equal, and the "
+        "trade loses its costs. The later decisions carry 135.00 and hold.",
+        [((1, "10:29", "135.00", "10:29", "135.00", "scheduled"), "135.001", "134.999") + LOSS + (CARR,)], hold(segs, 1, "135.00"), [CAR])
+segs = [QUIET10, ("10:29", "10:29", "129.00", 1), ("10:30", "10:30", "128.90", 1), ("10:31", "10:31", four("128.80"), 1)]
+f.case("7a, B -exec: short, bar 10:31 with four equal prices", PV + "Bar 10:29 closes at 129.00. Bar 10:31 has " + FOURP % "128.80"
+       + "Bars 10:32 to 15:59 are missing, every one G-notrade. A paper file enters at bar 10:29, for which these are later "
+       "bars: left out here.",
+       {T: bday(segs)}, gaps=gaps_(T, ("10:32-15:59", GN)))
+b_exec(xrun(T), "E1, S1, at the settings of record. Bar 10:31 decides, as the latest existing bar, by its close. " + W7A + EQ % "128.80",
+       [bx((-1, "10:31", "128.80", "10:31", "128.80", "scheduled"), 757, "128.79", "128.81", *LOSSX, **CARR)],
+       [od("open", -1, 757, "10:30", ("10:31", "128.80"))], hold(segs, -1, "128.80", first="129.00"), [CAR])
+
+for side, px, r0, r1, rl, ins, b0, e0, e1 in (
+        (1, "133.00", "133.10", "133.20", "133.40", ("133.001", "132.999"), ("133.001", "133.399", "0.391", "295.987"),
+         ("133.01", "133.09", "0.073", "55.261"), ("133.01", "133.19", "0.173", "130.961")),
+        (-1, "131.00", "130.90", "130.80", "130.60", ("130.999", "131.001"), ("130.999", "130.601", "0.391", "295.987"),
+         ("130.99", "130.91", "0.073", "55.261"), ("130.99", "130.81", "0.173", "130.961"))):
+    segs = day7c(side, four(px), ("11:00", "11:00", r0, 1), ("11:01", "15:58", r1, 1), ("15:59", "15:59", rl, 1))
+    f.case("7c, B: %s, bar 10:59 with four equal prices" % SW[side], PV + "Bar 10:28 closes at %s. Bars 10:29 to 10:58 are missing, "
+           "every one G-notrade. Bar 10:59 has " % PC_[side] + FOURP % px + "Bar 11:00 opens at %s, bar 11:01 at %s; bar 15:59 closes "
+           "at %s." % (r0, r1, rl), {T: bday(segs)}, gaps=gaps_(T, ("10:29-10:58", GN)))
+    dc_, dh = at11(segs, side, px, ("11:30", r1, []))
+    w = EXT % (SW[side], WB[side])
+    b_paper(r_paper(**SGN), w + AT11 + stop7c(side, px, BY_P) + W7C + EQ % px + "B0-paper has no "
+            "stop and holds: bar 15:59 decides, by its close, and that is no case of IC-83.",
+            [((side, "10:59", px, "10:59", px, "signal"),) + ins + LOSS + (LATE,)], dc_, [CAR],
+            b0=([((side, "10:59", px, "15:59", rl, "scheduled"),) + b0 + (None, LATE)], dh))
+    for lv, xb, xr, lit in (("E0", "11:00", r0, e0), ("E1", "11:01", r1, e1)):
+        b_exec(xrun(T, lvl=lv, **SGN), lv + ", S1. " + w + stop7c(side, px, BY_X) + "Bar %s decides the price, by its open. " % xb
+               + NO7C % xb
+               + "757 = floor(100000/132); cap_d = 1.00 in B2-exec.",
+               [bx((side, "10:59", px, xb, xr, "signal"), 757, *lit, lvl=lv, ec=NBO)],
+               [late(side, 757, "10:59", px, tau="10:30", lvl=lv), od("close", side, 757, "11:00", (xb, xr), lvl=lv)], dc_, [CAR])
+f.na(NB, NA7 % ("notebook file", "the rows present"))
+f.na(CODE, NA7 % ("code file", "the rows present, with no order lifetime (SPEC 4.10)"))
 
 if __name__ == "__main__":
     for f in FX:

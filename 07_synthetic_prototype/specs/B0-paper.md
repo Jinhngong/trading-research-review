@@ -1,6 +1,6 @@
 # B0-paper
 
-**Prototype, provisional configuration.** Specification draft, version 0.6, 29 December 2026. Not frozen. Run class `baseline_replication`; SPY, synthetic bars only.
+**Prototype, provisional configuration.** Specification draft, version 0.6.1, 30 December 2026. Not frozen. Run class `baseline_replication`; SPY, synthetic bars only.
 
 The rules of this file are the configuration block, the reading below it, and the rule modules it lists. The modules are verbatim extracts of the register and the validation protocol. The hash of this file covers all three.
 
@@ -9,7 +9,7 @@ The rules of this file are the configuration block, the reading below it, and th
 ```json
 {
  "spec_id": "B0-paper",
- "spec_version": "0.6",
+ "spec_version": "0.6.1",
  "label": "prototype, provisional configuration",
  "gate": "S1 draft; not a freeze",
  "run_class": "baseline_replication",
@@ -18,8 +18,8 @@ The rules of this file are the configuration block, the reading below it, and th
  "instrument": "SPY",
  "register": {
   "file": "06_final_reconciliation/supporting/FINAL_STRATEGY_SPEC_REGISTER.md",
-  "revision": "10.1",
-  "sha256": "e06c7ec704ecd687326a6df545cc989dd2f01e54f799fd8cfccfd11f3d6a1fd5"
+  "revision": "10.1.1",
+  "sha256": "2ca0041de2dd91ac70e99c962b736720d0e8d0fbdab8928d5edf7736da3867de"
  },
  "fixed": {
   "A_0": "100000",
@@ -144,72 +144,72 @@ The rules of this file are the configuration block, the reading below it, and th
   {
    "id": "R-0.0",
    "file": "rules/R-0.0_conventions.md",
-   "sha256": "1d0a297642e922077401c8510215ff0314799a0264fcb62df1d01fe0916f528c"
+   "sha256": "c6791fb96ff7550be508e88e33704ff5971a7837c89c11daf220429611f0dd27"
   },
   {
    "id": "R-0.3",
    "file": "rules/R-0.3_account_equity.md",
-   "sha256": "49fa83062fcaa66a00263099d18d48975523f35a5690680bebf409c9122a9580"
+   "sha256": "3e498b2a02e36e521fbc385745341e3214207a601cf9fc504e1a163a252ee698"
   },
   {
    "id": "R-4.1",
    "file": "rules/R-4.1_B_definitions.md",
-   "sha256": "caeeef200406c0fdd62d70126a3bac374ae9f0b3818c1b30d8d895413f9eb1bf"
+   "sha256": "28923c585db162292ee329742f56fc7786c98e02c7642811a5077489e4389dc5"
   },
   {
    "id": "R-4.2",
    "file": "rules/R-4.2_B_position_rules.md",
-   "sha256": "918865141a00a9cb175bd0bff68f04f8c5f99221f2fc45712aca533fbfd80d6b"
+   "sha256": "2fd61bc0fe3b23942a5441fa596c4ffc8f0be638e0c806be93273fd7325e1dfd"
   },
   {
    "id": "R-4.3",
    "file": "rules/R-4.3_B_sizing.md",
-   "sha256": "733425a004f4ed384f2345b5b29f2c774a08d13663165be444245fe6b9e5ef05"
+   "sha256": "e66dc4f2502c1a28b8f535bb3cc5fe6fc2671c50ddb140ea09eb571311d0d919"
   },
   {
    "id": "R-4.4",
    "file": "rules/R-4.4_B_paper_against_code.md",
-   "sha256": "fe92f85f519e8a27b5c0ba10ff341a9981cb666d97cd5f56c6817a9881be0bf6"
+   "sha256": "c05eb6066c9f7f608281b2125b888ff773bcb251e6c00eba4a022a28a2b8a215"
   },
   {
    "id": "R-2.5",
    "file": "rules/R-2.5_missing_fill_reference.md",
-   "sha256": "1bf1de9feed7487b37a0c420e22c39a7fc54c5366e2d3ed3b3479b90ccebe294"
+   "sha256": "7ee5f3fef8d9cb7621e6cd7da855afe9cbbf719ea184f8a1fe994ea0b806d824"
   },
   {
    "id": "R-2.6",
    "file": "rules/R-2.6_missing_bar_in_session.md",
-   "sha256": "6d5dcf36c7ff7d828ece7abea926a91a0bf34a70edb7fd7a224d784d4f01f73b"
+   "sha256": "de94545f64d518268a7fa7885c00bedd6e9e1c7c5e0b0fc5848a657084e18cc9"
   },
   {
    "id": "R-2.7",
    "file": "rules/R-2.7_missing_opening_bar.md",
-   "sha256": "a9f0816c50e67c2324b25301346c99ec4865698d60a548db235a91c4874f8d25"
+   "sha256": "1cde47660eb5952f429d1f3aa99c82018394546028e70fd3c329d47d8a253ff6"
   },
   {
    "id": "R-4.5",
    "file": "rules/R-4.5_B_band_window.md",
-   "sha256": "61983772051e47258404fb6c126c0c70fa209b20fdf5ada615b55366ceb19ee4"
+   "sha256": "333ca5467a7800efddcdb679cae5b1489df2afff938d65e7f419c4021a905c86"
   },
   {
    "id": "R-4.8",
    "file": "rules/R-4.8_B_previous_close.md",
-   "sha256": "3d96c9c5c5ae0f6012f13d404b1c5db1415a535e947ad52f4f076788d71da7f0"
+   "sha256": "9211686a95b099d66bac9803408b8861ab81bb099f090cf420a120aef95d8ec1"
   },
   {
    "id": "V-8.1",
    "file": "rules/V-8.1_estimators.md",
-   "sha256": "1c8f90869190acac767e70ba461e22d704bb561b0455e4e407ae6bcddee25fbd"
+   "sha256": "0359b8548c026e55c0f4f1d8cb246730f3b41c583cb035c98606cadaac07c5c1"
   },
   {
    "id": "V-8.5",
    "file": "rules/V-8.5_sessions_with_no_return.md",
-   "sha256": "0dbaa68e4f4ca142b72fe0a004e5ca2cfac129212428dc8be802f3364065d582"
+   "sha256": "d9f2017d6eac38f4843af7733792fd132dfa0d1c483c786893a976618c95e8d3"
   },
   {
    "id": "IC",
    "file": "rules/IC_IMPLEMENTATION_CONVENTIONS.md",
-   "sha256": "9a8414b416c4544cce0070b4439d82f28c5d31e7e55d164112e11a17681b4249"
+   "sha256": "25453e107a3366d1a4fe249f941b460f0cf7ae4c6e261034f524c7549a41a716"
   }
  ]
 }
@@ -244,17 +244,17 @@ Every entry of `fixed` is SETTLED: a source fact, or a rule an earlier review ac
 
 | Module | File | SHA-256 |
 |---|---|---|
-| R-0.0 | `rules/R-0.0_conventions.md` | `1d0a297642e922077401c8510215ff0314799a0264fcb62df1d01fe0916f528c` |
-| R-0.3 | `rules/R-0.3_account_equity.md` | `49fa83062fcaa66a00263099d18d48975523f35a5690680bebf409c9122a9580` |
-| R-4.1 | `rules/R-4.1_B_definitions.md` | `caeeef200406c0fdd62d70126a3bac374ae9f0b3818c1b30d8d895413f9eb1bf` |
-| R-4.2 | `rules/R-4.2_B_position_rules.md` | `918865141a00a9cb175bd0bff68f04f8c5f99221f2fc45712aca533fbfd80d6b` |
-| R-4.3 | `rules/R-4.3_B_sizing.md` | `733425a004f4ed384f2345b5b29f2c774a08d13663165be444245fe6b9e5ef05` |
-| R-4.4 | `rules/R-4.4_B_paper_against_code.md` | `fe92f85f519e8a27b5c0ba10ff341a9981cb666d97cd5f56c6817a9881be0bf6` |
-| R-2.5 | `rules/R-2.5_missing_fill_reference.md` | `1bf1de9feed7487b37a0c420e22c39a7fc54c5366e2d3ed3b3479b90ccebe294` |
-| R-2.6 | `rules/R-2.6_missing_bar_in_session.md` | `6d5dcf36c7ff7d828ece7abea926a91a0bf34a70edb7fd7a224d784d4f01f73b` |
-| R-2.7 | `rules/R-2.7_missing_opening_bar.md` | `a9f0816c50e67c2324b25301346c99ec4865698d60a548db235a91c4874f8d25` |
-| R-4.5 | `rules/R-4.5_B_band_window.md` | `61983772051e47258404fb6c126c0c70fa209b20fdf5ada615b55366ceb19ee4` |
-| R-4.8 | `rules/R-4.8_B_previous_close.md` | `3d96c9c5c5ae0f6012f13d404b1c5db1415a535e947ad52f4f076788d71da7f0` |
-| V-8.1 | `rules/V-8.1_estimators.md` | `1c8f90869190acac767e70ba461e22d704bb561b0455e4e407ae6bcddee25fbd` |
-| V-8.5 | `rules/V-8.5_sessions_with_no_return.md` | `0dbaa68e4f4ca142b72fe0a004e5ca2cfac129212428dc8be802f3364065d582` |
-| IC | `rules/IC_IMPLEMENTATION_CONVENTIONS.md` | `9a8414b416c4544cce0070b4439d82f28c5d31e7e55d164112e11a17681b4249` |
+| R-0.0 | `rules/R-0.0_conventions.md` | `c6791fb96ff7550be508e88e33704ff5971a7837c89c11daf220429611f0dd27` |
+| R-0.3 | `rules/R-0.3_account_equity.md` | `3e498b2a02e36e521fbc385745341e3214207a601cf9fc504e1a163a252ee698` |
+| R-4.1 | `rules/R-4.1_B_definitions.md` | `28923c585db162292ee329742f56fc7786c98e02c7642811a5077489e4389dc5` |
+| R-4.2 | `rules/R-4.2_B_position_rules.md` | `2fd61bc0fe3b23942a5441fa596c4ffc8f0be638e0c806be93273fd7325e1dfd` |
+| R-4.3 | `rules/R-4.3_B_sizing.md` | `e66dc4f2502c1a28b8f535bb3cc5fe6fc2671c50ddb140ea09eb571311d0d919` |
+| R-4.4 | `rules/R-4.4_B_paper_against_code.md` | `c05eb6066c9f7f608281b2125b888ff773bcb251e6c00eba4a022a28a2b8a215` |
+| R-2.5 | `rules/R-2.5_missing_fill_reference.md` | `7ee5f3fef8d9cb7621e6cd7da855afe9cbbf719ea184f8a1fe994ea0b806d824` |
+| R-2.6 | `rules/R-2.6_missing_bar_in_session.md` | `de94545f64d518268a7fa7885c00bedd6e9e1c7c5e0b0fc5848a657084e18cc9` |
+| R-2.7 | `rules/R-2.7_missing_opening_bar.md` | `1cde47660eb5952f429d1f3aa99c82018394546028e70fd3c329d47d8a253ff6` |
+| R-4.5 | `rules/R-4.5_B_band_window.md` | `333ca5467a7800efddcdb679cae5b1489df2afff938d65e7f419c4021a905c86` |
+| R-4.8 | `rules/R-4.8_B_previous_close.md` | `9211686a95b099d66bac9803408b8861ab81bb099f090cf420a120aef95d8ec1` |
+| V-8.1 | `rules/V-8.1_estimators.md` | `0359b8548c026e55c0f4f1d8cb246730f3b41c583cb035c98606cadaac07c5c1` |
+| V-8.5 | `rules/V-8.5_sessions_with_no_return.md` | `d9f2017d6eac38f4843af7733792fd132dfa0d1c483c786893a976618c95e8d3` |
+| IC | `rules/IC_IMPLEMENTATION_CONVENTIONS.md` | `25453e107a3366d1a4fe249f941b460f0cf7ae4c6e261034f524c7549a41a716` |

@@ -17,10 +17,10 @@ RAW_LO, RAW_HI = OPEN, 15 * 60 + 59
 t2m = lru_cache(maxsize=4096)(t2m)
 
 
-@lru_cache(maxsize=200000)
+@lru_cache(maxsize=200000, typed=True)                  # typed: 1000.0 is not 1000
 def parse(o, h, l, c, v, recovered):
-    """(bar, usable as delivered, close inside the bar's range). IC-07."""
-    if not isinstance(v, int) or v <= 0:
+    """(bar, usable as delivered, close inside the bar's range). IC-07, IC-80."""
+    if type(v) is not int or v <= 0:                    # True is an int in Python
         raise ValueError("volume must be a whole number above zero: %r" % (v,))
     b = Bar(dec(o), dec(h), dec(l), dec(c), v, recovered)
     good = not any(p is None or p <= 0 for p in b[:4])
@@ -65,16 +65,17 @@ class Table:
                 if self._usable(good, inside, m):
                     self._bars.setdefault(d, {})[m] = b
                     s = second.get((d, m))
-                    if self._can_recover and s and s[:4] != b[:4]:
+                    if s and s[:4] != b[:4]:
                         self._note(d, m, "second_source_differs")
                 else:                                   # IC-07: counts as missing
                     self._gap[d, m] = "G-data"
         self._recover(second)
 
     def _second(self, s):
-        out, self._unsound = {}, []
-        self._can_recover = bool(s and not s["adjusted"] and s["convention_proof"])
-        for d, t, o, h, l, c, v in (s["rows"] if s else ()):
+        out, self._unsound, self._raw_text = {}, [], {}
+        if not s or s["adjusted"] or not s["convention_proof"]:
+            return out                                  # IC-63: its rows are not read
+        for d, t, o, h, l, c, v in s["rows"]:
             m = t2m(t)
             b, good, inside = parse(o, h, l, c, v, True)
             if not self._regular(d, m):
@@ -83,7 +84,6 @@ class Table:
                 self._unsound.append((d, m))
                 continue
             out[d, m] = b
-            self._raw_text = getattr(self, "_raw_text", {})
             self._raw_text[d, m] = (o, h, l, c, v)
         return out
 
@@ -100,8 +100,6 @@ class Table:
 
     def _recover(self, second):
         """VAL 8.5 step 1: every G-data or unclassed gap, before any strategy run."""
-        if not self._can_recover:                       # IC-63: not used at all
-            return
         for d, m in self._unsound:                      # recovers nothing, but is evidence
             if m not in self._bars.get(d, {}) and self.halt_over(d, m) is None and \
                     self.gap_class(d, m) == "G-notrade":

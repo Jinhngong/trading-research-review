@@ -1,6 +1,6 @@
 # What was done about the audit findings
 
-**Prototype, provisional configuration.** 28 December 2026, brought up to date on 29 December after your review R10.1. Part 1 answers `AUDIT_MEMO.md`, the audit of 28 December. Part 2 answers `REVIEW_MEMO_R10_1.md`, the fresh review of 29 December. Part 3 answers `REVIEW_MEMO_R10_1_SECOND_READING.md`, the same reviewer's reading of the corrections of part 2. None found anything blocking. The corrections were made by the engine's author.
+**Prototype, provisional configuration.** 28 December 2026, brought up to date on 29 December after your review R10.1 and on 30 December after your review of the published revision 10.1. Part 1 answers `AUDIT_MEMO.md`, the audit of 28 December. Part 2 answers `REVIEW_MEMO_R10_1.md`, the fresh review of 29 December. Part 3 answers `REVIEW_MEMO_R10_1_SECOND_READING.md`, the same reviewer's reading of the corrections of part 2. None found anything blocking. The corrections were made by the engine's author.
 
 ## Part 1. The audit of 28 December
 
@@ -61,13 +61,27 @@ The reviewer read the corrections of part 2 and judged five fixed (RV-02, RV-04,
 | RV-10 the package did not exist | It was written after the last test run. It exists now |
 | RV-11 a setting that is not built ran under its own name | IC-94 now covers the settings, the margin scenarios with their caps, and the cost model. Both programs stop. **This is the edit your own answers will lead to,** so it matters for F0 |
 | RV-12 IC-92 went against SPEC §4.8 | True, and the convention was wrong. It now follows SPEC. Both programs changed. It is not a point for DEC, because SPEC answers it |
-| RV-13 the version number stayed 0.6 | Left as it is. The last version you were given is 0.5. Every working state since then is 0.6, and the hashes in `specs/MANIFEST.json` name the one you review |
+| RV-13 the version number stayed 0.6 | Left as it is. The last version you were given is 0.5. Every working state since then was 0.6, and the hashes in `specs/MANIFEST.json` name the one you review. The published state was 0.6, so the corrections of part 4 are 0.6.1 |
 | RV-14 the price of a later stop was not tested | Every stop and target price of the paper and `-exec` files is now recomputed. A fault is planted |
 | `R_budget` uses `risk_fraction` | Named in the S1 package. No figure changes, since every file has 1% |
 | T-26 named one program only | Corrected |
 
+## Part 4. Your review of the published revision 10.1, 30 December
+
+| Your point | Done |
+|---|---|
+| 1. IC-92, IC-63 and IC-80 (AMB-59) | True. Your reading is the one the text requires. IC-63 says that a source that cannot be used is "not used at all", and SPEC §4.8 and VAL §8.5 give a second source no use but recovery and evidence, both only when it is unadjusted and proven. IC-80 did not say in which rows a volume is tested, so it did not ask for more. It now names them. The engine changed. T-50, T-51 |
+| 2. IC-94 (AMB-65) | True for both programs and for the state checker. All three now refuse a label in two places. IC-94 says what each program tests and what only the schema and the checker test. T-52, T-53 |
+| 3. IC-83, cases 7a to 7c | Two sentences claimed more than a bar shows, in VAL §3 and in SPEC §4.6. Corrected. The conditions you list were in place. Missing cases were added to the tests and as fixture S-21. S-19 is unchanged. No reading was chosen. T-54, T-55 |
+| 4. Publication history | A dated note in the addendum of revision 10.1, section 5 |
+| 5. Verification | `RUN_LOG.md` |
+
+**What the two programs still do differently with an altered file.** In 17 of the tested changes to a number or a text of the `fixed` block, one program follows the file and the other stops: the band window, the target test and the list of entry levels. IC-94 allows either. None of them is a label with two states, and neither program gives the old figures under the changed file.
+
+**What was tested with your findings put back.** The published engine fails 912 of the 2,538 checks of the new second-source test, and 38 of the 266 on invalid volumes in the primary source. In the extended frozen-file test it lets 1,818 cases through that must stop, and the published second program 1,046. The published state checker catches none of the 619 contradictions that the present one plants.
+
 ## Not covered
 
-- No reviewer has read the corrections of part 3. The tests, the planted faults, the fixtures and the second program were run on them.
+- No reviewer has read the corrections of parts 3 and 4. The tests, the planted faults, the fixtures and the second program were run on them.
 - Both reviewers, the fixture authors and both programs come from the same kind of model. The reviews are separate readings, **not a genuinely independent verification**. That needs a person, or a differently built system, reading the papers and the published code.
 - The separation of the second implementer was by instruction and by an own folder. The project folder was not locked. The transcripts show that it opened nothing there. They cannot show more than that.

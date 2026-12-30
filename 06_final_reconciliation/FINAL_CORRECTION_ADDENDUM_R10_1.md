@@ -80,7 +80,9 @@ No gate of Phase S waits for them. A specification cannot be frozen at F1 while 
 
 Executed for this package: a copy of revision 10 to its snapshot folder; the text edits, by a script that starts from that snapshot; a rebuild of the combined file, by a script that also reproduces the combined file of revision 10; and the check in section 6. The runs of the prototype are recorded in `07_synthetic_prototype/reports/RUN_LOG.md`.
 
-Not executed: nothing was run on real data, and none was read, downloaded or requested. No vendor or broker was contacted. No order of any kind was placed. No decision was answered or approved. No gate was passed. Revision 10.1 has not been pushed to the published repository.
+Not executed: nothing was run on real data, and none was read, downloaded or requested. No vendor or broker was contacted. No order of any kind was placed. No decision was answered or approved. No gate was passed. When this file was written, revision 10.1 had not been pushed to the published repository.
+
+**Publication, added on 30 December 2026 by revision 10.1.1 `[AC2]`.** Revision 10.1 was pushed to the published repository on 29 December 2026, after your words "Push revision 10.1". It is commit `c998dd47f84364489d48b6f70a5ae4dcc97f8c21`. The commit before it is `dbd4c1b4ff42e92cd90fedf3bc185f55fa991dcf`. This file went out with the sentence "Revision 10.1 has not been pushed to the published repository", which the push itself made out of date. The push passed no gate and approved nothing. This note, and the first words of the sentence before it, are the only changes to this file since that commit. The file as published then is kept in `revision_10_1_2026-12-29/`.
 
 ---
 

@@ -8,7 +8,7 @@ import re
 from fractions import Fraction
 
 from .decimals import exact
-from .frozen import GRID, check_blocks
+from .frozen import BLOCKS, GRID, SpecError, check_blocks
 
 SPEC_IDS = (
     "A1-paper.touch", "A1-paper.through", "A2-paper.touch", "A2-paper.through",
@@ -68,8 +68,9 @@ class Config(object):
             fields = spec["manifest_fields"]
             self.cap_table = fields["margin_scenarios"]["cap_table"]
             cost = fields["cost_model"]
-            self.cost_scenarios = cost["scenarios"] + [
-                "Grid" for label in cost["defined_alternatives"] if label == GRID]
+            self.cost_scenarios = [
+                "Grid" if label == GRID else label  # as a run asks for it (IC-94)
+                for label in cost["scenarios"] + cost["defined_alternatives"]]
         self.run_as_given = copy.deepcopy(run_spec)
         self.history_start = run_spec.get("history_start")
         self.first = run_spec.get("first")
@@ -99,19 +100,27 @@ def specs_dir():
 
 
 def load_spec(spec_id):
-    """Read the configuration block of one specification file."""
+    """The three blocks of one specification file, and the kind of file that its
+    ID stands for.  No other key is read or compared (IC-94)."""
     path = os.path.join(specs_dir(), spec_id + ".md")
     with open(path, encoding="utf-8") as handle:
         text = handle.read()
     block = re.search(r"```json\n(.*?)\n```", text, re.S)
     if block is None:
-        raise ValueError("no configuration block in " + path)
-    spec = json.loads(block.group(1))
-    if spec["spec_id"] != spec_id:
-        raise ValueError("configuration block of another file in " + path)
-    # AMBIGUOUS: (AMB-58) no passage orders this error and the refusals of a run; the file is tested when it is read, so only an unknown spec ID comes first.
+        raise SpecError("no configuration block in " + path)
+    given = json.loads(block.group(1))
+    if not isinstance(given, dict):
+        raise SpecError("the configuration block is no object in " + path)
+    spec = {name: given[name] for name in BLOCKS if name in given}
+    # "A1-paper.touch": strategy A, family paper.
+    spec.update(spec_id=spec_id, strategy=spec_id[0], family=_family(spec_id))
+    # IC-94, "Order": before every refusal but `unknown_spec`.
     check_blocks(spec)
     return spec
+
+
+def _family(spec_id):
+    return next(name for name in ("paper", "nb", "code", "exec") if "-" + name in spec_id)
 
 
 def build_config(run_spec, test_inputs=None):

@@ -75,6 +75,7 @@ def dataset(seed, n=45, trouble="mixed"):
         data["second"] = {"adjusted": rnd.random() < 0.2,
                           "convention_proof": rnd.random() < 0.8,
                           "rows": [r for r in second if r[0] in held]}
+        _unreadable(seed, data["second"])
     return data
 
 
@@ -166,6 +167,7 @@ def rare_dataset(seed, n=45):
         data["second"] = {"adjusted": rnd.random() < 0.2,
                           "convention_proof": rnd.random() < 0.8,
                           "rows": [r for r in second if r[0] in held]}
+        _unreadable(seed, data["second"])
     if rnd.random() < 0.3:                              # a Saturday (IC-70)
         extra, _ = _rare_session(rnd, px, OPEN + 120)
         _write(data["primary"], "2099-01-31", extra)
@@ -195,6 +197,15 @@ def _rare_session(rnd, start, end):
         bars[m] = [o, max(hi, o, c), min(lo, o, c), c, rnd.randint(1, 50) * 100]
         px = c
     return bars, px
+
+
+def _unreadable(seed, second):
+    """Invalid volumes in a second source that cannot be used (IC-63). Neither program may
+    read them. In a source that can be used they would stop every run (IC-80)."""
+    rnd = random.Random("volume%d" % seed)              # its own stream: the rest is as before
+    if (second["adjusted"] or not second["convention_proof"]) and rnd.random() < 0.7:
+        for r in rnd.sample(second["rows"], min(len(second["rows"]), rnd.choice([1, 5, 50]))):
+            r[6] = rnd.choice([0, -100, True, 1000.0, 1000.5, "1000", None])
 
 
 def _spoil(rnd, spare, bars, end):

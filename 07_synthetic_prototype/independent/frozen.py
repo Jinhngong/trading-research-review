@@ -4,8 +4,9 @@
 Every key of a block is listed here once: either its value is taken from the
 file, and only its form is tested, or the program was written for certain values
 and holds them, and any other value stops it.  A key that is missing or unknown
-stops it as well, so none can be passed over.  Labels under `not_built`, the
-state labels and the notes are for people: their keys are known, their content
+stops it as well, so none can be passed over.  A `not_built` list is read only
+to see that none of its labels stands anywhere else.  State labels, `decision`,
+`defined_in` and the notes are for people: their keys are known, their content
 is not read."""
 
 from .decimals import exact
@@ -23,11 +24,14 @@ COUNT = "a whole number above zero"
 _DOUBLES = ["IEEE double, coded order"]
 
 
+BLOCKS = ("fixed", "settings", "manifest_fields")
+
+
 def check_blocks(spec):
-    """Stop when a block holds a key or a value that is not implemented."""
-    # AMBIGUOUS: (AMB-63) IC-94 names three blocks; the keys beside them (`family`, `instrument`, `fixed_follows_setting` and others) are not compared.
+    """Stop when a block holds a key or a value that is not implemented, or
+    contradicts itself or another block."""
     name = spec["spec_id"] + ": "
-    if not {"fixed", "settings", "manifest_fields"} <= set(spec):
+    if not set(BLOCKS) <= set(spec):
         raise SpecError(name + "a block is missing")
     _check_settings(spec, name + "settings")
     _check_fixed(spec, name + "fixed")
@@ -51,6 +55,26 @@ def _check_list(labels, known, where):
     """A list of alternatives or scenarios: each one is implemented."""
     if not isinstance(labels, list) or any(label not in known for label in labels):
         _stop(where, labels, known)
+
+
+def _check_one_state(in_use, entry, where):
+    """IC-94, "One label, one state": a label is in use, a defined alternative or
+    not built, also when the program implements the rule it names."""
+    not_built = entry["not_built"]
+    if not isinstance(not_built, list) or not all(isinstance(x, str) for x in not_built):
+        _stop(where + ".not_built", not_built, "a list of labels")
+    # Sets: a label that stands twice in the same list is no contradiction (IC-94).
+    places = [set(map(_name, labels))
+              for labels in (in_use, entry["defined_alternatives"], not_built)]
+    twice = (places[0] & places[1]) | (places[0] & places[2]) | (places[1] & places[2])
+    if twice:
+        raise SpecError("%s: listed in two places: %s" % (where, sorted(twice)))
+
+
+def _name(label):
+    """The text before the first comma, without regard to capitals (IC-94). It
+    serves this test only; everywhere else a label counts as it is written."""
+    return label.split(",", 1)[0].casefold()
 
 
 # -- settings ----------------------------------------------------------------
@@ -99,7 +123,7 @@ def _check_settings(spec, where):
     _check_keys(settings, _known_settings(spec), where)
     for name, entry in settings.items():
         place = "%s.%s" % (where, name)
-        # AMBIGUOUS: (AMB-64) IC-94 stops at a missing or unknown key "of one of these blocks" and does not say how deep; every level is tested, and only `note` may be absent.
+        # Only `note` may be left out (IC-94, "Keys"). What these keys say is not compared.
         _check_keys(entry, _ENTRY, place, optional=("note",))
         value = entry["value"]
         if name == "target_R":  # IC-06: taken from the file, and no alternative
@@ -109,14 +133,15 @@ def _check_settings(spec, where):
             _stop(place, value, SETTINGS.get(name, SINGLE.get(name)))
         _check_list(entry["defined_alternatives"], SETTINGS.get(name, []),
                     place + ".defined_alternatives")
+        _check_one_state([value], entry, place)
 
 
 # -- the margin scenarios and the cost model (-exec files) ---------------------
 
 _LABELS = ("state", "decision", "defined_alternatives", "alternatives_state", "not_built")
 MARGIN_SCENARIOS = ["M-1x", "M-maint-ref"]                 # SPEC §3
-COST_SCENARIOS = ["Gross", "Paper cost", "S1", "S2"]       # SPEC §5.4
 GRID = "Grid, at the levels of VAL §5"
+COST_SCENARIOS = ["Gross", "Paper cost", "S1", "S2", GRID]  # SPEC §5.4
 
 
 def _check_manifest_fields(spec, where):
@@ -128,9 +153,13 @@ def _check_manifest_fields(spec, where):
     _check_keys(fields, ("margin_scenarios", "cost_model"), where)
     margin, place = fields["margin_scenarios"], where + ".margin_scenarios"
     _check_keys(margin, _LABELS + ("values", "cap_table"), place, optional=("note",))
+    # IC-94, "A scenario in the other list": an implemented scenario may stand in
+    # either list, and the cap table names those of both and no other.
+    alternatives = margin["defined_alternatives"]
     _check_list(margin["values"], MARGIN_SCENARIOS, place + ".values")
-    _check_list(margin["defined_alternatives"], [], place + ".defined_alternatives")
-    _check_keys(margin["cap_table"], margin["values"], place + ".cap_table")
+    _check_list(alternatives, MARGIN_SCENARIOS, place + ".defined_alternatives")
+    _check_one_state(margin["values"], margin, place)
+    _check_keys(margin["cap_table"], margin["values"] + alternatives, place + ".cap_table")
     for scenario, caps in margin["cap_table"].items():  # the caps are taken
         if not (isinstance(caps, list) and len(caps) == 2
                 and all(_accepts(ABOVE_ZERO, cap) for cap in caps)):
@@ -140,7 +169,8 @@ def _check_manifest_fields(spec, where):
     if cost["value"] != "CM-bar":
         _stop(place, cost["value"], "CM-bar")
     _check_list(cost["scenarios"], COST_SCENARIOS, place + ".scenarios")
-    _check_list(cost["defined_alternatives"], [GRID], place + ".defined_alternatives")
+    _check_list(cost["defined_alternatives"], COST_SCENARIOS, place + ".defined_alternatives")
+    _check_one_state([cost["value"]] + cost["scenarios"], cost, place)
 
 
 # -- fixed -------------------------------------------------------------------
@@ -202,8 +232,7 @@ def _strategy_b(spec):
              "sizing": ["floor(A/Oday)"]}
     if is_exec:
         known.update(entry_levels=[["E0", "E1"]], level_of_record=["E1"])
-        # §4.6: what the name of a reading stands for.
-        # AMBIGUOUS: (AMB-65) IC-94 does not name a file whose blocks contradict each other; a reading whose rule `fixed` does not hold stops here, while a `not_built` list that holds the file's own value is not read.
+        # §4.6, IC-94: `fixed` holds what the name of the reading stands for.
         if spec["settings"]["signal_reading"]["value"] == "text":
             known.update(position_rule=["B1-paper"], previous_close=["raw"])
         else:
@@ -213,7 +242,7 @@ def _strategy_b(spec):
         known.update(commission_per_share=ZERO_OR_MORE, slippage_per_share=ZERO_OR_MORE,
                      fill=["close of the decision bar"])
     if spec["spec_id"].startswith("B2"):
-        # §4.9: V-consecutive is 14 returns, and their variance has divisor 13.
+        # §4.9, IC-94: V-consecutive is 14 returns, their variance has divisor 13.
         known.update(vol_target=ABOVE_ZERO, vol_returns=[14], vol_divisor=[13])
         # The text repeats the two numbers the program takes: they must agree.
         target = fixed.get("vol_target")

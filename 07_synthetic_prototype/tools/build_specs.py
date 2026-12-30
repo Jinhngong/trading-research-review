@@ -5,7 +5,7 @@ Prototype, provisional configuration.
 
 Each specification file holds one configuration block (JSON), the reading of the
 shared rules that applies to that file, and the SHA-256 of every rule module it
-uses. The rule modules are verbatim extracts of the register, revision 10.1, cut by
+uses. The rule modules are verbatim extracts of the register, revision 10.1.1, cut by
 heading. The hash of a specification file therefore covers its settings and every
 word of its rules.
 
@@ -26,8 +26,8 @@ REGISTER = os.path.join(
 PROTOCOL = os.path.join(os.path.dirname(REGISTER),
                         "FINAL_VALIDATION_PROTOCOL.md")
 SPECS = os.path.join(ROOT, "specs")
-VERSION = "0.6"
-REVISION = "10.1"                       # of the register and the protocol
+VERSION = "0.6.1"
+REVISION = "10.1.1"                     # of the register and the protocol
 LABEL = "prototype, provisional configuration"
 
 PD = "PROVISIONAL DEFAULT"
@@ -434,7 +434,7 @@ def render(s, mods, register):
     }
     L = ["# %s" % s["id"], "",
          "**Prototype, provisional configuration.** Specification draft, version "
-         "%s, 29 December 2026. Not frozen. Run class `%s`; %s, synthetic bars "
+         "%s, 30 December 2026. Not frozen. Run class `%s`; %s, synthetic bars "
          "only." % (VERSION, RUN_CLASS[s["family"]], s["instrument"]), "",
          "The rules of this file are the configuration block, the reading below "
          "it, and the rule modules it lists. The modules are verbatim extracts of "

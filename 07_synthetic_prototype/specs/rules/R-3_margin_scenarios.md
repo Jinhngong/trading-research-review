@@ -1,5 +1,5 @@
 <!-- Rule module R-3. Prototype, provisional configuration.
-     Verbatim extract of the register, revision 10.1, lines 545 to 570.
+     Verbatim extract of the register, revision 10.1.1, lines 547 to 572.
      Do not edit: change the source and rebuild. -->
 
 ## 3. Margin scenarios

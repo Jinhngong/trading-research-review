@@ -32,7 +32,7 @@ Trading Research/
 ├── 05_final_reconciliation_inputs/    what the final reconciliation was asked to resolve
 │   ├── CLAUDE_FINAL_RECONCILIATION_PROMPT.md
 │   └── high_results_reconciliation_review.md
-├── 06_final_reconciliation/           final reconciliation before implementation (revision 10.1)
+├── 06_final_reconciliation/           final reconciliation before implementation (revision 10.1.1)
     ├── FINAL_RECONCILIATION_REPORT.md       main report and issue register
     ├── FINAL_CORRECTION_ADDENDUM.md         27 Dec, revision 1: five corrections, with every revised passage
     ├── FINAL_CORRECTION_ADDENDUM_R2.md      27 Dec, revision 2: four further corrections and a consistency check
@@ -45,6 +45,7 @@ Trading Research/
     ├── FINAL_CORRECTION_ADDENDUM_R9.md      28 Dec, revision 9: audit of the whole package, corrections, one decision sheet, gate proposal, readiness recommendation
     ├── FINAL_CORRECTION_ADDENDUM_R10.md     28 Dec, revision 10: approvals G-1 and G-2 recorded; the gate structure they put into force
     ├── FINAL_CORRECTION_ADDENDUM_R10_1.md   29 Dec, revision 10.1: what the prototype showed; a conflict recorded, a label corrected, figures with no definition named
+    ├── FINAL_CORRECTION_ADDENDUM_R10_1_1.md 30 Dec, revision 10.1.1: what a one-minute bar cannot show; the publication record of revision 10.1
     ├── FINAL_SUPPORTING_FILES_COMBINED.md   the seven supporting files in one document
     ├── supporting/                          the same seven files individually
     ├── as_issued_2026-12-26/                the package exactly as issued, before revision 1
@@ -57,7 +58,8 @@ Trading Research/
     ├── revision_7_2026-12-27/               the package as it stood at revision 7
     ├── revision_8_2026-12-27/               the package as it stood at revision 8
     ├── revision_9_2026-12-28/               the package as it stood at revision 9
-    └── revision_10_2026-12-28/              the package as it stood at revision 10
+    ├── revision_10_2026-12-28/              the package as it stood at revision 10
+    └── revision_10_1_2026-12-29/            the package as it stood at revision 10.1
 └── 07_synthetic_prototype/            synthetic-only prototype; provisional configuration; see its GATE_STATUS.md
     ├── README.md                            rules of the folder, its contents and how to run it
     ├── GATE_STATUS.md                       the status of every gate; S1 waits for review
@@ -65,7 +67,7 @@ Trading Research/
     ├── CONFIGURATION_REGISTER.md            the fifteen open settings and the value the prototype uses for each
     ├── specs/                               nineteen hashed specification files and their rule modules
     ├── schemas/                             the interface, JSON schemas and the evidence register
-    ├── fixtures/                            118 listed fixtures and nineteen supplementary ones
+    ├── fixtures/                            118 listed fixtures and twenty-one supplementary ones
     ├── engine/                              the primary engine
     ├── independent/                         the second implementation, written from the specification only
     ├── tools/  tests/                       builders, comparison tools, causality tests, planted faults
@@ -78,7 +80,7 @@ Trading Research/
 |---|---|
 | Medium (first pass) | `02_medium_review/DECISION_REVIEW_REPORT.md` and `02_medium_review/SUPPORTING_FILES_COMBINED.md` |
 | High (second pass) | `04_high_second_pass/HIGH_SECOND_PASS_AUDIT.md` and `04_high_second_pass/HIGH_SUPPORTING_FILES_COMBINED.md` |
-| Final reconciliation, revision 10.1 | `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R10_1.md`, `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R10.md`, `06_final_reconciliation/FINAL_RECONCILIATION_REPORT.md` and `06_final_reconciliation/FINAL_SUPPORTING_FILES_COMBINED.md`. Add the earlier addenda if the reviewer has not seen them |
+| Final reconciliation, revision 10.1.1 | `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R10_1_1.md`, `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R10_1.md`, `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R10.md`, `06_final_reconciliation/FINAL_RECONCILIATION_REPORT.md` and `06_final_reconciliation/FINAL_SUPPORTING_FILES_COMBINED.md`. Add the earlier addenda if the reviewer has not seen them |
 | Synthetic prototype, for gate S1 | `07_synthetic_prototype/reports/S1_REVIEW_PACKAGE.md` first. Then `07_synthetic_prototype/README.md`, `GATE_STATUS.md`, `CONFIGURATION_REGISTER.md`, `specs/rules/IC_IMPLEMENTATION_CONVENTIONS.md`, the nineteen files in `specs/`, `schemas/INTERFACE.md`, and in `reports/` the triage log, the audit memo and its disposition |
 
 Each combined file is a word-for-word copy of the files in the neighbouring `supporting/` folder, so only one of the two forms needs sending.
@@ -86,6 +88,7 @@ Each combined file is a word-for-word copy of the files in the neighbouring `sup
 ## Where to start reading
 
 1. `06_final_reconciliation/FINAL_RECONCILIATION_REPORT.md` — current verdict and the issue register.
+   `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R10_1_1.md` — revision 10.1.1: two corrections to the text of revision 10.1. It decides nothing.
    `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R10_1.md` — revision 10.1: what building the prototype showed, and the ten points that wait for your answer.
    `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R10.md` — revision 10: your approvals G-1 and G-2, the gate structure they put into force, and where the gates stood that day.
    `07_synthetic_prototype/CONFIGURATION_REGISTER.md` — the open settings of the synthetic prototype. Reviewed 28 December 2026. `07_synthetic_prototype/GATE_STATUS.md` keeps the status of every gate.

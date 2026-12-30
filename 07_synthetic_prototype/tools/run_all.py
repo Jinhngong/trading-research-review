@@ -27,8 +27,9 @@ PARTS = {                                               # name: (what it shows, 
                                                         # lines go in the log, or if below 0 the first
     "specs": ("Specification files are the text of folder 06, unchanged",
               "tools/build_specs.py --check", 1),
-    "states": ("Every setting has one of the four states; six wrong labels are planted",
-               "tools/check_states.py", 2),
+    "states": ("Every setting has one of the four states and no label has two (IC-94); "
+               "wrong labels and contradictions are planted",
+               "tools/check_states.py", 3),
     "forms": ("Fixture files have the required form", "tools/check_fixtures.py", -1),
     "fixtures-engine": ("Expected outputs of the fixtures, primary engine",
                         "tools/run_fixtures.py --impl engine --workers 6 "
@@ -122,7 +123,8 @@ def log():
            "other files than the present ones. A pass here is a test result and passes no gate.",
            "", "Run from the folder `07_synthetic_prototype` with Python %s, %s to %s." % (
                recs[0]["python"], min(r["started"] for r in recs),
-               max(r["started"] for r in recs)), "", "## Files the runs were made on", "",
+               max(dt.datetime.fromisoformat(r["started"]) + dt.timedelta(
+                   seconds=r["seconds"]) for r in recs)), "", "## Files the runs were made on", "",
            "| Files | SHA-256 over names and contents |", "|---|---|"]
     out += ["| `%s` | `%s` |" % x for x in now.items()]
     out += ["", "The hash of each specification file is in `specs/MANIFEST.json`.", "",

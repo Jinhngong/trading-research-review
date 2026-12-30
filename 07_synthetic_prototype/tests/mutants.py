@@ -3,12 +3,14 @@
 
     python3 tests/mutants.py WORKDIR [causality|fixtures|frozen] [NAME ...]
 
-Each mutant is a copy of the engine with one deliberate error, written under WORKDIR.
+Each mutant is a copy of the engine, or of the independent program where its last item says
+so, with one deliberate error, written under WORKDIR.
 The first list breaks causality or the handling of gaps: the causality tests must fail
 on every one. The second list breaks a rule: the fixtures must fail on every one. The
 causality run stops at its first failed check, so the checks named are the first that
-noticed and not all; a fault that is missed has had the whole run. The third puts a value of the frozen file into the code: tests/frozen_values.py must fail on
-every one. The engine itself is not touched.
+noticed and not all; a fault that is missed has had the whole run. The third puts a value of
+the frozen file into the code, or lets a file through that contradicts itself:
+tests/frozen_values.py must fail on every one. The programs themselves are not touched.
 """
 import concurrent.futures as cf
 import os
@@ -101,6 +103,29 @@ MUTANTS = [
      'with day.led.where("vwap_input"):', "with day.led.where(None):"),
     ("previous_close_names_the_wrong_bar", "strategy_b.py",
      "[before[0], m2t(pc.bar),", "[before[0], m2t(tab.last(before[0]) - 1),"),
+]
+# IC-63 and IC-80: what an unusable second source may not do, and what a volume is.
+UNUSABLE = 'if not s or s["adjusted"] or not s["convention_proof"]:\n            return out'
+ROWS_TESTED = UNUSABLE.replace(
+    "return out", 'for r in s["rows"] if s else ():\n                parse(*r[2:], True)\n'
+                  "            return out")
+MUTANTS += [
+    ("unusable_source_rows_are_tested", "table.py", UNUSABLE, ROWS_TESTED),
+    ("adjusted_source_is_used", "table.py", UNUSABLE,
+     UNUSABLE.replace(' or s["adjusted"]', "")),
+    ("unproven_source_is_used", "table.py", UNUSABLE,
+     UNUSABLE.replace(' or not s["convention_proof"]', "")),
+    ("true_is_a_volume", "table.py", "if type(v) is not int or v <= 0:",
+     "if not isinstance(v, int) or v <= 0:"),
+    ("a_decimal_volume_from_the_cache", "table.py", "typed=True", "typed=False"),
+    # next to the cases 7a to 7c: what comes before a scheduled exit
+    ("later_stop_passed_over_for_a_carried_exit", "strategy_a.py", "        if stop_hit:\n",
+     "        if stop_hit and (m == start or tab.latest_bar(d, last) != m):\n"),
+    ("target_passed_over_when_nothing_follows", "strategy_a.py",
+     "        if target_hit:\n            ref = b.o",
+     "        if target_hit and tab.latest_bar(d, last) != m:\n            ref = b.o"),
+    ("a_fill_at_the_stop_is_inside_it", "strategy_a.py", 'if t["_R_real"] <= 0:',
+     'if t["_R_real"] < 0:'),
 ]
 RULES = [
     ("stop_needs_a_trade_through", "strategy_a.py", "stop_hit = side * (near - S) <= 0",
@@ -230,15 +255,63 @@ FROZEN = [
     ("rounding_not_checked", "config.py", "        if k not in read and v not in allowed.get(k, ()):",
      '        if k not in read and k != "rounding" and v not in allowed.get(k, ()):'),
 ]
+# IC-94: one label, one state; the keys inside an entry; what `fixed` follows.
+FROZEN += [
+    ("a_label_may_have_two_states", "config.py", "if place.setdefault(name, part) != part:",
+     "if False:"),
+    ("not_built_is_not_read", "config.py", '"defined_alternatives", "not_built"):',
+     '"defined_alternatives"):'),
+    ("labels_compared_with_their_tail", "config.py", 'x.split(",")[0].strip().lower()', "x"),
+    ("states_of_a_setting_not_checked", "config.py",
+     '        one_state("%s: %s" % (sid, k), v, INSIDE["settings"])\n', ""),
+    ("states_of_margin_and_cost_not_checked", "config.py",
+     '        one_state("%s: %s" % (sid, k), v, INSIDE[k])\n', ""),
+    ("inner_keys_not_checked", "config.py", ' or set(entry) - {"note"} != keys:', ":"),
+    ("fixed_need_not_follow_its_setting", "config.py", 'if spec["fixed"][key] != x:',
+     "if False:"),
+    ("a_run_may_ask_for_an_unbuilt_label", "config.py",
+     'v not in [s["value"]] + s["defined_alternatives"]:',
+     'v not in [s["value"]] + s["defined_alternatives"] + s["not_built"]:'),
+]
+# Fixtures S-20 and S-21 alone must notice these.
+RULES += [
+    ("rows_of_an_unusable_source_tested", "table.py", UNUSABLE, ROWS_TESTED),
+    ("an_unusable_source_contradicts_a_class", "table.py", UNUSABLE,
+     "if not s:\n            return out"),
+    ("a_level_in_a_later_bar_passed_over", "strategy_a.py", "        if stop_hit:\n",
+     "        if stop_hit and (m == start or tab.latest_bar(d, last) != m):\n"),
+]
+# The same faults in the other program: its agreement with the engine must rest on both.
+MUTANTS += [
+    ("second_program_tests_unusable_rows", "market.py",
+     'second["convention_proof"] is True):\n            return',
+     'second["convention_proof"] is True):\n            _load_rows(second["rows"] if second '
+     "else ())\n            return", "independent"),
+    ("second_program_reads_an_unproven_source", "market.py",
+     'and second["convention_proof"] is True):', "and True):", "independent"),
+    ("second_program_takes_true_as_a_volume", "market.py", "if type(volume) is not int or",
+     "if not isinstance(volume, int) or", "independent"),
+    ("second_program_passes_over_a_stop_in_the_entry_bar", "strategy_a.py",
+     "        if stopped:\n", "        if stopped and m > trade.entry_minute:\n", "independent"),
+]
+FROZEN += [
+    ("second_program_lets_a_label_have_two_states", "frozen.py", "    if twice:\n",
+     "    if False:\n", "independent"),
+    ("second_program_does_not_read_not_built", "frozen.py",
+     '(in_use, entry["defined_alternatives"], not_built)]',
+     '(in_use, entry["defined_alternatives"], ())]', "independent"),
+    ("second_program_compares_labels_with_their_tail", "frozen.py",
+     'label.split(",", 1)[0].casefold()', "label", "independent"),
+]
 KNOWN_GAP = {"python_rounds_half_up": "not testable: B-10 avoids the exact half"}
 
 
 def one(m, work, kind="causality"):
-    name, fn, old, new = m
+    name, fn, old, new = m[:4]
     d = os.path.join(work, name)
     shutil.rmtree(d, ignore_errors=True)
-    shutil.copytree(os.path.join(ROOT, "engine"), os.path.join(d, "mutant"),
-                    ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(os.path.join(ROOT, (m[4:] or ("engine",))[0]), os.path.join(d, "mutant"),
+                    ignore=shutil.ignore_patterns("__pycache__", "tests"))
     p = os.path.join(d, "mutant", fn)
     with open(p, encoding="utf-8") as f:
         s = f.read()
@@ -248,7 +321,7 @@ def one(m, work, kind="causality"):
         f.write(s.replace(old, new))
     env = dict(os.environ, SPECS_DIR=os.path.join(ROOT, "specs"))
     cmd = {"fixtures": [os.path.join(ROOT, "tools", "run_fixtures.py")],
-           "frozen": [os.path.join(HERE, "frozen_values.py")],
+           "frozen": [os.path.join(HERE, "frozen_values.py"), "--until-fail"],
            "causality": [os.path.join(HERE, "causality.py"), "--scale", "0.2",
                          "--until-fail"]}[kind]
     r = subprocess.run([sys.executable] + cmd + ["--impl", "mutant", "--path", d,

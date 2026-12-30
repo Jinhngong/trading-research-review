@@ -526,7 +526,7 @@ class FrozenValues(unittest.TestCase):
 
 
 class SettingsAndManifestFields(unittest.TestCase):
-    """IC-94, its two items."""
+    """IC-94, the items on settings and manifest fields and on keys."""
     LABELS = ("state", "decision", "alternatives_state", "not_built", "defined_in")
 
     def stops(self, spec_id, change, block="settings"):
@@ -554,7 +554,9 @@ class SettingsAndManifestFields(unittest.TestCase):
             for name, entry in load_spec(spec_id)["settings"].items():
                 for label in entry["defined_alternatives"]:
                     asked = run(FLAT, spec(spec_id, FD, overrides={name: label}))
-                    own = self.runs(spec_id, lambda s: s[name].update(value=label))
+                    others = [x for x in entry["defined_alternatives"] if x != label]
+                    own = self.runs(spec_id, lambda s: s[name].update(
+                        value=label, defined_alternatives=others + [entry["value"]]))
                     self.assertEqual(own["settings"][name], label)
                     self.assertEqual(dict(own, run=None), dict(asked, run=None))
                     # Not listed any more: refused, and the file still runs.

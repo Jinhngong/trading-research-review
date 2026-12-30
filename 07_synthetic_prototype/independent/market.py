@@ -88,9 +88,10 @@ class Market(object):
     def _recover(self, second):
         """Recovery from the second source, before any rule runs (VAL §8.5,
         IC-08, IC-09).  Regular minutes of calendar sessions only."""
-        # IC-63: a source that cannot be used neither recovers nor contradicts.
-        # AMBIGUOUS: (AMB-59) IC-80 stops at an invalid volume and IC-63 says such a source is not used at all; its rows are not read, so their volumes are not tested either.
-        if not second or second["adjusted"] or not second["convention_proof"]:
+        # IC-63: the two fields decide.  The rows of a source that cannot be used
+        # are not looked at, so nothing in them can stop a run (IC-80).
+        if not second or not (second["adjusted"] is False
+                              and second["convention_proof"] is True):
             return
         for date, rows in _load_rows(second["rows"]).items():
             if date not in self.close_of:
@@ -183,8 +184,9 @@ def _load_dividends(records):
 def _load_rows(rows):
     table = {}
     for date, time, o, h, l, c, volume in rows:
-        # IC-07, IC-80: an invalid volume is an error and not a refused run.
-        if isinstance(volume, bool) or not isinstance(volume, int) or volume <= 0:
+        # IC-80: a JSON integer above zero, in every row, whatever its date and
+        # minute.  1000.0 is a float and `true` a bool.  An error, no refusal.
+        if type(volume) is not int or volume <= 0:
             raise InputError("volume %r at %s %s" % (volume, date, time))
         # A price that is no string: a fault of the input, not defined further (IC-87).
         if not all(isinstance(text, str) for text in (o, h, l, c)):

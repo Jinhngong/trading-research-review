@@ -12,6 +12,12 @@ A change passes when the program stops with an error, refuses the run, or gives 
 result than with the file as it is. The same figures under a changed file are a failure.
 A setting that is not built, and a key that is missing or unknown, must stop the program:
 another result is not enough, because the output would carry the name of an unbuilt rule.
+A label that stands in two places must stop it too: in use, as an alternative, or under
+`not_built`. The file contradicts itself then, also when the program implements the label.
+The same goes for a `fixed` block that does not hold what a setting stands for, and for a
+run that would be refused. An edit that IC-94 allows must run and change nothing, so that no
+program refuses too much. With the files as they are, a run that asks for an unbuilt label is
+refused.
 One value has two uses, the size of a trade and `R_budget`. There each use is asked for
 apart, because a changed `R_budget` would hide a size that did not move.
 """
@@ -89,6 +95,100 @@ def edits(spec):
                 out.append(("value not built", "manifest_fields." + k, new, lambda x, k=k, n=new:
                             x["manifest_fields"][k].update(value=n)))
     return out
+
+
+def contradictions(spec):
+    """(what, key, label, change) for each label listed in a second place, for each unbuilt
+    label in use, for each key inside an entry, and for each setting `fixed` follows."""
+    out = []
+
+    def add(what, key, label, f):
+        out.append((what, key, label, f))
+    for block in ("settings", "manifest_fields"):
+        for k, v in (spec[block] or {}).items():
+            where = block + "." + k
+            get = lambda x, b=block, k=k: x[b][k]
+            lists = [f for f in ("values", "scenarios") if f in v]
+            use = ([v["value"]] if "value" in v else []) + [x for f in lists for x in v[f]]
+            for x in use:
+                add("in use and not built", where, x,
+                    lambda s, g=get, x=x: g(s)["not_built"].append(x))
+                add("in use and an alternative", where, x,
+                    lambda s, g=get, x=x: g(s)["defined_alternatives"].append(x))
+            for x in v["defined_alternatives"]:
+                add("an alternative and not built", where, x,
+                    lambda s, g=get, x=x: g(s)["not_built"].append(x))
+                short = x.split(",")[0].upper()          # the name alone, in capitals
+                add("an alternative and not built, by its name", where, short,
+                    lambda s, g=get, x=short: g(s)["not_built"].append(x))
+                for f in lists:
+                    add("an alternative and in use", where + "." + f, x,
+                        lambda s, g=get, f=f, x=x: g(s)[f].append(x))
+            for key in v:                               # the keys inside the entry
+                if key != "note":
+                    add("missing inner key", where, key, lambda s, g=get, y=key: g(s).pop(y))
+            add("unknown inner key", where, "no_such_key",
+                lambda s, g=get: g(s).update(no_such_key="x"))
+            for f in lists + ["defined_alternatives", "not_built"]:
+                add("no list of names", where + "." + f, "a text",
+                    lambda s, g=get, f=f: g(s).update({f: "x"}))
+                add("no list of names", where + "." + f, 7,
+                    lambda s, g=get, f=f: g(s)[f].append(7))
+    if "signal_reading" in spec["settings"]:
+        now = spec["settings"]["signal_reading"]["value"]
+        other = json.loads(BLOCK.search(open(os.path.join(ROOT, "specs", spec["spec_id"].replace(
+            "." + now, "." + {"text": "code", "code": "text"}[now]) + ".md"),
+            encoding="utf-8").read()).group(2))
+        x = other["settings"]["signal_reading"]["value"]
+        add("not what the setting stands for", "settings.signal_reading", x,
+            lambda s: s["settings"]["signal_reading"].update(value=x))
+        for k in ("position_rule", "previous_close"):
+            add("not what the setting stands for", "fixed." + k, other["fixed"][k],
+                lambda s, k=k: s["fixed"].update({k: other["fixed"][k]}))
+    if "vol_window_rule" in spec["settings"]:
+        for k, n in (("vol_returns", 15), ("vol_divisor", 14)):
+            add("not what the setting stands for", "fixed." + k, n,
+                lambda s, k=k, n=n: s["fixed"].update({k: n}))
+    return out
+
+
+def harmless(spec):
+    """(what, key, change) for each edit that IC-94 allows and that changes no figure."""
+    for k, v in spec["settings"].items():
+        yield "a note added or left out", "settings." + k, lambda s, k=k: (
+            s["settings"][k].pop("note") if "note" in s["settings"][k] else
+            s["settings"][k].update(note="x"))
+        for f in ("defined_alternatives", "not_built"):
+            if v[f]:
+                yield "a label twice in one list", "settings.%s.%s" % (k, f), (
+                    lambda s, k=k, f=f, x=v[f][0]: s["settings"][k][f].append(x))
+    for k, x in (("spec_id", "B0-paper"), ("strategy", "B"), ("strategy", "A"), ("family", "exec"),
+                 ("family", "nb"), ("instrument", "SPY"), ("run_class", "sensitivity"),
+                 ("fixed_follows_setting", {}), ("register", {})):
+        yield "a key beside the three blocks", "%s, %s" % (k, x), (
+            lambda s, k=k, x=x: s.update({k: x}))
+    if spec["family"] == "exec":
+        def move(k, a, b, i):
+            return lambda s: s["manifest_fields"][k][b].append(s["manifest_fields"][k][a].pop(i))
+        yield ("a scenario in the other list", "manifest_fields.margin_scenarios",
+               move("margin_scenarios", "values", "defined_alternatives", -1))
+        yield ("a scenario in the other list", "manifest_fields.cost_model",
+               move("cost_model", "scenarios", "defined_alternatives",
+                    spec["manifest_fields"]["cost_model"]["scenarios"].index("S1")))
+        yield ("a scenario in the other list", "manifest_fields.cost_model, Grid",
+               move("cost_model", "defined_alternatives", "scenarios", 0))
+
+
+def unbuilt_runs(spec, r):
+    """(field, label, the run that asks for it, the reason it must be refused with)."""
+    for k, v in spec["settings"].items():
+        for x in v["not_built"]:
+            yield "settings." + k, x, dict(r, overrides={k: x}), "setting_not_defined"
+    if spec["family"] == "exec":
+        for field, k in (("margin", "margin_scenarios"), ("cost", "cost_model")):
+            for x in spec["manifest_fields"][k]["not_built"]:
+                yield ("manifest_fields." + k, x, dict(r, **{field: {"scenario": x}}),
+                       field + "_not_defined")
 
 
 def figures(impl, folder, sid, jobs):
@@ -176,8 +276,27 @@ def one(a):
         text = f.read()
     todo = [(key, new, False, lambda x, k=key, n=new: x["fixed"].update({k: n}))
             for s, key, new in changes() if s == sid]
+    spec = json.loads(BLOCK.search(text).group(2))
     todo += [(what + ": " + key, new, True, change)
-             for what, key, new, change in edits(json.loads(BLOCK.search(text).group(2)))]
+             for what, key, new, change in edits(spec) + contradictions(spec)]
+    todo += [(what + ": " + key, None, "same", change) for what, key, change in harmless(spec)]
+    data, r = jobs[0][:2]
+    refused = [(data, dict(r, overrides={"no_such_setting": "x"}), None)]
+    grid = [(data, dict(r, cost={"scenario": "Grid", "s_in": "0.01", "s_out": "0.01",
+                                 "s_stop": "0.03", "c": "0.0035"}), None)]
+    n = 0
+    for what, key, new, change in contradictions(spec):
+        if " and " in what or what.startswith("not what"):
+            todo.append(("under a refused run, " + what + ": " + key, new, "refused", change))
+            n += 1
+    got = figures(impl, specs, sid, refused)            # the control: no contradiction
+    if n:
+        res.append((sid, "a run refused under the file as it is", None, got,
+                    got == "refused: setting_not_defined"))
+    for key, label, run, why in unbuilt_runs(spec, r):
+        got = figures(impl, specs, sid, [(data, run, None)])
+        res.append((sid, "a run asks for an unbuilt label: " + key, label, got if isinstance(
+            got, str) else "NOT REFUSED", got == "refused: " + why))
     for key, new, must_stop, change in todo:
         with tempfile.TemporaryDirectory() as tmp:
             for n in os.listdir(specs):                 # the other files are unchanged
@@ -188,7 +307,15 @@ def one(a):
             with open(os.path.join(tmp, sid + ".md"), "w", encoding="utf-8") as f:
                 f.write(BLOCK.sub(lambda m: m.group(1) + json.dumps(
                     spec, ensure_ascii=False, indent=1) + m.group(3), text, count=1))
-            got = figures(impl, tmp, sid, jobs[:1] if must_stop else jobs)
+            ask = grid if key.endswith("Grid") and must_stop == "same" else jobs[:1]
+            got = figures(impl, tmp, sid, refused if must_stop == "refused" else ask
+                          if must_stop == "same" else
+                          jobs[:1] if must_stop else jobs)
+        if must_stop == "same":
+            want = figures(impl, specs, sid, ask) if ask is grid else base[:1]
+            how = "allowed, and the same result" if got == want else str(got)[:60]
+            res.append((sid, key, new, how, got == want and not isinstance(got, str)))
+            continue
         bad = None if isinstance(got, str) else "SAME RESULT" if got == base else \
             unused(key, new, base, got)
         if must_stop and not (isinstance(got, str) and got.startswith("stopped")):
@@ -205,10 +332,15 @@ def main():
     a.add_argument("--out")
     a.add_argument("--workers", type=int, default=6)
     a.add_argument("--show", type=int, default=40)
+    a.add_argument("--until-fail", action="store_true",
+                   help="stop at the first file with a failure: for planted faults only")
     a = a.parse_args()
     with mp.get_context("spawn").Pool(a.workers) as pool:
-        res = [x for r in pool.imap_unordered(one, [(a.impl, a.path, s) for s in runs.ids()],
-                                              chunksize=1) for x in r]
+        res = []
+        for r in pool.imap_unordered(one, [(a.impl, a.path, s) for s in runs.ids()], chunksize=1):
+            res += r
+            if a.until_fail and not all(x[4] for x in r):
+                break                                   # leaving the block ends the pool
     res.sort(key=lambda x: (x[0], x[1], str(x[2])))
     bad = [x for x in res if not x[4]]
     kinds = {}

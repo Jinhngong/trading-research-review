@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Every state label in every configuration file is one of the four, and nothing open is
-left without one (CONFIGURATION_REGISTER section 2). Prototype, provisional configuration.
+"""Every state label in every configuration file is one of the four, nothing open is left
+without one (CONFIGURATION_REGISTER section 2), and no label has two states at once (IC-94).
+Prototype, provisional configuration.
 
     python3 tools/check_states.py
 
 It reads the configuration blocks, the schema and the register. It runs no program and
-holds no trading rule. The last lines plant wrong labels in a copy and must catch each.
+holds no trading rule. The last lines plant wrong labels and contradictory declarations in
+a copy and must catch each.
 """
 import copy
 import json
@@ -42,6 +44,22 @@ def labels(x, path=""):
             yield from labels(v, "%s[%d]" % (path, i))
 
 
+def name_of(label):
+    """IC-94: the name of a label ends at its first comma; capitals do not matter."""
+    return str(label).split(",")[0].strip().lower()
+
+
+def contradictions(w, v):
+    """IC-94: inside one setting or manifest field a label is in use, or a defined
+    alternative, or not built. Never two of the three."""
+    use = [v[k] for k in ("value",) if k in v] + v.get("values", []) + v.get("scenarios", [])
+    held = {"in use": use, "a defined alternative": v["defined_alternatives"],
+            "not built": v["not_built"]}
+    held = [(k, {name_of(x) for x in xs}) for k, xs in held.items()]
+    return ["%s: %r is %s and also %s" % (w, x, a, b) for i, (a, p) in enumerate(held)
+            for b, q in held[i + 1:] for x in sorted(p & q)]
+
+
 def problems(sid, c, schema, rows):
     out = ["%s: %s" % (sid, e) for e in check(c, schema)]
     for p, v in labels(c):
@@ -54,6 +72,7 @@ def problems(sid, c, schema, rows):
             out.append("%s: fixed_follows_setting names %s, %s" % (sid, k, s))
     for k, v in list(c["settings"].items()) + list((c["manifest_fields"] or {}).items()):
         w = "%s.%s" % (sid, k)
+        out += contradictions(w, v)
         if (v["alternatives_state"] is None) != (not v["defined_alternatives"]):
             out.append(w + ": alternatives and their label do not agree")
         if v["state"] == "SETTLED" and (v["defined_alternatives"] or v["not_built"]):
@@ -115,6 +134,38 @@ def main():
         "a setting that is in no register row": plant("B1-paper", lambda c: c[
             "settings"].update(new=dict(c["settings"]["pc_rule"]))),
         "a fixed block without a state": plant("B1-paper", lambda c: c.pop("fixed_state"))}
+    wrong = len(planted)
+    # planted: in every file, each label listed in a second place. The state labels stay
+    # legal and agree with the lists, so that only the test of IC-94 can catch it.
+    def second_place(sid, block, k, label, to):
+        c = copy.deepcopy(specs[sid])
+        v = c[block][k]
+        v[to].append(label)
+        if to == "defined_alternatives":
+            v["alternatives_state"] = FOUR[1]
+        return any(" and also " in x for x in problems(sid, c, schema, rows))
+    kinds = {}
+    for sid, c in specs.items():
+        for block in ("settings", "manifest_fields"):
+            for k, v in (c[block] or {}).items():
+                use = [v[x] for x in ("value",) if x in v] + v.get("values", []) + \
+                    v.get("scenarios", [])
+                todo = [(x, to) for x in use for to in ("defined_alternatives", "not_built")]
+                todo += [(x, "not_built") for x in v["defined_alternatives"]]
+                todo += [(x, "defined_alternatives") for x in v["not_built"]]
+                todo += [(x, to) for x in v["not_built"] for to in ("values", "scenarios")
+                         if to in v]
+                for label, to in todo:
+                    caught = second_place(sid, block, k, label, to)
+                    planted["%s.%s: %s also under %s" % (sid, k, label, to)] = caught
+                    kind = k if block == "manifest_fields" else "settings"
+                    kinds.setdefault(kind, []).append(caught)
+        for k, v in c["settings"].items():              # an unbuilt label as the value
+            for x in v["not_built"]:
+                caught = any(" and also " in y for y in problems(sid, dict(c, settings=dict(
+                    c["settings"], **{k: dict(v, value=x)})), schema, rows))
+                planted["%s.%s: the value is %s, not built" % (sid, k, x)] = caught
+                kinds["settings"].append(caught)
     for k, caught in planted.items():
         if not caught:
             bad.append("not caught when planted: " + k)
@@ -122,8 +173,11 @@ def main():
         print("PROBLEM  " + x)
     print("%d specification files, %d state labels: %s" % (len(specs), sum(counts.values()),
           "; ".join("%d %s" % (n, k) for k, n in sorted(counts.items()))))
+    print("%d contradictions planted, %d caught: %s" % (
+        sum(map(len, kinds.values())), sum(map(sum, kinds.values())), "; ".join(
+            "%s %d of %d" % (k, sum(x), len(x)) for k, x in sorted(kinds.items()))))
     print("%d wrong labels planted, %d caught; %d problems" % (
-        len(planted), sum(planted.values()), len(bad)))
+        wrong, sum(list(planted.values())[:wrong]), len(bad)))
     sys.exit(1 if bad else 0)
 
 

@@ -1,24 +1,25 @@
 {
  "part": "states",
- "shows": "Every setting has one of the four states; six wrong labels are planted",
+ "shows": "Every setting has one of the four states and no label has two (IC-94); wrong labels and contradictions are planted",
  "command": "python3 tools/check_states.py",
  "exit_code": 0,
- "started": "2026-12-29 03:22:32",
+ "started": "2026-12-30 08:02:06",
  "seconds": 0,
  "python": "3.9.6",
  "inputs": {
-  "specs/": "50aa5cfe57c5480a7afea016cf6b7dbbfb122fdd2b53f821e2d8e914f0b3be7f",
-  "schemas/": "60e5206c358f3b245132c2bcaf51691a9c1c60243382723f3f5046e845b36e96",
-  "engine/": "3526609b916fdb0a30e36f793849904da94225b723cf7d186d55a49461c55cba",
-  "independent/": "2f7c4afbea9aa610b43a8ebfbb4c5f7dae1bb67c126dfde160f22b404add491d",
-  "independent/tests/": "470b88faf262205b6edd572e9d92ebf2f371f605150fc9092ca5a371e23bf9a2",
-  "fixtures/": "02d363090d44b7372ec2f986c38f79eb86a464d9bccac43d1773277b94a8c581",
-  "tools/ and tests/": "ff8d660f22953595fcdb6f2ad053c9ce95eb9840495911625be072007aa8c545"
+  "specs/": "923a5cf329494bb46f3280ca3512c534cd77b64459821307358bcf4337bdaac8",
+  "schemas/": "c8b9fffabb3811c60543afbf4dfce8ddb235d5e17b943f422dad2ec3e46ddd6d",
+  "engine/": "94723fa085de5b6d7bfd0c254ba0dfc194c9ed1964478e8b51358e5780bc06eb",
+  "independent/": "c87bcdcd3e32c9a8e3301d6a7a326feb768d150a306b5b69059aa73284bfd44e",
+  "independent/tests/": "be1ebb54b20c2f8c5432a6c585cc8ce1fc06224f552392fe7595c899ca19b338",
+  "fixtures/": "4641747ccbec42b618fbbd1907ca62394d5ff99f8eb6141c16d51e1002bae8ee",
+  "tools/ and tests/": "9fe16550e093aa5d33ca32f6800b87c1873e2f3afdc7ca1403f151fac9a688cc"
  },
  "inputs_changed_while_running": false,
- "output_sha256": "b674708ccf5baff5b0368214e6b143db92c0b2e5da809586e54321c721a35f77",
+ "output_sha256": "85b64ccfd209dc5c726b4099d97268723558ebdd44823e690756d1a81a5bc7a3",
  "output": [
   "19 specification files, 203 state labels: 79 DEFINED ALTERNATIVE — UNREGISTERED; 103 PROVISIONAL DEFAULT; 21 SETTLED",
+  "619 contradictions planted, 619 caught: cost_model 90 of 90; margin_scenarios 36 of 36; settings 493 of 493",
   "6 wrong labels planted, 6 caught; 0 problems"
  ]
 }

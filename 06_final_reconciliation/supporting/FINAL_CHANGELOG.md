@@ -17,6 +17,7 @@
 - **Revision 7, 27 December 2026.** Section U gives the corrections after an eighth review of three points in revision 6; the full text is in `FINAL_CORRECTION_ADDENDUM_R7.md`. Row Q2 is qualified by U1, row Q1 by U2, and the open point of revision 6 (SPEC §6 item 18) is closed by U3. The letters R, S and T are not used as tags: R and S already name the gates.
 - **Revision 8, 27 December 2026.** Section Y gives two corrections after a ninth review; the full text is in `FINAL_CORRECTION_ADDENDUM_R8.md`. Row U3 is qualified by Y1 and row U1 by Y2. The letters V, W and X are not used as tags: they already name settings and a fill-in.
 - **Revision 9, 28 December 2026.** Section Z lists the corrections made after an audit of the whole package; the full text, the decision sheet and the gate proposal are in `FINAL_CORRECTION_ADDENDUM_R9.md`. Row Y1 is qualified by Z1. No rule that an earlier review accepted is reversed.
+- **Revision 10.1.1, 30 December 2026.** Section AC records two corrections after your review of the published revision 10.1; the full text is in `FINAL_CORRECTION_ADDENDUM_R10_1_1.md`. Row AB1 is qualified by AC1. No trading rule and no decision status changed.
 - **Revision 10.1, 29 December 2026.** Section AB records three corrections that building the synthetic prototype showed to be needed; the full text is in `FINAL_CORRECTION_ADDENDUM_R10_1.md`. Row L2 is qualified by AB1. No trading rule and no decision status changed.
 - **Revision 10, 28 December 2026.** Section AA records your approvals G-1 and G-2 and the gate structure they put into force; the full text is in `FINAL_CORRECTION_ADDENDUM_R10.md`. Row L4 is qualified by AA2. No trading rule, fixture output or decision status changed. The two-letter tag follows Z and names no setting.
 
@@ -317,3 +318,14 @@ Revision 10.1 answers a review of the synthetic prototype. It corrects the text 
 | AB3 `[AB3]` | Five figures were required in reports and had no formula. "Suspect prints" had no rule that says what one is | VAL §8.1 names the five figures, and the choices that the breakdowns of §7 leave open, and says that each is defined there before the first run that reports it. VAL §5 says the same of suspect prints. None is defined yet | Gap · Review and own | VAL §5, §8.1 |
 
 Unchanged by revision 10.1: every trading rule; every fixture row of VAL §2; assertions 1 to 6 and 8 to 21; the status, question and recommended default of H-01 to H-18; the F-B12 confirmation, which is still not given; the gate tables. `FINAL_ARCHITECTURE_AND_THREAT_MODEL.md` and `FINAL_DATA_AND_LICENCE_DECISION.md` were not edited.
+
+## AC. Revision 10.1.1 — two corrections after the published revision 10.1 was reviewed
+
+Revision 10.1.1 settles none of the open points. Each tag matches `FINAL_CORRECTION_ADDENDUM_R10_1_1.md`.
+
+| # | Revision 10.1 | Revision 10.1.1 | Type · Origin | Where |
+|---|---|---|---|---|
+| AC1 `[AC1]` | VAL §3 said that in cases 7b and 7c the exit's price is observed after the entry's. A one-minute bar does not say how many trades it held, so its open and its close can be one print. SPEC §4.6 said that no B trade enters and exits on one print, which cases 7a and 7b of an `-exec` file do not bear out. The condition of Strategy A on the stop and the target stood in full under 7a only, and SPEC and DEC did not name it | VAL, SPEC and DEC say what a bar cannot show, and that no case is evidence of two prints. SPEC §4.6 names the two cases. The condition stands in full under 7b as well, and SPEC and DEC name it. The list of tests names the cases next to it. Cases 7a to 7c stay provisional and not approved | Correct · Review | VAL §3; SPEC §2.5, §2.6, §4.6; DEC "Points found while the prototype was built" |
+| AC2 `[AC2]` | The addendum of revision 10.1, section 5, said that the revision had not been pushed. It was pushed the same day | A dated note in that section gives the commit. The file as first published is in the snapshot | Correct · Review | `FINAL_CORRECTION_ADDENDUM_R10_1.md` §5 |
+
+Unchanged by revision 10.1.1: every trading rule; every fixture row of VAL §2; the wording of assertions 1 to 21; the built reading, the alternatives and the gate of all ten open points; the status, question and recommended default of H-01 to H-18; the F-B12 confirmation, which is still not given; the gate tables. `FINAL_PREIMPLEMENTATION_CHECKLIST.md`, `FINAL_ARCHITECTURE_AND_THREAT_MODEL.md` and `FINAL_DATA_AND_LICENCE_DECISION.md` were not edited.

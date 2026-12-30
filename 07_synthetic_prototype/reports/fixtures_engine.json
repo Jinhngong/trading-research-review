@@ -2,14 +2,14 @@
  "label": "prototype, provisional configuration",
  "implementation": "engine",
  "specifications": {
-  "version": "0.6",
-  "manifest_sha256": "52fe0d439e90bb450b45318bc7668ac30ff901797ef7f0bad78643ab0e6695bf",
-  "register_revision": "10.1",
-  "protocol_revision": "10.1"
+  "version": "0.6.1",
+  "manifest_sha256": "18b4a8a73ae019a0a75ecba2ce9456b48121a0887d2c313aa8f0a66618a4edd1",
+  "register_revision": "10.1.1",
+  "protocol_revision": "10.1.1"
  },
- "program_sha256": "2cb64ec424acc12c9f2c87b6b8b37a93a402a2669284f88050362516fa7e4089",
+ "program_sha256": "d1679a272ab72761bd31fd1206642c6dcb48ee8613d6205741ff08bee15f008f",
  "settings": "each fixture file holds the runs it was compared on",
- "expected_outputs": 5086,
+ "expected_outputs": 5919,
  "differ": 0,
  "fixtures": {
   "A-1": "pass",
@@ -148,7 +148,9 @@
   "S-16": "pass",
   "S-17": "pass",
   "S-18": "pass",
-  "S-19": "pass"
+  "S-19": "pass",
+  "S-20": "pass",
+  "S-21": "pass"
  },
  "failures": []
 }

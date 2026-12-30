@@ -1,6 +1,6 @@
 # Interface: inputs and outputs
 
-**Prototype, provisional configuration.** Version 0.6, 29 December 2026.
+**Prototype, provisional configuration.** Version 0.6.1, 30 December 2026.
 
 This file says what goes into an implementation and what comes out. It holds no trading rule. The rules are in `specs/`. Both implementations and every fixture use this one format, so that their outputs can be compared field by field.
 
@@ -15,8 +15,8 @@ One JSON object. Prices are **strings** holding a decimal number, exactly as del
 | Key | Content |
 |---|---|
 | `calendar` | List of `[date, close]`, one for each exchange session, in order. `close` is `"16:00"` or the early close. A weekday that is not in the list is not a session |
-| `primary` | List of rows `[date, time, open, high, low, close, volume]`, sorted, one for a minute (IC-87). `time` is the bar's start, `"HH:MM"`. `volume` is an integer. Rows can lie outside the session: the vendor may deliver them |
-| `second` | `null`, or `{"adjusted": bool, "convention_proof": bool, "rows": [...]}` with rows in the same form. Usable for recovery only when `adjusted` is false and `convention_proof` is true |
+| `primary` | List of rows `[date, time, open, high, low, close, volume]`, sorted, one for a minute (IC-87). `time` is the bar's start, `"HH:MM"`. `volume` is an integer above zero (IC-80). Rows can lie outside the session: the vendor may deliver them |
+| `second` | `null`, or `{"adjusted": bool, "convention_proof": bool, "rows": [...]}` with rows in the same form. Usable only when `adjusted` is false and `convention_proof` is true. Otherwise its rows are not read at all, whatever they hold (IC-63) |
 | `gaps` | List of `[date, time, class]`: the class of one missing minute, `G-halt`, `G-notrade` or `G-data`. A missing minute that is not listed has no class |
 | `halts` | List of `{"date", "start", "end"}`. Times are `"HH:MM:SS"`. `end` is the recorded resumption, or `null` when trading did not resume that day |
 | `dividends` | List of `{"ex_date", "amount"}`. `amount` is a decimal string, or `null` when the record has the date and no amount. One record for a date; two are an error of the input (IC-87) |

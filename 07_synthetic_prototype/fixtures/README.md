@@ -10,4 +10,4 @@
 - Outputs that rest on F-B12 are listed in `withheld` and are not written.
 - `python3 tools/check_fixtures.py` checks form and coverage. It runs no strategy.
 
-`SUPPLEMENT_LIST.md` holds nineteen more rows, `S/S-1.json` to `S/S-19.json`, from `build_S.py`. They are not in VAL §2. They cover what planted faults and the audit showed the 118 rows do not test, and they are proposed for that list at its next revision.
+`SUPPLEMENT_LIST.md` holds twenty-one more rows, `S/S-1.json` to `S/S-21.json`, from `build_S.py`. They are not in VAL §2. They cover what planted faults and the audit showed the 118 rows do not test, and they are proposed for that list at its next revision.

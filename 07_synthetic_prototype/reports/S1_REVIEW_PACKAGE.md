@@ -1,10 +1,32 @@
 # S1 review package
 
-**Prototype, provisional configuration.** Specification version 0.6, revision 10.1 of the package. 29 December 2026.
+**Prototype, provisional configuration.** Specification version 0.6.1, revision 10.1.1 of the package. 30 December 2026.
 
 **S1 waits for your review. Nothing here passes it.** S2 to S5 are not passed. No H-numbered decision, F-B12 or IC-83 is approved. All data is synthetic, and no figure is a research result.
 
-## 1. What changed since the version you saw (0.5)
+## 1. What changed
+
+### 1.1 Since the published version 0.6 (revision 10.1)
+
+This answers your review of commit `c998dd4`. No trading rule changed, and no figure of an ordinary run changed.
+
+| Your point | What was wrong | Now |
+|---|---|---|
+| **1. IC-63, IC-80, IC-92** | An adjusted or unproven second source with an invalid volume stopped the engine. The second program did not read it. IC-80 did not say which rows it covers | IC-63 governs: such a source is not read, its volumes included. IC-80 names the rows and says what a volume is. In a **usable** source an invalid volume still stops the program, and an invalid price recovers nothing and contradicts `G-notrade` (IC-92) |
+| **2. IC-94** | A label could be in use, or a defined alternative, and `not_built` at once. Neither program nor the state checker noticed | All three refuse it, for settings, margin scenarios and the cost model. IC-94 says what each program tests, and what only the schema and the checker test |
+| **3. IC-83, cases 7a to 7c** | VAL §3 said that the exit's price is observed after the entry's. SPEC §4.6 said that no B trade enters and exits on one print. A one-minute bar shows neither | Both say what a bar cannot show: how many trades it held. No case is evidence of two prints. Missing cases are tested, and S-19 is unchanged. **Still provisional, not approved, and your decision** |
+| **4. Publication** | The addendum of revision 10.1 said it had not been pushed | A dated note names the commit |
+
+Found on the way, and corrected:
+
+- The engine took `true`, and `1000.0` after a 1000, as a volume.
+- The engine ran a `signal_reading` with the rule of the other reading. The second program stopped.
+- The output tests accepted a price that stands only in a source nobody may read.
+- My first wording of IC-94 contradicted itself about notes. The second implementer saw it.
+
+**The reviewer has not read these corrections.** The tests, the planted faults and the second program were run on them.
+
+### 1.2 Since version 0.5
 
 | Subject | Before | Now |
 |---|---|---|
@@ -33,7 +55,7 @@
 
 **One thing to know about `R_budget`.** SPEC §1.5 prints 1%. The programs now take that figure from `risk_fraction`, as in the sizing rule. No figure changes, because every file has 1%.
 
-**No reviewer has read the last corrections,** those after the second reading. The tests, the planted faults and the second program were run on them. That is why your review matters most for IC-92, IC-94 and the wording of cases 7a and 7b.
+**No reviewer has read the last corrections,** those after the second reading and those of 1.1. The tests, the planted faults and the second program were run on them. That is why your review matters most for IC-63, IC-80, IC-92, IC-94 and the wording of cases 7a to 7c.
 
 ## 2. What the tests show
 
@@ -41,15 +63,17 @@
 |---|---|
 | Specification files are the text of folder 06 | 48 files, 0 differ |
 | State labels | 203 labels in 19 files, 0 problems. 6 of 6 planted wrong labels caught |
-| Fixtures, both programs | 137 fixture files, 5,086 expected outputs. Engine: 0 differ. Second program: 0 differ. A-Q1 has no output that can be written |
-| Second program's own tests | 251 run, all passed |
+| One label, one state (new) | 619 contradictions planted in copies of the files, one at a time, 619 caught by the state checker (cost model 90 of 90; margin scenarios 36 of 36; settings 493 of 493) |
+| Fixtures, both programs | 139 fixture files, 5,919 expected outputs. Engine: 0 differ. Second program: 0 differ. A-Q1 has no output that can be written |
+| Second program's own tests | 270 run, all passed |
 | Comparison, ordinary data | 2,016 runs on 16 data sets, 0 differ |
 | Comparison, rare events | 2,280 runs on 24 data sets, 0 differ |
-| Comparison, gaps next to the close or a decision (new) | 2,280 runs on 24 data sets, 0 differ |
-| Causality assertions | Engine: 1,570,414 checks, 0 failed. Second program, without ledger: 1,332,710 checks, 0 failed |
-| Same-bar exits, engine | Let through: 1,024 of case 7a (135 of them one print for entry and exit), 784 of 7b, 30 of 7c. With one condition broken at a time, 20,240 variants, all refused |
-| Frozen files, one edit at a time: another value, a setting that is not built, a missing key (new) | 1,042 edits of 19 files. Ignored by the engine: 0. By the second program: 0 |
-| Planted faults | 89 planted, 88 caught, 0 missed, 1 known gap (rounding at an exact half, which VAL B-10 avoids) |
+| Comparison, gaps next to the close or a decision | 2,280 runs on 24 data sets, 0 differ |
+| Causality assertions | Engine: 1,645,817 checks, 0 failed. Second program, without ledger: 1,408,113 checks, 0 failed |
+| Same-bar exits, engine | Let through: 1,024 of case 7a (in 135 of them the same close is the entry and the exit), 1,864 of 7b, 30 of 7c. With one condition broken at a time, 20,240 variants, all refused |
+| Frozen files, one edit at a time: another value, a label that is not built, a missing key, a label with two states (new), an allowed edit (new) | 3,891 cases on 19 files. Wrong in the engine: 0. In the second program: 0 |
+| Of the causality checks: an unusable source against a usable one with an invalid bar (new) | Engine 2,766, second program 2,766 |
+| Planted faults | 115 planted, 114 caught, 0 missed, 1 known gap (rounding at an exact half, which VAL B-10 avoids) |
 
 Exit codes: all 0.
 
@@ -65,8 +89,8 @@ A match shows that a program does what the text says. It does not show that the 
 
 | | What the record shows | What weakens it |
 |---|---|---|
-| Second program | A scan of its transcript (273 tool calls): it opened its own folder, which holds the specifications and the interface, and the output of its own commands. No line of the engine or of the fixtures appears in what it read | The separation was an instruction, not a lock. Only its first version was written with no knowledge of a difference: it disagreed with the engine in 80 and 3 of 2,032 runs. Several texts were then changed after differences had been seen |
-| Fixtures | Their authors saw no engine code and no output of a program | They had some readings from me, for example which day is traded first in the code files |
+| Second program | A scan of its transcript (306 tool calls): it opened its own folder, which holds the specifications and the interface, and the output of its own commands. No line of the engine or of the fixtures appears in what it read. Two lines of the project's tests do, as lists of the interface's field names in a test file of its own. Once, in the last round, it wrote a log one folder too high for a few seconds, and said so | The separation was an instruction, not a lock. Only its first version was written with no knowledge of a difference: it disagreed with the engine in 80 and 3 of 2,032 runs. Several texts were then changed after differences had been seen, IC-63 and IC-94 of version 0.6.1 among them |
+| Fixtures | Their authors saw no engine code and no output of a program | They had some readings from me, for example which day is traded first in the code files. For S-20 and S-21 I named the cases, and the author worked out the figures. That author also read VAL §3 in folder 06, which was not on the list of texts it was given |
 | Fresh reviewer | It changed no file. It ran its own damaged data through both programs | I wrote its brief |
 
 **Shared assumptions that agreement would not expose.** The reviewer named thirteen. The first five in this list are new, or their effect was not stated before.
@@ -88,8 +112,8 @@ One reading of each is built, so that the programs run. None is approved. The fu
 
 | # | The question | Built for now | Needed |
 |---|---|---|---|
-| IC-83, 7a | Nothing trades after the entry. Is the exit priced in the entry's own bar? In a Strategy B paper file that is **one print for both** | Yes, flagged | F0 for paper files; second step of F1 for `-exec` |
-| IC-83, 7b and 7c | An extended order fills in the bar whose close prices the exit. Does it stand? | Yes | Second step of F1 |
+| IC-83, 7a | Nothing trades after the entry. Is the exit priced in the entry's own bar? In a Strategy B paper file that entered at the close of its decision bar, that is **one print for both** | Yes, flagged | F0 for paper files; second step of F1 for `-exec` |
+| IC-83, 7b and 7c | An extended order fills in the bar whose close prices the exit. Does it stand? The bar does not show whether that is one print or two | Yes | Second step of F1 |
 | IC-91 | A halt begins inside the last minute and is in force at the close. A priced exit, or no return? | Priced: at the last bar if it exists, else carried | F0 for paper files; second step of F1 for `-exec` |
 | IC-71 | Strategy B, flat, price outside the band and exactly on VWAP. Enter? | `B0-paper`, `B1-paper`, `B2-paper` and `.text` enter | F0 |
 | IC-72 | Strategy A, flat first candle, and bar 09:35 lost to a data gap. Unpriced, or a zero? | Unpriced | F0 |
@@ -110,7 +134,7 @@ One reading of each is built, so that the programs run. None is approved. The fu
 ## 6. What to review for S1
 
 1. `CONFIGURATION_REGISTER.md`: row 14 and sections 3.1 and 3.2. They are new.
-2. `specs/rules/IC_IMPLEMENTATION_CONVENTIONS.md`: section 15 (the conflicts) first, then section 18 (new), then the rest.
+2. `specs/rules/IC_IMPLEMENTATION_CONVENTIONS.md`: section 15 (the conflicts) first, then IC-63, IC-80, IC-87 and IC-94, then the rest of section 18, then the rest. Version 0.6.1 changed five conventions: these four and IC-83.
 3. The nineteen files in `specs/`. Read one of each kind in full, for example `A1-paper.touch`, `A1-exec`, `B1-paper`, `B1-exec.text`, `A-nb2025` and `B1-code-py`. The others differ from them in the configuration block and in a few modules.
 4. `reports/REPORTING_REQUIREMENTS.md`, section 3: figures the specification asks for and does not define.
 5. `reports/REVIEW_MEMO_R10_1.md` and `REVIEW_MEMO_R10_1_SECOND_READING.md`: what the fresh reviewer found. The answers are in `reports/AUDIT_DISPOSITION.md`.

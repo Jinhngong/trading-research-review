@@ -27,6 +27,8 @@ This file supersedes `STRATEGY_SPEC_AUDIT.md` (Medium) and `HIGH_STRATEGY_SPEC_C
 
 **Revision 10.1, 29 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10_1.md`, after a review of what the synthetic prototype showed; tags `[AB1]` and `[AB2]`. No trading rule and no decision status changed, and nothing is approved. Revision 10 is kept in `revision_10_2026-12-28/`.
 
+**Revision 10.1.1, 30 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10_1_1.md`, after your review of the published revision 10.1; tag `[AC1]`. No trading rule and no decision status changed, and nothing is approved. Revision 10.1 is kept in `revision_10_1_2026-12-29/`.
+
 Evidence labels: **DIRECT** (I read the page, code or rule myself), **AGENT** (a research helper read it and returned pinpoints), **AUTHOR** (authors' claim), **INFERENCE** (my reasoning), **FILL-IN** (a rule the source does not state, which the spec must state anyway).
 
 ---
@@ -411,7 +413,7 @@ This replaces the provisional rule of revision 1. It applies to every `-exec` fi
 - Every order row in the event ledger carries `lifetime_rule` and the `entry_expiry_ts` that rule gives (ARCH §6). Every trial-ledger row carries the same `lifetime_rule` (VAL §8.4).
 - Direction, stop and size are not recomputed for the later price. A sensitivity fill at or beyond the stop is treated as in §2.3.
 - Both prices are bar-open proxies, as in §2.1.
-- **A fill that leaves no later bar for the exit `[AB1]`.** The bar that an extended order fills in can be the last one of the session, or, in a Strategy B paper file, the one whose close is the next decision price. The exit is then priced at the close of the entry's own bar, which VAL §3, assertion 7, forbids. The conflict is not resolved (DEC, point IC-83, cases 7b and 7c). Assertion 7 lets these two cases through under exact conditions, provisionally. Under `F-AX3` neither can occur.
+- **A fill that leaves no later bar for the exit `[AB1]`.** The bar that an extended order fills in can be the last one of the session, or, in a Strategy B paper file, the one whose close is the next decision price. The exit is then priced at the close of the entry's own bar, which VAL §3, assertion 7, forbids. The conflict is not resolved (DEC, point IC-83, cases 7b and 7c). Assertion 7 lets these two cases through under exact conditions, provisionally. Under `F-AX3` neither can occur. In Strategy A this is about the scheduled exit only. A stop or a target that the bar reached, and a fill at or beyond the stop, come first (§1.1, §2.3). A one-minute bar does not say how many trades it held. Its open and its close can be one print or two, so neither case shows that the exit was a different print from the entry `[AC1]`.
 - Closing orders never expire, so they need no override.
 
 **Opening orders.**
@@ -487,7 +489,7 @@ Pending your decision H-14. Not approved. FILL-IN F-AX4 for Strategy A and F-BX1
 | `G-notrade` | The close of the latest existing bar, which is the last traded price. A bar-based scenario, not a fill (`fill_class = conditional_bar_scenario`) | `scheduled_exit_carried` |
 | `G-data` | No exit price is assumed. No return is recorded | `data_quality_unresolved` |
 
-**When no bar exists after the entry's own `[AB1]`.** The latest existing bar is then the bar the entry was priced in, and the `G-notrade` row above takes the exit from it. VAL §3, assertion 7, forbids that. The two texts conflict. The conflict is not resolved and waits for your answer (DEC, "Points found while the prototype was built"). Until then the prototype follows the row above, provisionally, and assertion 7 lets the case through under the exact conditions of its case 7a. No approval is implied.
+**When no bar exists after the entry's own `[AB1]`.** The latest existing bar is then the bar the entry was priced in, and the `G-notrade` row above takes the exit from it. VAL §3, assertion 7, forbids that. The two texts conflict. The conflict is not resolved and waits for your answer (DEC, "Points found while the prototype was built"). Until then the prototype follows the row above, provisionally, and assertion 7 lets the case through under the exact conditions of its case 7a. No approval is implied. In Strategy A the row is reached only while the position is still open: the entry was inside the stop, and the bar reached neither the stop nor the target (§1.1, §2.3). When the entry was at the bar's open, the bar does not show whether its open and its close are one print or two `[AC1]`.
 
 **When a halt begins inside the last minute `[AB1]`.** The minute is covered only in part, so by the Principle above it is `G-notrade` if nothing printed in the rest of it. The halt is still in force at the close. The first two rows of the table then disagree. That is point IC-91 in the same section of DEC. It is not resolved either. The prototype goes by the class, provisionally. When something did print in that minute before the halt, its bar exists and the exit is the ordinary scheduled exit at its close, with the halt in force at the close here too. The question covers both halves.
 
@@ -776,7 +778,7 @@ As in §2.1, B's `E1` is a next-bar-open proxy. A market order that is live befo
 | `EQ` | Ends at `τ`, plus quotes delivered by `decision_ts` | First eligible quote stamped strictly later than `order_live_ts` | Quote data is licensed | Quote-based simulated execution estimate, not an observed fill `[K2]` |
 
 - `E2` is not defined for B. A further one-minute delay would be a new `sensitivity` and is not registered here.
-- A position opened at one decision is filled at `τ + 1 min` and can first be closed at the next decision's fill, 30 minutes later. No B trade enters and exits on one print. A reversal is two orders on the same side at the same reference; neither is the exit of the other's entry.
+- A position opened at one decision is filled at `τ + 1 min` and can first be closed at the next decision's fill, 30 minutes later. Under an extended order lifetime the opening order can fill later than that, and the next decision then follows sooner. No signal exit is priced in the bar of its own entry. A scheduled exit can be: the close of the entry's bar, in cases 7a and 7b of VAL §3, assertion 7. The two prices are then the open and the close of one bar, which can be one print or two (§2.5, §2.6) `[AC1]`. A reversal is two orders on the same side at the same reference; neither is the exit of the other's entry.
 - If the fill-reference bar is missing, §2.5 applies. An order that opens a position follows the opening-order table; an order that closes one follows the closing-order table; a reversal is one of each `[D3]`.
 
 The paper's own slippage figure compares the executed price with the open of minute HH:MM, for test orders sent a few milliseconds before that minute began (p.25, AUTHOR: about 1,000 orders, April 2024) `[Z7]`. That is evidence about SPY fills at the top of a minute at the authors' size; it is not independent and says nothing about QQQ or TQQQ at 09:35.
