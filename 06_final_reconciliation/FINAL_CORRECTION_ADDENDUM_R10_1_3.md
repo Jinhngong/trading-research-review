@@ -114,7 +114,7 @@ Not executed: nothing was run on real data, and none was read, downloaded or req
 
 **No reviewer has read these corrections.** The writer of the text made and checked them. That is not an independent verification. The audit that asked for them was made by the same kind of model as the author, in separate contexts.
 
-Publication of this revision: this file cannot name the commit that holds it. When it was written, on 31 December 2026, revision 10.1.3 was not in the published repository, whose latest commit was `8c2f53c719df332ccd57b8bbf9f4133a437b57fb`. Neither was the audit report. If you read this in the published repository, the revision has been pushed since. The audit report was not part of that push.
+Publication of this revision: this file cannot name the commit that holds it. When it was written, on 31 December 2026, revision 10.1.3 was not in the published repository, whose latest commit was `8c2f53c719df332ccd57b8bbf9f4133a437b57fb`. Neither was the audit report. If you read this in the published repository, the revision has been pushed since. The audit report was not part of that push; it was added on 1 January 2027.
 
 ---
 

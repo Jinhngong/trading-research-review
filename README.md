@@ -2,7 +2,7 @@
 
 Research and design review. On 28 December 2026 a synthetic-only prototype folder was opened (`07_synthetic_prototype/`); it holds synthetic-only project code and hand-built fixtures. This folder contains no market data and no results of any backtest.
 
-**Published copy.** This repository mirrors a local working folder so the documents can be sent for independent review. Three things differ from the local folder: the two SSRN PDFs and the two video transcripts in `01_source_material/` are not included (see the note in that folder for links); one personal detail was removed from one input file; and the folder `08_independent_audit_v0.6.2/`, which some files refer to, is not published. Its 22 corrections are listed in `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R10_1_3.md`. Everything else is word for word. Nothing here is investment advice.
+**Published copy.** This repository mirrors a local working folder so the documents can be sent for independent review. Two things differ from the local folder: the two SSRN PDFs and the two video transcripts in `01_source_material/` are not included (see the note in that folder for links), and one personal detail was removed from one input file. Everything else is word for word. The folder `08_independent_audit_v0.6.2/` was added on 1 January 2027. It audits version 0.6.2, not the current version 0.6.3, and its remark that it is not published was true when it was written. Its 22 corrections have been made; `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R10_1_3.md` lists them. As its section H says, it is not an independent verification: the reviewers are the same kind of model as the author of the files. Nothing here is investment advice.
 
 Folders are numbered in the order the work happened. Organised 26 December 2026; file contents were not changed by the move. Folders 05 and 06 were added the same day by the final reconciliation. On 27 December a correction addendum was added to folder 06 and the affected final files were revised in place.
 
@@ -77,7 +77,7 @@ Trading Research/
     ├── independent/                         the second implementation, written from the specification only
     ├── tools/  tests/                       builders, comparison tools, causality tests, planted faults
     └── reports/                             test reports, triage log, audit memo and what was done about it
-└── 08_independent_audit_v0.6.2/       read-only audit of specification version 0.6.2, 30 Dec (not in the published copy)
+└── 08_independent_audit_v0.6.2/       read-only audit of specification version 0.6.2, 30 Dec
     ├── S1_AUDIT_REPORT.md                   verdict, matrix, the 22 corrections, your decisions, the route to a first simulation
     ├── S1_AUDIT_SUPPORTING_AIO.md           the three reviewers' reports in one document
     └── supporting/                          the same three reports individually
