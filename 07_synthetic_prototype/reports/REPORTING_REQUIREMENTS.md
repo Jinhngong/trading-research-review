@@ -1,15 +1,17 @@
 # Required report outputs and their state
 
-**Prototype, provisional configuration.** Specification version 0.6.2, which changed nothing in this file. This file answers section 3 of your review R10.1.
+**Prototype, provisional configuration.** Specification version 0.6.3. This file answers section 3 of your review R10.1. Version 0.6.3 changed when each output is needed, and row 2.7.
 
 **The reporting system is not complete.** Nine outputs were added in this pass. Thirty-four that the register, the protocol or the architecture asks for do not exist yet. Seven of those have no definition, so nobody could build them correctly today. No requirement was removed. The fresh reviewer found six of the thirty-four missing from an earlier state of this list, and one placed at a gate that was too late: 2.19, 2.23 to 2.27 and 3.7.
 
-**None of the missing outputs is needed for S1 to S5.** S1 is your reading of the specification files. S2 to S5 compare trades, sessions, orders, decisions and ledger rows. A report table is not among their pass conditions (VAL §1). Each missing output has a deadline below. A gate that needs one cannot close without it.
+**None of the missing outputs is needed for S1 to S5.** S1 is your reading of the specification files. S2 to S5 compare trades, sessions, orders, decisions and ledger rows. A report table is not among their pass conditions (VAL §1). Each missing output has a deadline below.
+
+**What a deadline means (VAL §1, `[AD3]`).** A figure is defined before the first run that reports it. A report is built, and passes its tests on synthetic data, before it is issued. F1 freezes the rules and waits for no report. Until version 0.6.3 this file said that neither step of F1 could close before the reports existed, and that R4 needed every run of section 4. The protocol asks for neither. I had written that block, and this version takes it away. What must exist before any strategy runs on real data still must: section 5 lists it.
 
 How to read the tables:
 
 - **Source** is the passage that asks for the output. SPEC, VAL and ARCH are the three files in `06_final_reconciliation/supporting/`.
-- **Needed by** is the first gate that cannot close without it. The baseline files are the paper, notebook and code files, frozen in step 1 of F1 and run at R3. The `-exec` files are frozen in step 2 of F1 and run at R4.
+- **Needed by** is the first gate whose runs report it. Section 5 says at which point of that gate it must be there. The baseline files are the paper, notebook and code files, frozen in step 1 of F1 and run at R3. The `-exec` files are frozen in step 2 of F1 and run at R4.
 - **Test and acceptance** is what must pass on synthetic data first. "By hand" means that the expected figure is worked out from the text by someone who has not seen the program, as for the fixtures.
 - An output that exists has passed only on synthetic data. That says nothing about a strategy.
 
@@ -33,7 +35,7 @@ Items 1.1, 1.3, 1.4 and 1.5 were on the list of omissions in version 0.5. The ot
 
 All of these can wait safely. Each is formed from records that both programs already write, so leaving it out loses nothing that would have to be recovered later. "Reporting step" means a program that reads those records. It does not exist.
 
-### 2.1 Needed before the baseline files run on real data (F1 step 1, then R3)
+### 2.1 For the baseline files: built before the report of R3 is issued. 2.3, 2.5, 2.11, 2.12 and 2.25 earlier (section 5)
 
 | # | Output | Source | Field or calculation | Test and acceptance | Now or later |
 |---|---|---|---|---|---|
@@ -43,18 +45,18 @@ All of these can wait safely. Each is formed from records that both programs alr
 | 2.4 | Zeros recorded after equity became unknown, counted | VAL §8.5 | Priced sessions on or after `equity_unknown_from` | Two such zeros and one unpriced session after the date. Count is 2 | Later |
 | 2.5 | The label "priced sessions only, n of N", in a table marked incomplete | VAL §8.5 step 5 | `cell.descriptive.n` and `of` exist. Missing: the table and its label | An incomplete cell prints no headline figure anywhere | Later |
 | 2.6 | Sessions of a code file or a notebook that touched a missing opening bar, listed with the gap class | SPEC §2.7, "Code files" | Session date, missing minute, class | One gap of each class and one with no class. Exact list | Later |
-| 2.7 | Trade counts under both conventions for a reversal | SPEC §4.7; §6 item 8 | A reversal as two trades: the rows of `trades`. As one: the same number less the decisions with action `reverse_to_long` or `reverse_to_short` that opened a position | A day with two reversals. Both counts exact | Later |
+| 2.7 | Round trips, and orders under both conventions for a reversal `[AD1]` | SPEC §4.7; §6 item 8 | Three counts. Round trips: the rows of `trades`. Orders, a reversal as two: in a paper file two for each row of `trades`, the final exit included; in a code file the sum of `sessions[].orders`, as the listing counts; in an `-exec` file the filled orders among `orders`. Orders, a reversal as one: the same number less the decisions with action `reverse_to_long` or `reverse_to_short` that opened a position. The paper's 5,494 and 7,668 are almost certainly orders, so they are compared with the orders and never with the rows of `trades` | A day with two reversals. All three counts exact | Later |
 | 2.8 | The source's own figures beside ours | VAL §8.1; SPEC §1.3, §4.10 | Each listing's Sharpe ratio, volatility and order count, by its own formula | The formulas on a five-day hand table, for each listing | Later. The code-file part that rests on F-B12 stays withheld |
 | 2.9 | Coverage; the opening range from one-minute bars against the vendor's five-minute bar; signals, entries, stops, targets and exits, each apart; the cause of every differing trade; the metric bridge | VAL §4 steps 3 to 8 | The reconciliation report | Two synthetic feeds with one planted difference for each cause. Every difference gets its cause, and the unexplained list is complete | Later. Steps 3 and 4 need vendor files |
 | 2.10 | `PC` differences between two sources | SPEC §4.8 | Dates where both have the bar and the values differ, with both values | Two sources with one difference. One row | Later |
 | 2.11 | The trial ledger and the run log | ARCH §7; VAL §8.4 | One row for each run, refused ones included | The runner's own tests at S6 | Later, at S6. It belongs to the run zone |
 | 2.12 | Output tiers and screening | ARCH §5.4 | The fixed output schema of each tier | The same | Later, at S6 |
-| 2.19 | The share of trades whose size the cap set | SPEC §1.4 (the paper's figures: about 60% of QQQ trades, about 10% of TQQQ days); SPEC §2.4; VAL §7 | `sessions[].size_rule` and the flag `cap_bound` exist. Missing: the share, of trades and of days | Three trades, one bound by the cap. Share is one third | Later. The paper files need it at R3, because the two figures are replication targets. The `-exec` files need it at R4 |
+| 2.19 | The share of trades whose size the cap set | SPEC §1.4 (the paper's figures: about 60% of QQQ trades, about 10% of TQQQ days); SPEC §2.4; VAL §7 | `sessions[].size_rule` and the flag `cap_bound` exist. Missing: the share, of trades and of days | Three trades, one bound by the cap. Share is one third | Later. The paper files need it for the report of R3, because the two figures are replication targets. The `-exec` files need it for that of R4 |
 | 2.23 | Exits that F-A5 or F-A7 prices away from the level, counted | SPEC §1.1, "Losses and gains beyond the level" | Trades of a Strategy A paper file with `stop_exit_ref = gap_open`, and trades with exit type `target` whose `exit_ref` is not `target` | One of each and two exits at the level. Both counts exact | Later |
 | 2.24 | Mean `R_budget`, the unit of the paper's 0.13 and 0.18 | SPEC §1.4, §1.5 | Mean over sessions of (A after − A before)/(0.01·A). `trades[].R_budget` exists for each trade. Missing: the mean, with the days without a trade in it | A cell with a win, a loss and a day without a trade. Exact | Later |
 | 2.25 | Minutes that the primary source has and the second lacks, and second-source bars inside a halt record, in the log | SPEC §4.8 | The engine's log has the second kind and the values that differ. Missing: the first kind | Two sources with one minute of each kind. Exact list | Later, **at R2**, which comes before R3. It tests data and not a strategy |
 
-### 2.2 Needed before the `-exec` files run on real data (F1 step 2, then R4)
+### 2.2 For the `-exec` files: built before the report of R4 is issued
 
 | # | Output | Source | Field or calculation | Test and acceptance | Now or later |
 |---|---|---|---|---|---|
@@ -81,26 +83,31 @@ These cannot be built as they stand. Each needs a choice that is not a matter of
 
 | # | Output | Source | What is not defined | Needed by | Test and acceptance, once defined |
 |---|---|---|---|---|---|
-| 3.1 | Hit rate | VAL §8.5, "Scope" | Share of trades or of days. Whether a zero is a hit. Whether days without a trade count | F1 step 1, R3 | A cell with a win, a loss, a zero and a day without a trade. Exact |
-| 3.2 | Opening-range size of an unpriced session | VAL §8.5 step 3 | For Strategy B, which has no opening range, what stands in its place. For Strategy A, in dollars or relative to price, and what to show when one of its bars is the missing one | F1 step 1, R3 | One unpriced session with and one without the range |
-| 3.3 | Overnight gap of an unpriced session | VAL §8.5 step 3; VAL §7 | Which close, before or after the dividend step, and which open when bar 09:30 is missing | F1 step 1, R3 | One session with both prices, one with a dividend, one with neither |
-| 3.4 | Break-even all-in cost per share | SPEC §5.4; VAL §5 | Which costs move together, how to read between two grid levels, and what to print when no level gives zero. The result is not linear in cost, because equity compounds | F1 step 2, R4 | A cell whose break-even cost is known by algebra, and one with none on the grid |
-| 3.5 | Net result of a whole cell under `SX-adv` | SPEC §2.3 | Whether equity, and so every later size, follows the `SX-adv` figures or those of record | F1 step 2, R4 | Two such trades on two days. The second size shows which reading was built |
-| 3.7 | Suspect prints, flagged and shown as a sensitivity | VAL §5, data-cleaning policy | What makes a print suspect. SPEC §4.8 sets no outlier test and no threshold. What the sensitivity does with such a print | F1 step 1, R3 | A session with one print that the rule marks and one just inside it. Both results |
-| 3.6 | Choices inside figures that are otherwise named: the share of the net result (SPEC §2.3), the terciles, the last 12 months, the percentile and the lag (VAL §7) | As named | What a share means when the total is near zero or negative. Which volatility and which sample fix the terciles. Calendar months or 252 sessions. The percentile rule. The lag | F1 step 2 for the share, R6 for the others | One hand-made case for each choice |
+| 3.1 | Hit rate | VAL §8.5, "Scope" | Share of trades or of days. Whether a zero is a hit. Whether days without a trade count | R3. Defined before its first run | A cell with a win, a loss, a zero and a day without a trade. Exact |
+| 3.2 | Opening-range size of an unpriced session | VAL §8.5 step 3 | For Strategy B, which has no opening range, what stands in its place. For Strategy A, in dollars or relative to price, and what to show when one of its bars is the missing one | R3. Defined before its first run | One unpriced session with and one without the range |
+| 3.3 | Overnight gap of an unpriced session | VAL §8.5 step 3; VAL §7 | Which close, before or after the dividend step, and which open when bar 09:30 is missing | R3. Defined before its first run | One session with both prices, one with a dividend, one with neither |
+| 3.4 | Break-even all-in cost per share | SPEC §5.4; VAL §5 | Which costs move together, how to read between two grid levels, and what to print when no level gives zero. The result is not linear in cost, because equity compounds | R4. Defined before its first run | A cell whose break-even cost is known by algebra, and one with none on the grid |
+| 3.5 | Net result of a whole cell under `SX-adv` | SPEC §2.3 | Whether equity, and so every later size, follows the `SX-adv` figures or those of record | R4. Defined before its first run | Two such trades on two days. The second size shows which reading was built |
+| 3.7 | Suspect prints, flagged and shown as a sensitivity | VAL §5, data-cleaning policy | What makes a print suspect. SPEC §4.8 sets no outlier test and no threshold. What the sensitivity does with such a print | R3. Defined and built before its first run | A session with one print that the rule marks and one just inside it. Both results |
+| 3.6 | Choices inside figures that are otherwise named: the share of the net result (SPEC §2.3), the terciles, the last 12 months, the percentile and the lag (VAL §7) | As named | What a share means when the total is near zero or negative. Which volatility and which sample fix the terciles. Calendar months or 252 sessions. The percentile rule. The lag | R4 for the share, R6 for the others. Defined before the first run there | One hand-made case for each choice |
 
 ## 4. Not a report, and not built
 
-These are runs and not outputs. Section 5 of the validation protocol lists them. No setting for them exists, and the configuration register shows each as `NOT BUILT`: the short entry taken under a restriction, the scheduled exit at the last bar's open, account sizes above $25,000 with the cap from median volume, and `CM-quote` with the level `EQ`. They are needed before R4 if the grid of that gate is to be complete.
+These are runs and not outputs. Section 5 of the validation protocol lists them. No setting for them exists, and the configuration register shows each as `NOT BUILT`: the short entry taken under a restriction, the scheduled exit at the last bar's open, account sizes above $25,000 with the cap from median volume, and `CM-quote` with the level `EQ`. None of them holds up R4 by itself `[AD3]`. Before R4 the cells to be run are written as a list (VAL §5). A run of this section that is on the list must be built and tested first. One that is not on it is not run, and the report of R4 says so. `CM-quote` and `EQ` can be on the list only if quotes are licensed. Account sizes above $25,000 are optional. The short entry under a restriction waits for your answer to `SSR` (DEC).
 
 ## 5. What this means for the gates
 
-| Gate | Blocked by a missing output? |
+| Point | What must be there `[AD3]` |
 |---|---|
-| S1 | No. Section 3 is worth reading at S1, because it is a gap in the specification text |
-| S2 to S5 | No |
-| R2 | Yes: 2.25 |
-| F1 step 1 | Yes: 2.1 to 2.8, 2.10, 2.19, 2.23, 2.24, 3.1 to 3.3 and 3.7 must be defined, built and tested first |
-| R3 | Yes: 2.9 as well, and 2.11 and 2.12 from S6 |
-| F1 step 2 and R4 | Yes: 2.13 to 2.18, 2.26, 2.27, 3.4, 3.5, the first item of 3.6, and the runs of section 4 |
-| R6, R7 | Yes: 2.20 to 2.22 and the rest of 3.6 |
+| S1 | Nothing. Section 3 is worth reading at S1, because it is a gap in the specification text |
+| S2 to S5 | Nothing |
+| S6 | 2.11 and 2.12, built and tested. They belong to the run zone |
+| F1, both steps | Nothing. The rules are frozen, and no report is a condition of the freeze (VAL §1) |
+| R2 closes | 2.25, built and tested |
+| The first run of R3, so any strategy on real data | Built and tested: 2.3, 2.5 and 3.7, with 2.11, 2.12 and 2.25 from before. Defined: 3.1 to 3.3 |
+| The report of R3 is issued | Built and tested: 3.1 to 3.3, 2.1, 2.2, 2.4, 2.6 to 2.10, 2.19, 2.23 and 2.24. The comparisons with the source come first: 2.9, 2.7, 2.19, 2.24 and 2.23 |
+| The first run of R4 | Defined: 3.4, 3.5 and the first item of 3.6. Built and tested: the runs of section 4 that the list of cells names |
+| The report of R4 is issued | Built and tested: 2.13 to 2.18, 2.26, 2.27, 3.4, 3.5 and the first item of 3.6 |
+| R6, R7 | 2.20 to 2.22 and the rest of 3.6: defined before the first run that reports them, built and tested before the report |
+
+Why 2.3, 2.5 and 3.7 come before the first run: 2.3 and 2.5 keep a headline figure off an incomplete result, and 3.7 is a rule about the data that must not be chosen after a result is seen.

@@ -32,7 +32,7 @@ class NotBuiltFor(ValueError):
 # Nothing in the `fixed` block may be passed over in silence.
 READ = {"A_0", "risk_fraction", "target_R", "tick", "cap", "commission_per_share",
         "slippage_per_share", "min_commission_per_order", "max_leverage", "target_vol",
-        "vol_target", "entry_levels"}
+        "vol_target"}
 CLOSES = "less the cash dividend on the ex-dividend date"
 BUILT = {"window": (14,), "vol_returns": (14,), "vol_divisor": (13,), "slippage": ("0",),
          "entry_bar": ("09:35",), "exit_scan_from": ("09:35",),
@@ -48,6 +48,9 @@ BY_LISTING = {
     "MATLAB": {"skip_test": "the first sigma_open of the day is missing", "rounding":
                "half away from zero", "volatility":
                "15 returns, days k-15 to k-1 of the file, divisor 14"}}
+
+
+LEVELS = {"A": ["E0", "E1", "E2"], "B": ["E0", "E1"]}     # of the -exec files (SPEC 2.2, 4.6)
 
 
 # What it implements of the settings and the manifest fields (IC-94), and the keys each kind
@@ -152,7 +155,8 @@ def check_keys(spec):
 def check_fixed(spec):
     check_keys(spec)
     x = spec["fixed"]
-    allowed = dict(BUILT, target_test=("strictly through", "touch") if spec["family"] == "nb"
+    allowed = dict(BUILT, entry_levels=(LEVELS[spec["strategy"]],),
+                   target_test=("strictly through", "touch") if spec["family"] == "nb"
                    else ("touch", "through") + ("through by one tick",) * ("tick" in x))
     if "vol_target" in x:
         cap = x.get("cap", "cap_d")

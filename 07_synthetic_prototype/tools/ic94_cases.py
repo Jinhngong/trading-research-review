@@ -25,6 +25,22 @@ def put(spec, what, value):
     return spec
 
 
+def levels(spec):
+    """(what, value of `entry_levels`, allowed), for an -exec file: the list of the levels that
+    the program implements, and no other list."""
+    now = spec["fixed"]["entry_levels"]
+    yield "the levels of this file", list(now), True
+    for x in (["E2"] if "E2" not in now else []) + ["EQ", "no file says this"]:
+        yield "a level that is not built, " + x, now + [x], False
+        yield "a level that is not built in place of the last, " + x, now[:-1] + [x], False
+    for x in now:
+        yield "a level left out, " + x, [y for y in now if y != x], False
+    yield "another order", now[::-1], False
+    yield "a level twice", now + now[-1:], False
+    yield "no level", [], False
+    yield "a text", now[0], False
+
+
 def names(label):
     """(what, another label, whether IC-94 gives both one name)."""
     n = label.split(",")[0]

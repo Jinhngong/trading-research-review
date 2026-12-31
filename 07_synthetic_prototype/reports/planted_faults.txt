@@ -108,25 +108,27 @@ a_level_in_a_later_bar_passed_over   caught   A-23 S-21
 python3 tests/mutants.py WORKDIR/c frozen
 target_multiple_in_the_code          caught   A2-paper.touch:target_R
 risk_fraction_in_the_code            caught   A2-paper.touch:risk_fraction
-r_budget_with_its_own_percent        caught   A1-paper.touch:risk_fraction
-settings_not_checked                 caught   A1-paper.through:alternative not built: settings.equity_rule A1-paper.through:alternative not built: settings.lifetime_rule A1-paper.through:alternati
-missing_keys_not_checked             caught   A1-paper.touch:missing key: fixed.entry_bar A1-paper.touch:missing key: fixed.exit_scan_from A1-paper.touch:missing key: fixed.slippage A1-paper.touch
+r_budget_with_its_own_percent        caught   A2-paper.touch:risk_fraction
+settings_not_checked                 caught   A2-paper.touch:alternative not built: settings.equity_rule A2-paper.touch:alternative not built: settings.lifetime_rule A2-paper.touch:alternative not
+missing_keys_not_checked             caught   A2-paper.touch:missing key: fixed.entry_bar A2-paper.touch:missing key: fixed.exit_scan_from A2-paper.touch:missing key: fixed.slippage A2-paper.touch
 window_not_checked                   caught   B0-paper:window
 rounding_not_checked                 caught   B1-code-py:rounding
-a_label_may_have_two_states          caught   A1-paper.touch:an alternative and not built: settings.equity_rule A1-paper.touch:an alternative and not built: settings.lifetime_rule A1-paper.touch:a
-not_built_is_not_read                caught   A1-paper.through:an alternative and not built: settings.equity_rule A1-paper.through:an alternative and not built: settings.lifetime_rule A1-paper.thr
+entry_levels_not_checked             caught   A1-exec:entry levels not built, a level left out, E0: fixed.entry_levels A1-exec:entry levels not built, a level left out, E1: fixed.entry_levels A1-e
+a_label_may_have_two_states          caught   A2-paper.touch:an alternative and not built: settings.equity_rule A2-paper.touch:an alternative and not built: settings.lifetime_rule A2-paper.touch:a
+not_built_is_not_read                caught   A1-paper.touch:an alternative and not built: settings.equity_rule A1-paper.touch:an alternative and not built: settings.lifetime_rule A1-paper.touch:a
 labels_compared_with_their_tail      caught   A2-paper.touch:in use or an alternative, and not built by its name, a space before the comma: settings.equity_rule A2-paper.touch:in use or an alterna
 white_space_makes_another_name       caught   A1-paper.touch:in use or an alternative, and not built by its name, a leading space: settings.equity_rule A1-paper.touch:in use or an alternative, and
-capitals_make_another_name           caught   A1-paper.touch:in use or an alternative, and not built by its name, a long s, whose case folds to s: settings.opening_gap_record A1-paper.touch:in use
-what_is_empty_counts_as_null         caught   A2-paper.touch:no block of this file: manifest_fields A2-paper.touch:under a refused run, no block of this file: manifest_fields
+capitals_make_another_name           caught   A1-paper.through:in use or an alternative, and not built by its name, a long s, whose case folds to s: settings.opening_gap_record A1-paper.through:in
+what_is_empty_counts_as_null         caught   A1-paper.through:no block of this file: manifest_fields A1-paper.through:under a refused run, no block of this file: manifest_fields
 states_of_a_setting_not_checked      caught   A1-paper.touch:an alternative and not built: settings.equity_rule A1-paper.touch:an alternative and not built: settings.lifetime_rule A1-paper.touch:a
 states_of_margin_and_cost_not_checked caught   A1-exec:an alternative and in use: manifest_fields.cost_model.scenarios A1-exec:an alternative and not built: manifest_fields.cost_model A1-exec:in us
-inner_keys_not_checked               caught   A2-paper.touch:missing inner key: settings.equity_rule A2-paper.touch:missing inner key: settings.lifetime_rule A2-paper.touch:missing inner key: sett
+inner_keys_not_checked               caught   A1-paper.through:missing inner key: settings.equity_rule A1-paper.through:missing inner key: settings.lifetime_rule A1-paper.through:missing inner key
 fixed_need_not_follow_its_setting    caught   B1-exec.text:not what the setting stands for: fixed.position_rule B1-exec.text:not what the setting stands for: fixed.previous_close B1-exec.text:not 
 a_run_may_ask_for_an_unbuilt_label   caught   A2-paper.touch:a run asks for an unbuilt label: settings.equity_rule A2-paper.touch:a run asks for an unbuilt label: settings.lifetime_rule A2-paper.t
-second_program_lets_a_label_have_two_states caught   A1-paper.through:an alternative and not built: settings.equity_rule A1-paper.through:an alternative and not built: settings.lifetime_rule A1-paper.thr
-second_program_does_not_read_not_built caught   A2-paper.touch:an alternative and not built: settings.equity_rule A2-paper.touch:an alternative and not built: settings.lifetime_rule A2-paper.touch:a
-second_program_compares_labels_with_their_tail caught   A2-paper.touch:in use or an alternative, and not built by its name, a space before the comma: settings.equity_rule A2-paper.touch:in use or an alterna
-second_program_keeps_white_space     caught   A1-paper.through:in use or an alternative, and not built by its name, a leading space: settings.equity_rule A1-paper.through:in use or an alternative,
-second_program_takes_what_is_empty_for_null caught   A1-paper.through:no block of this file: manifest_fields A1-paper.through:under a refused run, no block of this file: manifest_fields
-23 planted faults, 23 caught, 0 known gap, 0 missed
+second_program_lets_a_label_have_two_states caught   A1-paper.touch:an alternative and not built: settings.equity_rule A1-paper.touch:an alternative and not built: settings.lifetime_rule A1-paper.touch:a
+second_program_does_not_read_not_built caught   A1-paper.touch:an alternative and not built: settings.equity_rule A1-paper.touch:an alternative and not built: settings.lifetime_rule A1-paper.touch:a
+second_program_compares_labels_with_their_tail caught   A1-paper.touch:in use or an alternative, and not built by its name, a space before the comma: settings.equity_rule A1-paper.touch:in use or an alterna
+second_program_keeps_white_space     caught   A1-paper.touch:in use or an alternative, and not built by its name, a leading space: settings.equity_rule A1-paper.touch:in use or an alternative, and
+second_program_takes_what_is_empty_for_null caught   A2-paper.touch:no block of this file: manifest_fields A2-paper.touch:under a refused run, no block of this file: manifest_fields
+second_program_takes_a_level_not_built caught   A1-exec:entry levels not built, a level that is not built, EQ: fixed.entry_levels
+25 planted faults, 25 caught, 0 known gap, 0 missed

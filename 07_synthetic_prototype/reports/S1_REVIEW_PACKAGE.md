@@ -1,12 +1,27 @@
 # S1 review package
 
-**Prototype, provisional configuration.** Specification version 0.6.2, revision 10.1.1 of the package. 30 December 2026.
+**Prototype, provisional configuration.** Specification version 0.6.3, revision 10.1.3 of the package. 31 December 2026.
+
+**Note, 31 December 2026: you have reviewed the files and passed S1 (`S1_RECORD_2026-12-31.md`), and later that day S2 to S5 (`S2_TO_S5_RECORD_2026-12-31.md`). The rest of this file is as you were given it.**
 
 **S1 waits for your review. Nothing here passes it.** S2 to S5 are not passed. No H-numbered decision, F-B12 or IC-83 is approved. All data is synthetic, and no figure is a research result.
 
 ## 1. What changed
 
-### 1.1 Since the published version 0.6.1 (R10.1.2)
+### 1.1 Since the published version 0.6.2 (R10.1.2)
+
+Three reviewers read version 0.6.2 against both papers and the authors' code (`08_independent_audit_v0.6.2/S1_AUDIT_REPORT.md`). They found no wrong trading rule. They found 22 things to correct, and you said "Make the corrections". They are made in one batch. **No trading rule, setting, fixture or expected figure changed.**
+
+| Group | What was wrong | Now |
+|---|---|---|
+| **Statements about the sources** (1 to 9) | The files said that the SPY paper is silent on a price above the band and below VWAP. Its Figure 5(b) shows one, and no new order. The paper's trade counts were taken for round trips. The halt times of March 2020 were not verified | Each statement has its evidence and its limit. The figure is in front of you for H-06. Orders are compared with orders. The halt of 12 March 2020 leaves the `E1` result of Strategy A incomplete under the built settings, unless that day's first candle was flat |
+| **Labels and missing facts** (10 to 18) | Some choices of this project looked like facts of the source: as-traded prices, the fill price of the Strategy B paper files, both short-sale rules, the half-hour stop | Each has a label. Every specification file prints where each fixed entry comes from. The opposite short-sale rules of the two strategies are a new question for you, `SSR` |
+| **Gate text** (19 to 21) | H-11 and H-12 were asked after three files that carry them had been run. My reporting list held up F1 for reports that the protocol does not ask for there | H-11 and H-12 are asked at F0 for those three files. F1 waits for no report. What must exist before the first real run is listed. The treatment of a gap that nobody can explain is a new question, `R2-GAP` |
+| **One check in the engine** (22) | The engine accepted a list with an entry level that nobody built. No file had one | It stops, as the second program did |
+
+**No reviewer has read these corrections.** The full list, with the place of each, is in `AUDIT_DISPOSITION.md`, part 6. Before and after are in `FINAL_CORRECTION_ADDENDUM_R10_1_3.md`.
+
+### 1.2 Since the published version 0.6.1 (R10.1.2)
 
 This answers your review of commit `2f32199`. It concerns IC-94 and the programs that check a specification file. No trading rule, setting, fixture or figure changed, and folder 06 was not edited.
 
@@ -15,9 +30,9 @@ This answers your review of commit `2f32199`. It concerns IC-94 and the programs
 | **1. `manifest_fields` outside the `-exec` files** | The engine took `{}`, `[]`, `""`, 0 and `false` for `null`. The second program refused them | Only `null` is accepted there, and only the full block in an `-exec` file. IC-94 says it. Both programs, the schema and the state checker enforce it. The schema and the checker had a gap of their own |
 | **2. The name of a label** | The engine and the checker ignored white space around a name. The second program did not | One rule in IC-94 and in all three: the text before the first comma, without the white space around it, without regard to case |
 
-**No reviewer has read these two corrections.** A new test puts 3,366 cases to every validator and requires one verdict.
+The audit of 30 December read these two corrections and found nothing against them.
 
-### 1.2 Since the published version 0.6 (revision 10.1)
+### 1.3 Since the published version 0.6 (revision 10.1)
 
 This answers your review of commit `c998dd4`. No trading rule changed, and no figure of an ordinary run changed.
 
@@ -35,9 +50,9 @@ Found on the way, and corrected:
 - The output tests accepted a price that stands only in a source nobody may read.
 - My first wording of IC-94 contradicted itself about notes. The second implementer saw it.
 
-These corrections were published as version 0.6.1. Your review of it raised the two points of 1.1.
+These corrections were published as version 0.6.1. Your review of it raised the two points of 1.2.
 
-### 1.3 Since version 0.5
+### 1.4 Since version 0.5
 
 | Subject | Before | Now |
 |---|---|---|
@@ -66,7 +81,7 @@ These corrections were published as version 0.6.1. Your review of it raised the 
 
 **One thing to know about `R_budget`.** SPEC §1.5 prints 1%. The programs now take that figure from `risk_fraction`, as in the sizing rule. No figure changes, because every file has 1%.
 
-**No reviewer has read the last corrections,** those of 1.1. Those after the second reading, and those of 1.2, were in the published versions that your last two reviews answered. The tests, the planted faults and the second program were run on them. That is why your review matters most for IC-63, IC-80, IC-92, IC-94 and the wording of cases 7a to 7c.
+**No reviewer has read the last corrections,** those of 1.1. The tests, the planted faults and the second program were run on them. They are mostly text, and no program can test whether a sentence about a paper is true. That is why your review matters most for the places named in section 6.
 
 ## 2. What the tests show
 
@@ -75,8 +90,8 @@ These corrections were published as version 0.6.1. Your review of it raised the 
 | Specification files are the text of folder 06 | 48 files, 0 differ |
 | State labels | 203 labels in 19 files, 0 problems. 6 of 6 planted wrong labels caught |
 | One label, one state | 619 contradictions planted in copies of the files, one at a time, 619 caught by the state checker (cost model 90 of 90; margin scenarios 36 of 36; settings 493 of 493) |
-| The state checker on the points of 1.1 (new) | 2,456 spellings of a name, 2,456 caught. 720 names that only look alike, 720 let through. 171 wrong forms of `manifest_fields`, 171 caught. 19 right ones, 19 let through |
-| One verdict from the engine, the second program, the checker and, for `manifest_fields`, the schema (new) | 3,366 cases in 19 files, 0 without agreement |
+| The state checker on the points of 1.2 | 2,456 spellings of a name, 2,456 caught. 720 names that only look alike, 720 let through. 171 wrong forms of `manifest_fields`, 171 caught. 19 right ones, 19 let through |
+| One verdict from every validator: labels, `manifest_fields` and, for the two programs, lists of entry levels (new) | 3,442 cases in 19 files, 0 without agreement |
 | Fixtures, both programs | 139 fixture files, 5,919 expected outputs. Engine: 0 differ. Second program: 0 differ. A-Q1 has no output that can be written |
 | Second program's own tests | 282 run, all passed |
 | Comparison, ordinary data | 2,016 runs on 16 data sets, 0 differ |
@@ -84,9 +99,9 @@ These corrections were published as version 0.6.1. Your review of it raised the 
 | Comparison, gaps next to the close or a decision | 2,280 runs on 24 data sets, 0 differ |
 | Causality assertions | Engine: 1,645,817 checks, 0 failed. Second program, without ledger: 1,408,113 checks, 0 failed |
 | Same-bar exits, engine | Let through: 1,024 of case 7a (in 135 of them the same close is the entry and the exit), 1,864 of 7b, 30 of 7c. With one condition broken at a time, 20,240 variants, all refused |
-| Frozen files, one edit at a time: another value, a label that is not built, a missing key, a label with two states, a wrong `manifest_fields`, an allowed edit | 8,724 cases on 19 files. Wrong in the engine: 0. In the second program: 0 |
+| Frozen files, one edit at a time: another value, a label that is not built, a missing key, a label with two states, a wrong `manifest_fields`, a list of entry levels that nobody built (new), an allowed edit | 8,794 cases on 19 files. Wrong in the engine: 0. In the second program: 0 |
 | Of the causality checks: an unusable source against a usable one with an invalid bar | Engine 2,766, second program 2,766 |
-| Planted faults | 120 planted, 119 caught, 0 missed, 1 known gap (rounding at an exact half, which VAL B-10 avoids) |
+| Planted faults | 122 planted, 121 caught, 0 missed, 1 known gap (rounding at an exact half, which VAL B-10 avoids) |
 
 Exit codes: all 0.
 
@@ -98,7 +113,7 @@ A match shows that a program does what the text says. It does not show that the 
 
 ## 3. How independent the checks are
 
-**None of this is a genuinely independent verification.** The engine, the second program, the fixtures and both reviews come from the same kind of model in separate contexts. They catch slips. They can share a misreading, and matching outputs would not show it. Your review is the first check of another kind.
+**None of this is a genuinely independent verification.** The engine, the second program, the fixtures, both reviews and the audit come from the same kind of model in separate contexts. They catch slips. They can share a misreading, and matching outputs would not show it. Your review is the first check of another kind.
 
 | | What the record shows | What weakens it |
 |---|---|---|
@@ -126,40 +141,47 @@ One reading of each is built, so that the programs run. None is approved. The fu
 | # | The question | Built for now | Needed |
 |---|---|---|---|
 | IC-83, 7a | Nothing trades after the entry. Is the exit priced in the entry's own bar? In a Strategy B paper file that entered at the close of its decision bar, that is **one print for both** | Yes, flagged | F0 for paper files; second step of F1 for `-exec` |
-| IC-83, 7b and 7c | An extended order fills in the bar whose close prices the exit. Does it stand? The bar does not show whether that is one print or two | Yes | Second step of F1 |
+| IC-83, 7b and 7c | An extended order fills in the bar whose close prices the exit. Does it stand? The bar does not show whether that is one print or two | Yes | Second step of F1. For the Strategy B paper files at F0, if you choose a longer order lifetime or a next-bar price there |
 | IC-91 | A halt begins inside the last minute and is in force at the close. A priced exit, or no return? | Priced: at the last bar if it exists, else carried | F0 for paper files; second step of F1 for `-exec` |
 | IC-71 | Strategy B, flat, price outside the band and exactly on VWAP. Enter? | `B0-paper`, `B1-paper`, `B2-paper` and `.text` enter | F0 |
 | IC-72 | Strategy A, flat first candle, and bar 09:35 lost to a data gap. Unpriced, or a zero? | Unpriced | F0 |
 | IC-73 | Observed range of an incomplete cell. With the zeros after equity became unknown? | Without | F0 |
 | IC-74 | An exit delay of 60 seconds or more. Accept? | Accepted | Second step of F1 |
-| IC-75 | An extended order that never fills, then an unknown input. Unpriced, or a zero? | Unpriced | Second step of F1 |
+| IC-75 | An extended order that never fills, then an unknown input. Unpriced, or a zero? | Unpriced | As the row for 7b and 7c |
 | IC-93 | The adverse scenario after a fill beyond the stop can be the entry's own print. Let the formula stand? | It stands. The result of record is not touched | Second step of F1 |
 | IC-17 | When does a halt end for an order: at the recorded time, or when the notice could arrive? | At the recorded time | Second step of F1 |
 | F-B12 | How a code file's session counts outside its own table | Withheld | F0 |
+| `SSR` (new) | While a short-sale restriction is in force, may a strategy open a short? | Strategy A no, Strategy B yes, in the `-exec` files. Both are choices of this project | Second step of F1 |
+| `R2-GAP` (new) | A gap in the data whose cause is never found. Does it stop gate R2, or does that session stay unpriced? | Nothing. No program needs it before real data | Before R2 is judged |
 | Report figures | Hit rate, range and gap of unpriced sessions, break-even cost, a whole cell under `SX-adv`, what a suspect print is, and some breakdown choices have **no definition** | Not built | Before the first run that reports each |
 
 ## 5. What stays provisional
 
-- The fifteen settings of `CONFIGURATION_REGISTER.md`. H-01 to H-18 are unanswered. The register is now version 0.2, and you have reviewed version 0.1 only.
-- Every convention in `IC_IMPLEMENTATION_CONVENTIONS.md`. They are mine. Its section 19 says which of them a decision of yours could change.
+- The fifteen settings of `CONFIGURATION_REGISTER.md`. H-01 to H-18 are unanswered. The register is now version 0.3, and you have reviewed version 0.1 only.
+- Every convention in `IC_IMPLEMENTATION_CONVENTIONS.md`. They are mine. So are the fixed entries that the specification files call a choice of this project. Section 19 of the conventions says which of them a decision of yours could change.
 - Cases 7a to 7c, as above.
 
 ## 6. What to review for S1
 
-1. `CONFIGURATION_REGISTER.md`: row 14 and sections 3.1 and 3.2. They are new.
-2. `specs/rules/IC_IMPLEMENTATION_CONVENTIONS.md`: section 15 (the conflicts) first, then IC-63, IC-80, IC-87 and IC-94, then the rest of section 18, then the rest. Version 0.6.1 changed five conventions: these four and IC-83. Version 0.6.2 changed IC-94 once more.
-3. The nineteen files in `specs/`. Read one of each kind in full, for example `A1-paper.touch`, `A1-exec`, `B1-paper`, `B1-exec.text`, `A-nb2025` and `B1-code-py`. The others differ from them in the configuration block and in a few modules.
-4. `reports/REPORTING_REQUIREMENTS.md`, section 3: figures the specification asks for and does not define.
-5. `reports/REVIEW_MEMO_R10_1.md` and `REVIEW_MEMO_R10_1_SECOND_READING.md`: what the fresh reviewer found. The answers are in `reports/AUDIT_DISPOSITION.md`.
+1. The nineteen files in `specs/`. Read one of each kind in full, for example `A1-paper.touch`, `A1-exec`, `B1-paper`, `B1-exec.text`, `A-nb2025` and `B1-code-py`. The others differ from them in the configuration block, the reading and a few modules. **The reading and the table "Fixed entries" are where this version differs most from the last.** What that table calls a choice of this project is not in the papers. You accept it by passing S1, or you say what to change.
+2. SPEC §4.2 (module R-4.2): the three readings of a price above the band and below VWAP. You need not choose one for S1.
+3. `CONFIGURATION_REGISTER.md`: row 14, the meaning of SETTLED in section 2, and sections 3.1 and 3.2.
+4. `specs/rules/IC_IMPLEMENTATION_CONVENTIONS.md`: section 15 (the conflicts) first, then IC-63, IC-80, IC-87 and IC-94, then the rest of section 18, then the rest. Version 0.6.1 changed five conventions: these four and IC-83. Version 0.6.2 changed IC-94 once more. Version 0.6.3 changed IC-35 and one bullet of IC-94.
+5. `reports/REPORTING_REQUIREMENTS.md`, section 3: figures the specification asks for and does not define. Section 5: when each must be there. This version relaxed it.
+6. `08_independent_audit_v0.6.2/S1_AUDIT_REPORT.md`, and `reports/REVIEW_MEMO_R10_1.md` and `REVIEW_MEMO_R10_1_SECOND_READING.md`: what the reviewers found. The answers are in `reports/AUDIT_DISPOSITION.md`.
 
-S1 passes when you say that you have reviewed the specification files. It is not a freeze. It approves no setting and none of the conflicts in section 4.
+S1 passes when you say that you have reviewed the specification files. It is not a freeze. It approves no setting and none of the questions in section 4. The words are yours. To tie them to these files, name version 0.6.3 and the hash of `specs/MANIFEST.json`, which holds the hash of every file and module:
+
+`8417d5ef75c4ceb618bbc3ee055f13ae5b115c4ffd53bfb55f0ffa278077f369`
 
 ## 7. What waits for later gates
 
 | Gate | What |
 |---|---|
 | S6 | The run zone, trial ledger and output screening. Needs H-09. Not started |
-| F0 | Your answers to H-06, H-07, the H-08 structure, H-13, H-15 to H-18, F-B12, and the F0 rows of section 4 |
-| F1, step 1 | The missing report outputs that the paper, notebook and code files need. All of S3 to S5 again |
-| F1, step 2 | H-11, H-12, H-14, the other rows of section 4, the missing outputs of the `-exec` files |
+| F0 | Your answers to H-06, H-07, the H-08 structure, H-13, H-15 to H-18, F-B12, the F0 rows of section 4, and H-11 and H-12 for `B0-paper`, `B1-paper` and `B2-paper` |
+| F1, step 1 | All of S3 to S5 again, on the paper, notebook and code files with your answers in them |
+| F1, step 2 | H-14, H-11 and H-12 for the `-exec` files, and the other rows of section 4 apart from `R2-GAP` |
+| R2 | Your answer to `R2-GAP` |
+| The first run on real data | Six outputs that do not exist yet, and the definitions of 3.1 to 3.3 (`REPORTING_REQUIREMENTS.md` section 5). The other reports are due before the report that shows them |
 | R0 and later | Everything with real data. Not authorised |

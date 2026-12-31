@@ -155,11 +155,11 @@
   "ledger assertions on the second implementation": "only the engine writes the event ledger"
  },
  "specifications": {
-  "version": "0.6.2",
-  "manifest_sha256": "824eac8661ca5808e177d601be58dab5806f3a1ccffd4c1648d00d64ccf0d834",
-  "register_revision": "10.1.1",
-  "protocol_revision": "10.1.1"
+  "version": "0.6.3",
+  "manifest_sha256": "8417d5ef75c4ceb618bbc3ee055f13ae5b115c4ffd53bfb55f0ffa278077f369",
+  "register_revision": "10.1.3",
+  "protocol_revision": "10.1.3"
  },
- "program_sha256": "9f59c1756a814a2405edd3e87065aaa534628888f27693e87b4473083439c3a2",
+ "program_sha256": "e1b80840d5c1ffe9f7d58d6f387ed8b49378f17e2f55bd44c71b90f97fc2f6cd",
  "levels_and_settings": "every file at its default settings; each defined alternative alone; random combinations on the rare sets"
 }

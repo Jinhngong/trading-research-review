@@ -254,6 +254,8 @@ FROZEN = [
     ("window_not_checked", "config.py", '"window": (14,)', '"window": (14, 9)'),
     ("rounding_not_checked", "config.py", "        if k not in read and v not in allowed.get(k, ()):",
      '        if k not in read and k != "rounding" and v not in allowed.get(k, ()):'),
+    ("entry_levels_not_checked", "config.py", '        "vol_target"}\n',
+     '        "vol_target", "entry_levels"}\n'),
 ]
 # IC-94: one label, one state; the keys inside an entry; what `fixed` follows.
 FROZEN += [
@@ -312,6 +314,8 @@ FROZEN += [
      "independent"),
     ("second_program_takes_what_is_empty_for_null", "frozen.py", "if fields is not None:",
      "if fields:", "independent"),
+    ("second_program_takes_a_level_not_built", "frozen.py", 'entry_levels=[["E0", "E1", "E2"]]',
+     'entry_levels=[["E0", "E1", "E2"], ["E0", "E1", "E2", "EQ"]]', "independent"),
 ]
 KNOWN_GAP = {"python_rounds_half_up": "not testable: B-10 avoids the exact half"}
 

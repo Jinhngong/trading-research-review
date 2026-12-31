@@ -1,6 +1,6 @@
 # Triage log, synthetic prototype
 
-**Prototype, provisional configuration.** 28 to 30 December 2026. Synthetic data only. Nothing here is a research result.
+**Prototype, provisional configuration.** 28 to 31 December 2026. Synthetic data only. Nothing here is a research result.
 
 R9 §9.1 step 5 asks for exactly one cause per mismatch: **specification** (the text allowed two readings), **fixture** (the expected output was wrong) or **implementation** (the code did not follow the text). A specification cause is fixed in the text, never in a fixture and never by making one program copy the other.
 
@@ -106,6 +106,19 @@ Found in the pass that answers your review of the published version 0.6.1, commi
 | T-61 | Tests | Each validator was tested, and no test put the same case to all of them | Test | `tests/validators.py`: 3,366 cases, one verdict required from the engine, the independent program, the schema (for the block) and the checker. On the published version 1,643 of them fail. `tests/frozen_values.py` puts the same cases into files and runs both programs on them. Five new planted faults, three in the engine and two in the independent program |
 | T-62 | IC-94, first draft of 0.6.2, points AMB-70 and AMB-71 | It did not say what counts as white space and as case beyond A to Z, or which `spec_id` decides whether a file is an `-exec` file: the ID of the run, or the key in the file | Specification, found by the second implementer | IC-94 states both, the way both programs had them. For the independent program, agreement on these two is agreement on its own reading |
 
+Found in the audit of version 0.6.2 (`08_independent_audit_v0.6.2/S1_AUDIT_REPORT.md`, items of its section C), corrected in specification version 0.6.3 and revision 10.1.3:
+
+| # | Where | What was wrong | Cause | What was done |
+|---|---|---|---|---|
+| T-63 | Engine against independent, item 22 | The engine took any list in `entry_levels`. A file that named the level `EQ`, which nobody built, ran, and a run that asked for `EQ` got the prices of `E1` under that name. The independent program stopped. No file ever had such a list | Implementation (engine). IC-94 covers every value of `fixed`, and the engine had this key among those it reads from the file | The engine compares the list with the one it implements. IC-94 says that a list counts as one value. 76 cases in `tests/validators.py`, 70 more in `tests/frozen_values.py`, two planted faults. The engine of version 0.6.2 accepts all 70 wrong lists |
+| T-64 | SPEC §4.2, §4.4, §4.7, DEC H-06, item 1 | The register said that the SPY paper does not cover a price above the band and below VWAP. Its Figure 5(b) shows one, with no new order | Text, a false statement about a source | The words of the paper and the figure are both cited, and three readings are listed. No reading is chosen. No rule, fixture or program changed |
+| T-65 | SPEC §4.7, `REPORTING_REQUIREMENTS.md` 2.7, item 2 | The planned comparison put round trips beside the paper's trade counts, which are almost certainly orders | Text | Three counts are defined. Orders are compared with the paper |
+| T-66 | SPEC, VAL, DEC, DATA, this folder's registers, items 3 to 18 | Facts missing or stated too strongly, and choices of this project without a label | Text | Revision 10.1.3, tags `[AD1]` and `[AD2]`. The specification files print the basis of every fixed entry |
+| T-67 | VAL §1, `REPORTING_REQUIREMENTS.md` section 5, items 19 and 20 | H-11 and H-12 were asked after three files that carry them had been frozen and run. The reporting list held F1 and R4 up for reports that VAL does not ask for there | Text, conflict between two files | H-11 and H-12 are asked at F0 for those three files. A definition is due before the first run that reports it, a report before it is issued |
+| T-68 | VAL §1, row R2, item 21 | The list of artefacts left out the calendar, the splits and the dividends. A gap that nobody can explain could be read as failing the gate or as passing it | Text | The list is complete. The gap is your question, `R2-GAP` in DEC |
+| T-69 | VAL §3, assertion 18, second sentence | How an unresolved session of a code file counts rests on F-B12. VAL names only assertion 21 as waiting for it, and the causality report's list of what was not run does the same. The programs hold the figure back, as they should. `S-9` tests the part that does not wait: a processed unresolved day makes the class `incomplete` | Text | **Open.** `GATE_STATUS.md` names it. The wording waits for the next change of VAL, so that the reviewed files keep their hashes |
+| T-70 | VAL §3, test "Calendar" | It asks for an expected-behaviour row for an unscheduled close, and VAL §2 has none by that name. SPEC §4.5 says that a day of an announced closure is no session. No text says which closing time the calendar holds when a session ends early without notice. No such day is named in the package's sources | Text | **Open.** To be stated before the calendar is built for R2. A halt in force to the close is tested (A-40, S-15) |
+
 No mismatch was put down to a fixture that did not follow the text it was written from. One question from the supplementary fixtures (S-8, the size rule at a tie) was closed in IC-30.
 
 ## 2. What the text left open
@@ -123,7 +136,7 @@ Two passages disagree. One reading is built. None is settled. Since revision 10.
 | IC-73 | The observed range. VAL §8.5: "the priced sessions of the same cell". The same section keeps later zeros out of every descriptive figure | Sessions before the first unpriced one | Two figures of an incomplete cell change |
 | IC-75 | Strategy B, `SG-nextbar` or `nextbar_fill`. An order that never fills works to the close, so the result is a certain zero (the principle of SPEC §2.7). A later unknown input leaves any other session unpriced | Unpriced | A few sessions become zeros, in these two sensitivities only |
 | IC-83, 7a | Nothing trades from the entry to the close. SPEC §2.6 prices the exit at the close of the latest bar, which is the entry's own. VAL §3 assertion 7 forbids that | SPEC §2.6, with the flag `scheduled_exit_carried` | Such sessions would need another price or no return |
-| IC-83, 7b and 7c | An extended order fills at the open of a bar, and that bar's close prices the exit: the scheduled exit, or a signal exit of a Strategy B paper file. VAL §3 assertion 7 forbids that | The prices SPEC gives | No fill, or no return, for such an order. Sensitivity runs only |
+| IC-83, 7b and 7c | An extended order fills at the open of a bar, and that bar's close prices the exit: the scheduled exit, or a signal exit of a Strategy B paper file. VAL §3 assertion 7 forbids that | The prices SPEC gives | No fill, or no return, for such an order. Sensitivity runs, and the result of record under `nextbar_fill` |
 | IC-91 | A halt begins inside the last minute and is in force at the close. If nothing printed in that minute, its class is `G-notrade`. SPEC §2.6, first row of the scheduled-exit table: no return when a halt is in force at the close. Second row: the carried price. If something printed, the bar exists and no row is reached | Priced, by the class or by the bar | Such sessions become unpriced |
 | IC-93 | SPEC §2.3 gives `SX-adv` as the worse of the fill bar's low and the next open. The same section, and VAL A-16, say the entry print is never the exit price | The formula | The adverse figure needs another definition. The result of record does not change |
 | IC-17 | VAL §3, assertion 6: a halt notice counts from its arrival. Nothing says whether the end of a halt is such a notice | The recorded end, with no delay | Some orders are not sent |
@@ -132,13 +145,12 @@ Two passages disagree. One reading is built. None is settled. Since revision 10.
 ## 4. Gaps in the register for its next revision
 
 - Both notebooks' share count, the five-row test, the direction and entry lines and the short-side expressions are not in SPEC §1.3 (IC-04, IC-05, IC-43, IC-44).
-- SPEC has no short-sale rule for Strategy B.
 - SPEC gives `Paper cost` no value for `s_stop` (IC-34).
 - VAL B-46 names a field `vol_window_source_dates`. The interface calls it `vol_dates`.
 - VAL B-40 lists the unresolved code-file sessions as `s+1` to `s+16`. IC-41 also makes `s` unresolved.
 - VAL B-58 says `literal_input_status` is `resolved` on every day. The file's first day has no status, because it is not processed.
 
-These are notes for a later revision. Revisions 10.1 and 10.1.1 did not take them up: none changes a result, and your review asked for other points. Two notes that stood here are done. The register now lists `target_R` and three sensitivities that are not built (its sections 3.1 and 3.2). VAL §8.1 now names the report figures that have no definition.
+These are notes for a later revision. Revisions 10.1, 10.1.1 and 10.1.3 did not take them up: none changes a result. Three notes that stood here are done. SPEC §4.6 now has the short-sale rule of Strategy B (F-BX5). The register now lists `target_R` and three sensitivities that are not built (its sections 3.1 and 3.2). VAL §8.1 now names the report figures that have no definition.
 
 ## 5. Limits
 

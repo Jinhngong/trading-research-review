@@ -31,8 +31,9 @@ PARTS = {                                               # name: (what it shows, 
                "wrong labels, contradictions and wrong blocks are planted",
                "tools/check_states.py", 4),
     "validators": ("Both programs, the schema and the state checker give one verdict on every "
-                   "form of `manifest_fields` and on every spelling of a label (IC-94)",
-                   "tests/validators.py", 5),
+                   "form of `manifest_fields` and on every spelling of a label, and both programs "
+                   "on every list of entry levels (IC-94)",
+                   "tests/validators.py", 7),
     "forms": ("Fixture files have the required form", "tools/check_fixtures.py", -1),
     "fixtures-engine": ("Expected outputs of the fixtures, primary engine",
                         "tools/run_fixtures.py --impl engine --workers 6 "

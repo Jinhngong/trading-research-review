@@ -1,6 +1,6 @@
 # What was done about the audit findings
 
-**Prototype, provisional configuration.** 28 December 2026, brought up to date on 29 December after your review R10.1 and on 30 December after your reviews of the published revision 10.1 and of the published version 0.6.1. Part 1 answers `AUDIT_MEMO.md`, the audit of 28 December. Part 2 answers `REVIEW_MEMO_R10_1.md`, the fresh review of 29 December. Part 3 answers `REVIEW_MEMO_R10_1_SECOND_READING.md`, the same reviewer's reading of the corrections of part 2. None found anything blocking. The corrections were made by the engine's author.
+**Prototype, provisional configuration.** 28 December 2026, brought up to date on 29 December after your review R10.1 on 30 December after your reviews of the published revision 10.1 and of the published version 0.6.1, and on 31 December after the audit of version 0.6.2. Part 1 answers `AUDIT_MEMO.md`, the audit of 28 December. Part 2 answers `REVIEW_MEMO_R10_1.md`, the fresh review of 29 December. Part 3 answers `REVIEW_MEMO_R10_1_SECOND_READING.md`, the same reviewer's reading of the corrections of part 2. None found anything blocking. The corrections were made by the engine's author.
 
 ## Part 1. The audit of 28 December
 
@@ -92,8 +92,41 @@ The reviewer read the corrections of part 2 and judged five fixed (RV-02, RV-04,
 
 **What the published version did with the new cases.** Of 3,366 cases, 1,643 did not get the right verdict from all. The engine accepted 65 forms of `manifest_fields` that it must refuse, and stopped 25 others with an error that was not its own. The schema accepted 38 and the state checker 38. The independent program accepted 1,440 labels that have the name of another one: all those with white space around the name. The engine and the checker accepted 56, all with a letter that only case folding treats as an `s`.
 
+## Part 6. The audit of version 0.6.2, 30 December, and your words "Make the corrections", 31 December
+
+The report is `08_independent_audit_v0.6.2/S1_AUDIT_REPORT.md`. Its section C lists 22 corrections. All are made, in one batch: specification version 0.6.3, with revision 10.1.3 of the package. Every changed passage of folder 06 is in `FINAL_CORRECTION_ADDENDUM_R10_1_3.md`, with before and after.
+
+| Correction | Done in |
+|---|---|
+| 1. The state above the band and below VWAP | SPEC §4.2, §4.4, §4.7; DEC H-06; evidence register, B4; the reading of `B1-paper`, `B2-paper` and the two `.text` files |
+| 2. The paper's "trades" are orders | SPEC §4.7, §6 item 8; `REPORTING_REQUIREMENTS.md` 2.7; the reading of the three Strategy B paper files |
+| 3. The halts of March 2020 | SPEC §6 item 25; VAL §8.5; DEC H-13; DATA §2; CHECK 2.10 |
+| 4. Figures 3 and 6 of the ORB paper | SPEC §1.1, §6 item 23; DEC, "Not decisions"; evidence register, A4 |
+| 5. The monthly table on p.31 of the SPY paper | SPEC §4.7; the reading of `B2-paper` |
+| 6. The free second source misses the first window | DATA §2, §3.2; DEC H-02, H-03, H-13, H-15 |
+| 7. 0.13 is after commission | VAL §8.3 |
+| 8. The risk-free rate is coded as 0 | SPEC §1.3; VAL §8.1 |
+| 9. The counts of conventions and conflicts | Evidence register, C5 and C6 |
+| 10. As-traded prices are our choice | SPEC §0, §1.1 (F-A12), §1.2, §4.4 (F-B14), §6 item 26; VAL §4; evidence register, A12 and B17; the reading of the seven paper files |
+| 11. The fill price of the Strategy B paper files is our choice | SPEC §4.4 (F-B13); evidence register, B16; the reading of the three files |
+| 12. The basis of every fixed entry | `tools/build_specs.py`; the table "Fixed entries" in all nineteen files; `CONFIGURATION_REGISTER.md` §2 |
+| 13. The half-hour stop | SPEC §4.1; evidence register, B5a |
+| 14. The two short-sale rules | SPEC §2.3 (F-AX7), §4.6 (F-BX5), §6 item 5; IC-35; DEC, question `SSR`; CHECK 4.7; `CONFIGURATION_REGISTER.md` §3.2; the reading of the six `-exec` files |
+| 15. The lower commission tier | The reading of `B2-paper`; evidence register, B19 |
+| 16. The notebooks' results, samples and second mode; which rule wins | SPEC §0, §1.3, §1.4; the reading of `A-nb2025` and `A-nb2026` |
+| 17. The sample dates and the 1,795 trades | SPEC §1.1; the reading of the four Strategy A paper files |
+| 18. `R_budget` under another cap | SPEC §1.5; the reading of `A1-exec` and `A2-exec` |
+| 19. H-11 and H-12 at F0 | VAL §1; SPEC §6; DEC; CHECK 1.5, 1.14, 4.9; `GATE_STATUS.md` |
+| 20. When a definition and a report are needed | VAL §1; `REPORTING_REQUIREMENTS.md`; the conventions, section 20 |
+| 21. Gate R2 | VAL §1; SPEC §2.5, §6 item 27; DEC, question `R2-GAP`; CHECK 1.13, 5.2 |
+| 22. The engine refuses an entry level that nobody built | `engine/config.py`; IC-94; `tests/`. T-63 |
+
+**What did not change.** No trading rule, no setting, no default, no alternative, no fixture and no expected figure. The configuration block of every file is the one of version 0.6.2, apart from the version and the hashes. The independent program and the fixtures were not edited.
+
+**What this relaxes.** Correction 20 takes away a block that I had written into the reporting list: F1 no longer waits for the reports. VAL never asked for it. The reports that keep a headline figure off an incomplete result still come before the first run on real data.
+
 ## Not covered
 
-- No reviewer has read the corrections of part 5. Your review of the published version 0.6.1 came after parts 3 and 4, and raised the two points of part 5. The tests, the planted faults, the fixtures and the second program were run on them.
+- No reviewer has read the corrections of part 6. The audit of 30 December read version 0.6.2, so it covered those of parts 3 to 5. The tests, the planted faults, the fixtures and the second program were run on them.
 - Both reviewers, the fixture authors and both programs come from the same kind of model. The reviews are separate readings, **not a genuinely independent verification**. That needs a person, or a differently built system, reading the papers and the published code.
 - The separation of the second implementer was by instruction and by an own folder. The project folder was not locked. The transcripts show that it opened nothing there. They cannot show more than that.

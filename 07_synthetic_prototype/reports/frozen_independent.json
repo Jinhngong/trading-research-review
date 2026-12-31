@@ -1,13 +1,13 @@
 {
  "label": "prototype, provisional configuration; synthetic",
  "implementation": "independent",
- "changed_values": 8724,
+ "changed_values": 8794,
  "ignored": 0,
  "how": {
   "another result": 89,
   "allowed, and the same result": 1155,
   "refused": 141,
-  "stopped": 7339
+  "stopped": 7409
  },
  "rows": [
   {
@@ -1659,6 +1659,108 @@
    "key": "another name under not_built, the name after a comma: settings.opening_gap_record, other, unpriced_any",
    "value": null,
    "outcome": "allowed, and the same result"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "entry levels not built, a level left out, E0: fixed.entry_levels",
+   "value": [
+    "E1",
+    "E2"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "entry levels not built, a level left out, E1: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E2"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "entry levels not built, a level left out, E2: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "entry levels not built, a level that is not built in place of the last, EQ: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "EQ"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "entry levels not built, a level that is not built in place of the last, no file says this: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "no file says this"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "entry levels not built, a level that is not built, EQ: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "E2",
+    "EQ"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "entry levels not built, a level that is not built, no file says this: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "E2",
+    "no file says this"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "entry levels not built, a level twice: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "E2",
+    "E2"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "entry levels not built, a text: fixed.entry_levels",
+   "value": "E0",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "entry levels not built, another order: fixed.entry_levels",
+   "value": [
+    "E2",
+    "E1",
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A1-exec",
+   "key": "entry levels not built, no level: fixed.entry_levels",
+   "value": [],
+   "outcome": "stopped: SpecError"
   },
   {
    "spec": "A1-exec",
@@ -10013,6 +10115,108 @@
    "key": "another name under not_built, the name after a comma: settings.opening_gap_record, other, unpriced_any",
    "value": null,
    "outcome": "allowed, and the same result"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "entry levels not built, a level left out, E0: fixed.entry_levels",
+   "value": [
+    "E1",
+    "E2"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "entry levels not built, a level left out, E1: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E2"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "entry levels not built, a level left out, E2: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "entry levels not built, a level that is not built in place of the last, EQ: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "EQ"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "entry levels not built, a level that is not built in place of the last, no file says this: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "no file says this"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "entry levels not built, a level that is not built, EQ: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "E2",
+    "EQ"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "entry levels not built, a level that is not built, no file says this: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "E2",
+    "no file says this"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "entry levels not built, a level twice: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "E2",
+    "E2"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "entry levels not built, a text: fixed.entry_levels",
+   "value": "E0",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "entry levels not built, another order: fixed.entry_levels",
+   "value": [
+    "E2",
+    "E1",
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "A2-exec",
+   "key": "entry levels not built, no level: fixed.entry_levels",
+   "value": [],
+   "outcome": "stopped: SpecError"
   },
   {
    "spec": "A2-exec",
@@ -23554,6 +23758,110 @@
   },
   {
    "spec": "B1-exec.code",
+   "key": "entry levels not built, a level left out, E0: fixed.entry_levels",
+   "value": [
+    "E1"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "entry levels not built, a level left out, E1: fixed.entry_levels",
+   "value": [
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "entry levels not built, a level that is not built in place of the last, E2: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E2"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "entry levels not built, a level that is not built in place of the last, EQ: fixed.entry_levels",
+   "value": [
+    "E0",
+    "EQ"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "entry levels not built, a level that is not built in place of the last, no file says this: fixed.entry_levels",
+   "value": [
+    "E0",
+    "no file says this"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "entry levels not built, a level that is not built, E2: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "E2"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "entry levels not built, a level that is not built, EQ: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "EQ"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "entry levels not built, a level that is not built, no file says this: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "no file says this"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "entry levels not built, a level twice: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "E1"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "entry levels not built, a text: fixed.entry_levels",
+   "value": "E0",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "entry levels not built, another order: fixed.entry_levels",
+   "value": [
+    "E1",
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
+   "key": "entry levels not built, no level: fixed.entry_levels",
+   "value": [],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.code",
    "key": "entry_levels",
    "value": [
     "E0"
@@ -28575,6 +28883,110 @@
    "key": "another name under not_built, the name after a comma: settings.window_rule, other, W-substitute",
    "value": null,
    "outcome": "allowed, and the same result"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "entry levels not built, a level left out, E0: fixed.entry_levels",
+   "value": [
+    "E1"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "entry levels not built, a level left out, E1: fixed.entry_levels",
+   "value": [
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "entry levels not built, a level that is not built in place of the last, E2: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E2"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "entry levels not built, a level that is not built in place of the last, EQ: fixed.entry_levels",
+   "value": [
+    "E0",
+    "EQ"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "entry levels not built, a level that is not built in place of the last, no file says this: fixed.entry_levels",
+   "value": [
+    "E0",
+    "no file says this"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "entry levels not built, a level that is not built, E2: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "E2"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "entry levels not built, a level that is not built, EQ: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "EQ"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "entry levels not built, a level that is not built, no file says this: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "no file says this"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "entry levels not built, a level twice: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "E1"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "entry levels not built, a text: fixed.entry_levels",
+   "value": "E0",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "entry levels not built, another order: fixed.entry_levels",
+   "value": [
+    "E1",
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B1-exec.text",
+   "key": "entry levels not built, no level: fixed.entry_levels",
+   "value": [],
+   "outcome": "stopped: SpecError"
   },
   {
    "spec": "B1-exec.text",
@@ -38567,6 +38979,110 @@
    "key": "another name under not_built, the name after a comma: settings.window_rule, other, W-substitute",
    "value": null,
    "outcome": "allowed, and the same result"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "entry levels not built, a level left out, E0: fixed.entry_levels",
+   "value": [
+    "E1"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "entry levels not built, a level left out, E1: fixed.entry_levels",
+   "value": [
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "entry levels not built, a level that is not built in place of the last, E2: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E2"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "entry levels not built, a level that is not built in place of the last, EQ: fixed.entry_levels",
+   "value": [
+    "E0",
+    "EQ"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "entry levels not built, a level that is not built in place of the last, no file says this: fixed.entry_levels",
+   "value": [
+    "E0",
+    "no file says this"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "entry levels not built, a level that is not built, E2: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "E2"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "entry levels not built, a level that is not built, EQ: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "EQ"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "entry levels not built, a level that is not built, no file says this: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "no file says this"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "entry levels not built, a level twice: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "E1"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "entry levels not built, a text: fixed.entry_levels",
+   "value": "E0",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "entry levels not built, another order: fixed.entry_levels",
+   "value": [
+    "E1",
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.code",
+   "key": "entry levels not built, no level: fixed.entry_levels",
+   "value": [],
+   "outcome": "stopped: SpecError"
   },
   {
    "spec": "B2-exec.code",
@@ -43939,6 +44455,110 @@
    "key": "another name under not_built, the name after a comma: settings.window_rule, other, W-substitute",
    "value": null,
    "outcome": "allowed, and the same result"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "entry levels not built, a level left out, E0: fixed.entry_levels",
+   "value": [
+    "E1"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "entry levels not built, a level left out, E1: fixed.entry_levels",
+   "value": [
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "entry levels not built, a level that is not built in place of the last, E2: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E2"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "entry levels not built, a level that is not built in place of the last, EQ: fixed.entry_levels",
+   "value": [
+    "E0",
+    "EQ"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "entry levels not built, a level that is not built in place of the last, no file says this: fixed.entry_levels",
+   "value": [
+    "E0",
+    "no file says this"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "entry levels not built, a level that is not built, E2: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "E2"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "entry levels not built, a level that is not built, EQ: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "EQ"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "entry levels not built, a level that is not built, no file says this: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "no file says this"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "entry levels not built, a level twice: fixed.entry_levels",
+   "value": [
+    "E0",
+    "E1",
+    "E1"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "entry levels not built, a text: fixed.entry_levels",
+   "value": "E0",
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "entry levels not built, another order: fixed.entry_levels",
+   "value": [
+    "E1",
+    "E0"
+   ],
+   "outcome": "stopped: SpecError"
+  },
+  {
+   "spec": "B2-exec.text",
+   "key": "entry levels not built, no level: fixed.entry_levels",
+   "value": [],
+   "outcome": "stopped: SpecError"
   },
   {
    "spec": "B2-exec.text",

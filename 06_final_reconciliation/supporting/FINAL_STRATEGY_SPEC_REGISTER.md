@@ -29,6 +29,8 @@ This file supersedes `STRATEGY_SPEC_AUDIT.md` (Medium) and `HIGH_STRATEGY_SPEC_C
 
 **Revision 10.1.1, 30 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10_1_1.md`, after your review of the published revision 10.1; tag `[AC1]`. No trading rule and no decision status changed, and nothing is approved. Revision 10.1 is kept in `revision_10_1_2026-12-29/`.
 
+**Revision 10.1.3, 31 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10_1_3.md`, after the audit of specification version 0.6.2 (`08_independent_audit_v0.6.2/`) and your words "Make the corrections"; tags `[AD1]` to `[AD3]`. No trading rule and no decision status changed, and nothing is approved. Revision 10.1.1 is kept in `revision_10_1_1_2026-12-30/`. Revision 10.1.2 changed the prototype folder only.
+
 Evidence labels: **DIRECT** (I read the page, code or rule myself), **AGENT** (a research helper read it and returned pinpoints), **AUTHOR** (authors' claim), **INFERENCE** (my reasoning), **FILL-IN** (a rule the source does not state, which the spec must state anyway).
 
 ---
@@ -38,12 +40,14 @@ Evidence labels: **DIRECT** (I read the page, code or rule myself), **AGENT** (a
 | Term | Meaning |
 |---|---|
 | Time | US Eastern. A one-minute bar is named by its start: bar `09:30` covers 09:30:00.000 to 09:30:59.999 and is complete at 09:31:00 |
-| `O, H, L, C, V` | That bar's open, high, low, close and volume. Prices are as-traded (unadjusted) |
+| `O, H, L, C, V` | That bar's open, high, low, close and volume. Prices are as-traded (unadjusted). For the paper files that is a fill-in, because neither paper says whether its prices were adjusted: F-A12 (§1.1) and F-B14 (§4.4) `[AD2]` |
 | Session | A regular NYSE trading day from an exchange calendar. `T_close` is 16:00 or the early-close time. The last regular bar starts at `T_close − 1 min`. Bars a vendor reports outside the calendar session are excluded before anything is computed |
 | `A` | Account equity at the previous session's close, in the file's own simulation. It has a value only while `equity_status = known`; §0.3 says what happens when it has none `[U3]` |
 | `d` | Trade side: `+1` long, `−1` short |
 | tick | $0.01 |
 | Opening range | Always built from the five one-minute bars 09:30 to 09:34 by clock time. Both author notebooks build it from one-minute bars (DIRECT). The paper names its data source, "aggregated data" from Interactive Brokers (p.6, DIRECT), and does not state the bar size `[Z7]` |
+
+**Which rule wins in a notebook or code file `[AD2]`.** These files follow their source. Where the source handles rows in another way than the rows *Session* and *Opening range* of this table say, the source wins (§1.3, §4.4, §4.10). In the two notebook files the opening range is the first five rows of the day, whatever their clock time, and only `A-nb2026` removes the rows after an early close. In the code files the rows that a vendor reports after an early close are used.
 
 ### 0.1 Run classes
 
@@ -193,18 +197,21 @@ Fill-ins. The paper states none of these.
 | F-A7 | Gap through the target | Bar open | Both notebooks |
 | F-A8 | Same bar | Stop first | Both notebooks |
 | F-A9 | End-of-day price | Last regular one-minute close | Both notebooks |
-| F-A10 | Early closes | Calendar close | Paper silent; it traded all 1,795 sessions |
+| F-A10 | Early closes | Calendar close | Paper silent. That it traded on every session is an inference from its count of 1,795, below `[AD2]` |
 | F-A11 | Minimum stop distance | **None** | Not in the paper or either notebook |
+| F-A12 | Price adjustment `[AD2]` | As-traded (unadjusted) one-minute bars | Paper silent: its Table 1 (p.6) and the text beside it name the data source and say nothing about splits. Both notebooks ask for unadjusted one-minute bars. Figure 6 (p.12) suggests split-adjusted TQQQ prices (§1.2) |
 
 Points the table left unstated, added in revision 9 `[Z2]`:
-- *Losses and gains beyond the level.* The paper says of its daily results that the largest loss was capped at −1R, a little more with commissions, and that gains were capped at 10R (p.8, DIRECT). Read literally, that is an exit at the stop or the target level. F-A5 and F-A7 price a bar that opens beyond the level at that bar's open, so a loss can exceed 1R and a gain can exceed 10R. Their basis is the two notebooks, and neither is the paper's code (§1.3). How the paper's own backtest priced such a bar is not stated: SOURCE LIMITATION. F-A5 and F-A7 are kept. A fill at the level is the alternative. It is not registered. The R3 reconciliation counts the exits that F-A5 and F-A7 price away from the level, so the size of the difference is known.
+- *Losses and gains beyond the level.* The paper says of its daily results that the largest loss was capped at −1R, a little more with commissions, and that gains were capped at 10R (p.8, DIRECT). Read literally, that is an exit at the stop or the target level. F-A5 and F-A7 price a bar that opens beyond the level at that bar's open, so a loss can exceed 1R and a gain can exceed 10R. Their basis is the two notebooks, and neither is the paper's code (§1.3). How the paper's own backtest priced such a bar is not stated: SOURCE LIMITATION. Two of its figures bear on the point and do not settle it `[AD1]`. In Figure 3 (QQQ, p.8) 673 days end in a full stop-out, and one day goes to −2R or beyond. By its place on the axis it is about the 1,057th; if the axis counts sessions, that is 16 March 2020. In Figure 6 (TQQQ, p.12) one day is at about −1.5R, about 24 December 2019. No gain in either figure is above 10R. One such day in each figure rules out an exit exactly at the level on every trade. An overshoot of a cent or two is smaller than one pixel, so the figures do not confirm F-A5 either. (Measured on the rendered pages: INFERENCE.) F-A5 and F-A7 are kept. A fill at the level is the alternative. It is not registered. The R3 reconciliation counts the exits that F-A5 and F-A7 price away from the level, so the size of the difference is known.
 - *Three readings in the block above are fill-ins.* The share count is rounded down: the paper's formula takes the integer part (`int`, p.5), which is the same thing for a positive number. The first session of the sample is traded; both notebooks skip theirs. The exit scan reads one-minute bars and includes the entry bar. None of the three is stated on p.5.
-- *1,795.* The paper gives 1,795 as its number of trades (p.8). A calendar count of the sample's sessions gives the same number (INFERENCE). That is why F-A10 reads it as a trade on every session.
+- *1,795.* The paper gives 1,795 as its number of trades (p.8). A calendar count of the sample's sessions gives the same number (INFERENCE). That is why F-A10 reads it as a trade on every session. A run of the stated rules should show fewer trades. A first candle that closes where it opened opens no position (p.5), and halts covered opening minutes on 9 and 16 March 2020 (§6 item 25). A small shortfall is expected and is not an error `[AD2]`.
 - *A bar missing after the entry.* §2.6 was written for the `-exec` files. Until revision 9 no rule said what a paper file does when a bar is missing during the exit scan or at the last regular bar. The provisional rule is in §2.6 (FILL-IN F-AX6), pending your decision H-18.
 
 ### 1.2 `A2-paper` (both target variants)
 
-Identical rules, written out in full in its own file, with every price from TQQQ's own one-minute bars, including the direction. The 4× cap is kept because the paper used it. As-traded prices; splits handled through a corporate-action table (five forward splits fall in or after the sample; dates are relayed and must be confirmed from ProShares before freezing).
+Identical rules, written out in full in its own file, with every price from TQQQ's own one-minute bars, including the direction. The 4× cap is kept because the paper used it. As-traded prices (FILL-IN F-A12 `[AD2]`); splits handled through a corporate-action table (five forward splits fall in or after the sample; dates are relayed and must be confirmed from ProShares before freezing).
+
+**A possible cause of a difference `[AD2]`.** The paper does not say which TQQQ prices it used. In its Figure 6 (p.12) the full stop-outs run past −1R by more in 2016 than in later years. A commission fixed in dollars a share has that effect when the share price is low, which is what split-adjusted TQQQ prices of 2016 are. That is an INFERENCE from a figure, and nothing was run to test it. If it is right, a run on as-traded prices pays less commission in the early years and could end up to about a fifth higher than the paper's result (rough estimate). VAL §4 lists it among the causes. F-A12 is kept.
 
 ### 1.3 `A-nb2025` and `A-nb2026` — as coded (DIRECT)
 
@@ -225,7 +232,8 @@ Read again for revision 9 `[Z2]` (DIRECT; static reading, nothing was run):
 - *Levels are rebuilt from a ratio.* Both notebooks compute `stop = abs(low / entry − 1)` for a long and then `stop_price = entry * (1 − stop)` and `target_price = entry * (1 + target_R * stop)`, in double-precision arithmetic. The rebuilt level can differ from the decimal level in the last binary digit: with an entry of 100 and a low of 99 the coded target is 110.00000000000001 (arithmetic checked for this revision; no strategy code was run). A notebook file reproduces these expressions in doubles, in the coded order. A high exactly at the decimal target can therefore fail the 2026 notebook's touch test. Fixtures for notebook files state each level as the coded expression gives it (VAL A-8).
 - *Text against code in the 2026 notebook.* Its description says there is no profit target. Its code sets `target_R_HL = 10`. The code governs for `A-nb2026`.
 - *What the 2025 notebook says of itself.* It says it was written to replicate the original MATLAB code (AUTHOR). This package has not verified that.
-- *Their Sharpe ratio.* Both compute the mean daily return over the population standard deviation (`ddof=0`), times √252. The 2025 notebook subtracts a risk-free term first; the 2026 notebook does not. VAL §8.1 says how this package reports beside it `[Z4]`.
+- *Their Sharpe ratio.* Both compute the mean daily return over the population standard deviation (`ddof=0`), times √252. The 2025 notebook subtracts a risk-free term first and sets that rate to 0, so its figure is what it would be without the term `[AD1]`. The 2026 notebook has no such term. VAL §8.1 says how this package reports beside it `[Z4]`.
+- *Samples, vendors and a second mode `[AD2]`.* The 2025 notebook runs from 1 January 2016 to 21 February 2025 on Polygon bars, the 2026 notebook from 1 January 2016 to 20 April 2026 on Alpaca bars. The 2026 notebook also runs a second mode: a stop of 5% of the 14-day average true range, and no target (cell 16). `A-nb2026` covers the first mode only, with the stop at the end of the opening range and the target at ten times its distance. A curve or a table of the second mode is not a target for it.
 
 ### 1.4 Replication targets (AUTHOR)
 
@@ -244,6 +252,18 @@ Further points read from the paper for revision 9 `[Z7]` (DIRECT):
 - Secondary targets: 51% of the 1,795 trades were long (p.8); the leverage cap held the exposure below the 1% size on about 60% of QQQ trades (p.10) and on about 10% of TQQQ days (p.11).
 - 0.13 and 0.18 are net of the paper's commission, which is its only cost.
 
+**The 2025 notebook's own published results `[AD2]`** (AUTHOR; read from the saved copy of its article page). They are the only published figures for `A-nb2025`: 1 January 2016 to 21 February 2025, Polygon bars, no target.
+
+| Final equity from $25,000 | Total return | Return a year | Volatility | Sharpe ratio | Maximum drawdown |
+|---|---|---|---|---|---|
+| $606,941.49 | 2,327.77% | 41.90% | 39.90% | 1.067 | −37.09% |
+
+| Year | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025, to 21 February |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Return, % | 92.20 | 11.55 | 89.84 | 50.16 | 12.85 | 44.14 | 32.63 | 13.12 | 33.16 | 22.23 |
+
+Only the returns of 2016 to 2022 lie wholly inside window W1, which ends on 17 February 2023. The totals do not. Those seven years compound to about 1,219% (my multiplication of rounded figures).
+
 ### 1.5 Two R units
 
 | Name | Definition | Use |
@@ -251,7 +271,7 @@ Further points read from the paper for revision 9 `[Z7]` (DIRECT):
 | `R_budget` | `(A_today − A) / (0.01 · A)` | The paper's unit (p.8, where daily results are normalised by `$R`; that this is 1% of the equity at the previous close follows from the sizing rule and is INFERENCE `[Z7]`). Used for comparison with 0.13 and 0.18 and for power calculations |
 | `R_stop` | `( d·(P_exit − P_fill) − costs per share ) / R_real` | Per-trade diagnostic. Undefined when `R_real ≤ 0` |
 
-They coincide, up to the rounding of the share count, only when the leverage cap does not bind `[Z7]`. No document in this package uses a bare "R".
+They coincide, up to the rounding of the share count, only when the leverage cap does not bind `[Z7]`. The cap changes `R_budget`: where it binds, the position is smaller than 1% of equity at risk, and so are the gain and the loss in this unit. A mean in `R_budget` from an `-exec` file, whose cap differs from the paper's 4, is therefore not comparable with the paper's 0.13 and 0.18 `[AD2]`. No document in this package uses a bare "R".
 
 ---
 
@@ -373,7 +393,7 @@ Size              N = floor( min( 0.01·A / R_plan , cap_d · A / P_ref ) )     
 
 **Participation.** No volume-based sizing. Realised participation `N / V[fill bar]` is reported afterwards and never feeds back. In the account-size stress only, a cap may use the median volume of the same minute over the previous 20 sessions.
 
-**Short side.** Sessions under a short-sale price restriction are flagged from a rule fixed before the run (default: no short entry that session; sensitivity: entry taken). The flag counts for a session only if it could be known at the decision: the restriction was carried over from the previous session, or it was triggered in the current session at a time that, with `δ_feed` added, is not later than `decision_ts`. A restriction triggered after the decision does not remove an entry already decided. A session in which the default sends no short order is a zero-return day with flag `short_restriction` `[Z2]`. Locate availability is assumed and flagged as unverified.
+**Short side.** This rule is a choice of this project (FILL-IN F-AX7 `[AD2]`): the paper trades both sides (pp.4, 8) and says nothing about restrictions. Strategy B has the opposite default (F-BX5, §4.6). Neither choice has been put to you before; the question is `SSR` in DEC. Sessions under a short-sale price restriction are flagged from a rule fixed before the run (default: no short entry that session; sensitivity: entry taken). The flag counts for a session only if it could be known at the decision: the restriction was carried over from the previous session, or it was triggered in the current session at a time that, with `δ_feed` added, is not later than `decision_ts`. A restriction triggered after the decision does not remove an entry already decided. A session in which the default sends no short order is a zero-return day with flag `short_restriction` `[Z2]`. Locate availability is assumed and flagged as unverified.
 
 ### 2.4 `A2-exec` differences that matter
 
@@ -447,7 +467,7 @@ Parameter `notrade_record` `[Z5]`. The three results of record that H-12 chooses
 - A session with no return recorded is never entered as zero. Leaving it out is not neutral either: the outcomes are not missing at random, and a mean or Sharpe ratio computed without them can be biased. The handling, and the rule for classing an evaluation as incomplete, are in VAL §8.5 `[J3]`. Pending your decision H-13 `[J4]`.
 - `SG-reopen` and `SG-nextbar` are class `sensitivity`, are counted in the trial ledger, and are recorded there with their own `lifetime_rule` `[J2]`.
 
-**Data quality.** VAL gate R2 already requires that no gap in the sample is unexplained. A `G-data` gap whose cause is later confirmed as a vendor outage satisfies R2 but stays unpriced: the market traded and the prices are missing. Only bars from a second licensed source can price it. Recovery from that source is attempted for every `G-data` gap in a regular session of the sample `[K3]`, before any strategy run and without regard to any result; a recovered session carries `recovered_second_source` (VAL §8.5) `[J3]`.
+**Data quality.** VAL gate R2 already requires that no gap in the sample is unexplained. A `G-data` gap whose cause is later confirmed as a vendor outage satisfies R2 but stays unpriced: the market traded and the prices are missing. Only bars from a second licensed source can price it. Recovery from that source is attempted for every `G-data` gap in a regular session of the sample `[K3]`, before any strategy run and without regard to any result; a recovered session carries `recovered_second_source` (VAL §8.5) `[J3]`. What gate R2 does with a gap whose cause is never found is not settled here: question `R2-GAP` in DEC `[AD3]`.
 
 **Scope.** This subsection covers fill references. A missing bar while a position is open, at a decision or at the scheduled exit is handled by §2.6 `[K3]`.
 
@@ -597,7 +617,7 @@ Final exit      C of the last regular bar
 - VWAP uses regular-hours bars only (p.13 footnote 2); the typical-price form is from the code (FILL-IN F-B8 for paper files).
 - Comparisons are strict: a close exactly on a band or on VWAP gives no signal (FILL-IN F-B3; the code uses strict comparisons). For a position already held, that has a different effect in each file `[Z3]`. In the code files and in `.code` the signal at that decision is 0, so the position is closed. In `B0-paper` the position is unchanged. In `B1-paper` and `.text` the stop test `p[τ] < long stop` is not met at equality, so the position is held.
 - Twelve decisions a day. The paper says trading happens at HH:00 and HH:30 and that the first position is at 10:00 (pp.9, 21).
-- Stops are checked only at decisions (p.9; all code). The p.13 wording "as soon as" is not implemented anywhere.
+- Stops are checked only at decisions. This is the best-supported reading of the paper and not a settled fact `[AD2]`. For it: p.9 says that stop losses too can be triggered only at the half hours, though it says so of the base version; the worked examples exit at 14:00 and at 13:00 (pp.12, 13); in Figure 5(b) the price crosses VWAP some minutes before 13:00 and the sale is at 13:00; both listings do the same. Against it: the words "as soon as" on p.13. No file implements those words. A continuous stop would be a new hypothesis (§0.2).
 
 ### 4.2 Position rules
 
@@ -622,7 +642,17 @@ At each decision, in this order:
   2. If flat and no position was closed at this decision in that direction:
        p[τ] > UB → open long ;  p[τ] < LB → open short.
 ```
-The order of steps and the no-same-decision re-entry are FILL-IN F-B4. The paper does not say what happens when price is above the band but below VWAP; under this fill-in the position alternates between long and flat every half hour while that persists. The count of such decisions is reported. `B1-code` never enters in that state.
+The order of steps and the no-same-decision re-entry are FILL-IN F-B4.
+
+**Price beyond the band and on the wrong side of VWAP `[AD1]`.** Until revision 10.1.3 this register said that the paper does not cover the case. It does, and its words and one of its figures point to different rules. The words describe entry on the band alone (p.9, and again p.36). Figure 5(b) (p.13; SPY, 20 January 2022) shows the case itself. At 13:30 the price, about 455.6, is above the upper band, about 455.2, and below VWAP, about 456.6. The figure shows no new order, and the text calls the day a break-even trade. The levels are read off the rendered figure. The paper does not explain why no order follows. For a flat position in that state there are three readings:
+
+| Reading | At 13:30 | The words, pp.9 and 36 | Figure 5(b) | Public listings | State |
+|---|---|---|---|---|---|
+| Entry on the band alone, with F-B4: `B1-paper`, `B2-paper`, `.text` | Buys, and sells at the next decision | Fits | Does not fit | Neither | Built. H-06 is open |
+| Entry beyond the band and beyond VWAP: `B1-code`, `B2-code`, `.code` | No order | Does not fit | Fits | Both | Built. H-06 is open |
+| No new entry on a side after a stop-out there until the price has been back inside the Noise Area | No order | Fits | Fits | Neither | Unregistered, not built, no fixture |
+
+`B1-paper` stays the first reading. Under it the position alternates between long and flat every half hour while the state persists. The count of such decisions is reported. `B1-code` never enters in that state. No reading is chosen here. The question is H-06.
 
 ### 4.3 Sizing
 
@@ -648,7 +678,7 @@ Daily return, paper and `-exec` files: the daily close over the daily close of t
 | Commission | $0.0035 a share, per order (p.10) | Same, with a $0.35 minimum per order |
 | Slippage | $0.001 a share, per order (p.10) | None |
 | A reversal | Two orders (FILL-IN F-B6) | Two |
-| Fill | `p[τ]`, the decision bar's own close | Same |
+| Fill | `p[τ]`, the decision bar's own close (FILL-IN F-B13, from the listings). The paper states no fill price for its backtest, and measures its own test orders against the open of minute HH:MM (p.25) `[AD2]` | Same |
 | Early closes | Calendar close; last decision is the last half-hour at least one bar before it (FILL-IN F-B7) | None; any bars a vendor reports after the close are used |
 | Price exactly on a band or on VWAP, with a position held `[Z3]` | `B0-paper`: unchanged. `B1-paper`: held, because its stop test is strict | The signal is 0, so the position is closed |
 | A bar missing inside session `t`, after the 09:30 bar `[Z3]` | No rule before revision 9. Provisional: by cause, as §2.6 (FILL-IN F-BX4, pending H-18) | The row does not exist. At a decision minute no decision is taken and the position stands. Elsewhere the one-row lag and the price difference run across the gap. The session's inputs are audited under §4.10 |
@@ -660,7 +690,7 @@ Strategy B fill-ins, in one place `[Z7]`. F-BX1 and F-BX2 are written in §2.6 a
 | F-B1 | 09:30 bar missing | No trading that session. Recorded by cause, §2.7 `[P2]` |
 | F-B2 | Value missing from the 14-session window | By cause; declared parameter `window_rule`, §4.5 `[Q1]` |
 | F-B3 | Price exactly on a band or on VWAP | No signal |
-| F-B4 | Order of operations in `B1-paper` | Exit check first; no same-direction re-entry at that decision |
+| F-B4 | Order of operations in `B1-paper` | Exit check first; no same-direction re-entry at that decision. What the paper shows for a price beyond the band and on the wrong side of VWAP is in §4.2 `[AD1]` |
 | F-B5 | Daily volatility undefined by rule | No trade. Volatility that is unknown because of a data gap is a different case, §4.9 `[Q2]` |
 | F-B6 | Reversal | Two orders, two commissions |
 | F-B7 | Early close | Calendar close; last decision at least one bar before it |
@@ -669,10 +699,13 @@ Strategy B fill-ins, in one place `[Z7]`. F-BX1 and F-BX2 are written in §2.6 a
 | F-B10 | A close missing from the daily-volatility window of `B2` | By cause; its own parameter `vol_window_rule`, with one registered setting, `V-consecutive`: 14 returns, each between two consecutive calendar sessions, §4.9 `[Q2]` `[U1]` |
 | F-B11 | An open position at a decision whose band is undefined by a market fact. `W-strict` only | Parameter `strict_undefined_action`; stated treatment `exit`, §4.5 `[U2]` |
 | F-B12 | Code files only. How a session counts outside the reconciliation table: a processed day with unresolved inputs, a day the listing skips, a session absent from the file | Literal figures unchanged. A day skipped after the first processed day has no recorded return; rules 3 and 4 of §0.3 decide the later sessions, §4.10 rule 7 `[Y1]`. Pending the separate F-B12 confirmation under H-17 `[Z1]` |
+| F-B13 | Paper files: the fill price `[AD2]` | The decision bar's own close, as in both listings. The paper states none. The difference from the open of the next bar has no known sign |
+| F-B14 | Paper files: price adjustment `[AD2]` | As-traded (unadjusted) bars. The paper does not say whether its prices were adjusted. Both listings ask for unadjusted bars |
 | F-BX3 | A code file's literal result when one of its inputs is unknown | Kept as coded; the session counts as unpriced, §4.10 `[Q3]` |
 | F-BX1 | `-exec` files: a bar missing at a decision, in the VWAP sum or at the scheduled exit | By cause, §2.6. Pending H-14 `[K3]` |
 | F-BX2 | Paper and `-exec` files: how a session with a missing 09:30 bar is recorded | By cause, §2.7. Pending H-15 `[P2]` |
 | F-BX4 | Paper files: a bar missing inside the session, after the 09:30 bar | By cause, as §2.6. Pending H-18 `[Z3]` |
+| F-BX5 | `-exec` files: a known short-sale restriction `[AD2]` | Short orders are sent, and the restriction flag has no effect (IC-35 in folder 07). Strategy A has the opposite default, F-AX7 (§2.3). Question `SSR` in DEC |
 
 ### 4.5 The 14-session window when a value is missing `[Q1]`
 
@@ -783,7 +816,7 @@ As in §2.1, B's `E1` is a next-bar-open proxy. A market order that is live befo
 
 The paper's own slippage figure compares the executed price with the open of minute HH:MM, for test orders sent a few milliseconds before that minute began (p.25, AUTHOR: about 1,000 orders, April 2024) `[Z7]`. That is evidence about SPY fills at the top of a minute at the authors' size; it is not independent and says nothing about QQQ or TQQQ at 09:35.
 
-Other rules: every position change is a market order; a reversal is two orders; there are no resting stop orders; the final exit is a scheduled market exit as in §2.3; share count is fixed for the day from `A` and `Oday`, both known before the first decision; the leverage cap in B2 is `cap_d` from §3, so long and short share counts can differ. `cap_d` is applied at `Oday`; the notional at each fill reference over `A` is recorded (§3) `[Z4]`.
+Other rules: every position change is a market order; a reversal is two orders; there are no resting stop orders; the final exit is a scheduled market exit as in §2.3; share count is fixed for the day from `A` and `Oday`, both known before the first decision; the leverage cap in B2 is `cap_d` from §3, so long and short share counts can differ. `cap_d` is applied at `Oday`; the notional at each fill reference over `A` is recorded (§3) `[Z4]`. A short order is sent also while a short-sale restriction is in force. That is a choice of this project (FILL-IN F-BX5) and the opposite of Strategy A's default (F-AX7, §2.3). The question is `SSR` in DEC `[AD2]`.
 
 ### 4.7 Replication targets (AUTHOR; Tables 1–4)
 
@@ -794,9 +827,13 @@ Other rules: every position change is a market order; a reversal is two orders; 
 | Max drawdown | 21% | 12% | 25% |
 | Trades | 5,494 | 7,668 | 7,668 |
 
-How the paper counted a reversal is unknown; both conventions are reported. Which of `B1-paper` and `B1-code` lands nearer 7,668 trades is evidence about what the authors ran, and no more than that `[Z7]`. It does not select the evaluation candidate.
+**What the paper's "trades" count `[AD1]`.** Almost certainly orders, and not round trips (INFERENCE; the paper does not say it). The paper traded on 2,620 days (Tables 5 and 6, pp.19–21), so 5,494 is 2.1 a day. `B0` can leave a position only by a reversal or at the close, so 2.1 a day fits one order in, one order out and now and then a reversal. As round trips it would need more than one full crossing of the Noise Area on an average day. Both listings count orders: every change of the position, the final exit included. A row of `trades` in this package is a round trip and stands for two orders. Beside 5,494 or 7,668 a correct run would show about half in round trips. Orders are therefore reported beside round trips, and the paper's figures are compared with the orders.
 
-**What the Python page prints `[Z3]`.** The Python page prints results for its own run: 9 May 2022 to 22 April 2024, unadjusted Polygon bars, `vol_target` sizing. Total return 79.0%, annualised return 35.8%, annualised volatility 13.0%, Sharpe ratio 2.42, hit rate 50.0%, maximum drawdown 6.0%, alpha 30.66%, beta 0.07 (AUTHOR; read from the saved copy of the page for revision 9). They are a reference for `B2-code-py` on that sample and vendor. They are not a pass mark: the data behind them cannot be assumed identical to any data held later. Figures the paper gives in its answers to readers' questions are for other samples and are not targets.
+How the paper counted a reversal is unknown; both conventions are reported. Which of `B1-paper` and `B1-code` lands nearer 7,668 trades is evidence about what the authors ran, and no more than that `[Z7]`. Figure 5(b) is further evidence of the same kind, for one day (§4.2) `[AD1]`. It does not select the evaluation candidate.
+
+**What the Python page prints `[Z3]`.** The Python page prints results for its own run: 9 May 2022 to 22 April 2024, unadjusted Polygon bars, `vol_target` sizing. Total return 79.0%, annualised return 35.8%, annualised volatility 13.0%, Sharpe ratio 2.42, hit rate 50.0%, maximum drawdown 6.0%, alpha 30.66%, beta 0.07 (AUTHOR; read from the saved copy of the page for revision 9). They are a reference for `B2-code-py` on that sample and vendor. They are not a pass mark: the data behind them cannot be assumed identical to any data held later. Figures the paper gives in its answers to readers' questions are for other samples and are not targets, with one exception `[AD1]`.
+
+**The monthly table on p.31 `[AD1]`.** It gives the monthly returns of the strategy for May 2007 to April 2024, which is the paper's own sample. It is a comparison for `B2-paper`, and the only published one for a run that starts in 2016: the 100 months from January 2016 to April 2024 compound to about 359% (my calculation from rounded figures). It has a limit. All 204 months compound to about 2,010%, against the 1,985% of Table 3, which is more than rounding would normally explain. On the same page the paper's own 14-day setting has a total return of 2,108% and a Sharpe ratio of 1.35, where Table 3 gives 1,985% and 1.33. The answers may therefore rest on a slightly different run. `B0` and `B1` have no such table.
 
 ### 4.8 The previous-session close `PC` `[P1]`
 
@@ -1168,7 +1205,7 @@ Every result table shows Gross, Paper cost, `S1` and `S2` side by side, plus the
 
 ## 6. Unresolved before any spec can be frozen
 
-Which gate each item blocks `[C4]`: items 2 and 3, and the structure of item 4, are needed at gate F0, before the research specification is frozen. Until revision 9 they blocked the spec drafts and fixtures at gate S0; from revision 10 Phase S proceeds on the provisional configuration (VAL §1) `[AA2]`. Item 10 is closed. Items 9 and 11 are needed at gate R2 and do not block Phase S, because fixtures supply their own gap classes and halt records. Item 12 is needed before R4, and its third choice (H-13) before R3, because a paper file can hold an unpriced session since revision 5 `[Z5]`. It does not block Phase S: H-11 and H-12 are declared parameters with a fixture output under each setting, and H-13 is specified at its default `[J4]` `[Z5]`. Item 13 (H-14) is needed before R4 and does not block Phase S; it is specified at its default `[K3]` `[Z5]`. Items 14 and 15 are needed before R3 and do not block Phase S, for the same reason `[P1]` `[P2]`. Item 16 is written in §4.5, §4.9 and §4.10 and waits on item 3 `[Q1]`. Item 17 is needed at gate R2 and does not block Phase S `[Q4]`. Item 18 is written in §0.3 and waits on H-17. It is needed at F0; until revision 9 it blocked gate S0, and through it S1 to S5 `[AA2]`. Revision 6 said it blocked only some fixtures at S2, which understated it `[U3]`. Items 19 and 20 wait on H-07 and are needed at F0 with item 3 `[U1]` `[U2]` `[AA2]`. Item 21 blocks no gate `[U4]`. The rest block a Phase R gate or the freeze, not Phase S `[D3]`. Item 22 is needed before R3 and is a declared parameter in Phase S. Items 23 to 25 do not block Phase S `[Z2]` `[Z4]`.
+Which gate each item blocks `[C4]`: items 2 and 3, and the structure of item 4, are needed at gate F0, before the research specification is frozen. Until revision 9 they blocked the spec drafts and fixtures at gate S0; from revision 10 Phase S proceeds on the provisional configuration (VAL §1) `[AA2]`. Item 10 is closed. Items 9 and 11 are needed at gate R2 and do not block Phase S, because fixtures supply their own gap classes and halt records. Item 12 is needed before R4, and its third choice (H-13) before R3, because a paper file can hold an unpriced session since revision 5 `[Z5]`. It does not block Phase S: H-11 and H-12 are declared parameters with a fixture output under each setting, and H-13 is specified at its default `[J4]` `[Z5]`. Item 13 (H-14) is needed before R4 and does not block Phase S; it is specified at its default `[K3]` `[Z5]`. Items 14 and 15 are needed before R3 and do not block Phase S, for the same reason `[P1]` `[P2]`. Item 16 is written in §4.5, §4.9 and §4.10 and waits on item 3 `[Q1]`. Item 17 is needed at gate R2 and does not block Phase S `[Q4]`. Item 18 is written in §0.3 and waits on H-17. It is needed at F0; until revision 9 it blocked gate S0, and through it S1 to S5 `[AA2]`. Revision 6 said it blocked only some fixtures at S2, which understated it `[U3]`. Items 19 and 20 wait on H-07 and are needed at F0 with item 3 `[U1]` `[U2]` `[AA2]`. Item 21 blocks no gate `[U4]`. The rest block a Phase R gate or the freeze, not Phase S `[D3]`. Item 22 is needed before R3 and is a declared parameter in Phase S. Items 23 to 25 do not block Phase S `[Z2]` `[Z4]`. For the three Strategy B paper files the first two choices of item 12 are needed at F0 as well (VAL §1) `[AD3]`. Items 26 and 27 do not block Phase S; item 26 is a replication finding at R3, and item 27 is needed before gate R2 is judged `[AD2]` `[AD3]`.
 
 | # | Item | Needs |
 |---|---|---|
@@ -1176,14 +1213,14 @@ Which gate each item blocks `[C4]`: items 2 and 3, and the structure of item 4, 
 | 2 | Whether both B signal readings are evaluated | Your decision H-06 |
 | 3 | The window rule for Strategy B: the default setting, and what a data gap in either window does (§4.5, §4.9, §4.10) `[Q1]` | Your decision H-07, part (a). Not approved |
 | 4 | Cost scenario range and the economic hurdle | Your decision H-08, after the cost feasibility review |
-| 5 | Short-sale restriction rule and locate assumption | Rule text confirmation; broker |
+| 5 | Short-sale restriction rule and locate assumption | Rule text confirmation; broker; and your answer to question `SSR` in DEC. Both default rules are choices of this project, F-AX7 and F-BX5 `[AD2]` |
 | 6 | TQQQ split dates | ProShares page, read directly |
 | 7 | Vendor bar convention (start or end stamp, session filter, trade conditions, and whether late or corrected prints are folded into archived bars) | Proven per vendor before use |
-| 8 | Sharpe and trade-count conventions in both papers | Unknown; both conventions reported. What the ORB notebooks compute is in §1.3. The estimator this package reports is defined in VAL §8.1 `[Z4]` |
+| 8 | Sharpe and trade-count conventions in both papers | Unknown; both conventions reported. The SPY paper's trade counts are almost certainly counts of orders (§4.7) `[AD1]`. What the ORB notebooks compute is in §1.3. The estimator this package reports is defined in VAL §8.1 `[Z4]` |
 | 9 | An official source of trading-halt records, and its terms `[D3]` | Not yet identified or read. Needed to place any gap in class `G-halt` (§2.5) |
 | 10 | Whether `E2` is carried `[C1]` | Closed: accepted in review on 27 December as a Strategy A sensitivity |
 | 11 | Each vendor's written convention for a minute with no qualifying trade, and evidence of feed coverage `[D3]` | Vendor answer; already among the drafted questions. Needed to place any gap in class `G-notrade` |
-| 12 | Order lifetime (F-AX3), the result of record for a no-trade minute, and the treatment of sessions with no recorded return `[J4]` | Your decisions H-11, H-12 and H-13. None is approved |
+| 12 | Order lifetime (F-AX3), the result of record for a no-trade minute, and the treatment of sessions with no recorded return `[J4]` | Your decisions H-11, H-12 and H-13. None is approved. H-11 and H-12 are asked at F0 for `B0-paper`, `B1-paper` and `B2-paper` (VAL §1) `[AD3]` |
 | 13 | A missing bar while a position is open, at a decision or at the scheduled exit (F-AX4, F-BX1) `[K3]` | Your decision H-14. Not approved |
 | 14 | The previous-session close `PC` in Strategy B. Rule written in §4.8 (F-B9) `[P1]` | Your decision H-16. Not approved |
 | 15 | How a session with a missing opening bar is recorded (F-AX5, F-BX2), §2.7 `[P2]` | Your decision H-15. Not approved |
@@ -1194,6 +1231,8 @@ Which gate each item blocks `[C4]`: items 2 and 3, and the structure of item 4, 
 | 20 | What a `W-strict` file does with an open position at a decision with no band (F-B11), §4.5 `[U2]` | Your decision H-07, part (c). Not approved |
 | 21 | The software releases the public listings were run on `[U4]` | Not stated on either page. The missing-value behaviour in §4.10 was read on MATLAB R2023a pages, the release the paper names for its own tests, and on current pandas pages. Confirmed against the code when the code files are first reconciled (R3) |
 | 22 | A bar missing after the entry in a paper file (F-AX6, F-BX4), §2.6 `[Z2]` `[Z3]` | Your decision H-18. Not approved. Needed before R3 |
-| 23 | How the papers' own backtests priced a bar that opens beyond the stop or the target (§1.1); whether the public SPY listings are the code behind the paper's tables, and the commission tier the SPY paper mentions (§4) `[Z2]` `[Z3]` | SOURCE LIMITATION. Not resolvable from the documents held. Reported as replication findings at R3 |
+| 23 | How the papers' own backtests priced a bar that opens beyond the stop or the target (§1.1); whether the public SPY listings are the code behind the paper's tables, and the commission tier the SPY paper mentions (§4) `[Z2]` `[Z3]` | SOURCE LIMITATION. Not resolvable from the documents held. Figures 3 and 6 of the ORB paper each show one loss well beyond −1R; what they can and cannot show is in §1.1 `[AD1]`. Reported as replication findings at R3 |
 | 24 | The test for the prospective window, the family of comparisons it belongs to, and what the cell of record still leaves open: the margin scenario, the `window_rule` setting and the account size. The window (W1) and the entry level (`E1`) are fixed in VAL §10, and the cost scenario comes with the hurdle `[Z4]` | Part of the H-08 numbers. Needed before R7 (VAL §8.2) |
-| 25 | Whether a market-wide halt in the sample, such as those of March 2020, leaves a Strategy A session without a print in the `E1` fill-reference minute `[Z4]` | Dates and times not read from an official record: NOT VERIFIED. Checked at R2 against the halt source of item 9. If one does, the `E1` cell of W1 is `incomplete` under the default of H-13, whatever the data quality (VAL §8.5) |
+| 25 | Whether a market-wide halt in the sample, such as those of March 2020, leaves a Strategy A session without a print in the `E1` fill-reference minute `[Z4]` | **One does, unless that day's first candle was flat `[AD1]`.** Four market-wide halts of 15 minutes, from an official record (SEC release 34-92428, the exchange's filing SR-NYSE-2021-40 of 16 July 2021, <https://sec.gov/files/rules/sro/nyse/2021/34-92428.pdf>, pp.6–8; DIRECT): 9 March 2020 from 09:34:13, 12 March from 09:35:44, 16 March from 09:30:01, 18 March from 12:56:17. The built rules were tried on synthetic bars with halts at those times. Both programs gave equal results. **12 March:** the `E1` order of `A1-exec` is live and no bar prints in its minute, so the session is `execution_unobservable`, and through H-17 every later session that would trade is unpriced: up to 740 of the 1,795 sessions, about 41%. The `E1` cell of W1 is then `incomplete` under the default of H-13, whatever the data quality (VAL §8.5). `E0` and `A1-paper` are priced, with the position carried through the halt. `E2` sends no order and is a zero. **9 and 16 March:** the halt covers an opening bar or the decision, and `A1-paper` and `A1-exec` at all three levels record a zero. The notebook files read the rows present. The six Strategy B files that were tried keep a result on all four days. The times are checked again at R2 against the halt source of item 9 |
+| 26 | Whether the ORB paper used split-adjusted TQQQ prices (F-A12), §1.2 `[AD2]` | SOURCE LIMITATION. The paper is silent. A possible cause of a difference, reported as a replication finding at R3 |
+| 27 | What gate R2 does with a gap in a regular session whose cause is never found: stop, or pass with that session unpriced `[AD3]` | Your answer to question `R2-GAP` in DEC. Needed before gate R2 is judged |

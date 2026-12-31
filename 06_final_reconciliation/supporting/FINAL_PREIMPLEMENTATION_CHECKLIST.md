@@ -30,6 +30,8 @@ Gate names (S0–S6, F0, F1, R0–R11 `[AA2]`) are those in `FINAL_VALIDATION_PR
 
 **Revision 10.1, 29 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10_1.md`, after a review of what the synthetic prototype showed; tags `[AB1]`. No trading rule and no decision status changed, and nothing is approved. Revision 10 is kept in `revision_10_2026-12-28/`.
 
+**Revision 10.1.3, 31 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10_1_3.md`, after the audit of specification version 0.6.2 (`08_independent_audit_v0.6.2/`) and your words "Make the corrections"; tags `[AD1]` to `[AD3]`. No trading rule and no decision status changed, and nothing is approved. Revision 10.1.1 is kept in `revision_10_1_1_2026-12-30/`. Revision 10.1.2 changed the prototype folder only.
+
 ---
 
 ## Stage 0 — Review of this package
@@ -57,10 +59,11 @@ Gate names (S0–S6, F0, F1, R0–R11 `[AA2]`) are those in `FINAL_VALIDATION_PR
 | 1.2 | Answer H-07, all three parts: the band window and what a data gap in either window does; the `B2` volatility window; an open position at a `W-strict` decision with no band `[Q1]` `[U1]` `[U2]` | You | — |
 | 1.3 | Agree the structure of H-08 (numbers come later) | You | — |
 | 1.7 | Answer H-17, questions (a) and (b): account equity after a session with no recorded return; whether the fixed-reference companion is registered `[U3]`. An answer here does not give the F-B12 confirmation, which is item 1.8 `[Z1]` | You | — |
-| 1.5 | Record the answers to 1.1–1.3 and 1.7, and to item 4.10, in a dated decisions file (gate F0, with item 1.9; until revision 9 this was gate S0, without 4.10) `[AA2]` | Assistant | 1.1–1.3, 1.7, 4.10 |
+| 1.5 | Record the answers to 1.1–1.3, 1.7 and 1.14 `[AD3]`, and to item 4.10, in a dated decisions file (gate F0, with item 1.9; until revision 9 this was gate S0, without 4.10) `[AA2]` | Assistant | 1.1–1.3, 1.7, 1.14, 4.10 |
 | 1.8 | Give or withhold the separate F-B12 confirmation under H-17: how a code file's sessions count outside the reconciliation table. A yes to H-17 (a) or (b) does not give it. It is not a condition of S0; your answer is recorded at F0 `[AA2]`. It is needed for item 3.3 to write the second output of fixture B-63 and one clause of B-55, and for item 3.6 to check the other-output clause of assertion 21 (VAL §1) `[Z1]` | You | — |
 | 1.9 | Record the F-B12 answer in the same decisions file `[Z1]` | Assistant | 1.8 |
-| 1.13 | Answer the ten points found while the prototype was built (DEC, after H-18). Five are needed at F0 and the others before the second step of F1. No Phase S gate waits for them `[AB1]` | You | — |
+| 1.13 | Answer the ten points found while the prototype was built (DEC, after H-18). Five are needed at F0 and the others before the second step of F1. No Phase S gate waits for them `[AB1]`. The two further questions after them: `SSR` before the second step of F1, `R2-GAP` before item 5.2 is judged `[AD2]` `[AD3]` | You | — |
+| 1.14 | Answer H-11 and H-12 for `B0-paper`, `B1-paper` and `B2-paper`, which carry both settings and are frozen before R3 `[AD3]` | You | — |
 
 **1B. Needed only before the run zone is built (gate S6, then R1). Does not hold up 1A or items 3.1–3.6.**
 
@@ -86,7 +89,7 @@ Drafts are in `FINAL_DATA_AND_LICENCE_DECISION.md` §6 and `FINAL_RECONCILIATION
 | 2.7 | Confirm the TQQQ split dates from the fund sponsor's own page | Assistant, reading a public page | — |
 | 2.8 | Identify an official source of trading-halt records and read its terms (SPEC §2.5) `[D3]` | Assistant, reading public pages | — |
 | 2.9 | Identify the official exchange calendar, with early closes, for every year of the sample, and read its terms (SPEC §6 item 17) `[Z5]` | Assistant, reading public pages | — |
-| 2.10 | Identify the source of the SPY dividend record (SPEC §4.8) and of the official record of market-wide halts (SPEC §6 item 25), and read their terms `[Z5]` | Assistant, reading public pages | — |
+| 2.10 | Identify the source of the SPY dividend record (SPEC §4.8) and of the official record of market-wide halts (SPEC §6 item 25), and read their terms `[Z5]`. For the four halts of March 2020 the record is read `[AD1]` | Assistant, reading public pages | — |
 
 ## Stage 3 — Possible with no market data at all (Phase S)
 
@@ -121,9 +124,9 @@ The division of gate S0 proposed in `FINAL_CORRECTION_ADDENDUM_R9.md` §8 is in 
 | 4.4 | Fix the permitted output tier per source (H-10) | — | Vendor (2.2, 2.3), You (2.5) |
 | 4.5 | Record the rights answers | R0 | 4.1–4.4 |
 | 4.6 | Fix the margin scenario before the R4 grid is fixed; obtain `M-broker-written` if any result is to be called achievable (H-05). Until then `M-1x` and `M-maint-ref` run side by side `[C4]` | — | You; Broker (2.6) |
-| 4.7 | Fix the short-sale restriction rule and locate assumption | — | Broker for the locate part |
+| 4.7 | Fix the short-sale restriction rule and locate assumption. The rule is question `SSR` in DEC `[AD2]` | — | You for the rule; Broker for the locate part |
 | 4.8 | Any purchase | — | You. Not recommended until 2.3 is answered |
-| 4.9 | Answer H-11, H-12 and H-14: order lifetime, the no-trade minute, a missing bar in an open position. Until then H-11 and H-12 are declared parameters, H-14 is specified at its default, and none is approved `[Z5]` `[J4]` `[K3]` | — | You |
+| 4.9 | Answer H-11 and H-12 for the `-exec` files, and H-14 `[AD3]`: order lifetime, the no-trade minute, a missing bar in an open position. Until then H-11 and H-12 are declared parameters, H-14 is specified at its default, and none is approved `[Z5]` `[J4]` `[K3]` | — | You |
 | 4.10 | Answer H-13, H-15, H-16 and H-18: sessions with no recorded return, how a day with a missing opening bar is recorded, Strategy B's previous-session close, and a bar missing after the entry in a paper file. Until then H-15, H-16 and H-18 are declared parameters, H-13 is specified at its default, and none is approved `[Z5]` `[P1]` `[P2]` | — | You |
 
 ## Stage 5 — Real data, inside the run zone only (Phase R)
@@ -131,7 +134,7 @@ The division of gate S0 proposed in `FINAL_CORRECTION_ADDENDUM_R9.md` §8 is in 
 | # | Item | Gate | Blocked by |
 |---|---|---|---|
 | 5.1 | Finish and re-verify the run zone with the data vendor's network route as the only outbound path | R1 | 3.7, 4.5 |
-| 5.2 | Ingest; data contract; bar-convention proof; halt records and gap classes (SPEC §2.5); quality audit; a recovery attempt from the second source for every `G-data` gap in a regular session, the 16 warm-up sessions of Strategy B included `[D3]` `[J3]` `[K3]` `[Q4]` | R2 | 5.1, 2.8, 2.9, 2.10 `[Z5]` |
+| 5.2 | Ingest; data contract; bar-convention proof; halt records and gap classes (SPEC §2.5); quality audit; a recovery attempt from the second source for every `G-data` gap in a regular session, the 16 warm-up sessions of Strategy B included `[D3]` `[J3]` `[K3]` `[Q4]` | R2 | 5.1, 2.7 to 2.10 `[Z5]` `[AD3]`; the answer to `R2-GAP` before the gate is judged `[AD3]` |
 | 5.3 | Source reconciliation and baseline replication on W1 | R3 | 5.2, 4.10 `[P1]` `[P2]`, 3.12 `[AA2]` |
 | 5.4 | Cost and execution stress on W1. Bar-level entry prices are proxies, not fills `[J1]` | R4 | 5.3, 4.6, 4.7, 4.9 `[Z5]`, the second step of 3.12 `[AA2]` |
 | 5.5 | **Set the H-08 numbers** (hurdle, cost range, horizon, and the items of VAL §8.2 step 6 `[Z4]`). The hurdle is also the promotion bar in VAL §10 `[D4]` | — | 5.4, You |

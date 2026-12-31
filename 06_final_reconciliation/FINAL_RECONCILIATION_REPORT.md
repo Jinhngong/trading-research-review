@@ -28,6 +28,8 @@ Research and design only. In this pass no project code was written, no backtest 
 
 **Revision 10.1.1, 30 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10_1_1.md`, after your review of the published revision 10.1; tags `[AC1]` and `[AC2]`. No trading rule and no decision status changed, and nothing is approved. Revision 10.1 is kept in `revision_10_1_2026-12-29/`.
 
+**Revision 10.1.3, 31 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10_1_3.md`, after the audit of specification version 0.6.2 (`08_independent_audit_v0.6.2/`) and your words "Make the corrections"; tags `[AD1]` to `[AD4]`. No trading rule and no decision status changed, and nothing is approved. Revision 10.1.1 is kept in `revision_10_1_1_2026-12-30/`. Revision 10.1.2 changed the prototype folder only.
+
 ---
 
 ## 1. Verdict
@@ -68,6 +70,7 @@ The companion files:
 | `FINAL_CORRECTION_ADDENDUM_R10.md` | Revision 10, 28 December 2026: your approvals G-1 and G-2, word for word; the gate structure they put into force, with before and after; and what gate S0 still needs |
 | `FINAL_CORRECTION_ADDENDUM_R10_1.md` | Revision 10.1, 29 December 2026: what the prototype showed. The conflict between SPEC §2.6 and assertion 7, stated and left open; the state of `M-paper`; five reported figures that have no definition; with before and after |
 | `FINAL_CORRECTION_ADDENDUM_R10_1_1.md` | Revision 10.1.1, 30 December 2026: what a one-minute bar cannot show in cases 7a to 7c, the exact conditions in every file, and the publication record of revision 10.1; with before and after |
+| `FINAL_CORRECTION_ADDENDUM_R10_1_3.md` | Revision 10.1.3, 31 December 2026: the corrections of the audit of specification version 0.6.2. Statements about both papers and the March 2020 halts, labels of this project's own choices, and the text of the gates; two further questions for you; with before and after |
 | `FINAL_CHANGELOG.md` | Every substantive change from the High package |
 
 ---

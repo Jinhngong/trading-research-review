@@ -5,7 +5,7 @@ Prototype, provisional configuration.
 
 Each specification file holds one configuration block (JSON), the reading of the
 shared rules that applies to that file, and the SHA-256 of every rule module it
-uses. The rule modules are verbatim extracts of the register, revision 10.1.1, cut by
+uses. The rule modules are verbatim extracts of the register, revision 10.1.3, cut by
 heading. The hash of a specification file therefore covers its settings and every
 word of its rules.
 
@@ -26,8 +26,8 @@ REGISTER = os.path.join(
 PROTOCOL = os.path.join(os.path.dirname(REGISTER),
                         "FINAL_VALIDATION_PROTOCOL.md")
 SPECS = os.path.join(ROOT, "specs")
-VERSION = "0.6.2"
-REVISION = "10.1.1"                     # of the register and the protocol
+VERSION = "0.6.3"
+REVISION = "10.1.3"                     # of the register and the protocol
 LABEL = "prototype, provisional configuration"
 
 PD = "PROVISIONAL DEFAULT"
@@ -225,8 +225,16 @@ def spec_table():
                          "notrade_record": NOTRADE},
             "reading": [
                 "SPEC §1.1 is the rule set. " + test,
-                "All prices, the direction included, are %s's own one-minute bars."
-                % inst,
+                "All prices, the direction included, are %s's own one-minute bars, as "
+                "traded. The paper does not say whether its prices were adjusted for "
+                "splits, so that is a choice of this project (F-A12)." % inst
+                + ("" if inst == "QQQ" else " A figure of the paper suggests that they "
+                   "were. A result above the paper's may come from this (SPEC §1.2)."),
+                "The paper's sample is 1 January 2016 to 17 February 2023 (ORB p.4). It "
+                "reports 1,795 trades, and by a calendar count the sample has as many "
+                "sessions. This file should make fewer: a flat first candle opens no "
+                "position, and halts covered opening minutes on two days of March 2020 "
+                "(SPEC §1.1).",
                 "Bars 09:30 to 09:35 are opening inputs (SPEC §2.7). A bar missing "
                 "after the entry follows SPEC §2.6, read as `paper_gap_rule = "
                 "as_exec`; a price taken from a bar that exists is this file's own.",
@@ -243,9 +251,19 @@ def spec_table():
         for tg in ("touch", "through"):
             paper_a("%s-paper.%s" % (a, tg), inst, tg)
 
-    for year, tgt, test, early in (
-            ("2025", "inf", "strictly through", "kept"),
-            ("2026", "10", "touch", "removed")):
+    for year, tgt, test, early, sample in (
+            ("2025", "inf", "strictly through", "kept",
+             "The notebook runs on Polygon bars from 1 January 2016 to 21 February "
+             "2025. Its article page publishes results for that sample: a final equity "
+             "of $606,941.49 and a Sharpe ratio of 1.067, with the yearly returns (SPEC "
+             "§1.4). They are the only published figures for this file. Of the yearly "
+             "returns only 2016 to 2022 lie inside the paper's sample, which ends on 17 "
+             "February 2023."),
+            ("2026", "10", "touch", "removed",
+             "The notebook runs on Alpaca bars from 1 January 2016 to 20 April 2026. It "
+             "has a second mode, with a stop of 5% of the 14-day average true range and "
+             "no target. This file covers the first mode only, so a result of the "
+             "second is not a target for it (SPEC §1.3).")):
         t.append({
             "id": "A-nb" + year, "strategy": "A", "family": "nb",
             "instrument": "TQQQ", "modules": A_NB,
@@ -261,7 +279,9 @@ def spec_table():
                 "can carry."] if year == "2025" else []) + [
                 "The %s column of SPEC §1.3, as coded. IC-04 and IC-05 add the "
                 "share count and the short-day test." % year,
-                "Rows are counted, not clock minutes. The day's rows are those "
+                sample,
+                "Rows are counted, not clock minutes, and here SPEC §1.3 wins over the "
+                "rows *Session* and *Opening range* of SPEC §0. The day's rows are those "
                 "from 09:30 to 15:59" + (
                     ", early closes included." if year == "2025" else
                     "; on an early-close day the rows at or after the calendar "
@@ -294,10 +314,13 @@ def spec_table():
                 "not a fill. `E0` is idealised. `E2` is a `sensitivity`.",
                 "SPEC §2.6 is built as written (F-AX4, pending H-14).",
                 "The short-sale restriction is built at its default, no short "
-                "entry. The entry-taken sensitivity of SPEC §2.3 and the "
+                "entry. That is a choice of this project (F-AX7), and Strategy B has the "
+                "opposite one. Question `SSR` in DEC is open. The entry-taken sensitivity of SPEC §2.3 and the "
                 "scheduled exit at the last bar's open are not in the "
                 "configuration register and are not built.",
                 "`f` is 0 and flagged as unset: no broker is named.",
+                "The caps here are not the paper's 4, so a mean in `R_budget` is not "
+                "comparable with the paper's 0.13 and 0.18 (SPEC §1.5).",
             ]})
 
     def b(sid, family, modules, fixed, settings, reading, manifest=None, follows=None):
@@ -315,15 +338,29 @@ def spec_table():
             "slippage_per_share": "0.001", "fill": "close of the decision bar",
             "previous_close": "raw", "window": 14}
     common_paper = [
-        "Fills are at `p[τ]`, the decision bar's own close, with $0.001 a share "
-        "of slippage against the order and $0.0035 a share of commission, on "
-        "every order, the final exit included.",
+        "Fills are at `p[τ]`, the decision bar's own close. The paper states no "
+        "fill price for its backtest. This one is a choice of this project, taken "
+        "from both listings (F-B13).",
+        "Slippage is $0.001 a share against the order and commission $0.0035 a "
+        "share (SPY paper p.10), on every order, the final exit included.",
+        "Prices are as traded. The paper does not say whether its prices were "
+        "adjusted, so that is a choice of this project (F-B14).",
+        "A row of `trades` is a round trip and stands for two orders. The paper's "
+        "trade counts, 5,494 for `B0` and 7,668 for `B1` and `B2`, are almost "
+        "certainly counts of orders (SPEC §4.7). They are compared with orders and "
+        "never with the rows of `trades`.",
         "The previous close is raw: no dividend step.",
         "A bar missing inside the session follows SPEC §2.6, read as "
         "`paper_gap_rule = as_exec`. The fill reference of a decision is the "
         "decision bar; when it is missing the order follows SPEC §2.5 at that "
         "minute.",
     ]
+    beyond = (
+        "Flat, with the price beyond the band and on the wrong side of VWAP, this "
+        "file enters and leaves again at the next decision while that lasts. The "
+        "paper's words fit this and its Figure 5(b) does not: on 20 January 2022 it "
+        "shows such a price at 13:30 and no new order. SPEC §4.2 lists three "
+        "readings. H-06 is open.")
     b("B0-paper", "paper", B_PAPER, dict(pfix, position_rule="B0", sizing="floor(A/Oday)"),
       pset, ["The position rule is `B0-paper` of SPEC §4.2: always reversing, "
              "never flat again before the close.",
@@ -331,6 +368,7 @@ def spec_table():
              "does not affect it."] + common_paper)
     b("B1-paper", "paper", B_PAPER, dict(pfix, position_rule="B1-paper", sizing="floor(A/Oday)"),
       pset, ["The position rule is `B1-paper` of SPEC §4.2, with F-B4.",
+             beyond,
              "This file reads VWAP. SPEC §2.6 applies at the level of the file: "
              "an unknown VWAP leaves the decision unevaluated even when the file "
              "is flat."] + common_paper)
@@ -340,6 +378,14 @@ def spec_table():
       dict(pset, vol_window_rule=VOLWIN),
       ["The signal is that of `B1-paper`. Only the share count differs: SPEC "
        "§4.3 and §4.9.",
+       beyond,
+       "The commission is $0.0035 a share on every order. The paper estimates that "
+       "it paid a lower rate, $0.0020, on about 20% of the days (SPY paper p.24). "
+       "This file does not model that. It may end 1% to 2% below the paper for "
+       "this reason (rough estimate).",
+       "The paper's p.31 has the monthly returns of this strategy for its whole "
+       "sample. They are a comparison for this file, with a limit: they compound "
+       "to about 2,010%, and Table 3 says 1,985% (SPEC §4.7).",
        "The cap of 4 is `M-paper` of SPEC §3: a figure of the source, fixed in this "
        "file. It is not a margin scenario that a run can select."] + common_paper,
       follows=vol_follows)
@@ -408,8 +454,15 @@ def spec_table():
                   "raw" if rd == "text" else "dividend-adjusted"),
                "`E1` is the bar-only result of record and a next-bar-open proxy, "
                "not a fill. `E0` is idealised. `E2` is not defined.",
+               "A short order is sent also while a short-sale restriction is in force. "
+               "That is a choice of this project (F-BX5, IC-35), and Strategy A has the "
+               "opposite one. Question `SSR` in DEC is open.",
                "The final exit is a scheduled market exit at the close of the "
                "last regular bar, at cost `s_out`.",
+               ] + ([beyond.replace("this file enters and leaves again at the next "
+                                    "decision while that lasts", "this reading enters "
+                                    "and leaves again at the next decision while that "
+                                    "lasts")] if rd == "text" else []) + [
                ("The share count is one figure for the day." if n == "1" else
                 "The share count is formed once a day for each side, from "
                 "`cap_d` of that side."),
@@ -418,6 +471,83 @@ def spec_table():
               dict(vol_follows if n == "2" else {}, position_rule="signal_reading",
                    previous_close="signal_reading"))
     return t
+
+
+PAPER, OURS = "The paper", "Choice of this project"
+FOLLOWS = "Follows the open setting `%s`"
+
+
+def basis(s):
+    """What each entry of `fixed` rests on: key -> (basis, where). For people: no program
+    reads it, and it is no part of the configuration block."""
+    kind, sid = s["strategy"] + "-" + s["family"], s["id"]
+    orb, spy = "ORB p.5; Table 1, p.6", "SPY paper p.%s"
+    out = {}
+    if kind == "A-paper":
+        out.update({k: (PAPER, orb) for k in (
+            "A_0", "risk_fraction", "cap", "target_R", "commission_per_share")},
+            slippage=(PAPER, "ORB Table 1, p.6"),
+            entry_bar=(PAPER, orb + ": the open of the second five-minute candle"),
+            target_test=(OURS, "F-A6, SPEC §1.1. The paper does not say, and the two "
+                         "notebooks disagree. There is one file for each reading"),
+            exit_scan_from=(OURS, "SPEC §1.1. The paper does not say that the entry bar "
+                            "is scanned"))
+    if kind == "A-nb":
+        out = {k: ("The %s notebook" % sid[-4:], "SPEC §1.3") for k in s["fixed"]}
+        out["arithmetic"] = (out["arithmetic"][0], "SPEC §1.3. The authors' language "
+                             "computes in doubles")
+    if kind == "A-exec":
+        out.update({k: (PAPER, orb) for k in ("A_0", "risk_fraction", "target_R")},
+                   tick=(OURS, "SPEC §0. The smallest price step"),
+                   target_test=(OURS, "SPEC §2.3"), entry_levels=(OURS, "SPEC §2.2"),
+                   level_of_record=(OURS, "SPEC §2.2"),
+                   stop_exit_of_record=(OURS, "SPEC §2.3"))
+    if kind in ("B-paper", "B-exec"):
+        out.update(A_0=(PAPER, spy % "10"), window=(PAPER, spy % "6"),
+                   sizing=(PAPER, spy % "10"))
+        if sid.startswith("B2"):
+            v = "; " + FOLLOWS[0].lower() + FOLLOWS[1:] % "vol_window_rule"
+            out.update(sizing=(PAPER, spy % "15"), vol_target=(PAPER, spy % "15"),
+                       vol_returns=(PAPER + v, spy % "15" + "; SPEC §4.9"),
+                       vol_divisor=(PAPER + v, spy % "15" + "; SPEC §4.9"))
+    if kind == "B-paper":
+        out.update(commission_per_share=(PAPER, spy % "10"),
+                   slippage_per_share=(PAPER, spy % "10"),
+                   previous_close=(PAPER, spy % "7"),
+                   fill=(OURS, "F-B13, SPEC §4.4: from both listings. The paper states no "
+                         "fill price"),
+                   position_rule=(PAPER, spy % "9") if sid == "B0-paper" else (
+                       PAPER + ", with a choice of this project", spy % "13" + ". The order "
+                       "of the steps and no re-entry at the same decision are F-B4, SPEC "
+                       "§4.2"))
+        if sid == "B2-paper":
+            out["cap"] = (PAPER, spy % "15")
+    if kind == "B-exec":
+        for k in ("position_rule", "previous_close"):
+            out[k] = (FOLLOWS % "signal_reading", "SPEC §4.6")
+        out.update(entry_levels=(OURS, "SPEC §4.6"), level_of_record=(OURS, "SPEC §4.6"))
+        if sid.startswith("B2"):
+            out["sizing"] = (PAPER + ", with a choice of this project", spy % "15" + ". The "
+                             "cap of each side in place of the paper's 4 is SPEC §4.6")
+    if kind == "B-code":
+        listing = "The %s listing" % s["fixed"]["listing"]
+        out = {k: (listing, "SPEC §4.4, §4.10") for k in s["fixed"]}
+        out["arithmetic"] = (listing, "SPEC §4.10. The authors' language computes in doubles")
+        out["rounding"] = (listing, "SPEC §4.10. `round` is in the listing. What it does at "
+                           "an exact half is inferred from the language and NOT VERIFIED")
+        if s["fixed"]["sizing_type"] == "full_notional":
+            out["sizing_type"] = (OURS, "SPEC §4.2: the listing's own switch. The listing is "
+                                  "printed with `vol_target`")
+            for k in ("target_vol", "max_leverage"):
+                out[k] = (listing, "In the listing, and not used under `full_notional`")
+            out["volatility"] = (OURS, "Empty: not used under `full_notional`")
+    if set(out) != set(s["fixed"]):
+        raise SystemExit("%s: no basis for %s" % (sid, sorted(set(out) ^ set(s["fixed"]))))
+    return out
+
+
+def shown(v):
+    return "none" if v is None else ", ".join(v) if isinstance(v, list) else str(v)
 
 
 def render(s, mods, register):
@@ -434,7 +564,7 @@ def render(s, mods, register):
     }
     L = ["# %s" % s["id"], "",
          "**Prototype, provisional configuration.** Specification draft, version "
-         "%s, 30 December 2026. Not frozen. Run class `%s`; %s, synthetic bars "
+         "%s, 31 December 2026. Not frozen. Run class `%s`; %s, synthetic bars "
          "only." % (VERSION, RUN_CLASS[s["family"]], s["instrument"]), "",
          "The rules of this file are the configuration block, the reading below "
          "it, and the rule modules it lists. The modules are verbatim extracts of "
@@ -455,8 +585,15 @@ def render(s, mods, register):
                 k, v["value"], v["state"], v["decision"],
                 ", ".join("`%s`" % a for a in v["defined_alternatives"]) or "—",
                 "; ".join(v["not_built"]) or "—"))
-    L += ["", "Every entry of `fixed` is SETTLED: a source fact, or a rule an earlier "
-          "review accepted. An entry named in `fixed_follows_setting` is the consequence "
+    L += ["", "## Fixed entries", "",
+          "No run can change one of these, so each carries the label SETTLED. The label "
+          "does not say where the value comes from. This table does. An entry that is a "
+          "choice of this project is not in the source, and your review of this file is "
+          "where you accept or change it.", "",
+          "| Entry | Value | Basis | Where |", "|---|---|---|---|"]
+    why = basis(s)
+    L += ["| `%s` | %s | %s | %s |" % (k, shown(v), *why[k]) for k, v in s["fixed"].items()]
+    L += ["", "An entry named in `fixed_follows_setting` is the consequence "
           "of that open setting and is as open as it is. The conventions `IC-01` onward "
           "are not settings and have no state: each is provisional, and your review of "
           "this file is where you accept or change it."]

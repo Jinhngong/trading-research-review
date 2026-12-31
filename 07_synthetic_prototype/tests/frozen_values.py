@@ -12,6 +12,7 @@ A change passes when the program stops with an error, refuses the run, or gives 
 result than with the file as it is. The same figures under a changed file are a failure.
 A setting that is not built, and a key that is missing or unknown, must stop the program:
 another result is not enough, because the output would carry the name of an unbuilt rule.
+So must a list of entry levels that is not the list the program implements.
 A label that stands in two places must stop it too: in use, as an alternative, or under
 `not_built`. The file contradicts itself then, also when the program implements the label
 and when the second place writes the same name in another way. A `manifest_fields` that does
@@ -75,6 +76,11 @@ def edits(spec):
             out.append(("missing key", block + "." + k, None, lambda x, b=block, k=k: x[b].pop(k)))
         out.append(("unknown key", block, None, lambda x, b=block: x[b].update(
             no_such_key=dict(value="x", defined_alternatives=[]) if b == "settings" else "x")))
+    if spec["family"] == "exec":
+        for what, x, ok in ic94_cases.levels(spec):
+            if not ok:
+                out.append(("entry levels not built, " + what, "fixed.entry_levels", x,
+                            lambda s, x=x: s["fixed"].update(entry_levels=x)))
     for k, v in spec["settings"].items():
         for new in v.get("not_built", []) + ["no file says this"]:
             out.append(("value not built", "settings." + k, new,

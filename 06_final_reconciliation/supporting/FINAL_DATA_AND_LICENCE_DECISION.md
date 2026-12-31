@@ -18,6 +18,8 @@ Evidence labels: **DIRECT** (I read the passage), **AGENT** (a research helper r
 
 **Revision 7, 27 December 2026.** Corrected by `FINAL_CORRECTION_ADDENDUM_R7.md`; tags `[U1]` to `[U4]`. Revision 6 is kept in `revision_6_2026-12-27/`. One bullet under the §2 table and one row of it reworded. No finding about any vendor changed.
 
+**Revision 10.1.3, 31 December 2026.** Changed by `FINAL_CORRECTION_ADDENDUM_R10_1_3.md`, after the audit of specification version 0.6.2 (`08_independent_audit_v0.6.2/`) and your words "Make the corrections"; tag `[AD1]`. No trading rule and no decision status changed, and nothing is approved. Revision 10.1.1 is kept in `revision_10_1_1_2026-12-30/`. Revision 10.1.2 changed the prototype folder only.
+
 ---
 
 ## 1. Decision summary
@@ -40,8 +42,8 @@ All of the above are recommendations pending your decisions H-01 to H-04 and H-1
 | A documented bar convention | Causality | Stamp at bar start or end; which trades form the open, high, low and close; what happens in a minute with no trade |
 | Corporate actions | TQQQ splits; SPY dividends for the code specs | Dates and ratios from the fund sponsor or a documented table |
 | Exchange calendar with early closes | Session bounds, and which bar is the last regular bar of a session. That bar gives Strategy B's previous close (SPEC §4.8) `[P1]`. The calendar also decides which days take a slot in Strategy B's two windows (SPEC §4.5, SPEC §4.9) `[Q1]` | An official exchange source for every year of the sample. Not yet identified or read |
-| Trading-halt records | Classing a missing bar at a fill reference, while a position is open, among the opening bars, at the previous close, or in a Strategy B window (SPEC §2.5, SPEC §2.6, SPEC §2.7, SPEC §4.5, SPEC §4.8, SPEC §4.9) `[K3]` `[P1]` `[P2]` `[Q1]` | An official source giving start and resumption times. Not yet identified or read `[D3]` |
-| A second, independently sourced vendor on an overlap | Reconciliation; and the only way to price a `G-data` gap, at a fill reference, while a position is open, among the opening bars, or at the previous close (VAL §8.5) `[J3]` `[K3]` `[P2]`. It must be unadjusted to recover a previous close (SPEC §4.8) `[P1]` | At least the most recent two years. A gap on a date outside the overlap cannot be recovered. That includes a gap in a Strategy B window, which then leaves 14 or 15 sessions unpriced (SPEC §4.5, SPEC §4.9) `[Q1]` and, through account equity, every later session of that run that would open a position (SPEC §0.3) `[U3]` |
+| Trading-halt records | Classing a missing bar at a fill reference, while a position is open, among the opening bars, at the previous close, or in a Strategy B window (SPEC §2.5, SPEC §2.6, SPEC §2.7, SPEC §4.5, SPEC §4.8, SPEC §4.9) `[K3]` `[P1]` `[P2]` `[Q1]` | An official source giving start and resumption times. For the four market-wide halts of March 2020 one is read: SEC release 34-92428 (SPEC §6 item 25) `[AD1]`. For every other halt: not yet identified or read `[D3]` |
+| A second, independently sourced vendor on an overlap | Reconciliation; and the only way to price a `G-data` gap, at a fill reference, while a position is open, among the opening bars, or at the previous close (VAL §8.5) `[J3]` `[K3]` `[P2]`. It must be unadjusted to recover a previous close (SPEC §4.8) `[P1]` | At least the most recent two years. A gap on a date outside the overlap cannot be recovered. **The free source of §3.2 covers no session of the first window W1 `[AD1]`:** it reaches back to about December 2024, and W1 ends on 17 February 2023 for Strategy A and in April 2024 for Strategy B. It cannot recover any gap in either. That includes a gap in a Strategy B window, which then leaves 14 or 15 sessions unpriced (SPEC §4.5, SPEC §4.9) `[Q1]` and, through account equity, every later session of that run that would open a position (SPEC §0.3) `[U3]` |
 | Quotes or trades around decision times | The quote-based fill model (`EQ`, `CM-quote`): a simulated execution estimate, better than a bar proxy and not an observed fill (SPEC §5.3). Every bar-based entry price is a proxy (SPEC §2.1) `[J1]` `[K2]` | Optional (H-04) |
 | Rights, in writing | Everything | Storage, a second account or machine, AI-assisted processing of each output tier, retention after cancellation |
 
@@ -100,7 +102,7 @@ If any answer is unfavourable, there is **no confirmed cost-free source** adequa
 |---|---|---|---|
 | Massive free plan | Bars for a rolling two years, counted back from the day of each request; no trades or quotes | Earlier pass: a tool acting on your behalf is permitted, model training is not, deletion within 30 days of termination. Not re-read in this pass | Help page DIRECT for the window; Contract AGENT (High pass) |
 
-It can serve only as a recent-period cross-check, and only if its terms are re-read before use.
+It can serve only as a recent-period cross-check, and only if its terms are re-read before use. Two years back from December 2026 is December 2024, after the end of the first window of both strategies. It cannot repair a missing bar there `[AD1]`.
 
 ### 3.3 What the cost-free path delivers, if confirmed
 

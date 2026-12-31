@@ -3,11 +3,12 @@
 
     python3 tests/validators.py
 
-Two questions, asked of every specification file: which forms of `manifest_fields` are
-accepted, and which labels have one name. The cases are those of tools/ic94_cases.py. Each
-goes to the primary engine, to the independent program and to tools/check_states.py, and the
-forms of `manifest_fields` to the schema alone as well. All must give the verdict that
-IC-94 gives. A program must refuse with the error it has for this: a crash is a failure.
+Three questions, asked of every specification file: which forms of `manifest_fields` are
+accepted, which labels have one name, and, of the -exec files, which lists of entry levels
+are accepted. The cases are those of tools/ic94_cases.py. Each goes to the primary engine and
+to the independent program. The first two kinds go to tools/check_states.py as well, and the
+forms of `manifest_fields` to the schema alone too. All must give the verdict that IC-94
+gives. A program must refuse with the error it has for this: a crash is a failure.
 
 This calls the validators and runs nothing. tests/frozen_values.py puts the same cases into
 specification files and runs the programs on them.
@@ -76,6 +77,10 @@ def main():
                      "schema": finds(lambda s: check(s, schema)),
                      "state checker": finds(
                          lambda s: check_states.problems(sid, s, schema, rows))})
+        for what, x, ok in ic94_cases.levels(c) if c["family"] == "exec" else ():
+            case("lists of entry levels", sid, "entry_levels: " + what,
+                 dict(c, fixed=dict(c["fixed"], entry_levels=x)),
+                 "accepts" if ok else "refuses", {})
         for block in ("settings", "manifest_fields"):
             for k, v in (c[block] or {}).items():
                 for label in [v[x] for x in ("value",) if x in v] + v.get("values", []) + \

@@ -1,10 +1,10 @@
 # CONFIGURATION_REGISTER.md
 
-**Configuration register for the parameterised synthetic prototype.** Version 0.2, 29 December 2026. Version 0.1 was written and reviewed on 28 December. **Prototype, provisional configuration.**
+**Configuration register for the parameterised synthetic prototype.** Version 0.3, 31 December 2026. Version 0.1 was written and reviewed on 28 December. **Prototype, provisional configuration.**
 
 This is the register that gate S0 requires (`06_final_reconciliation/supporting/FINAL_VALIDATION_PROTOCOL.md` §1). It is the table of `FINAL_CORRECTION_ADDENDUM_R9.md` §8.4, which you accepted as part of G-2, written out as a file with a state label on every entry. It adds no setting and no rule.
 
-**You reviewed version 0.1 on 28 December 2026, and gate S0 is passed.** Section 6 says what the review confirmed. It approved none of the fifteen settings. **Version 0.2 corrects two entries after your review R10.1 and has not been reviewed by you.** Section 7 lists the corrections. No default, no built alternative and no decision changed.
+**You reviewed version 0.1 on 28 December 2026, and gate S0 is passed.** Section 6 says what the review confirmed. It approved none of the fifteen settings. **Version 0.2 corrected two entries after your review R10.1, and version 0.3 says more exactly what SETTLED means. You have reviewed neither.** Section 7 lists the corrections. No default, no built alternative and no decision changed.
 
 Short names: SPEC, VAL and DEC are `FINAL_STRATEGY_SPEC_REGISTER.md`, `FINAL_VALIDATION_PROTOCOL.md` and `FINAL_USER_DECISIONS.md` in `06_final_reconciliation/supporting/`.
 
@@ -26,7 +26,7 @@ Every setting value is in exactly one state. The label is written beside the val
 | **PROVISIONAL DEFAULT** | The recommended default in DEC. Awaiting your answer | Yes |
 | **DEFINED ALTERNATIVE — UNREGISTERED** | An alternative that already has a fixture output in VAL §2. Built only so that the fixture can be checked | Yes, labelled unregistered |
 | **NOT BUILT** | An alternative that DEC describes and that has no fixture output | No. Built only if you approve it for testing, after its rule and fixtures are written |
-| **SETTLED** | A source fact, or a rule an earlier review accepted (DEC, "Not decisions") | Yes |
+| **SETTLED** | Fixed in the file, and no setting: no run can change it. It is a source fact, a figure of the listing or notebook, or a choice of this project that no earlier review rejected (DEC, "Not decisions"). The label does not say which. Each specification file says it for every fixed entry, in its table "Fixed entries". A choice of this project is yours to accept or change when you review the file at S1 | Yes |
 
 ## 3. The settings
 
@@ -67,11 +67,11 @@ Notes on single rows:
 
 ### 3.2 Sensitivities the specification names and no program can run
 
-VAL §5 lists these dimensions. They need no answer from you before F0, and none is built.
+VAL §5 lists these dimensions. They need no answer from you before F0, and none is built. The first belongs to the question `SSR` in DEC, which is needed before the second step of F1.
 
 | Dimension | Where | State |
 |---|---|---|
-| A short entry taken although a short-sale restriction is known | SPEC §2.3; VAL §5 | NOT BUILT |
+| A short entry taken although a short-sale restriction is known, in Strategy A. Strategy B sends the order in every `-exec` run (SPEC §4.6, IC-35), and leaving it out is not built there. Both rules are choices of this project | SPEC §2.3; VAL §5 | NOT BUILT |
 | The scheduled exit at the open of the last regular bar | SPEC §2.3; VAL §5 | NOT BUILT |
 | Larger account sizes with the cap on the median volume of the same minute | SPEC §2.3; VAL §5 | NOT BUILT |
 
@@ -117,3 +117,4 @@ If you want a NOT BUILT alternative built for testing, or a DEFINED ALTERNATIVE 
 |---|---|---|
 | 0.1 | 28 December 2026 | First written, from `FINAL_CORRECTION_ADDENDUM_R9.md` §8.4. Reviewed by you the same day, in the words "Reviewed, pass S0". No setting was changed or approved |
 | 0.2 | 29 December 2026 | After your review R10.1. Row 14: `M-paper` removed from the defined alternatives; it is a fixed source figure. New section 3.1 for the two source facts, and section 3.2 for three sensitivities that SPEC names and that were in no list. No default and no built alternative changed. **Not yet reviewed by you** |
+| 0.3 | 31 December 2026 | After the audit of specification version 0.6.2. Section 2: SETTLED does not say that the source says so, and the specification files now print the basis of each fixed entry. Section 3.2: the opposite short-sale rules of the two strategies, and the question `SSR`. No row of section 3, no default and no built alternative changed. **Not yet reviewed by you** |

@@ -1,6 +1,6 @@
 # B2-code-py
 
-**Prototype, provisional configuration.** Specification draft, version 0.6.2, 30 December 2026. Not frozen. Run class `source_reconciliation`; SPY, synthetic bars only.
+**Prototype, provisional configuration.** Specification draft, version 0.6.3, 31 December 2026. Not frozen. Run class `source_reconciliation`; SPY, synthetic bars only.
 
 The rules of this file are the configuration block, the reading below it, and the rule modules it lists. The modules are verbatim extracts of the register and the validation protocol. The hash of this file covers all three.
 
@@ -9,7 +9,7 @@ The rules of this file are the configuration block, the reading below it, and th
 ```json
 {
  "spec_id": "B2-code-py",
- "spec_version": "0.6.2",
+ "spec_version": "0.6.3",
  "label": "prototype, provisional configuration",
  "gate": "S1 draft; not a freeze",
  "run_class": "source_reconciliation",
@@ -18,8 +18,8 @@ The rules of this file are the configuration block, the reading below it, and th
  "instrument": "SPY",
  "register": {
   "file": "06_final_reconciliation/supporting/FINAL_STRATEGY_SPEC_REGISTER.md",
-  "revision": "10.1.1",
-  "sha256": "2ca0041de2dd91ac70e99c962b736720d0e8d0fbdab8928d5edf7736da3867de"
+  "revision": "10.1.3",
+  "sha256": "27f0602586cb6005019c4bed3a737cbfcf8b26ba9663ae78e297ab9b6fecb5af"
  },
  "fixed": {
   "A_0": "100000",
@@ -55,72 +55,72 @@ The rules of this file are the configuration block, the reading below it, and th
   {
    "id": "R-0.0",
    "file": "rules/R-0.0_conventions.md",
-   "sha256": "c6791fb96ff7550be508e88e33704ff5971a7837c89c11daf220429611f0dd27"
+   "sha256": "e5070d0fb44519f8386078d60607b49369fc1e2617f424fd7a96cc567250bf0d"
   },
   {
    "id": "R-0.3",
    "file": "rules/R-0.3_account_equity.md",
-   "sha256": "3e498b2a02e36e521fbc385745341e3214207a601cf9fc504e1a163a252ee698"
+   "sha256": "b14686862bc0402d36e3e2845fa8d1dc1be2fba5f0b1218696d3569e271b802f"
   },
   {
    "id": "R-4.1",
    "file": "rules/R-4.1_B_definitions.md",
-   "sha256": "28923c585db162292ee329742f56fc7786c98e02c7642811a5077489e4389dc5"
+   "sha256": "1745f400170a4c627b62aef85f2b726c927436b0ad4a7d2733f224bbe6b38ad8"
   },
   {
    "id": "R-4.2",
    "file": "rules/R-4.2_B_position_rules.md",
-   "sha256": "2fd61bc0fe3b23942a5441fa596c4ffc8f0be638e0c806be93273fd7325e1dfd"
+   "sha256": "a9b7ba7e474cd8666e483b2415d85de62f581e8bbb76e83310235c8c085a6066"
   },
   {
    "id": "R-4.3",
    "file": "rules/R-4.3_B_sizing.md",
-   "sha256": "e66dc4f2502c1a28b8f535bb3cc5fe6fc2671c50ddb140ea09eb571311d0d919"
+   "sha256": "42e2b70e5e7ad58a0474674a216459fbe9a497f23a6428f10582a605c85cf447"
   },
   {
    "id": "R-4.4",
    "file": "rules/R-4.4_B_paper_against_code.md",
-   "sha256": "c05eb6066c9f7f608281b2125b888ff773bcb251e6c00eba4a022a28a2b8a215"
+   "sha256": "d1772198c152af4dbbb0d4be8de55da85e0cb03608c61a57806b78db5fe4d4ae"
   },
   {
    "id": "R-2.5",
    "file": "rules/R-2.5_missing_fill_reference.md",
-   "sha256": "7ee5f3fef8d9cb7621e6cd7da855afe9cbbf719ea184f8a1fe994ea0b806d824"
+   "sha256": "7172f6c92071bf3ea7fa0a5e561aaa4c292de0367dad2d0706802a2f08325cd6"
   },
   {
    "id": "R-2.7",
    "file": "rules/R-2.7_missing_opening_bar.md",
-   "sha256": "1cde47660eb5952f429d1f3aa99c82018394546028e70fd3c329d47d8a253ff6"
+   "sha256": "f5aaebee68004f9408b160fd3b2495395ff0ad64fbebdb45b51faa27fcd75ef8"
   },
   {
    "id": "R-4.5",
    "file": "rules/R-4.5_B_band_window.md",
-   "sha256": "333ca5467a7800efddcdb679cae5b1489df2afff938d65e7f419c4021a905c86"
+   "sha256": "164d7f66227756314ef3ea661e27ceb66185399043f016827609fa5ae43c15d8"
   },
   {
    "id": "R-4.8",
    "file": "rules/R-4.8_B_previous_close.md",
-   "sha256": "9211686a95b099d66bac9803408b8861ab81bb099f090cf420a120aef95d8ec1"
+   "sha256": "727369064c972b5a05303e42095df888adc459ceb598f387120787ebe24be96c"
   },
   {
    "id": "R-4.9",
    "file": "rules/R-4.9_B_volatility_window.md",
-   "sha256": "0bde304655d4fbcfd750f345a3d7f6f60af3faa9365621978a0a5c74354367f1"
+   "sha256": "058ccf34ce72f6884c0f0831510bc398f6ab5a4c92001b5257408c2a064141e7"
   },
   {
    "id": "R-4.10",
    "file": "rules/R-4.10_B_code_files.md",
-   "sha256": "a0cf0c9f750fc2da2b9a6e727d5ddf1c0a34d8ba70760281e1c53fdee2e61a2b"
+   "sha256": "5fdce1e1c48b1a2238409b5aa1ee1aea7bae07531ad045e43aada2ee26ea6327"
   },
   {
    "id": "V-8.5",
    "file": "rules/V-8.5_sessions_with_no_return.md",
-   "sha256": "d9f2017d6eac38f4843af7733792fd132dfa0d1c483c786893a976618c95e8d3"
+   "sha256": "97105b3c19d439895f9b21056b2193c4ec62a14a044fef71257c2b8cc1a18a56"
   },
   {
    "id": "IC",
    "file": "rules/IC_IMPLEMENTATION_CONVENTIONS.md",
-   "sha256": "ca9886cb238cad390501cd08f69c59325a7862956b686411d96e7d064022f777"
+   "sha256": "b58dddcf61f0ab20501d58d5ae9125cac8622180735cb8571ced547bf8cae2d3"
   }
  ]
 }
@@ -143,23 +143,42 @@ None of these is approved. The value is the one this file uses until you decide.
 |---|---|---|---|---|---|
 | `code_file_other_output` | `off` | PROVISIONAL DEFAULT | the F-B12 confirmation | — | SPEC §4.10 rule 7 outside the reconciliation table |
 
-Every entry of `fixed` is SETTLED: a source fact, or a rule an earlier review accepted. An entry named in `fixed_follows_setting` is the consequence of that open setting and is as open as it is. The conventions `IC-01` onward are not settings and have no state: each is provisional, and your review of this file is where you accept or change it.
+## Fixed entries
+
+No run can change one of these, so each carries the label SETTLED. The label does not say where the value comes from. This table does. An entry that is a choice of this project is not in the source, and your review of this file is where you accept or change it.
+
+| Entry | Value | Basis | Where |
+|---|---|---|---|
+| `A_0` | 100000 | The Python listing | SPEC §4.4, §4.10 |
+| `commission_per_share` | 0.0035 | The Python listing | SPEC §4.4, §4.10 |
+| `min_commission_per_order` | 0.35 | The Python listing | SPEC §4.4, §4.10 |
+| `arithmetic` | IEEE double, coded order | The Python listing | SPEC §4.10. The authors' language computes in doubles |
+| `position_rule` | B1-code | The Python listing | SPEC §4.4, §4.10 |
+| `listing` | Python | The Python listing | SPEC §4.4, §4.10 |
+| `sizing_type` | vol_target | The Python listing | SPEC §4.4, §4.10 |
+| `target_vol` | 0.02 | The Python listing | SPEC §4.4, §4.10 |
+| `max_leverage` | 4 | The Python listing | SPEC §4.4, §4.10 |
+| `skip_test` | every sigma_open of the day is missing | The Python listing | SPEC §4.4, §4.10 |
+| `rounding` | half to even | The Python listing | SPEC §4.10. `round` is in the listing. What it does at an exact half is inferred from the language and NOT VERIFIED |
+| `volatility` | 14 returns, days k-15 to k-2 of the file, divisor 13 | The Python listing | SPEC §4.4, §4.10 |
+
+An entry named in `fixed_follows_setting` is the consequence of that open setting and is as open as it is. The conventions `IC-01` onward are not settings and have no state: each is provisional, and your review of this file is where you accept or change it.
 
 ## Rule modules
 
 | Module | File | SHA-256 |
 |---|---|---|
-| R-0.0 | `rules/R-0.0_conventions.md` | `c6791fb96ff7550be508e88e33704ff5971a7837c89c11daf220429611f0dd27` |
-| R-0.3 | `rules/R-0.3_account_equity.md` | `3e498b2a02e36e521fbc385745341e3214207a601cf9fc504e1a163a252ee698` |
-| R-4.1 | `rules/R-4.1_B_definitions.md` | `28923c585db162292ee329742f56fc7786c98e02c7642811a5077489e4389dc5` |
-| R-4.2 | `rules/R-4.2_B_position_rules.md` | `2fd61bc0fe3b23942a5441fa596c4ffc8f0be638e0c806be93273fd7325e1dfd` |
-| R-4.3 | `rules/R-4.3_B_sizing.md` | `e66dc4f2502c1a28b8f535bb3cc5fe6fc2671c50ddb140ea09eb571311d0d919` |
-| R-4.4 | `rules/R-4.4_B_paper_against_code.md` | `c05eb6066c9f7f608281b2125b888ff773bcb251e6c00eba4a022a28a2b8a215` |
-| R-2.5 | `rules/R-2.5_missing_fill_reference.md` | `7ee5f3fef8d9cb7621e6cd7da855afe9cbbf719ea184f8a1fe994ea0b806d824` |
-| R-2.7 | `rules/R-2.7_missing_opening_bar.md` | `1cde47660eb5952f429d1f3aa99c82018394546028e70fd3c329d47d8a253ff6` |
-| R-4.5 | `rules/R-4.5_B_band_window.md` | `333ca5467a7800efddcdb679cae5b1489df2afff938d65e7f419c4021a905c86` |
-| R-4.8 | `rules/R-4.8_B_previous_close.md` | `9211686a95b099d66bac9803408b8861ab81bb099f090cf420a120aef95d8ec1` |
-| R-4.9 | `rules/R-4.9_B_volatility_window.md` | `0bde304655d4fbcfd750f345a3d7f6f60af3faa9365621978a0a5c74354367f1` |
-| R-4.10 | `rules/R-4.10_B_code_files.md` | `a0cf0c9f750fc2da2b9a6e727d5ddf1c0a34d8ba70760281e1c53fdee2e61a2b` |
-| V-8.5 | `rules/V-8.5_sessions_with_no_return.md` | `d9f2017d6eac38f4843af7733792fd132dfa0d1c483c786893a976618c95e8d3` |
-| IC | `rules/IC_IMPLEMENTATION_CONVENTIONS.md` | `ca9886cb238cad390501cd08f69c59325a7862956b686411d96e7d064022f777` |
+| R-0.0 | `rules/R-0.0_conventions.md` | `e5070d0fb44519f8386078d60607b49369fc1e2617f424fd7a96cc567250bf0d` |
+| R-0.3 | `rules/R-0.3_account_equity.md` | `b14686862bc0402d36e3e2845fa8d1dc1be2fba5f0b1218696d3569e271b802f` |
+| R-4.1 | `rules/R-4.1_B_definitions.md` | `1745f400170a4c627b62aef85f2b726c927436b0ad4a7d2733f224bbe6b38ad8` |
+| R-4.2 | `rules/R-4.2_B_position_rules.md` | `a9b7ba7e474cd8666e483b2415d85de62f581e8bbb76e83310235c8c085a6066` |
+| R-4.3 | `rules/R-4.3_B_sizing.md` | `42e2b70e5e7ad58a0474674a216459fbe9a497f23a6428f10582a605c85cf447` |
+| R-4.4 | `rules/R-4.4_B_paper_against_code.md` | `d1772198c152af4dbbb0d4be8de55da85e0cb03608c61a57806b78db5fe4d4ae` |
+| R-2.5 | `rules/R-2.5_missing_fill_reference.md` | `7172f6c92071bf3ea7fa0a5e561aaa4c292de0367dad2d0706802a2f08325cd6` |
+| R-2.7 | `rules/R-2.7_missing_opening_bar.md` | `f5aaebee68004f9408b160fd3b2495395ff0ad64fbebdb45b51faa27fcd75ef8` |
+| R-4.5 | `rules/R-4.5_B_band_window.md` | `164d7f66227756314ef3ea661e27ceb66185399043f016827609fa5ae43c15d8` |
+| R-4.8 | `rules/R-4.8_B_previous_close.md` | `727369064c972b5a05303e42095df888adc459ceb598f387120787ebe24be96c` |
+| R-4.9 | `rules/R-4.9_B_volatility_window.md` | `058ccf34ce72f6884c0f0831510bc398f6ab5a4c92001b5257408c2a064141e7` |
+| R-4.10 | `rules/R-4.10_B_code_files.md` | `5fdce1e1c48b1a2238409b5aa1ee1aea7bae07531ad045e43aada2ee26ea6327` |
+| V-8.5 | `rules/V-8.5_sessions_with_no_return.md` | `97105b3c19d439895f9b21056b2193c4ec62a14a044fef71257c2b8cc1a18a56` |
+| IC | `rules/IC_IMPLEMENTATION_CONVENTIONS.md` | `b58dddcf61f0ab20501d58d5ae9125cac8622180735cb8571ced547bf8cae2d3` |

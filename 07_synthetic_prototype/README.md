@@ -15,19 +15,21 @@ This folder holds the parameterised synthetic prototype that your approvals G-1 
 
 | Path | What it is |
 |---|---|
-| `reports/S1_REVIEW_PACKAGE.md` | **Start the S1 review here.** What changed, what is provisional, every open conflict, what to read, what is deferred |
+| `F0_DECISION_SHEET.md` | **The questions to answer next,** in one list. Nothing in it is decided |
+| `reports/S1_REVIEW_PACKAGE.md` | What the S1 review was given. What changed, what is provisional, every open conflict, what to read, what is deferred |
 | `GATE_STATUS.md` | The status of every gate, kept in one place |
 | `S0_RECORD_2026-12-28.md` | Your two approvals, word for word, and what they do and do not authorise |
+| `S1_RECORD_2026-12-31.md`, `S2_TO_S5_RECORD_2026-12-31.md` | Your words for gates S1 to S5, the files they cover, and what they do not approve |
 | `CONFIGURATION_REGISTER.md` | The fifteen open settings, the value the prototype uses for each, and its state label |
-| `specs/` | Nineteen specification files, the rule modules they are built from, and `MANIFEST.json` with every hash. **Your review of these is gate S1** |
+| `specs/` | Nineteen specification files, the rule modules they are built from, and `MANIFEST.json` with every hash. **Your review of these is gate S1,** passed on 31 December 2026 (`S1_RECORD_2026-12-31.md`) |
 | `specs/rules/IC_IMPLEMENTATION_CONVENTIONS.md` | Every point on which the register is silent, and the ten on which it disagrees with itself, with the reading that was built |
 | `schemas/` | The interface both programs follow, the JSON schemas, the trial-ledger schema and the evidence register |
 | `fixtures/` | The 118 fixtures of VAL §2, twenty-one supplementary ones, and the scripts that hold their hand-worked figures |
 | `engine/` | The primary engine |
 | `independent/` | The second implementation, written from `specs/` and `schemas/` only |
 | `tools/` | Builds the spec files, checks and runs the fixtures, makes random synthetic sets, compares the two programs |
-| `tests/` | The causality tests, the test that no value of a frozen file is ignored and no contradiction in it is accepted, the test that both validators, the schema and the state checker give one verdict (IC-94), and planted faults that check the tests themselves |
-| `reports/` | The run log with every command and hash, test reports, the triage log, the audit and review memos and what was done about them, and the state of every required report output |
+| `tests/` | The causality tests, the test that no value of a frozen file is ignored and no contradiction in it is accepted, the test that the validators give one verdict on every case of IC-94, and planted faults that check the tests themselves |
+| `reports/` | The run log with every command and hash, test reports, the triage log, the audit and review memos and what was done about them, the second check of 31 December, and the state of every required report output |
 
 ## Running it
 
