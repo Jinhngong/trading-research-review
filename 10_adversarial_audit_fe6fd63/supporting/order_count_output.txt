@@ -1,0 +1,6 @@
+B {'runs': 426, 'trades': 526}
+  order outcomes: {'filled': 582, 'unobservable': 8, 'expired': 6, 'data_quality_unresolved': 16}
+  trade exit types: {'scheduled': 403, 'signal': 56, 'None': 67}
+A {'runs': 276, 'trades': 270}
+  order outcomes: {'filled': 298, 'expired': 8, 'data_quality_unresolved': 18, 'unobservable': 6}
+  trade exit types: {'scheduled': 116, 'through_stop': 28, 'target': 50, 'stop': 26, 'None': 50}

@@ -1,5 +1,16 @@
 # Final verification of R10.1.3 / specification version 0.6.3
 
+> **Note added on the evening of 1 January 2027. Nothing below this note was changed.** This report was audited after it was published (`10_adversarial_audit_fe6fd63/ADVERSARIAL_AUDIT_REPORT.md`). Its timeline of the halts, its route and its limits held. Six things in it are corrected elsewhere:
+>
+> 1. **Section 5, point 2, and section 2.2: "550 to 600 days".** Wrong, like the 673 it replaced. About 500 bars of Figure 3 end at −1R, and they are full-size positions only, so the number of all stop-outs cannot be read from the figure. The paper's three statements that it assumed no slippage are not used in section 2.2. They make a fill at the stop level the likelier rule of the paper's own backtest. Triage log T-75 and T-79; the second is a question for the owner of the project.
+> 2. **Section 4.3: "a real order would have been filled before the halt".** Not established. With the delays that were tested the modelled order is live 41 seconds before the halt. Whether a real order executed is not in the record, and SPEC §2.5 forbids the inference. T-81.
+> 3. **Row 2 of the table in section 2: the order count "corrected today".** It was right for Strategy B only. Row 2.7 of the reporting list is corrected again. The 774 trades of the example are Strategy B. T-76.
+> 4. **"758 runs", "774 trades", "48 tries".** No script was published with them. The scripts and outputs are now in `10_adversarial_audit_fe6fd63/supporting/traces_of_the_final_check/`, and all three counts hold. "124 runs, no difference" in section 4 compares the class of the return and the flags, and not the figures. T-82.
+> 5. **Section 3 on T-70, and section 8, points 2 to 4.** The first reading of T-70 was recommended without its cost: a day that ends early with a position open then has no return. The rules for a bar inside a halt and for a bad print are needed before the download, and not only before the first run. T-70, T-83.
+> 6. **Stale after publication:** "`main` is at commit `aa19644`" and "on this computer only" in section 1, and "disposed of" for T-69 and T-70 in section 6, which are deferred. This report and its corrections were published as commit `fe6fd63`.
+>
+> Rows 2, 3 and 4 of the table in section 2 hold in part only: nineteen of the 22 corrections hold, and three hold in part.
+
 **1 January 2027.** For Jin. Everything here rests on synthetic data. No figure is a research result.
 
 **Who checked.** I am the author of the specification and of the first program. A second reader checked the 22 corrections against the sources in a separate context. That reader is the same kind of model as I am. **This is not independent third-party verification**, and nothing in it should be described that way.

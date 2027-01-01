@@ -1,0 +1,26 @@
+{'signal', 'scheduled'}
+('engine', 'code', 'decisions') 5648
+('engine', 'code', 'decisions with action') 0
+('engine', 'code', 'reversals from trades') 0
+('engine', 'code', 'sess.orders') 960
+('engine', 'code', 'trades') 480
+('engine', 'exec', '2 x trades') 1548
+('engine', 'exec', 'filled') 1304
+('engine', 'exec', 'scheduled exits') 236
+('engine', 'exec', 'trades') 774
+('engine', 'paper', 'reversals from trades') 5
+('engine', 'paper', 'reverse actions') 5
+('engine', 'paper', 'trades') 269
+('second', 'code', 'decisions') 5648
+('second', 'code', 'decisions with action') 0
+('second', 'code', 'reversals from trades') 0
+('second', 'code', 'sess.orders') 960
+('second', 'code', 'trades') 480
+('second', 'exec', '2 x trades') 1548
+('second', 'exec', 'filled') 1304
+('second', 'exec', 'scheduled exits') 236
+('second', 'exec', 'trades') 774
+('second', 'paper', 'reversals from trades') 5
+('second', 'paper', 'reverse actions') 5
+('second', 'paper', 'trades') 269
+runs where filled + scheduled exits is not 2 x trades: {('engine', 'B1-exec.text'): 2, ('second', 'B1-exec.text'): 2, ('engine', 'B1-exec.code'): 2, ('second', 'B1-exec.code'): 2, ('engine', 'B2-exec.text'): 2, ('second', 'B2-exec.text'): 2, ('engine', 'B2-exec.code'): 2, ('second', 'B2-exec.code'): 2}

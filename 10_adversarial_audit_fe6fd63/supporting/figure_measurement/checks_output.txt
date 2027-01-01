@@ -1,0 +1,82 @@
+Figure 3 (QQQ) mean samples per bar 7.064
+ row  R(row centre)  ink_bars  cols>=1/8  cols>=4/8  masked_cols
+ 714  -0.0294   1332.4   1711   1451     2
+ 715  -0.0462   1328.9   1708   1447     2
+ 716  -0.0630   1327.6   1706   1446     2
+ 759  -0.7858    673.7    975    712     0
+ 760  -0.8026    655.4    943    692     0
+ 761  -0.8194    638.9    927    673     0
+ 762  -0.8362    621.8    901    657     0
+ 763  -0.8530    608.5    878    644     0
+ 764  -0.8698    595.6    866    628     0
+ 765  -0.8866    576.6    844    608     0
+ 766  -0.9034    562.4    819    594     0
+ 767  -0.9202    548.9    800    581     0
+ 768  -0.9370    542.0    789    574     0
+ 769  -0.9538    526.2    768    559     0
+ 770  -0.9706    514.6    750    546     0
+ 771  -0.9874    491.5    720    520    17
+ 772  -1.0043    254.6    700    100    37
+ 773  -1.0211      1.0      2      1     2
+ 774  -1.0379      1.0      2      1     0
+ 775  -1.0547      1.0      2      1     0
+ 776  -1.0715      1.0      2      1     0
+ 777  -1.0883      1.0      2      1     0
+Figure 6 (TQQQ) mean samples per bar 7.056
+ row  R(row centre)  ink_bars  cols>=1/8  cols>=4/8  masked_cols
+ 716  -0.0335   1331.1   1705   1441     2
+ 717  -0.0503   1329.7   1704   1439     2
+ 718  -0.0670   1329.2   1704   1439     2
+ 761  -0.7877   1239.5   1626   1343     1
+ 762  -0.8045   1233.1   1620   1337     1
+ 763  -0.8213   1226.4   1613   1329     1
+ 764  -0.8380   1223.6   1611   1326     1
+ 765  -0.8548   1221.4   1608   1323     1
+ 766  -0.8715   1220.0   1606   1322     1
+ 767  -0.8883   1216.0   1603   1318     1
+ 768  -0.9051   1212.7   1599   1314     1
+ 769  -0.9218   1207.7   1596   1307     1
+ 770  -0.9386   1203.5   1590   1304     1
+ 771  -0.9553   1193.3   1584   1295     3  (red line row)
+ 772  -0.9721   1188.1   1580   1290     0  (red line row)
+ 773  -0.9889   1164.7   1477   1248     2  (red line row)
+ 774  -1.0056    863.9   1527    824    37
+ 775  -1.0224    284.8    557    269    13
+ 776  -1.0392    134.0    263    123     0
+ 777  -1.0559     59.4    126     54     0
+ 778  -1.0727     22.1     55     16     0
+ 779  -1.0894      7.5     18      6     0
+Figure 3 (QQQ) row 770 : columns with any bar colour 750 ; columns >= half covered 546 ; connected runs of coloured columns 215 ; ink/7.064 = 514.6 bars ; per-trade decode (bars passing fully through this row): 507
+   geometry: 1356 of 1795 bars span two pixel columns; 1170 of 1980 plot columns receive samples from two different bars
+Figure 6 (TQQQ) row 770 : columns with any bar colour 1590 ; columns >= half covered 1304 ; connected runs of coloured columns 248 ; ink/7.056 = 1203.5 bars ; per-trade decode (bars passing fully through this row): 1206
+   geometry: 1356 of 1795 bars span two pixel columns; 1172 of 1978 plot columns receive samples from two different bars
+img160 n feasible 20171
+  px per R: 59.455 .. 59.538 (mid 59.497)
+  row-centre of 0R : 712.00 .. 712.50 (mid 712.25)
+  row-centre of -1R: 771.50 .. 772.00 (mid 771.75)
+  row-centre of 10R: 117.00 .. 117.50 (mid 117.25)
+  naive frame interpolation: s=59.462  y(-1R)=771.54
+img195 n feasible 8974
+  px per R: 59.637 .. 59.692 (mid 59.664)
+  row-centre of 0R : 713.83 .. 714.17 (mid 714.00)
+  row-centre of -1R: 773.50 .. 773.83 (mid 773.67)
+  row-centre of 10R: 117.17 .. 117.50 (mid 117.33)
+  naive frame interpolation: s=59.615  y(-1R)=773.38
+img160 rows 714 829 total residual (eighths) loss side: 28096 over 116 rows;  | shift=-0.0625 wfrac=0.79 floor_or_beyond=456 within1.2px_above=19 losers=1416 winners=428
+img160 rows 714 829 total residual (eighths) loss side: 28150 over 116 rows;  | shift=-0.0625 wfrac=0.80 floor_or_beyond=448 within1.2px_above=20 losers=1417 winners=428
+img160 rows 714 829 total residual (eighths) loss side: 27650 over 116 rows;  | shift=-0.0625 wfrac=0.81 floor_or_beyond=445 within1.2px_above=20 losers=1413 winners=428
+img160 rows 714 829 total residual (eighths) loss side: 8639 over 116 rows;  | shift=0 wfrac=0.79 floor_or_beyond=494 within1.2px_above=17 losers=1349 winners=428
+img160 rows 714 829 total residual (eighths) loss side: 7392 over 116 rows;  | shift=0 wfrac=0.80 floor_or_beyond=491 within1.2px_above=16 losers=1343 winners=428
+img160 rows 714 829 total residual (eighths) loss side: 7551 over 116 rows;  | shift=0 wfrac=0.81 floor_or_beyond=489 within1.2px_above=15 losers=1343 winners=428
+img160 rows 714 829 total residual (eighths) loss side: 26746 over 116 rows;  | shift=0.0625 wfrac=0.79 floor_or_beyond=466 within1.2px_above=15 losers=1414 winners=428
+img160 rows 714 829 total residual (eighths) loss side: 26457 over 116 rows;  | shift=0.0625 wfrac=0.80 floor_or_beyond=454 within1.2px_above=15 losers=1408 winners=428
+img160 rows 714 829 total residual (eighths) loss side: 25986 over 116 rows;  | shift=0.0625 wfrac=0.81 floor_or_beyond=448 within1.2px_above=15 losers=1406 winners=428
+img195 rows 716 831 total residual (eighths) loss side: 35089 over 116 rows;  | shift=-0.0625 wfrac=0.79 floor_or_beyond=1133 within1.2px_above=9 losers=1412 winners=433
+img195 rows 716 831 total residual (eighths) loss side: 35207 over 116 rows;  | shift=-0.0625 wfrac=0.80 floor_or_beyond=1119 within1.2px_above=9 losers=1411 winners=433
+img195 rows 716 831 total residual (eighths) loss side: 34754 over 116 rows;  | shift=-0.0625 wfrac=0.81 floor_or_beyond=1106 within1.2px_above=8 losers=1413 winners=433
+img195 rows 716 831 total residual (eighths) loss side: 11870 over 116 rows;  | shift=0 wfrac=0.79 floor_or_beyond=1187 within1.2px_above=11 losers=1349 winners=433
+img195 rows 716 831 total residual (eighths) loss side: 6487 over 116 rows;  | shift=0 wfrac=0.80 floor_or_beyond=1186 within1.2px_above=11 losers=1343 winners=433
+img195 rows 716 831 total residual (eighths) loss side: 9027 over 116 rows;  | shift=0 wfrac=0.81 floor_or_beyond=1179 within1.2px_above=11 losers=1340 winners=433
+img195 rows 716 831 total residual (eighths) loss side: 34035 over 116 rows;  | shift=0.0625 wfrac=0.79 floor_or_beyond=1126 within1.2px_above=11 losers=1419 winners=433
+img195 rows 716 831 total residual (eighths) loss side: 34353 over 116 rows;  | shift=0.0625 wfrac=0.80 floor_or_beyond=1109 within1.2px_above=10 losers=1421 winners=433
+img195 rows 716 831 total residual (eighths) loss side: 33937 over 116 rows;  | shift=0.0625 wfrac=0.81 floor_or_beyond=1105 within1.2px_above=10 losers=1417 winners=433
