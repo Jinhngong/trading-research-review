@@ -1,0 +1,491 @@
+time_utc,sent_by,identity_presented,site,address,http_code
+2026-12-26T13:39:08Z,helper a8a8b766,"browser prefix plus ""research client"" or ""research reader""",news.ycombinator.com,https://news.ycombinator.com/robots.txt,not in the extract
+2026-12-26T14:12:52Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/rules-guidance/notices/09-53,200
+2026-12-26T14:12:52Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/rules-guidance/notices/26-10,200
+2026-12-26T14:12:52Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210,200
+2026-12-26T14:12:52Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",sec.gov,https://www.sec.gov/rule-release/34-105226,403
+2026-12-26T14:12:58Z,main session,"""Mozilla/5.0"" only",concretumgroup.com,https://concretumgroup.com/python-backtesting-beat-the-market-an-effective-intraday-momentum-strategy-for-the-sp500-etf-spy/,not in the extract
+2026-12-26T14:12:58Z,main session,"""Mozilla/5.0"" only",finra.org,https://www.finra.org/rules-guidance/notices/26-10,not in the extract
+2026-12-26T14:13:13Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/sites/default/files/2026-04/Regulatory-Notice-26-10-Attachment-A.pdf,200
+2026-12-26T14:13:13Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/sites/default/files/2026-04/Regulatory-Notice-26-10.pdf,200
+2026-12-26T14:13:35Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/sites/default/files/NoticeDocument/p119906.pdf,not in the extract
+2026-12-26T14:14:01Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/rules-guidance/guidance/interpretations-finra-margin-rule,200
+2026-12-26T14:14:01Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/rules-guidance/key-topics/intraday-margin,404
+2026-12-26T14:14:01Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/rules-guidance/key-topics/margin-accounts,200
+2026-12-26T14:14:01Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/rules-guidance/notices/26-11,200
+2026-12-26T14:14:01Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/rules-guidance/notices/26-21,200
+2026-12-26T14:14:01Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/rules-guidance/rule-filings/sr-finra-2025-017,200
+2026-12-26T14:14:01Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/rules-guidance/rule-filings/sr-finra-2026-022,200
+2026-12-26T14:14:07Z,helper aec54400,complete browser identity,massive.com,https://massive.com/legal/market-data-terms-of-service,not in the extract
+2026-12-26T14:14:16Z,helper aec54400,complete browser identity,massive.com,https://massive.com/legal/market-data-terms-of-service,not in the extract
+2026-12-26T14:14:24Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/investors/insights/intraday-margin-requirements,200
+2026-12-26T14:14:24Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/investors/investing/investment-accounts/brokerage-accounts,200
+2026-12-26T14:14:24Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/rules-guidance/guidance/interps-4210,200
+2026-12-26T14:14:24Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/sites/default/files/2025-12/SR-FINRA-2025-017.pdf,200
+2026-12-26T14:14:24Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/sites/default/files/2026-01/SR_FINRA-2025-017-91-FR-1580.pdf,200
+2026-12-26T14:14:24Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/sites/default/files/2026-03/FINRA-2025-017-Response-to-Comments-3-18-2026.pdf,200
+2026-12-26T14:14:24Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/sites/default/files/2026-04/FINRA-2025-017-Partial-A-1.pdf,200
+2026-12-26T14:14:24Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/sites/default/files/2026-04/SR-FINRA-2025-017-91-FR-20731.pdf,200
+2026-12-26T14:14:25Z,helper aec54400,complete browser identity,massive.com,https://massive.com/knowledge-base/article/how-much-historical-stock-data-does-massive-have,not in the extract
+2026-12-26T14:14:25Z,helper aec54400,complete browser identity,massive.com,https://massive.com/legal/market-data-terms-of-service,not in the extract
+2026-12-26T14:14:36Z,helper aec54400,complete browser identity,massive.com,https://massive.com/legal/individuals-terms-of-service,not in the extract
+2026-12-26T14:14:39Z,main session,complete browser identity,concretumgroup.com,https://concretumgroup.com/backtesting-data-quality-can-your-data-provider-be-trusted/,not in the extract
+2026-12-26T14:14:39Z,main session,complete browser identity,concretumgroup.com,https://concretumgroup.com/backtesting-riding-intraday-trends-in-us-markets-using-matlab/,not in the extract
+2026-12-26T14:14:39Z,main session,complete browser identity,concretumgroup.com,https://concretumgroup.com/backtesting-the-opening-range-breakout-orb-strategy-using-polygon-io/,not in the extract
+2026-12-26T14:14:39Z,main session,complete browser identity,concretumgroup.com,https://concretumgroup.com/orb-strategy-backtest-in-python-using-alpaca-10-years-of-free-data/,not in the extract
+2026-12-26T14:14:39Z,main session,complete browser identity,finra.org,https://www.finra.org/rules-guidance/notices/09-53,not in the extract
+2026-12-26T14:14:39Z,main session,complete browser identity,finra.org,https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210,not in the extract
+2026-12-26T14:14:39Z,main session,complete browser identity,finra.org,https://www.finra.org/sites/default/files/2026-04/Regulatory-Notice-26-10-Attachment-A.pdf,not in the extract
+2026-12-26T14:15:14Z,helper a6efcde3,"browser prefix plus ""research client"" or ""research reader""",finra.org,https://www.finra.org/rules-guidance/notices/09-65,200
+2026-12-26T14:15:31Z,helper a6efcde3,complete browser identity,fidelity.com,https://www.fidelity.com/learning-center/trading-investing/intraday-trading,403
+2026-12-26T14:15:31Z,helper a6efcde3,complete browser identity,fidelity.com,https://www.fidelity.com/learning-center/trading-investing/trading/day-trading-margin,403
+2026-12-26T14:15:31Z,helper a6efcde3,complete browser identity,finra.org,https://www.finra.org/media-center/finra-unscripted/finras-intraday-margin-standard-what-investors-and-members-need-to-know,403
+2026-12-26T14:15:31Z,helper a6efcde3,complete browser identity,schwab.com,https://www.schwab.com/learn/story/schwab-changes-rules-around-day-trading,200
+2026-12-26T14:15:31Z,helper a6efcde3,complete browser identity,schwab.com,https://www.schwab.com/learn/story/sec-approves-scrapping-25000-day-trader-minimum,200
+2026-12-26T14:15:31Z,helper a6efcde3,complete browser identity,us.etrade.com,https://us.etrade.com/knowledge/library/margin/pattern-day-trading-rule-change,200
+2026-12-26T14:15:54Z,helper aec54400,complete browser identity,massive.com,https://massive.com/legal/individuals-terms-of-service,200
+2026-12-26T14:15:54Z,helper aec54400,complete browser identity,massive.com,https://massive.com/legal/terms,200
+2026-12-26T14:15:54Z,helper aec54400,complete browser identity,massive.com,https://massive.com/pricing?product=stocks,200
+2026-12-26T14:16:07Z,helper aec54400,complete browser identity,massive.com,https://massive.com/legal/individuals-terms-of-service,not in the extract
+2026-12-26T14:16:10Z,helper a6efcde3,complete browser identity,ibkb.interactivebrokers.com,https://ibkb.interactivebrokers.com/article/1124,404
+2026-12-26T14:16:10Z,helper a6efcde3,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/support/faq/articles/30120575,200
+2026-12-26T14:16:10Z,helper a6efcde3,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/support/faq/content/meant-pattern-day-trader-pdt-23298902,200
+2026-12-26T14:16:10Z,helper a6efcde3,complete browser identity,schwab.com,https://www.schwab.com/learn/story/intraday-margin-buying-power,404
+2026-12-26T14:16:16Z,helper aec54400,complete browser identity,massive.com,https://massive.com/pricing?product=stocks,not in the extract
+2026-12-26T14:16:25Z,helper a6efcde3,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/support/faq/content/am-still-pattern-day-trader-1460022086,200
+2026-12-26T14:16:25Z,helper a6efcde3,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/support/faq/content/margin-requirement-leveraged-etf-products-1163247655,200
+2026-12-26T14:16:42Z,helper aec54400,complete browser identity,massive.com,https://massive.com/agents,not in the extract
+2026-12-26T14:16:42Z,helper aec54400,complete browser identity,massive.com,https://massive.com/agents/mcp,not in the extract
+2026-12-26T14:16:42Z,helper aec54400,complete browser identity,massive.com,https://massive.com/docs/mcp,not in the extract
+2026-12-26T14:16:49Z,main session,complete browser identity,concretumgroup.com,https://concretumgroup.com/wp-content/uploads/2026/04/alpaca_vs_ibkr_overlay-1.png,not in the extract
+2026-12-26T14:16:49Z,main session,complete browser identity,concretumgroup.com,https://concretumgroup.com/wp-content/uploads/2026/04/image-11.png,not in the extract
+2026-12-26T14:16:49Z,main session,complete browser identity,concretumgroup.com,https://concretumgroup.com/wp-content/uploads/2026/04/image-12.png,not in the extract
+2026-12-26T14:16:49Z,main session,complete browser identity,concretumgroup.com,https://concretumgroup.com/wp-content/uploads/2026/04/image-13.png,not in the extract
+2026-12-26T14:16:49Z,main session,complete browser identity,concretumgroup.com,https://concretumgroup.com/wp-content/uploads/2026/04/image-15.png,not in the extract
+2026-12-26T14:16:49Z,main session,complete browser identity,concretumgroup.com,https://concretumgroup.com/wp-content/uploads/2026/04/image-17.png,not in the extract
+2026-12-26T14:16:49Z,main session,complete browser identity,concretumgroup.com,https://concretumgroup.com/wp-content/uploads/2026/04/image-5.png,not in the extract
+2026-12-26T14:16:49Z,main session,complete browser identity,concretumgroup.com,https://concretumgroup.com/wp-content/uploads/2026/04/image-7.png,not in the extract
+2026-12-26T14:16:49Z,main session,complete browser identity,drive.google.com,https://drive.google.com/uc?export=download&id=1y21S7jr43BlCOGztVAeS2qoDgtXTI4CJ,not in the extract
+2026-12-26T14:17:17Z,main session,complete browser identity,concretumgroup.substack.com,https://concretumgroup.substack.com/p/opening-range-breakout-on-tqqq-the,not in the extract
+2026-12-26T14:18:18Z,helper aec54400,complete browser identity,alpaca.markets,https://alpaca.markets/data,200
+2026-12-26T14:18:18Z,helper aec54400,complete browser identity,alpaca.markets,https://alpaca.markets/disclosures,not in the extract
+2026-12-26T14:18:18Z,helper aec54400,complete browser identity,alpaca.markets,https://alpaca.markets/market-data,404
+2026-12-26T14:18:25Z,helper aec54400,complete browser identity,alpaca.markets,https://alpaca.markets/disclosures/market-data,not in the extract
+2026-12-26T14:18:31Z,helper aec54400,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/about-market-data-api,not in the extract
+2026-12-26T14:18:31Z,helper aec54400,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/historical-api,not in the extract
+2026-12-26T14:18:31Z,helper aec54400,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/historical-stock-data-1,not in the extract
+2026-12-26T14:18:31Z,helper aec54400,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/market-data-faq,not in the extract
+2026-12-26T14:18:31Z,helper aec54400,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/reference/stockbars,not in the extract
+2026-12-26T14:18:58Z,helper aec54400,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/trading-api-mcp,200
+2026-12-26T14:19:16Z,helper aec54400,complete browser identity,alpaca.markets,https://alpaca.markets/data,not in the extract
+2026-12-26T14:19:23Z,helper aec54400,complete browser identity,databento.com,https://databento.com/datasets/EQUS.SIP,404
+2026-12-26T14:19:23Z,helper aec54400,complete browser identity,databento.com,https://databento.com/docs/datasets/equs-sip,200
+2026-12-26T14:19:23Z,helper aec54400,complete browser identity,databento.com,https://databento.com/docs/venues-and-datasets/equs-sip,200
+2026-12-26T14:19:23Z,helper aec54400,complete browser identity,databento.com,https://databento.com/pricing,200
+2026-12-26T14:19:45Z,helper aec54400,complete browser identity,databento.com,https://databento.com/catalog/us-equities,200
+2026-12-26T14:21:11Z,helper aec54400,complete browser identity,firstratedata.com,https://firstratedata.com/about/FAQ,200
+2026-12-26T14:21:11Z,helper aec54400,complete browser identity,firstratedata.com,https://firstratedata.com/about/license,200
+2026-12-26T14:21:11Z,helper aec54400,complete browser identity,firstratedata.com,https://firstratedata.com/b/22/stock-complete-historical-intraday,200
+2026-12-26T14:21:11Z,helper aec54400,complete browser identity,firstratedata.com,https://firstratedata.com/i/stock/SPY,404
+2026-12-26T14:21:11Z,helper aec54400,complete browser identity,kibot.com,https://www.kibot.com/Buy/License.aspx,404
+2026-12-26T14:21:11Z,helper aec54400,complete browser identity,kibot.com,https://www.kibot.com/Support.aspx,200
+2026-12-26T14:21:11Z,helper aec54400,complete browser identity,kibot.com,https://www.kibot.com/buy.aspx,200
+2026-12-26T14:21:11Z,helper aec54400,complete browser identity,kibot.com,https://www.kibot.com/license.aspx,200
+2026-12-26T14:21:34Z,helper aec54400,complete browser identity,kibot.com,https://www.kibot.com/custom_order.html,404
+2026-12-26T14:21:40Z,helper aec54400,complete browser identity,kibot.com,https://www.kibot.com/custom-order.html,200
+2026-12-26T14:22:33Z,helper aec54400,complete browser identity,firstratedata.com,https://firstratedata.com/ai/licensing,not in the extract
+2026-12-26T14:22:33Z,helper aec54400,complete browser identity,firstratedata.com,https://firstratedata.com/ai/mcp,not in the extract
+2026-12-26T14:22:33Z,helper aec54400,complete browser identity,firstratedata.com,https://firstratedata.com/i/etf/QQQ,not in the extract
+2026-12-26T14:22:33Z,helper aec54400,complete browser identity,firstratedata.com,https://firstratedata.com/i/etf/SPY,not in the extract
+2026-12-26T14:22:33Z,helper aec54400,complete browser identity,firstratedata.com,https://firstratedata.com/i/etf/TQQQ,not in the extract
+2026-12-26T14:23:21Z,helper aec54400,complete browser identity,zenodo.org,https://zenodo.org/api/records/19501605,not in the extract
+2026-12-26T14:24:40Z,main session,complete browser identity,concretumgroup.com,https://concretumgroup.com/backtesting-7-years-of-free-data-beat-the-market-an-effective-intraday-momentum-strategy-for-the-sp500-etf-spy/,not in the extract
+2026-12-26T14:24:40Z,main session,complete browser identity,drive.google.com,https://drive.google.com/uc?export=download (file number read from the page before it),not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/about.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/api/history-request.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/buy.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/delivery/data-updates.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/docs.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/faq.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/file-format.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/file-format/adjusted-vs-unadjusted-data.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/file-format/data-format-reference.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/file-format/millisecond-tick-data.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/file-format/timezone-conversion.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/legal.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/license.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/quality.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/quality/data-comparison.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/quality/data-completeness.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/reference/data-sources.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/sitemap.html,not in the extract
+2026-12-26T16:02:54Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/subscribe.html,not in the extract
+2026-12-26T16:03:42Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/datasets.html,not in the extract
+2026-12-26T16:03:42Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/datasets/ticker-changes-and-delistings.html,not in the extract
+2026-12-26T16:03:42Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/free-historical-intraday-data.html,not in the extract
+2026-12-26T16:03:42Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/guides/using-kibot-data-with-ai-tools.html,not in the extract
+2026-12-26T16:03:42Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/how-to-order.html,not in the extract
+2026-12-26T16:03:42Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/quality/bid-ask-and-nbbo-quotes.html,not in the extract
+2026-12-26T16:03:42Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/quality/extended-hours-coverage.html,not in the extract
+2026-12-26T16:03:42Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/quality/round-lots-and-odd-lots.html,not in the extract
+2026-12-26T16:03:42Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/quality/update-timing-and-quality-checks.html,not in the extract
+2026-12-26T16:04:04Z,helper a4ebdc85,"browser prefix plus ""research client"" or ""research reader""",ecfr.gov,https://www.ecfr.gov/api/versioner/v1/titles.json,not in the extract
+2026-12-26T16:04:14Z,helper a4ebdc85,"browser prefix plus ""research client"" or ""research reader""",ecfr.gov,https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-12.xml?part=220,not in the extract
+2026-12-26T16:04:14Z,helper a4ebdc85,"browser prefix plus ""research client"" or ""research reader""",ecfr.gov,https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-17.xml?part=242&section=242.200,not in the extract
+2026-12-26T16:04:14Z,helper a4ebdc85,"browser prefix plus ""research client"" or ""research reader""",ecfr.gov,https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-17.xml?part=242&section=242.201,not in the extract
+2026-12-26T16:04:14Z,helper a4ebdc85,"browser prefix plus ""research client"" or ""research reader""",ecfr.gov,https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-17.xml?part=242&section=242.203,not in the extract
+2026-12-26T16:04:14Z,helper a4ebdc85,"browser prefix plus ""research client"" or ""research reader""",ecfr.gov,https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-17.xml?part=242&section=242.600,not in the extract
+2026-12-26T16:04:14Z,helper a4ebdc85,"browser prefix plus ""research client"" or ""research reader""",ecfr.gov,https://www.ecfr.gov/api/versioner/v1/versions/title-12.json?part=220,not in the extract
+2026-12-26T16:04:22Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/custom-order.html,not in the extract
+2026-12-26T16:04:22Z,helper a2092996,complete browser identity,kibot.com,https://www.kibot.com/files/2/allactive.txt,not in the extract
+2026-12-26T16:04:23Z,helper a4ebdc85,"browser prefix plus ""research client"" or ""research reader""",ecfr.gov,https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-12.xml?part=220,not in the extract
+2026-12-26T16:04:30Z,helper a4ebdc85,"browser prefix plus ""research client"" or ""research reader""",ecfr.gov,https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-12.xml?part=220,not in the extract
+2026-12-26T16:04:30Z,helper a4ebdc85,"browser prefix plus ""research client"" or ""research reader""",ecfr.gov,https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-17.xml?part=242&section=242.200,not in the extract
+2026-12-26T16:04:30Z,helper a4ebdc85,"browser prefix plus ""research client"" or ""research reader""",ecfr.gov,https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-17.xml?part=242&section=242.201,not in the extract
+2026-12-26T16:04:30Z,helper a4ebdc85,"browser prefix plus ""research client"" or ""research reader""",ecfr.gov,https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-17.xml?part=242&section=242.203,not in the extract
+2026-12-26T16:04:30Z,helper a4ebdc85,"browser prefix plus ""research client"" or ""research reader""",ecfr.gov,https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-17.xml?part=242&section=242.600,not in the extract
+2026-12-26T16:04:46Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/about/FAQ,not in the extract
+2026-12-26T16:04:46Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/about/dataquality,not in the extract
+2026-12-26T16:04:46Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/about/firstrate-data,not in the extract
+2026-12-26T16:04:46Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/about/license,not in the extract
+2026-12-26T16:04:46Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/ai/datasets,not in the extract
+2026-12-26T16:04:46Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/ai/licensing,not in the extract
+2026-12-26T16:04:46Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/b/17/etf-complete-historical-intraday,not in the extract
+2026-12-26T16:04:46Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/cb/4/complete-stocks-etf,not in the extract
+2026-12-26T16:04:46Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/free-intraday-data,not in the extract
+2026-12-26T16:04:46Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/i/etf/QQQ,not in the extract
+2026-12-26T16:04:46Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/i/etf/SPY,not in the extract
+2026-12-26T16:04:46Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/i/etf/TQQQ,not in the extract
+2026-12-26T16:04:46Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/it/etf,not in the extract
+2026-12-26T16:04:46Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/llms.txt,not in the extract
+2026-12-26T16:05:16Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/about/price_adjustment,not in the extract
+2026-12-26T16:05:16Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/ai/datasets/us-etfs-intraday,not in the extract
+2026-12-26T16:05:16Z,helper a2092996,complete browser identity,firstratedata.com,https://firstratedata.com/bundle/all,not in the extract
+2026-12-26T16:05:21Z,helper a4ebdc85,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/llms.txt,not in the extract
+2026-12-26T16:05:21Z,helper a4ebdc85,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/,not in the extract
+2026-12-26T16:05:21Z,helper a4ebdc85,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/margin-and-short-selling,not in the extract
+2026-12-26T16:05:21Z,helper a4ebdc85,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/support/faq/articles/finra-rule-change-1460026643,not in the extract
+2026-12-26T16:05:21Z,helper a4ebdc85,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/support/faq/content/account-types-impacted-finra-rule-1460021684,not in the extract
+2026-12-26T16:05:21Z,helper a4ebdc85,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/support/faq/content/closing-trades-considered-meeting-intraday-1460022292,not in the extract
+2026-12-26T16:05:21Z,helper a4ebdc85,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/support/faq/content/non-u-s-residents-subject-28216926,not in the extract
+2026-12-26T16:05:21Z,helper a4ebdc85,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/support/faq/content/will-intraday-margin-deficit-imd-1529579766,not in the extract
+2026-12-26T16:05:21Z,helper a4ebdc85,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/support/faq/content/will-subject-day-trading-requirements-1460022486,not in the extract
+2026-12-26T16:05:21Z,helper a4ebdc85,complete browser identity,schwab.com,https://www.schwab.com/learn/story/understanding-intraday-margin-buying-power,not in the extract
+2026-12-26T16:05:21Z,helper a4ebdc85,complete browser identity,sec.gov,https://www.sec.gov/rule-release/34-105226,not in the extract
+2026-12-26T16:05:21Z,helper a4ebdc85,complete browser identity,syndication.finra.org,https://syndication.finra.org/content/understanding-new-intraday-margin-requirements,not in the extract
+2026-12-26T16:05:35Z,helper a4ebdc85,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/margin-and-short-selling.md,not in the extract
+2026-12-26T16:05:35Z,helper a4ebdc85,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/the-intraday-margin-rule.md,not in the extract
+2026-12-26T16:05:35Z,helper a4ebdc85,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/understanding-finras-new-intraday-margin-rule-and-the-end-of-pdt.md,not in the extract
+2026-12-26T16:05:35Z,helper a4ebdc85,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/understanding-the-new-intraday-margin-rule.md,not in the extract
+2026-12-26T16:05:35Z,helper a4ebdc85,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/user-protection.md,not in the extract
+2026-12-26T16:06:37Z,helper a4ebdc85,complete browser identity,finra.org,https://www.finra.org/rules-guidance/notices/24-11,not in the extract
+2026-12-26T16:06:41Z,helper a2092996,complete browser identity,iqfeed.net,https://www.iqfeed.net/,not in the extract
+2026-12-26T16:06:41Z,helper a2092996,complete browser identity,iqfeed.net,https://www.iqfeed.net/dev/main.cfm,not in the extract
+2026-12-26T16:06:41Z,helper a2092996,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=data&section=fees,not in the extract
+2026-12-26T16:06:41Z,helper a2092996,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=data&section=main,not in the extract
+2026-12-26T16:06:41Z,helper a2092996,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=data&section=services,not in the extract
+2026-12-26T16:06:43Z,helper a4ebdc85,complete browser identity,finra.org,https://www.finra.org/sites/default/files/2024-08/4210-interp-change-guide-2024.pdf,not in the extract
+2026-12-26T16:06:57Z,helper a2092996,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=start,not in the extract
+2026-12-26T16:06:57Z,helper a2092996,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=support&section=about,not in the extract
+2026-12-26T16:06:57Z,helper a2092996,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=support&section=map,not in the extract
+2026-12-26T16:06:59Z,helper a4ebdc85,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/support/faq/content/could-intraday-margin-deficit-imd-1460021802,not in the extract
+2026-12-26T16:06:59Z,helper a4ebdc85,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/support/faq/content/happens-if-not-satisfy-intraday-1460021952,not in the extract
+2026-12-26T16:06:59Z,helper a4ebdc85,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/support/faq/content/if-25-000-minimum-equity-1460021712,not in the extract
+2026-12-26T16:06:59Z,helper a4ebdc85,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/support/faq/content/intraday-margin-deficit-imd-1460021739,not in the extract
+2026-12-26T16:07:05Z,helper a2092996,complete browser identity,iqhelp.dtn.com,https://iqhelp.dtn.com/frequently-asked-questions/,not in the extract
+2026-12-26T16:07:16Z,helper a2092996,complete browser identity,dtn.com,https://www.dtn.com/legal-notices/,not in the extract
+2026-12-26T16:07:16Z,helper a2092996,complete browser identity,dtn.com,https://www.dtn.com/legal/,not in the extract
+2026-12-26T16:07:16Z,helper a2092996,complete browser identity,dtn.com,https://www.dtn.com/terms-of-use/,not in the extract
+2026-12-26T16:07:16Z,helper a2092996,complete browser identity,iqfeed.net,https://www.iqfeed.net/dev/index.cfm?section=register,not in the extract
+2026-12-26T16:07:16Z,helper a2092996,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=data&section=product,not in the extract
+2026-12-26T16:07:16Z,helper a2092996,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=support&section=privacy,not in the extract
+2026-12-26T16:07:16Z,helper a2092996,complete browser identity,iqhelp.dtn.com,https://iqhelp.dtn.com/,not in the extract
+2026-12-26T16:07:28Z,helper a2092996,complete browser identity,dtn.com,https://www.dtn.com/dtn-contract-terms/,not in the extract
+2026-12-26T16:07:28Z,helper a2092996,complete browser identity,iqfeed.net,https://www.iqfeed.net/dev/newagreement.cfm,not in the extract
+2026-12-26T16:07:33Z,helper a2092996,complete browser identity,dtn.com,https://www.dtn.com/refined-fuels/trader/iqfeed/,not in the extract
+2026-12-26T16:07:33Z,helper a2092996,complete browser identity,dtn.com,https://www.dtn.com/subscription-agreement-standard-terms-conditions/,not in the extract
+2026-12-26T16:07:54Z,helper a2092996,complete browser identity,dtn.com,https://www.dtn.com/dtn-addendum-API/,not in the extract
+2026-12-26T16:07:54Z,helper a2092996,complete browser identity,dtn.com,https://www.dtn.com/dtn-addendum-ai-features/,not in the extract
+2026-12-26T16:07:54Z,helper a2092996,complete browser identity,dtn.com,https://www.dtn.com/dtn-addendum-exchange-services/,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/catalog/us-equities/EQUS.SIP,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/datasets/EQUS.MINI,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/datasets/EQUS.SIP,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/datasets/XNAS.ITCH,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/docs/datasets/equs-sip,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/docs/venues-and-datasets,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/docs/venues-and-datasets/dbeq-basic,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/docs/venues-and-datasets/equs-mini,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/docs/venues-and-datasets/equs-summary,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/docs/venues-and-datasets/xnas-itch,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/legal,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/licensing,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/llms.txt,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/pricing,not in the extract
+2026-12-26T16:11:16Z,helper a2092996,complete browser identity,databento.com,https://databento.com/terms,not in the extract
+2026-12-26T16:14:07Z,helper a2092996,complete browser identity,databento.com,https://databento.com/legal/exchange-data-policy,not in the extract
+2026-12-26T16:14:07Z,helper a2092996,complete browser identity,databento.com,https://databento.com/legal/user-agreement,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,alpaca.markets,https://alpaca.markets/data,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,alpaca.markets,https://alpaca.markets/disclosures,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,alpaca.markets,https://alpaca.markets/disclosures/market-data,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,alpaca.markets,https://alpaca.markets/support/what-is-paper-trading,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/about-market-data-api,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/account-plans,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/alpaca-mcp-server,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/authentication,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/authentication-1,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/getting-started,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/getting-started-with-alpaca-market-data,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/getting-started-with-trading-api,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/historical-stock-data-1,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/market-data-faq,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/paper-trading,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/reference/stockbars,not in the extract
+2026-12-26T16:14:32Z,helper a2092996,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/reference/stockquotes-1,not in the extract
+2026-12-26T16:15:29Z,helper a2092996,"""Mozilla/5.0"" only",files.alpaca.markets,https://files.alpaca.markets/disclosures/library,not in the extract
+2026-12-26T16:16:11Z,helper a2092996,"""Mozilla/5.0"" only",alpaca.markets,https://alpaca.markets/disclosures/market-data/product-terms,200
+2026-12-26T16:16:11Z,helper a2092996,"""Mozilla/5.0"" only",alpaca.markets,https://alpaca.markets/market-data-terms,404
+2026-12-26T16:16:11Z,helper a2092996,"""Mozilla/5.0"" only",files.alpaca.markets,https://files.alpaca.markets/disclosures/library/Alpaca+-+Market+Data+-+Fee+Schedule.pdf,403
+2026-12-26T16:16:11Z,helper a2092996,"""Mozilla/5.0"" only",files.alpaca.markets,https://files.alpaca.markets/disclosures/library/Alpaca+-+Market+Data+-+Product+T%26Cs.pdf,403
+2026-12-26T16:16:11Z,helper a2092996,"""Mozilla/5.0"" only",files.alpaca.markets,https://files.alpaca.markets/disclosures/library/Alpaca+-+Market+Data+-+Product+Terms.pdf,403
+2026-12-26T16:16:17Z,helper a2092996,"""Mozilla/5.0"" only",alpaca.markets,https://alpaca.markets/disclosures/market-data/product-terms,not in the extract
+2026-12-26T16:16:31Z,helper a2092996,complete browser identity,massive.com,https://massive.com/knowledge-base,not in the extract
+2026-12-26T16:16:38Z,helper a2092996,complete browser identity,massive.com,https://massive.com/knowledge-base/article/how-much-historical-stock-data-does-massive-have,not in the extract
+2026-12-26T16:16:38Z,helper a2092996,complete browser identity,massive.com,https://massive.com/knowledge-base/categories/data-coverage,not in the extract
+2026-12-26T16:16:38Z,helper a2092996,complete browser identity,massive.com,https://massive.com/knowledge-base/category/data-coverage,not in the extract
+2026-12-26T16:16:38Z,helper a2092996,complete browser identity,massive.com,https://massive.com/knowledge-base/how-much-historical-stock-data-does-massive-have,not in the extract
+2026-12-26T16:17:10Z,helper a2092996,complete browser identity,massive.com,https://massive.com/docs/rest/stocks/aggregates/custom-bars,not in the extract
+2026-12-26T16:17:10Z,helper a2092996,complete browser identity,massive.com,https://massive.com/docs/rest/stocks/trades-quotes/quotes,not in the extract
+2026-12-26T16:17:10Z,helper a2092996,complete browser identity,massive.com,https://massive.com/docs/rest/stocks/trades-quotes/trades,not in the extract
+2026-12-26T16:17:10Z,helper a2092996,complete browser identity,massive.com,https://massive.com/knowledge-base/article/how-much-historical-stock-data-does-massive-have,not in the extract
+2026-12-26T16:17:10Z,helper a2092996,complete browser identity,massive.com,https://massive.com/knowledge-base/categories/data-coverage,not in the extract
+2026-12-26T16:17:10Z,helper a2092996,complete browser identity,massive.com,https://massive.com/pricing,not in the extract
+2026-12-26T16:17:47Z,helper a2092996,complete browser identity,massive.com,https://massive.com/pricing,not in the extract
+2026-12-26T16:17:47Z,helper a2092996,complete browser identity,wrds-wharton.upenn.edu,https://wrds-www.wharton.upenn.edu/pages/about/,not in the extract
+2026-12-26T16:17:47Z,helper a2092996,complete browser identity,wrds-wharton.upenn.edu,https://wrds-www.wharton.upenn.edu/pages/about/data-vendors/nyse-trade-and-quote-taq/,not in the extract
+2026-12-26T16:17:47Z,helper a2092996,complete browser identity,wrds-wharton.upenn.edu,https://wrds-www.wharton.upenn.edu/pages/about/log-in-to-wrds/,not in the extract
+2026-12-26T16:17:47Z,helper a2092996,complete browser identity,wrds-wharton.upenn.edu,https://wrds-www.wharton.upenn.edu/pages/about/subscribe-to-wrds/,not in the extract
+2026-12-26T16:17:47Z,helper a2092996,complete browser identity,wrds-wharton.upenn.edu,https://wrds-www.wharton.upenn.edu/pages/about/wrds-faqs/,not in the extract
+2026-12-26T16:17:47Z,helper a2092996,complete browser identity,wrds-wharton.upenn.edu,https://wrds-www.wharton.upenn.edu/register/,not in the extract
+2026-12-26T16:17:47Z,helper a2092996,complete browser identity,wrds-wharton.upenn.edu,https://wrds-www.wharton.upenn.edu/users/tou/,not in the extract
+2026-12-26T16:19:05Z,helper a2092996,complete browser identity,wrds-wharton.upenn.edu,https://wrds-www.wharton.upenn.edu/pages/about/3-ways-use-wrds/,not in the extract
+2026-12-26T16:19:05Z,helper a2092996,complete browser identity,wrds-wharton.upenn.edu,https://wrds-www.wharton.upenn.edu/pages/about/wrds-account-types/,not in the extract
+2026-12-27T13:13:36Z,helper ad01fd08,complete browser identity,concretumgroup.com,https://concretumgroup.com/backtesting-riding-intraday-trends-in-us-markets-using-matlab/,not in the extract
+2026-12-27T13:13:36Z,helper ad01fd08,complete browser identity,concretumgroup.com,https://concretumgroup.com/python-backtesting-beat-the-market-an-effective-intraday-momentum-strategy-for-the-sp500-etf-spy/,not in the extract
+2026-12-27T16:49:41Z,helper a384cda2,"browser prefix plus ""research client"" or ""research reader""",concretumgroup.com,https://concretumgroup.com/backtesting-riding-intraday-trends-in-us-markets-using-matlab/,not in the extract
+2026-12-27T16:49:41Z,helper a384cda2,"browser prefix plus ""research client"" or ""research reader""",concretumgroup.com,https://concretumgroup.com/python-backtesting-beat-the-market-an-effective-intraday-momentum-strategy-for-the-sp500-etf-spy/,not in the extract
+2026-12-27T16:49:49Z,helper afe2998c,"browser prefix plus ""research client"" or ""research reader""",concretumgroup.com,https://concretumgroup.com/backtesting-the-opening-range-breakout-orb-strategy-using-polygon-io/,not in the extract
+2026-12-27T16:49:49Z,helper afe2998c,"browser prefix plus ""research client"" or ""research reader""",concretumgroup.com,https://concretumgroup.com/orb-strategy-backtest-in-python-using-alpaca-10-years-of-free-data/,not in the extract
+2026-12-27T16:51:47Z,helper afe2998c,"browser prefix plus ""research client"" or ""research reader""",drive.google.com,https://drive.google.com/uc?export=download&id=1OpAfxEMCTG_ZxmFL3nqr0u5hF_ZaSp3Q,not in the extract
+2026-12-27T16:51:47Z,helper afe2998c,"browser prefix plus ""research client"" or ""research reader""",drive.google.com,https://drive.google.com/uc?export=download&id=1y21S7jr43BlCOGztVAeS2qoDgtXTI4CJ,not in the extract
+2027-01-01T11:12:32Z,main session,"browser prefix plus ""research client"" or ""research reader""",concretumgroup.com,https://concretumgroup.com/wp-content/uploads/2026/02/Beat-the-Market.pdf,not in the extract
+2027-01-01T11:12:32Z,main session,"browser prefix plus ""research client"" or ""research reader""",concretumgroup.com,https://concretumgroup.com/wp-content/uploads/2026/02/Can-Day-Trading-Really-Be-Profitable.pdf,not in the extract
+2027-01-01T11:12:32Z,main session,"browser prefix plus ""research client"" or ""research reader""",govinfo.gov,https://www.govinfo.gov/content/pkg/FR-2021-07-22/html/2021-15548.htm,not in the extract
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,alpaca.markets,https://alpaca.markets/data,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/catalog/us-equities,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/datasets/equs-sip,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/legal/user-agreement,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/about-market-data-api,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/historical-stock-data,404
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/historical-stock-data-1,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/market-data-faq,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/paper-trading,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/docs/real-time-stock-pricing-data,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/llms.txt,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/reference/corporateactions-1,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/reference/stockbars,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,dtn.com,https://www.dtn.com/subscription-agreement-standard-terms-conditions/,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,files.alpaca.markets,https://files.alpaca.markets/disclosures/library/Alpaca+-+Market+Data+-+Master+Services+Agreement.pdf,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,firstratedata.com,https://firstratedata.com/about/FAQ,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,firstratedata.com,https://firstratedata.com/about/license,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,firstratedata.com,https://firstratedata.com/i/etf/SPY,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=data,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=data,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,kibot.com,https://www.kibot.com/buy.html,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,kibot.com,https://www.kibot.com/faq.html,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,kibot.com,https://www.kibot.com/file-format/data-format-reference.html,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,kibot.com,https://www.kibot.com/license.html,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,kibot.com,https://www.kibot.com/quality/extended-hours-coverage.html,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,massive.com,https://massive.com/knowledge-base/article/how-much-historical-stock-data-does-massive-have,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,massive.com,https://massive.com/legal/market-data-terms-of-service,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,massive.com,https://massive.com/pricing?product=stocks,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,wrds-wharton.upenn.edu,https://wrds-www.wharton.upenn.edu/pages/about/data-vendors/nyse-trade-and-quote-taq/,200
+2027-01-01T16:01:05Z,helper a1fa5621,complete browser identity,wrds-wharton.upenn.edu,https://wrds-www.wharton.upenn.edu/users/tou/,200
+2027-01-01T16:01:58Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/historical-index-data.md,200
+2027-01-01T16:01:58Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/paper-trading.md,200
+2027-01-01T16:01:58Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/real-time-stock-pricing-data.md,200
+2027-01-01T16:01:58Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/reference/corporateactions-1.md,200
+2027-01-01T16:01:58Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/reference/stockauctions-1.md,200
+2027-01-01T16:01:58Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/reference/stockbars.md,200
+2027-01-01T16:01:58Z,helper a1fa5621,complete browser identity,files.alpaca.markets,https://files.alpaca.markets/disclosures/library/TermsAndConditions.pdf,200
+2027-01-01T16:02:11Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/changelog/2026-12-18-trade-facility-bba2b98.md,200
+2027-01-01T16:02:11Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/245-trading-for-trading-api.md,200
+2027-01-01T16:02:11Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/getting-started-with-alpaca-market-data.md,200
+2027-01-01T16:02:11Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/nms-exchanges-235-overnight-dec-6-2026-faq.md,200
+2027-01-01T16:02:11Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/reference/stocktrades-1.md,200
+2027-01-01T16:02:21Z,helper a1fa5621,complete browser identity,alpaca.markets,https://alpaca.markets/learn/fetch-historical-data,200
+2027-01-01T16:02:21Z,helper a1fa5621,complete browser identity,alpaca.markets,https://alpaca.markets/learn/stock-minute-bars/,200
+2027-01-01T16:02:21Z,helper a1fa5621,complete browser identity,docs.alpaca.markets,https://docs.alpaca.markets/us/docs/real-time-index-data.md,200
+2027-01-01T16:02:21Z,helper a1fa5621,complete browser identity,firstratedata.com,https://firstratedata.com/,200
+2027-01-01T16:02:21Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/campus/ibkr-api-page/twsapi-doc/,200
+2027-01-01T16:02:21Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/en/pricing/market-data-pricing.php,200
+2027-01-01T16:02:21Z,helper a1fa5621,complete browser identity,interactivebrokers.github.io,https://interactivebrokers.github.io/tws-api/historical_bars.html,200
+2027-01-01T16:02:21Z,helper a1fa5621,complete browser identity,interactivebrokers.github.io,https://interactivebrokers.github.io/tws-api/historical_data.html,200
+2027-01-01T16:02:21Z,helper a1fa5621,complete browser identity,interactivebrokers.github.io,https://interactivebrokers.github.io/tws-api/historical_limitations.html,200
+2027-01-01T16:02:21Z,helper a1fa5621,complete browser identity,kibot.com,https://www.kibot.com/sitemap.xml,200
+2027-01-01T16:04:11Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/docs/tws-api/llms.txt,200
+2027-01-01T16:04:11Z,helper a1fa5621,complete browser identity,massive.com,https://massive.com/blog/aggs-api-updates,200
+2027-01-01T16:04:24Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://interactivebrokers.com/docs/tws-api/doc/notes-limitations/llms.txt,200
+2027-01-01T16:04:24Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/docs/tws-api/llms-full.txt,200
+2027-01-01T16:04:24Z,helper a1fa5621,complete browser identity,massive.com,https://massive.com/agents,200
+2027-01-01T16:04:24Z,helper a1fa5621,complete browser identity,massive.com,https://massive.com/agents/pay-per-call,404
+2027-01-01T16:04:24Z,helper a1fa5621,complete browser identity,massive.com,https://massive.com/sitemap.xml,200
+2027-01-01T16:04:33Z,helper a1fa5621,complete browser identity,massive.com,https://massive.com/blog/x402-payments-for-ai-agents,200
+2027-01-01T16:04:46Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/docs/tws-api/doc/twsapi-architecture/pacing-limitations.md,200
+2027-01-01T16:04:57Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/datasets/EQUS.SIP,404
+2027-01-01T16:04:57Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/datasets/equs-sip,200
+2027-01-01T16:04:57Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/llms.txt,200
+2027-01-01T16:04:57Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/equities,200
+2027-01-01T16:04:57Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/pricing,200
+2027-01-01T16:04:57Z,helper a1fa5621,complete browser identity,ibkrguides.com,https://www.ibkrguides.com/traderworkstation/historical-data.htm,404
+2027-01-01T16:04:57Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/docs/llms.txt,200
+2027-01-01T16:04:57Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/docs/market-data/llms.txt,200
+2027-01-01T16:04:57Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/docs/market-data/requirements.md,200
+2027-01-01T16:04:57Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/lib/cstools/faq/,200
+2027-01-01T16:05:07Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/datasets.md,200
+2027-01-01T16:05:07Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/datasets/arcx-pillar-itch.md,404
+2027-01-01T16:05:07Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/datasets/equs-mini.md,200
+2027-01-01T16:05:07Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/datasets/equs-sip.md,200
+2027-01-01T16:05:07Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/datasets/equs-summary.md,200
+2027-01-01T16:05:07Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/datasets/xnas-itch.md,200
+2027-01-01T16:05:07Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/faqs/usage-pricing-and-data-credits.md,200
+2027-01-01T16:05:07Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/schemas-and-data-formats/ohlcv.md,200
+2027-01-01T16:05:07Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/docs/market-data/compliance/api-acknowledgement.md,200
+2027-01-01T16:05:07Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/docs/market-data/compliance/api-certification.md,200
+2027-01-01T16:05:07Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/docs/market-data/compliance/understanding-certification.md,200
+2027-01-01T16:05:07Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/docs/market-data/faq.md,200
+2027-01-01T16:05:07Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/docs/market-data/popular-market-data-subscriptions.md,200
+2027-01-01T16:05:07Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/docs/market-data/tws-data-vs-api-data.md,200
+2027-01-01T16:05:15Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/ai-overview.md,200
+2027-01-01T16:05:15Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/datasets/arcx-pillar.md,200
+2027-01-01T16:05:15Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/datasets/xnas-basic.md,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,algoseek.com,https://www.algoseek.com/,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,algoseek.com,https://www.algoseek.com/data-pricing.html,404
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,cboe.com,https://www.cboe.com/tradable-products/vix/vix-historical-data,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,cboe.com,https://www.cboe.com/tradable_products/vix/vix_historical_data/,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,data.nasdaq.com,https://data.nasdaq.com/databases,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,data.nasdaq.com,https://data.nasdaq.com/databases/SEP,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,docs.thetadata.us,https://docs.thetadata.us/Articles/Data-And-Requests/The-SIPs.html,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,docs.thetadata.us,https://docs.thetadata.us/Articles/Getting-Started/Subscriptions.html,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,fred.stlouisfed.org,https://fred.stlouisfed.org/series/VIXCLS,no answer
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,norgatedata.com,https://norgatedata.com/data-content-tables.php,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,norgatedata.com,https://norgatedata.com/eula.php,404
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,norgatedata.com,https://norgatedata.com/prices.php,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,nyse.com,https://www.nyse.com/market-data/historical,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,nyse.com,https://www.nyse.com/market-data/historical/daily-taq,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/datasets/algoseek-us-equities,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/docs/v2/writing-algorithms/datasets/algoseek/us-equities,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/pricing,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,thetadata.net,https://www.thetadata.net/pricing,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,tiingo.com,https://www.tiingo.com/about/pricing,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,tiingo.com,https://www.tiingo.com/about/terms,404
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,tiingo.com,https://www.tiingo.com/documentation/end-of-day,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,tiingo.com,https://www.tiingo.com/documentation/general/overview,200
+2027-01-01T16:05:32Z,helper a1fa5621,complete browser identity,tiingo.com,https://www.tiingo.com/documentation/iex,200
+2027-01-01T16:05:58Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/blog,200
+2027-01-01T16:05:58Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/blog/introducing-us-equities-consolidated-sip,404
+2027-01-01T16:05:58Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/blog/us-equities-consolidated-sip,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/equities,404
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/us-equities.html,404
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,docs.thetadata.us,https://docs.thetadata.us/operations/stock_history_ohlc.html,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,firstratedata.com,https://firstratedata.com/about/dataquality,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,firstratedata.com,https://firstratedata.com/ai/datasets,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,fred.stlouisfed.org,https://fred.stlouisfed.org/series/VIXCLS,no answer
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/docs/tws-api/doc/pacing-limitations.md,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/en/accounts/forms-and-disclosures-market-data.php,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,iqfeed.net,https://www.iqfeed.net/dev/,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=data,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=developer,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=support,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,nyse.com,https://www.nyse.com/data-products/catalog/daily-taq,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,nyse.com,https://www.nyse.com/market-data/pricing-policies-contracts-guidelines,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/docs/v2/lean-cli/datasets/quantconnect/costs,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/docs/v2/lean-cli/datasets/quantconnect/download-in-bulk/us-equities,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/docs/v2/writing-algorithms/securities/asset-classes/us-equity/handling-data,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/terms,200
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,sec.gov,https://www.sec.gov/rel-notes/34-92428,403
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,thetadata.net,https://www.thetadata.net/subscribe-stock,404
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,thetadata.net,https://www.thetadata.net/terms-of-service,404
+2027-01-01T16:07:04Z,helper a1fa5621,complete browser identity,wrds-wharton.upenn.edu,https://wrds-www.wharton.upenn.edu/pages/wrds-ai-policy/,404
+2027-01-01T16:07:14Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/academic/,not in the extract
+2027-01-01T16:07:14Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/dataset/us-equities-trade-and-quote-extended-minute-bar/,not in the extract
+2027-01-01T16:07:14Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/docs,not in the extract
+2027-01-01T16:07:14Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/equity/,not in the extract
+2027-01-01T16:07:14Z,helper a1fa5621,complete browser identity,dtn.com,https://www.dtn.com/dtn-addendum-API/,not in the extract
+2027-01-01T16:07:14Z,helper a1fa5621,complete browser identity,dtn.com,https://www.dtn.com/dtn-addendum-ai-features/,not in the extract
+2027-01-01T16:07:14Z,helper a1fa5621,complete browser identity,gdcdyn.interactivebrokers.com,https://gdcdyn.interactivebrokers.com/Universal/servlet/Registration_v2.formSampleView?formdb=3089,not in the extract
+2027-01-01T16:07:14Z,helper a1fa5621,complete browser identity,iqfeed.net,https://www.iqfeed.net/dev/api/docs/HistoricalviaTCPIP.cfm,not in the extract
+2027-01-01T16:07:14Z,helper a1fa5621,complete browser identity,iqfeed.net,https://www.iqfeed.net/dev/main.cfm,not in the extract
+2027-01-01T16:07:14Z,helper a1fa5621,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=data,not in the extract
+2027-01-01T16:07:14Z,helper a1fa5621,complete browser identity,thetadata.net,https://www.thetadata.net/terms,not in the extract
+2027-01-01T16:07:25Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/academic/,200
+2027-01-01T16:07:25Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/dataset/us-equities-trade-and-quote-extended-minute-bar/,200
+2027-01-01T16:07:25Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/docs,200
+2027-01-01T16:07:25Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/licensing-faq/,200
+2027-01-01T16:07:25Z,helper a1fa5621,complete browser identity,docs.thetadata.us,https://docs.thetadata.us/Articles/Getting-Started/Making-Requests.html,404
+2027-01-01T16:07:25Z,helper a1fa5621,complete browser identity,dtn.com,https://www.dtn.com/dtn-addendum-API/,200
+2027-01-01T16:07:25Z,helper a1fa5621,complete browser identity,dtn.com,https://www.dtn.com/dtn-addendum-ai-features/,200
+2027-01-01T16:07:25Z,helper a1fa5621,complete browser identity,ndcdyn.interactivebrokers.com,https://ndcdyn.interactivebrokers.com/Universal/servlet/Registration_v2.formSampleView?formdb=3089,200
+2027-01-01T16:07:25Z,helper a1fa5621,complete browser identity,ndcdyn.interactivebrokers.com,https://ndcdyn.interactivebrokers.com/Universal/servlet/Registration_v2.formSampleView?formdb=4024,200
+2027-01-01T16:07:25Z,helper a1fa5621,complete browser identity,thetadata.net,https://www.thetadata.net/terms,404
+2027-01-01T16:07:36Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/dataset/us-equities-industry-standard-trade-only-minute-bar-adjusted/,200
+2027-01-01T16:07:36Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/dataset/us-equities-trade-only-minute-bar/,200
+2027-01-01T16:07:36Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/dataset/us-equities-trading-halts/,200
+2027-01-01T16:07:36Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/pricing/,200
+2027-01-01T16:08:25Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/data/agreement,404
+2027-01-01T16:08:25Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/docs/v2/lean-cli/datasets/quantconnect,200
+2027-01-01T16:08:25Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/docs/v2/lean-cli/datasets/quantconnect/download-by-ticker,200
+2027-01-01T16:08:25Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/docs/v2/lean-cli/datasets/quantconnect/download-by-ticker/costs,200
+2027-01-01T16:08:25Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/docs/v2/local-platform/datasets/quantconnect/download-by-ticker/costs,200
+2027-01-01T16:08:25Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/docs/v2/writing-algorithms/historical-data/asset-classes/us-equity,200
+2027-01-01T16:08:25Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/docs/v2/writing-algorithms/securities/asset-classes/us-equity/requesting-data,200
+2027-01-01T16:08:25Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/terms/data,200
+2027-01-01T16:08:50Z,helper a1fa5621,complete browser identity,ctaplan.com,https://www.ctaplan.com/,200
+2027-01-01T16:08:50Z,helper a1fa5621,complete browser identity,federalregister.gov,https://www.federalregister.gov/documents/2021/07/22/2021-15565/self-regulatory-organizations-notice-of-filing,200
+2027-01-01T16:08:50Z,helper a1fa5621,complete browser identity,interactivebrokers.com,https://www.interactivebrokers.com/en/accounts/forms-and-disclosures-market-data.php,200
+2027-01-01T16:08:50Z,helper a1fa5621,complete browser identity,nyse.com,https://www.nyse.com/markets/hours-calendars,200
+2027-01-01T16:08:50Z,helper a1fa5621,complete browser identity,nyse.com,https://www.nyse.com/publicdocs/nyse/NYSE_MWCB_FAQ.pdf,200
+2027-01-01T16:08:50Z,helper a1fa5621,complete browser identity,nyse.com,https://www.nyse.com/publicdocs/nyse/markets/nyse/Report_of_the_Market-Wide_Circuit_Breaker_Working_Group.pdf,200
+2027-01-01T16:08:50Z,helper a1fa5621,complete browser identity,quantconnect.com,https://www.quantconnect.com/docs/v2/lean-cli/datasets/quantconnect/us-equity,200
+2027-01-01T16:08:50Z,helper a1fa5621,complete browser identity,tiingo.com,https://www.tiingo.com/documentation/24x5,200
+2027-01-01T16:08:50Z,helper a1fa5621,complete browser identity,tiingo.com,https://www.tiingo.com/terms,403
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,ctaplan.com,https://www.ctaplan.com/publicdocs/ctaplan/CTS_Pillar_Output_Specification.pdf,200
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/examples/equities/equities-volume.md,404
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/faqs/licensing.md,404
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/docs/portal/live-data.md,200
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,databento.com,https://databento.com/legal/terms-of-use,200
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,docs.data.nasdaq.com,https://docs.data.nasdaq.com/docs/getting-started,404
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,docs.data.nasdaq.com,https://docs.data.nasdaq.com/docs/tables-1,404
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,docs.thetadata.us,https://docs.thetadata.us/Articles/Data-And-Requests/Values/Trade-Conditions.html,404
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,help.dtniq.com,https://help.dtniq.com/support/solutions/,no answer
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,iqfeed.net,https://www.iqfeed.net/dev/api/docs/HistoricalviaTCPIP.cfm,200
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,iqfeed.net,https://www.iqfeed.net/index.cfm?displayaction=data,200
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,nasdaq.com,https://www.nasdaq.com/solutions/data/nasdaq-data-link,no answer
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,norgatedata.com,https://norgatedata.com/faq.php,200
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,norgatedata.com,https://norgatedata.com/us-stocks.php,404
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,nyse.com,https://www.nyse.com/publicdocs/nyse/data/NYSE_Historical_Market_Data_Pricing.pdf,200
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,thetadata.net,https://www.thetadata.net/faq,200
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,thetadata.net,https://www.thetadata.net/stock-data,404
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,thetadata.net,https://www.thetadata.net/terms-and-conditions,200
+2027-01-01T16:09:10Z,helper a1fa5621,complete browser identity,wrds-wharton.upenn.edu,https://wrds-www.wharton.upenn.edu/pages/about/ai-policy-on-chatgpt-and-other-generative-ai-tools/,200
+2027-01-01T16:10:28Z,helper a1fa5621,complete browser identity,algoseek.com,https://algoseek.com/terms-of-use/,200
+2027-01-01T16:10:28Z,helper a1fa5621,complete browser identity,eodhd.com,https://eodhd.com/financial-apis/intraday-historical-data-api,200
+2027-01-01T16:10:28Z,helper a1fa5621,complete browser identity,eodhd.com,https://eodhd.com/pricing,200
+2027-01-01T16:10:28Z,helper a1fa5621,complete browser identity,massive.com,https://massive.com/docs/rest/stocks/trades-quotes/quotes.md,200
+2027-01-01T16:10:28Z,helper a1fa5621,complete browser identity,tickdata.com,https://www.tickdata.com/,200
+2027-01-01T16:10:28Z,helper a1fa5621,complete browser identity,tickdata.com,https://www.tickdata.com/faq,404
+2027-01-01T16:10:28Z,helper a1fa5621,complete browser identity,tickdata.com,https://www.tickdata.com/pricing,404
+2027-01-01T16:10:28Z,helper a1fa5621,complete browser identity,tickdata.com,https://www.tickdata.com/product/historical-us-equity-data/,404
+2027-01-01T16:10:44Z,helper a1fa5621,complete browser identity,eodhd.com,https://eodhd.com/financial-apis/our-data-sources-and-data-partners,200
+2027-01-01T16:10:44Z,helper a1fa5621,complete browser identity,eodhd.com,https://eodhd.com/financial-apis/terms-conditions,200
+2027-01-01T16:10:44Z,helper a1fa5621,complete browser identity,tickdata.com,https://www.tickdata.com/equities-faq/,200
+2027-01-01T16:10:44Z,helper a1fa5621,complete browser identity,tickdata.com,https://www.tickdata.com/equity-data/,200
