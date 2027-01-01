@@ -1,0 +1,6 @@
+Reading 1: the calendar keeps 16:00, and a halt lasts from 15:30 to the close
+   A1-paper.touch       NO RETURN carried_through_halt, execution_unobservable
+   A1-exec          E1  NO RETURN carried_through_halt, execution_unobservable
+Reading 2: the calendar holds 15:30
+   A1-paper.touch       priced 
+   A1-exec          E1  priced scheduled_exit_approx

@@ -1,0 +1,199 @@
+
+9 March, built settings. Every partly halted minute has a bar
+   A1-paper.touch        zero (no_trade_opening_verified) | next day: priced ()
+   A2-paper.through      zero (no_trade_opening_verified) | next day: priced ()
+   A1-exec           E0  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+   A1-exec           E1  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+   A1-exec           E2  zero (no_trade_opening_verified) | next day: priced (scheduled_exit_approx)
+   A2-exec           E1  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+
+9 March, answer 10 = never a zero (unpriced_any)
+   A1-paper.touch        NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown)
+   A2-paper.through      NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown)
+   A1-exec           E0  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+   A1-exec           E1  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+   A1-exec           E2  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A2-exec           E1  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+
+12 March, built settings. Every partly halted minute has a bar
+   A1-paper.touch        priced (carried_through_halt) | next day: priced ()
+   A2-paper.through      priced (carried_through_halt) | next day: priced ()
+   A1-exec           E0  priced (carried_through_halt, scheduled_exit_approx) | next day: priced (scheduled_exit_approx)
+   A1-exec           E1  NO RETURN (execution_unobservable) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A1-exec           E2  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+   A2-exec           E1  NO RETURN (execution_unobservable) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+
+12 March, answer 10 = never a zero (unpriced_any)
+   A1-paper.touch        priced (carried_through_halt) | next day: priced ()
+   A2-paper.through      priced (carried_through_halt) | next day: priced ()
+   A1-exec           E0  priced (carried_through_halt, scheduled_exit_approx) | next day: priced (scheduled_exit_approx)
+   A1-exec           E1  NO RETURN (execution_unobservable) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A1-exec           E2  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+   A2-exec           E1  NO RETURN (execution_unobservable) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+
+16 March, built settings. Every partly halted minute has a bar
+   A1-paper.touch        zero (no_trade_opening_verified) | next day: priced ()
+   A2-paper.through      zero (no_trade_opening_verified) | next day: priced ()
+   A1-exec           E0  zero (no_trade_opening_verified) | next day: priced (scheduled_exit_approx)
+   A1-exec           E1  zero (no_trade_opening_verified) | next day: priced (scheduled_exit_approx)
+   A1-exec           E2  zero (no_trade_opening_verified) | next day: priced (scheduled_exit_approx)
+   A2-exec           E1  zero (no_trade_opening_verified) | next day: priced (scheduled_exit_approx)
+
+16 March, answer 10 = never a zero (unpriced_any)
+   A1-paper.touch        NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown)
+   A2-paper.through      NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown)
+   A1-exec           E0  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A1-exec           E1  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A1-exec           E2  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A2-exec           E1  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+
+=== 12 March: what the paper files, E0 and E2 rest on
+
+Bar 09:50 missing, no evidence for its last 16 seconds
+   A1-paper.touch        NO RETURN (carried_through_halt, data_quality_unresolved) | next day: NO RETURN (equity_unknown)
+   A1-exec           E0  NO RETURN (carried_through_halt, data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A1-exec           E2  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+
+Bar 09:50 missing, verified that nothing printed
+   A1-paper.touch        priced (carried_through_halt, carried_through_notrade) | next day: priced ()
+   A1-exec           E0  priced (carried_through_halt, carried_through_notrade, scheduled_exit_approx) | next day: priced (scheduled_exit_approx)
+   A1-exec           E2  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+
+First print 09:53; the record still ends at 09:50:44; 09:50-09:52 without evidence
+   A1-paper.touch        NO RETURN (carried_through_halt, data_quality_unresolved) | next day: NO RETURN (equity_unknown)
+   A1-exec           E0  NO RETURN (carried_through_halt, data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A1-exec           E2  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+
+The same bars, with a record for the instrument that ends at 09:53:05
+   A1-paper.touch        priced (carried_through_halt) | next day: priced ()
+   A1-exec           E0  priced (carried_through_halt, scheduled_exit_approx) | next day: priced (scheduled_exit_approx)
+   A1-exec           E2  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+
+Bar 09:35 missing, no evidence for its first 44 seconds
+   A1-paper.touch        NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown)
+   A1-exec           E0  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A1-exec           E2  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A1-exec           E1  NO RETURN (execution_unobservable) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+
+The trade was stopped out in bar 09:35, before the halt. Bar 09:50 missing without evidence
+   A1-paper.touch        priced () | next day: priced ()
+   A1-exec           E0  priced () | next day: priced (scheduled_exit_approx)
+   A1-exec           E2  zero (skipped_through_stop) | next day: priced (scheduled_exit_approx)
+
+=== 12 March: E1 and the declared delay
+
+wait 0 s, total delay 3.0 s
+   A1-exec           E1  NO RETURN (execution_unobservable) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+
+wait 40 s, total delay 43.0 s
+   A1-exec           E1  NO RETURN (execution_unobservable) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+
+wait 43 s, total delay 46.0 s
+   A1-exec           E1  NO RETURN (execution_unobservable) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+
+wait 43.999 s, total delay 46.999 s
+   A1-exec           E1  NO RETURN (execution_unobservable) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+
+wait 44 s, total delay 47.0 s
+   A1-exec           E1  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+
+wait 50 s, total delay 53.0 s
+   A1-exec           E1  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+
+First candle flat
+   A1-exec           E1  zero () | next day: priced (scheduled_exit_approx)
+
+=== A vendor bar stamped inside the official halt
+
+12 March, bar 09:36 exists although the halt covers it whole
+   A1-paper.touch        priced (carried_through_halt) | next day: priced ()
+   A2-paper.through      priced (carried_through_halt) | next day: priced ()
+   A1-exec           E0  priced (carried_through_halt, scheduled_exit_approx) | next day: priced (scheduled_exit_approx)
+   A1-exec           E1  priced (carried_through_halt, scheduled_exit_approx) | next day: priced (scheduled_exit_approx)
+   A1-exec           E2  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+   A2-exec           E1  priced (carried_through_halt, scheduled_exit_approx) | next day: priced (scheduled_exit_approx)
+
+16 March, bars 09:31-09:34 exist although the halt covers them whole
+   A1-paper.touch        zero (no_trade_opening_verified) | next day: priced ()
+   A2-paper.through      zero (no_trade_opening_verified) | next day: priced ()
+   A1-exec           E0  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+   A1-exec           E1  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+   A1-exec           E2  zero (no_trade_opening_verified) | next day: priced (scheduled_exit_approx)
+   A2-exec           E1  zero (no_order_halt) | next day: priced (scheduled_exit_approx)
+
+=== 16 March: the first second of trading
+
+Bar 09:30 missing, no evidence
+   A1-paper.touch        NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown)
+   A2-paper.through      NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown)
+   A1-exec           E0  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A1-exec           E1  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A1-exec           E2  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A2-exec           E1  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+
+Bar 09:30 missing, verified that nothing printed in it
+   A1-paper.touch        zero (no_trade_opening_verified) | next day: priced ()
+   A2-paper.through      zero (no_trade_opening_verified) | next day: priced ()
+   A1-exec           E0  zero (no_trade_opening_verified) | next day: priced (scheduled_exit_approx)
+   A1-exec           E1  zero (no_trade_opening_verified) | next day: priced (scheduled_exit_approx)
+   A1-exec           E2  zero (no_trade_opening_verified) | next day: priced (scheduled_exit_approx)
+   A2-exec           E1  zero (no_trade_opening_verified) | next day: priced (scheduled_exit_approx)
+
+
+9 March: bar 09:34 missing, no evidence for its first 13 seconds
+   A1-paper.touch        NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown)
+   A2-paper.through      NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown)
+   A1-exec           E0  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A1-exec           E1  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A1-exec           E2  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A2-exec           E1  NO RETURN (data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+
+=== 18 March: a position held into the halt
+
+Bars 12:56 and 13:11 exist
+   A1-paper.touch        priced (carried_through_halt) | next day: priced ()
+   A2-paper.through      priced (carried_through_halt) | next day: priced ()
+   A1-exec           E0  priced (carried_through_halt, scheduled_exit_approx) | next day: priced (scheduled_exit_approx)
+   A1-exec           E1  priced (carried_through_halt, scheduled_exit_approx) | next day: priced (scheduled_exit_approx)
+   A1-exec           E2  priced (carried_through_halt, scheduled_exit_approx) | next day: priced (scheduled_exit_approx)
+   A2-exec           E1  priced (carried_through_halt, scheduled_exit_approx) | next day: priced (scheduled_exit_approx)
+
+Bar 13:11 missing, no evidence
+   A1-paper.touch        NO RETURN (carried_through_halt, data_quality_unresolved) | next day: NO RETURN (equity_unknown)
+   A2-paper.through      NO RETURN (carried_through_halt, data_quality_unresolved) | next day: NO RETURN (equity_unknown)
+   A1-exec           E0  NO RETURN (carried_through_halt, data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A1-exec           E1  NO RETURN (carried_through_halt, data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A1-exec           E2  NO RETURN (carried_through_halt, data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+   A2-exec           E1  NO RETURN (carried_through_halt, data_quality_unresolved) | next day: NO RETURN (equity_unknown, scheduled_exit_approx)
+
+=== Strategy B, 16 March and 18 March
+
+16 March, every partly halted minute has a bar
+   B0-paper          has a result ()
+   B1-paper          has a result ()
+   B2-paper          has a result ()
+   B1-exec.text      has a result ()
+   B2-exec.code      has a result ()
+
+16 March, bar 09:30 missing without evidence
+   B0-paper          NO RETURN (data_quality_unresolved)
+   B1-paper          NO RETURN (data_quality_unresolved)
+   B2-paper          NO RETURN (data_quality_unresolved)
+   B1-exec.text      NO RETURN (data_quality_unresolved)
+   B2-exec.code      NO RETURN (data_quality_unresolved)
+
+18 March, every partly halted minute has a bar
+   B0-paper          has a result (decision_price_carried)
+   B1-paper          has a result (decision_price_carried, no_order_halt)
+   B2-paper          has a result (decision_price_carried, no_order_halt)
+   B1-exec.text      has a result (decision_price_carried, no_order_halt, scheduled_exit_approx)
+   B2-exec.code      has a result (decision_price_carried)
+
+18 March, bar 13:11 missing without evidence
+   B0-paper          has a result (decision_price_carried)
+   B1-paper          NO RETURN (data_quality_unresolved, decision_price_carried, no_order_halt)
+   B2-paper          NO RETURN (data_quality_unresolved, decision_price_carried, no_order_halt)
+   B1-exec.text      NO RETURN (data_quality_unresolved, decision_price_carried, no_order_halt)
+   B2-exec.code      NO RETURN (data_quality_unresolved, decision_price_carried)
+
+124 runs with each program, no difference between them

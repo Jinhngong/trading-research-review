@@ -2,7 +2,7 @@
 
 Research and design review. On 28 December 2026 a synthetic-only prototype folder was opened (`07_synthetic_prototype/`); it holds synthetic-only project code and hand-built fixtures. This folder contains no market data and no results of any backtest.
 
-**Published copy.** This repository mirrors a local working folder so the documents can be sent for independent review. Two things differ from the local folder: the two SSRN PDFs and the two video transcripts in `01_source_material/` are not included (see the note in that folder for links), and one personal detail was removed from one input file. Everything else is word for word. The folder `08_independent_audit_v0.6.2/` was added on 1 January 2027. It audits version 0.6.2, not the current version 0.6.3, and its remark that it is not published was true when it was written. Its 22 corrections have been made; `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R10_1_3.md` lists them. As its section H says, it is not an independent verification: the reviewers are the same kind of model as the author of the files. Nothing here is investment advice.
+**Published copy.** This repository mirrors a local working folder so the documents can be sent for independent review. Two things differ from the local folder: the two SSRN PDFs and the two video transcripts in `01_source_material/` are not included (see the note in that folder for links), and one personal detail was removed from one input file. Everything else is word for word. The folder `08_independent_audit_v0.6.2/` was added on 1 January 2027. It audits version 0.6.2, not the current version 0.6.3, and its remark that it is not published was true when it was written. Its 22 corrections have been made; `06_final_reconciliation/FINAL_CORRECTION_ADDENDUM_R10_1_3.md` lists them. As its section H says, it is not an independent verification: the reviewers are the same kind of model as the author of the files. The folder `09_final_verification_v0.6.3/` was added later the same day. It checks version 0.6.3 and finds that 20 of the 22 corrections hold and that two contain an error, which it describes. The commit it names for `main` is the one from before it was added. It is not an independent verification either. Nothing here is investment advice.
 
 Folders are numbered in the order the work happened. Organised 26 December 2026; file contents were not changed by the move. Folders 05 and 06 were added the same day by the final reconciliation. On 27 December a correction addendum was added to folder 06 and the affected final files were revised in place.
 
@@ -77,10 +77,13 @@ Trading Research/
     ├── independent/                         the second implementation, written from the specification only
     ├── tools/  tests/                       builders, comparison tools, causality tests, planted faults
     └── reports/                             test reports, triage log, audit memo and what was done about it
-└── 08_independent_audit_v0.6.2/       read-only audit of specification version 0.6.2, 30 Dec
+├── 08_independent_audit_v0.6.2/       read-only audit of an earlier version, 0.6.2, 30 Dec; its 22 corrections are made in 0.6.3
     ├── S1_AUDIT_REPORT.md                   verdict, matrix, the 22 corrections, your decisions, the route to a first simulation
     ├── S1_AUDIT_SUPPORTING_AIO.md           the three reviewers' reports in one document
     └── supporting/                          the same three reports individually
+└── 09_final_verification_v0.6.3/      final check of the current version, 0.6.3, 1 Jan 2027
+    ├── FINAL_VERIFICATION_REPORT.md         verdict, the 22 corrections checked, the halts of March 2020, what is left, the route to a first simulation
+    └── supporting/                          the halt script and its output; synthetic bars only
 ```
 
 ## What to send for review
